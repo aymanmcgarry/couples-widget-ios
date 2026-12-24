@@ -261,6 +261,22 @@ final class WalkthroughTests: XCTestCase {
         }
     }
 
+    /// Apple's stand-in for a long language: every translated text is shown twice. Text shown once can't be translated.
+    func testLongerLanguages() {
+        checksAccess = false
+        let double = ["-NSDoubleLocalizedStrings", "YES"]
+        for (scene, first, picture) in [("new", "Far apart", "D1 First open"), ("together", "Maya", "D2 Main"), ("inviting", "Saving them", "D3 Waiting"), ("ended", "Sharing has", "D4 Ended")] {
+            start(scene, double)
+            see(first, picture)
+            app.terminate()
+        }
+        start("together", double)
+        tap("Settings")
+        see("Your name", "D5 Settings")
+        tap("Plus")
+        see("side by side", "D6 Offer")
+    }
+
     func testTappingSendTwiceSendsOnce() {
         start("together")
         tap("Show Maya your day")

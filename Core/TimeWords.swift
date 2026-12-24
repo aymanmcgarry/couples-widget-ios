@@ -35,7 +35,7 @@ struct TimeWords {
         let stamp = stamp(date, zone: zoneID)
         guard let zone = TimeZone(identifier: zoneID),
               zone.secondsFromGMT(for: date) != here.secondsFromGMT(for: date) else { return stamp }
-        return stamp + " there"
+        return local("\(stamp) there")
     }
 
     /// Daylight from 6 in the morning until 6 in the evening, on that person's clock.

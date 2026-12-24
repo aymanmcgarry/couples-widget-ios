@@ -17,7 +17,7 @@ struct PlusView: View {
         if model.hasPlus { owned } else { offer }
     }
 
-    private var pair: String { model.state.couple?.partner == nil ? "both of you" : "you and \(model.state.partnerInline)" }
+    private var pair: String { model.state.couple?.partner == nil ? String(localized: "both of you") : String(localized: "you and \(model.state.partnerInline)") }
 
     private var closeButton: some View {
         HStack {
@@ -83,7 +83,7 @@ struct PlusView: View {
     }
 
     @ViewBuilder private var smallPrint: some View {
-        Button("Restore") { Task { if await !model.plus.restore() { note = "No Plus purchase was found for this Apple account." } } }
+        Button("Restore") { Task { if await !model.plus.restore() { note = String(localized: "No Plus purchase was found for this Apple account.") } } }
         Link("Terms", destination: AppInfo.appleTerms)
         Button("Privacy") { isReadingTerms = true }
     }
@@ -111,11 +111,13 @@ struct PlusView: View {
     }
 
     private var renewal: String {
-        guard let product = model.plus.products[plan] else { return "One payment covers both people." }
-        return "\(product.displayPrice) \(plan == .yearly ? "every year" : "every month") until you cancel in your Apple subscriptions. One payment covers both people."
+        guard let product = model.plus.products[plan] else { return String(localized: "One payment covers both people.") }
+        return plan == .yearly
+            ? String(localized: "\(product.displayPrice) every year until you cancel in your Apple subscriptions. One payment covers both people.")
+            : String(localized: "\(product.displayPrice) every month until you cancel in your Apple subscriptions. One payment covers both people.")
     }
 
-    private func benefit(_ text: String) -> some View {
+    private func benefit(_ text: LocalizedStringResource) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             Image(systemName: "checkmark").font(.system(size: 15, weight: .bold)).accessibilityHidden(true)
             Text(text).font(.sans(17, .body)).fixedSize(horizontal: false, vertical: true)
@@ -127,8 +129,8 @@ struct PlusView: View {
         note = nil
         switch await model.plus.buy(plan) {
         case .bought, .cancelled: break
-        case .waiting: note = "This purchase is waiting for approval. Plus turns on as soon as it’s approved."
-        case .failed: note = "The purchase didn’t go through. You weren’t charged."
+        case .waiting: note = String(localized: "This purchase is waiting for approval. Plus turns on as soon as it’s approved.")
+        case .failed: note = String(localized: "The purchase didn’t go through. You weren’t charged.")
         }
     }
 

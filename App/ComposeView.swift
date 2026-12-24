@@ -23,7 +23,7 @@ struct ComposeView: View {
         case .camera:
             CameraView(isFirst: isFirst) { model.store.deleteDraft(); dismiss() } picked: { picked in
                 guard let small = Pictures.shrink(picked, to: Pictures.sentSize), let image = UIImage(data: small) else {
-                    model.trouble = .failed("That photo couldn’t be read. Please try another one.")
+                    model.trouble = .failed(String(localized: "That photo couldn’t be read. Please try another one."))
                     return
                 }
                 data = small
@@ -170,7 +170,7 @@ private struct CameraView: View {
             guard let item else { return }
             Task {
                 if let data = try? await item.loadTransferable(type: Data.self) { picked(data) } else {
-                    model.trouble = .failed("That photo couldn’t be opened. Please try another one.")
+                    model.trouble = .failed(String(localized: "That photo couldn’t be opened. Please try another one."))
                 }
                 choice = nil
             }

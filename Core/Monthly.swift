@@ -6,12 +6,12 @@ enum PhotoFrame: String, CaseIterable, Sendable {
 
     var title: String {
         switch self {
-        case .firstLight: "First light"
-        case .velvet: "Velvet"
-        case .confetti: "Confetti"
-        case .stamp: "Stamp"
-        case .film: "Film"
-        case .goldenHour: "Golden hour"
+        case .firstLight: local("First light")
+        case .velvet: local("Velvet")
+        case .confetti: local("Confetti")
+        case .stamp: local("Stamp")
+        case .film: local("Film")
+        case .goldenHour: local("Golden hour")
         }
     }
 }
@@ -44,31 +44,31 @@ struct MonthlySet: Identifiable, Sendable {
 /// Everything here ships inside the app. Each update adds six more months; scripts/preflight.sh checks that enough are left.
 enum Monthly {
     static let sets = [
-        MonthlySet(year: 2027, month: 1, frame: .firstLight, theme: "Ordinary days", ideas: [
-            "The first thing you see this morning", "What’s on your desk right now", "Your way to work or school", "The coffee you’d hand them",
-            "The view from your window", "Your shoes, wherever they are", "The messiest corner at home", "The last thing you do today",
-            "Something you walk past every day", "Your face, no fixing your hair",
+        MonthlySet(year: 2027, month: 1, frame: .firstLight, theme: local("Ordinary days"), ideas: [
+            local("The first thing you see this morning"), local("What’s on your desk right now"), local("Your way to work or school"), local("The coffee you’d hand them"),
+            local("The view from your window"), local("Your shoes, wherever they are"), local("The messiest corner at home"), local("The last thing you do today"),
+            local("Something you walk past every day"), local("Your face, no fixing your hair"),
         ]),
-        MonthlySet(year: 2027, month: 2, frame: .velvet, theme: "Close to you", ideas: [
-            "Something they gave you", "A place you’ve been together", "The song playing right now", "Your handwriting, saying hello",
-            "What you’d cook them tonight", "The side of the bed that’s theirs", "Something that smells like home", "A page from what you’re reading",
-            "The thing that made you think of them", "Your best smile, held for three seconds",
+        MonthlySet(year: 2027, month: 2, frame: .velvet, theme: local("Close to you"), ideas: [
+            local("Something they gave you"), local("A place you’ve been together"), local("The song playing right now"), local("Your handwriting, saying hello"),
+            local("What you’d cook them tonight"), local("The side of the bed that’s theirs"), local("Something that smells like home"), local("A page from what you’re reading"),
+            local("The thing that made you think of them"), local("Your best smile, held for three seconds"),
         ]),
-        MonthlySet(year: 2027, month: 3, frame: .confetti, theme: "Look outside", ideas: [
-            "The sky, straight up", "The first green thing you find", "Your shadow", "A door in a color you like", "A puddle and what’s in it",
-            "The best tree on your street", "A dog you met today", "The moon, even if it’s blurry", "Your street with nobody on it", "Something growing where it shouldn’t",
+        MonthlySet(year: 2027, month: 3, frame: .confetti, theme: local("Look outside"), ideas: [
+            local("The sky, straight up"), local("The first green thing you find"), local("Your shadow"), local("A door in a color you like"), local("A puddle and what’s in it"),
+            local("The best tree on your street"), local("A dog you met today"), local("The moon, even if it’s blurry"), local("Your street with nobody on it"), local("Something growing where it shouldn’t"),
         ]),
-        MonthlySet(year: 2027, month: 4, frame: .stamp, theme: "Little trips", ideas: [
-            "Where you’d take them first", "A sign that made you laugh", "The seat next to you", "A menu they’d argue about", "The oldest building nearby",
-            "A road that goes somewhere good", "What you packed today", "The best thing in a shop window", "A map with your finger on it", "The end of the line",
+        MonthlySet(year: 2027, month: 4, frame: .stamp, theme: local("Little trips"), ideas: [
+            local("Where you’d take them first"), local("A sign that made you laugh"), local("The seat next to you"), local("A menu they’d argue about"), local("The oldest building nearby"),
+            local("A road that goes somewhere good"), local("What you packed today"), local("The best thing in a shop window"), local("A map with your finger on it"), local("The end of the line"),
         ]),
-        MonthlySet(year: 2027, month: 5, frame: .film, theme: "In the kitchen", ideas: [
-            "Your plate, before the first bite", "Your plate, after the last one", "The snack nobody knows about", "What’s inside your fridge",
-            "Something you burned", "A recipe worth learning", "The mug you always pick", "Fruit, arranged like a painting", "Dinner for one, done properly", "The thing you’re craving",
+        MonthlySet(year: 2027, month: 5, frame: .film, theme: local("In the kitchen"), ideas: [
+            local("Your plate, before the first bite"), local("Your plate, after the last one"), local("The snack nobody knows about"), local("What’s inside your fridge"),
+            local("Something you burned"), local("A recipe worth learning"), local("The mug you always pick"), local("Fruit, arranged like a painting"), local("Dinner for one, done properly"), local("The thing you’re craving"),
         ]),
-        MonthlySet(year: 2027, month: 6, frame: .goldenHour, theme: "Long evenings", ideas: [
-            "The sun going down", "Gold light on something plain", "What you’re wearing tonight", "Your street after dark", "Friends they should know",
-            "A table outside", "The last light in the kitchen", "Something cold to drink", "Your view from the couch", "Goodnight, in one photo",
+        MonthlySet(year: 2027, month: 6, frame: .goldenHour, theme: local("Long evenings"), ideas: [
+            local("The sun going down"), local("Gold light on something plain"), local("What you’re wearing tonight"), local("Your street after dark"), local("Friends they should know"),
+            local("A table outside"), local("The last light in the kitchen"), local("Something cold to drink"), local("Your view from the couch"), local("Goodnight, in one photo"),
         ]),
     ]
 

@@ -7,9 +7,9 @@ struct IntroView: View {
         let words = TimeWords(now: .now, here: .current)
         SkyPage(left: SkyHalf(face: .man, isDay: true), right: SkyHalf(face: .woman, isDay: false)) {
             HStack(alignment: .top) {
-                ClockTag(name: "You", zone: words.here.identifier)
+                ClockTag(name: String(localized: "You"), zone: words.here.identifier)
                 Spacer()
-                ClockTag(name: "Them", isRight: true)
+                ClockTag(name: String(localized: "Them"), isRight: true)
             }
         } content: {
             Title("Far apart,\nstill in sight", size: 38)
@@ -88,7 +88,7 @@ struct InviteView: View {
                     .overlay {
                         if let photo = model.state.latestFromMe {
                             PhotoImage(id: photo.id)
-                                .overlay(alignment: .bottom) { PhotoWords(words: photo.words, detail: "Ready to send", size: 21) }
+                                .overlay(alignment: .bottom) { PhotoWords(words: photo.words, detail: String(localized: "Ready to send"), size: 21) }
                                 .clipShape(RoundedRectangle(cornerRadius: 40))
                                 .overlay { RoundedRectangle(cornerRadius: 40).strokeBorder(.white, lineWidth: 6) }
                                 .aspectRatio(0.83, contentMode: .fit)
@@ -133,7 +133,7 @@ struct WaitingView: View {
         let halves = model.state.halves(at: words)
         SkyPage(left: halves.left, right: halves.right) {
             HStack(alignment: .top) {
-                ClockTag(name: "You", zone: words.here.identifier)
+                ClockTag(name: String(localized: "You"), zone: words.here.identifier)
                 Spacer()
                 Button { model.sheet = .settings } label: { Image(systemName: "gearshape.fill") }
                     .buttonStyle(GlassButton())
@@ -171,7 +171,7 @@ struct JoinView: View {
     @State private var name = ""
 
     var body: some View {
-        let from = invitation.from.isEmpty ? "Your person" : invitation.from
+        let from = invitation.from.isEmpty ? String(localized: "Your person") : invitation.from
         SkyPage(left: SkyHalf(face: .man, isDay: true), right: SkyHalf(face: .woman, isDay: false), fill: 0.8) {
             HStack {
                 Spacer()
@@ -281,7 +281,7 @@ struct WidgetGuideView: View {
         .preferredColorScheme(.light)
     }
 
-    private func step(_ words: String, text: Color, @ViewBuilder fill: () -> some View, @ViewBuilder art: () -> some View) -> some View {
+    private func step(_ words: LocalizedStringResource, text: Color, @ViewBuilder fill: () -> some View, @ViewBuilder art: () -> some View) -> some View {
         HStack(spacing: 16) {
             Text(words).font(.sans(20, .title3)).foregroundStyle(text).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)

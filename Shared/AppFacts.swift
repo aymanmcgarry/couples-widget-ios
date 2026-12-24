@@ -3,13 +3,13 @@ import SwiftUI
 extension AppState {
     var partnerName: String {
         let name = couple?.partner?.name ?? ""
-        return name.isEmpty ? "Your person" : name
+        return name.isEmpty ? String(localized: "Your person") : name
     }
 
     /// In the middle of a sentence.
     var partnerInline: String {
         let name = couple?.partner?.name ?? ""
-        return name.isEmpty ? "your person" : name
+        return name.isEmpty ? String(localized: "your person") : name
     }
 
     /// The person who sent the invite is always on the left, so both phones show the same picture.

@@ -261,7 +261,7 @@ struct LiveCloud: Cloud {
             subscription.recordType = Kind.arrival(for: side)
             let info = CKSubscription.NotificationInfo()
             // Apple sends this text itself, so it can't carry a name.
-            info.alertBody = "Something new from your person"
+            info.alertBody = String(localized: "Something new from your person")
             info.soundName = "default"
             info.shouldSendContentAvailable = true
             subscription.notificationInfo = info

@@ -79,20 +79,20 @@ struct TroubleAlert: ViewModifier {
 
     private var title: String {
         switch model.trouble {
-        case .ownLink: "This link is for them"
-        case .alreadySharing: "You’re already sharing"
-        case .blockedPerson: "You blocked this person"
-        case .refused: "Sharing was stopped"
-        default: "That didn’t work"
+        case .ownLink: String(localized: "This link is for them")
+        case .alreadySharing: String(localized: "You’re already sharing")
+        case .blockedPerson: String(localized: "You blocked this person")
+        case .refused: String(localized: "Sharing was stopped")
+        default: String(localized: "That didn’t work")
         }
     }
 
     private var message: String {
         switch model.trouble {
-        case .ownLink: "Send it to your person. It opens your photo on their phone."
-        case .alreadySharing: "\(AppInfo.name) is for two people. To join someone else, stop sharing with \(model.state.partnerInline) in Settings first."
-        case .blockedPerson(let person): "This invite is from \(person.name). To join, unblock them and then tap the link again."
-        case .refused: "Someone you blocked used your invite, so it was turned off. Nothing was shared."
+        case .ownLink: String(localized: "Send it to your person. It opens your photo on their phone.")
+        case .alreadySharing: String(localized: "\(AppInfo.name) is for two people. To join someone else, stop sharing with \(model.state.partnerInline) in Settings first.")
+        case .blockedPerson(let person): String(localized: "This invite is from \(person.name). To join, unblock them and then tap the link again.")
+        case .refused: String(localized: "Someone you blocked used your invite, so it was turned off. Nothing was shared.")
         case .failed(let text): text
         default: ""
         }
@@ -114,7 +114,7 @@ struct TroubleView: View {
         } else {
             TroublePage(icon: "link", title: "This link was\nalready used",
                         text: "Each invite works for one person, once. Ask for a new one and it will work right away.") {
-                ShareLink(item: "That link was already used. Can you send me a new one?") { Text("Ask for a new link") }.buttonStyle(BigButton())
+                ShareLink(item: String(localized: "That link was already used. Can you send me a new one?")) { Text("Ask for a new link") }.buttonStyle(BigButton())
                 Button("Close") { model.trouble = nil }.buttonStyle(SmallLink())
             }
         }

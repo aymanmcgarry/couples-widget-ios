@@ -25,7 +25,7 @@ struct PhotoWidgetView: View {
             if let photo = moment.plan.theirs {
                 if family == .systemMedium, moment.plan.hasPlus, let mine = moment.plan.mine {
                     HStack(spacing: 0) {
-                        picture(mine, words: "You", detail: times.stamp(mine.sentAt, zone: mine.zone))
+                        picture(mine, words: String(localized: "You"), detail: times.stamp(mine.sentAt, zone: mine.zone))
                         picture(photo, words: moment.partner, detail: times.stamp(photo.sentAt, zone: photo.zone), isRight: true)
                     }
                 } else {
@@ -62,7 +62,7 @@ struct PhotoWidgetView: View {
             .overlay { if look == .fullColor { FrameView(photo.frame) } }
             .clipped()
             .accessibilityElement(children: .combine)
-            .accessibilityLabel("Photo from \(photo.fromMe ? "you" : photo.name). \(photo.words) \(detail)")
+            .accessibilityLabel(photo.fromMe ? "Your photo. \(photo.words) \(detail)" : "Photo from \(photo.name). \(photo.words) \(detail)")
     }
 
     private var empty: some View {

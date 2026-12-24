@@ -75,7 +75,7 @@ final class AppModel {
         do {
             try store.update(edit)
         } catch {
-            trouble = .failed("This couldn’t be saved. Your iPhone may be out of space.")
+            trouble = .failed(String(localized: "This couldn’t be saved. Your iPhone may be out of space."))
         }
         reload()
     }
@@ -106,7 +106,7 @@ final class AppModel {
         isOffline = report.problem == .offline
         if report.problem == .signedOut, state.couple != nil { trouble = .noAccount }
         if report.refused { trouble = .refused }
-        if report.problem == .storageFull { trouble = .failed("Your iCloud storage is full, so photos can’t be sent. You can make room in the Settings app.") }
+        if report.problem == .storageFull { trouble = .failed(String(localized: "Your iCloud storage is full, so photos can’t be sent. You can make room in the Settings app.")) }
         if report.newPhotos > 0, !hadPhotos, !state.hasSeenWidgetGuide { firstPhoto = state.latestFromPartner }
         await checkBarred()
         return report.newPhotos > 0 || report.partnerJoined
@@ -149,7 +149,7 @@ final class AppModel {
         switch await cloud.account() {
         case .ready: return true
         case .signedOut: trouble = .noAccount
-        case .unavailable: trouble = .failed("iCloud isn’t answering right now. Please try again in a moment.")
+        case .unavailable: trouble = .failed(String(localized: "iCloud isn’t answering right now. Please try again in a moment."))
         }
         return false
     }
@@ -192,12 +192,12 @@ final class AppModel {
 
     var inviteMessage: String {
         guard let link = state.couple?.inviteURL else { return "" }
-        return """
+        return String(localized: """
         I put a photo on your phone. Get \(AppInfo.name) first, then tap the second link.
 
         1. Get \(AppInfo.name): \(AppInfo.storePage)
         2. Open my photo: \(link.absoluteString)
-        """
+        """)
     }
 
     // MARK: Joining
@@ -258,14 +258,14 @@ final class AppModel {
         guard let couple = state.couple, couple.stage != .ended else { return false }
         let id = UUID().uuidString
         guard let large = Pictures.shrink(picture, to: Pictures.sentSize), let small = Pictures.shrink(picture, to: Pictures.smallSize) else {
-            trouble = .failed("That photo couldn’t be read. Please try another one.")
+            trouble = .failed(String(localized: "That photo couldn’t be read. Please try another one."))
             return false
         }
         do {
             try large.write(to: store.photoFile(id), options: .atomic)
             try small.write(to: store.smallFile(id), options: .atomic)
         } catch {
-            trouble = .failed("This couldn’t be saved. Your iPhone may be out of space.")
+            trouble = .failed(String(localized: "This couldn’t be saved. Your iPhone may be out of space."))
             return false
         }
         store.deleteDraft()
@@ -386,11 +386,11 @@ final class AppModel {
 
     private func explain(_ error: any Error) {
         switch error as? CloudProblem {
-        case .offline: trouble = .failed("There’s no connection to iCloud right now. Nothing is lost. Please try again in a moment.")
+        case .offline: trouble = .failed(String(localized: "There’s no connection to iCloud right now. Nothing is lost. Please try again in a moment."))
         case .signedOut: trouble = .noAccount
         case .linkUsed: trouble = .linkUsed
-        case .storageFull: trouble = .failed("Your iCloud storage is full. You can make room in the Settings app.")
-        default: trouble = .failed("iCloud couldn’t do that just now. Please try again.")
+        case .storageFull: trouble = .failed(String(localized: "Your iCloud storage is full. You can make room in the Settings app."))
+        default: trouble = .failed(String(localized: "iCloud couldn’t do that just now. Please try again."))
         }
     }
 }

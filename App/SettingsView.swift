@@ -32,9 +32,9 @@ struct SettingsView: View {
                         row("Your name", couple.me.name) { name = couple.me.name; isRenaming = true }
                     }
                     row("Your two faces") { page = .faces }
-                    row("Plus", model.hasPlus ? (together ? "Both of you" : "On") : "") { page = .plus }
+                    row("Plus", model.hasPlus ? (together ? String(localized: "Both of you") : String(localized: "On")) : "") { page = .plus }
                     row("New each month") { page = .new }
-                    row("New photo notifications", model.alertsAreOn ? "On" : "Off") { Task { await openAlerts() } }
+                    row("New photo notifications", model.alertsAreOn ? String(localized: "On") : String(localized: "Off")) { Task { await openAlerts() } }
                     if model.hasPlus {
                         Toggle(isOn: Binding(get: { state.replay }, set: { model.setReplay($0) })) { Text("Replay old photos").font(.sans(17)) }
                             .tint(.sky)
@@ -45,7 +45,7 @@ struct SettingsView: View {
                     row("How to add the widget") { page = .widget }
                     if state.myPlusUntil != nil { row("Manage subscription") { isManaging = true } }
                     row("Restore purchase") {
-                        Task { restoreNote = await model.plus.restore() ? "Plus is on." : "No Plus purchase was found for this Apple account." }
+                        Task { restoreNote = await model.plus.restore() ? String(localized: "Plus is on.") : String(localized: "No Plus purchase was found for this Apple account.") }
                     }
                     row("Contact us") { page = .contact }
                     row("Privacy and terms") { page = .legal }
@@ -95,7 +95,7 @@ struct SettingsView: View {
         }
     }
 
-    private func row(_ title: String, _ value: String = "", color: Color = .ink, action: @escaping () -> Void) -> some View {
+    private func row(_ title: LocalizedStringResource, _ value: String = "", color: Color = .ink, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             let detail = Text(value).font(.sans(17, .body, bold: false)).foregroundStyle(Color.inkSoft).lineLimit(1)
             ViewThatFits(in: .horizontal) {
@@ -116,9 +116,9 @@ struct SettingsView: View {
 
 /// A title with a close button.
 struct PageTop: View {
-    var title: String
+    var title: LocalizedStringResource
     var close: () -> Void
-    init(_ title: String, close: @escaping () -> Void) { self.title = title; self.close = close }
+    init(_ title: LocalizedStringResource, close: @escaping () -> Void) { self.title = title; self.close = close }
 
     var body: some View {
         HStack {
@@ -148,7 +148,7 @@ struct FacesView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     FaceToFace(left: halves.left.missing(false), right: halves.right.missing(false), fill: 0.84)
                         .frame(height: 220).clipShape(RoundedRectangle(cornerRadius: 32))
-                    choice("You", state.faces.me) { model.setFaces(Faces(me: $0, partner: state.faces.partner)) }
+                    choice(String(localized: "You"), state.faces.me) { model.setFaces(Faces(me: $0, partner: state.faces.partner)) }
                     choice(state.partnerName, state.faces.partner) { model.setFaces(Faces(me: state.faces.me, partner: $0)) }
                     Say("Only changes the drawing on this \(UIDevice.current.model).")
                 }

@@ -41,7 +41,7 @@ struct NewView: View {
         .fullScreenCover(isPresented: $isSeeingPlus) { PlusView() }
     }
 
-    private func heading(_ text: String) -> some View {
+    private func heading(_ text: LocalizedStringResource) -> some View {
         Title(text, size: 24).padding(.top, 14)
     }
 

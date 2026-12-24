@@ -2,9 +2,9 @@ import SwiftUI
 
 /// The layout of a short question from the bottom of the screen.
 struct AskPage<Buttons: View>: View {
-    var title: String
-    var text: String
-    var strong: String?
+    var title: LocalizedStringResource
+    var text: LocalizedStringResource
+    var strong: LocalizedStringResource?
     @ViewBuilder var buttons: Buttons
     @State private var height: CGFloat = 420
 
@@ -101,12 +101,25 @@ struct ReportView: View {
     var photo: Photo
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
-    @State private var reason: String?
+    @State private var reason: Reason?
     @State private var alsoBlock = true
     @State private var isSent = false
     @State private var failed = false
 
-    private let reasons = ["It’s sexual or violent", "It’s bullying or a threat", "It’s illegal", "Something else"]
+    /// The raw value goes into the report, so we can read it whatever language the sender uses.
+    private enum Reason: String, CaseIterable {
+        case sexualOrViolent, bullyingOrThreat, illegal, other
+
+        var words: LocalizedStringResource {
+            switch self {
+            case .sexualOrViolent: "It’s sexual or violent"
+            case .bullyingOrThreat: "It’s bullying or a threat"
+            case .illegal: "It’s illegal"
+            case .other: "Something else"
+            }
+        }
+    }
+
     private var canBlock: Bool { photo.space == model.state.couple?.space && model.state.couple?.stage == .together }
 
     var body: some View {
@@ -123,12 +136,12 @@ struct ReportView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 Title("Report this photo", size: 32).padding(.bottom, 8)
-                ForEach(reasons, id: \.self) { option in
+                ForEach(Reason.allCases, id: \.self) { option in
                     Button { reason = option } label: {
                         HStack(spacing: 14) {
                             Image(systemName: reason == option ? "largecircle.fill.circle" : "circle").font(.system(size: 23))
                                 .foregroundStyle(reason == option ? Color.ink : Color.inkSoft)
-                            Text(option).font(.sans(17)).foregroundStyle(Color.ink)
+                            Text(option.words).font(.sans(17)).foregroundStyle(Color.ink)
                             Spacer()
                         }
                         .frame(minHeight: 50)
@@ -152,7 +165,7 @@ struct ReportView: View {
                     guard let reason else { return }
                     Task {
                         failed = false
-                        let sent = await model.report(photo, reason: reason, alsoBlock: canBlock && alsoBlock)
+                        let sent = await model.report(photo, reason: reason.rawValue, alsoBlock: canBlock && alsoBlock)
                         model.trouble = nil
                         failed = !sent
                         isSent = sent
@@ -182,7 +195,7 @@ struct ContactView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     Say("Questions, problems or something that worried you. A person reads every message.").padding(.bottom, 10)
-                    Button { if let url = URL(string: "mailto:" + AppInfo.contactAddress) { openURL(url) } } label: { card("envelope", "Email us", AppInfo.contactAddress) }
+                    Button { if let url = URL(string: "mailto:" + AppInfo.contactAddress) { openURL(url) } } label: { card("envelope", "Email us", "\(AppInfo.contactAddress)") }
                     card("flag", "Report a photo", "Open the photo, then tap Report this photo")
                     Button { if let url = URL(string: AppInfo.helpPage) { openURL(url) } } label: { card("questionmark.circle", "Help page", "Answers to common questions") }
                     Button { if let url = URL(string: AppInfo.privacyPage) { openURL(url) } } label: { card("lock", "Privacy page", "What the app keeps, and where") }
@@ -198,7 +211,7 @@ struct ContactView: View {
         .preferredColorScheme(.light)
     }
 
-    private func card(_ icon: String, _ title: String, _ detail: String) -> some View {
+    private func card(_ icon: String, _ title: LocalizedStringResource, _ detail: LocalizedStringResource) -> some View {
         HStack(spacing: 16) {
             Image(systemName: icon).font(.system(size: 24, weight: .semibold)).frame(width: 32).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
@@ -224,15 +237,15 @@ struct ContactButton: View {
 struct LegalView: View {
     @Environment(\.dismiss) private var dismiss
 
-    private let parts: [(String, String)] = [
-        ("Privacy", ""),
+    private let parts: [(title: LocalizedStringResource, text: LocalizedStringResource?)] = [
+        ("Privacy", nil),
         ("Where your photos go", "Your photos go through Apple’s iCloud, in a private space shared by the two of you. We run no server and can’t see them. Each phone keeps its own copy. Older copies are cleared from iCloud once both phones have them."),
         ("What the other person sees", "Your first name, the photos and words you send, the time you sent them, and your time zone. Never your exact location. Location and camera details are removed from every photo before it is sent."),
         ("What we get", "Nothing, unless you report a photo. A report sends us that photo with its words, your reason, and a code from iCloud for each of you. We use it only to act on the report, and delete it when that is done, unless the law says we must keep it. If we close an account to this app, we keep a scrambled code for it so it stays closed."),
         ("What we don’t do", "No ads, no tracking, no selling data, no account."),
         ("Sensitive photos", "If you turned on Apple’s Sensitive Content Warning, your phone checks new photos by itself and covers any that may contain nudity. The result never leaves your phone."),
         ("Deleting your data", "Deleting a photo takes it off both phones, unless one of you saved it to Photos. Stopping sharing removes everything from the shared space in iCloud. Deleting the app removes the photos on this device."),
-        ("Terms", ""),
+        ("Terms", nil),
         ("Be decent", "You must be allowed by law to share what you send. Nudity, threats, bullying, hate and anything illegal are not allowed. There is no tolerance for abuse, and none for sexual content involving anyone under 18, which we report to the authorities."),
         ("Reports and closed accounts", "Anyone can report a photo or block the other person at any time. We read every report. If it shows abuse, we close the sender’s Apple account to this app. That stops it from sending or receiving here on any phone."),
         ("Plus", "Plus is a subscription, by the month or the year, charged to your Apple account. It renews until you cancel at least a day before the period ends, in your Apple subscriptions. One payment covers both people while you share. If you stop sharing, it stays with the person who paid."),
@@ -244,10 +257,12 @@ struct LegalView: View {
             PageTop("Privacy and terms") { dismiss() }
             ScrollView {
                 VStack(alignment: .leading, spacing: 8) {
-                    ForEach(parts, id: \.0) { part in
-                        if part.1.isEmpty { Title(part.0, size: 28).padding(.top, 12) } else {
-                            Text(part.0).font(.sans(18, .headline)).foregroundStyle(Color.ink).padding(.top, 10).accessibilityAddTraits(.isHeader)
-                            Say(part.1)
+                    ForEach(parts.indices, id: \.self) { index in
+                        let part = parts[index]
+                        if part.text == nil { Title(part.title, size: 28).padding(.top, 12) }
+                        if let text = part.text {
+                            Text(part.title).font(.sans(18, .headline)).foregroundStyle(Color.ink).padding(.top, 10).accessibilityAddTraits(.isHeader)
+                            Say(text)
                         }
                     }
                     Link("Full terms on our website", destination: AppInfo.termsPage).font(.sans(16, .callout)).foregroundStyle(Color.ink).frame(minHeight: 44)

@@ -56,9 +56,9 @@ struct GlassButton: ButtonStyle {
 }
 
 struct Title: View {
-    var text: String
+    var text: LocalizedStringResource
     var size: CGFloat = 36
-    init(_ text: String, size: CGFloat = 36) { self.text = text; self.size = size }
+    init(_ text: LocalizedStringResource, size: CGFloat = 36) { self.text = text; self.size = size }
 
     var body: some View {
         Text(text)
@@ -71,8 +71,8 @@ struct Title: View {
 }
 
 struct Say: View {
-    var text: String
-    init(_ text: String) { self.text = text }
+    var text: LocalizedStringResource
+    init(_ text: LocalizedStringResource) { self.text = text }
 
     var body: some View {
         Text(text)
@@ -151,8 +151,8 @@ struct SkyPage<Tags: View, Content: View>: View {
 /// A page about something that went wrong: the icon sits on the sun and moon.
 struct TroublePage<Buttons: View>: View {
     var icon: String
-    var title: String
-    var text: String
+    var title: LocalizedStringResource
+    var text: LocalizedStringResource
     @ViewBuilder var buttons: Buttons
 
     var body: some View {
@@ -254,7 +254,7 @@ struct PhotoWords: View {
 
 /// The labelled box people type in.
 struct WordField: View {
-    var label: String
+    var label: LocalizedStringResource
     @Binding var text: String
     var limit: Int
     var contentType: UITextContentType?
@@ -273,7 +273,7 @@ struct WordField: View {
                 .focused($isFocused)
                 .onSubmit(submit)
                 .onChange(of: text) { _, new in if new.count > limit { text = String(new.prefix(limit)) } }
-                .accessibilityLabel(label)
+                .accessibilityLabel(Text(label))
         }
         .padding(.horizontal, 18)
         .padding(.vertical, 12)

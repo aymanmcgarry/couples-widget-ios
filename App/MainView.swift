@@ -41,11 +41,11 @@ struct MainView: View {
     private var note: String? {
         let waiting = model.state.waitingToSend.count
         guard model.isOffline, waiting > 0 else { return nil }
-        return waiting == 1 ? "Your photo is waiting for a signal. It sends itself." : "\(waiting) photos are waiting for a signal. They send themselves."
+        return waiting == 1 ? String(localized: "Your photo is waiting for a signal. It sends itself.") : String(localized: "\(waiting) photos are waiting for a signal. They send themselves.")
     }
 
     private func tags(_ words: TimeWords) -> some View {
-        let you = ClockTag(name: "You", zone: words.here.identifier, isRight: model.state.partnerIsLeft)
+        let you = ClockTag(name: String(localized: "You"), zone: words.here.identifier, isRight: model.state.partnerIsLeft)
         let them = ClockTag(name: model.state.partnerName, zone: model.state.couple?.partner?.zone, isRight: !model.state.partnerIsLeft)
         return HStack(alignment: .top) {
             if model.state.partnerIsLeft { them; Spacer(); you } else { you; Spacer(); them }
@@ -63,7 +63,7 @@ struct MainView: View {
                         CoveredPhoto(id: photo.id)
                     } else {
                         PhotoImage(id: photo.id)
-                            .overlay(alignment: .bottom) { PhotoWords(words: photo.words, detail: "Sent " + words.stampThere(photo.sentAt, zone: photo.zone)) }
+                            .overlay(alignment: .bottom) { PhotoWords(words: photo.words, detail: String(localized: "Sent \(words.stampThere(photo.sentAt, zone: photo.zone))")) }
                             .overlay { FrameView(photo.frame) }
                     }
                 }

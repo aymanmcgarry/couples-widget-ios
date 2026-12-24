@@ -41,7 +41,7 @@ struct AlbumView: View {
         Group {
             if photo.check == .covered || photo.check == .waiting { CoveredPhoto(id: photo.id, compact: true) } else {
                 PhotoImage(id: photo.id, small: true)
-                    .overlay(alignment: .bottom) { PhotoWords(words: photo.fromMe ? "You" : photo.name, detail: words.stamp(photo.sentAt, zone: photo.zone), size: 16) }
+                    .overlay(alignment: .bottom) { PhotoWords(words: photo.fromMe ? String(localized: "You") : photo.name, detail: words.stamp(photo.sentAt, zone: photo.zone), size: 16) }
                     .overlay { FrameView(photo.frame) }
             }
         }
@@ -92,7 +92,7 @@ struct PhotoPage<Buttons: View>: View {
                             .overlay { WholePhoto(id: photo.id, top: space.safeAreaInsets.top) }
                             .overlay(alignment: .top) { LinearGradient(colors: [.ink.opacity(0.45), .clear], startPoint: .top, endPoint: .bottom).frame(height: space.safeAreaInsets.top * 1.6) }
                             .overlay(alignment: .bottom) {
-                                PhotoWords(words: photo.words, detail: "From \(photo.fromMe ? "you" : photo.name), " + words.stampThere(photo.sentAt, zone: photo.zone), size: 32)
+                                PhotoWords(words: photo.words, detail: from(photo, words.stampThere(photo.sentAt, zone: photo.zone)), size: 32)
                             }
                             .clipped()
                     }
@@ -126,6 +126,10 @@ struct PhotoPage<Buttons: View>: View {
         .preferredColorScheme(.dark)
         .sheet(isPresented: $isReporting) { ReportView(photo: photo) }
     }
+}
+
+private func from(_ photo: Photo, _ time: String) -> String {
+    photo.fromMe ? String(localized: "From you, \(time)") : String(localized: "From \(photo.name), \(time)")
 }
 
 private struct WholePhoto: View {
@@ -178,8 +182,8 @@ struct PhotoView: View {
 
     private var deleteNote: String {
         photo.space == model.state.couple?.space && model.state.couple?.stage != .ended
-            ? "It comes off both phones, unless one of you already saved it to Photos."
-            : "It comes off this \(UIDevice.current.model), unless you already saved it to Photos."
+            ? String(localized: "It comes off both phones, unless one of you already saved it to Photos.")
+            : String(localized: "It comes off this \(UIDevice.current.model), unless you already saved it to Photos.")
     }
 
     private func save() async {
