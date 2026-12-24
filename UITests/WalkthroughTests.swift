@@ -361,6 +361,39 @@ final class WalkthroughTests: XCTestCase {
         see("A few words?")
     }
 
+    /// The offer opens by itself once ever: after the first photo sent back, never before and never again.
+    func testOfferOpensOnceByItself() throws {
+        executionTimeAllowance = 360
+        let shop = try SKTestSession(configurationFileNamed: "Plus")
+        shop.resetToDefaultState()
+        shop.clearTransactions()
+        let offer = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Get Plus'")).firstMatch
+        start("answer", ["-demoKeep", "YES"])
+        see("Show Maya your day")
+        XCTAssertFalse(offer.waitForExistence(timeout: 5), "opened before anything was sent")
+        tap("Show Maya your day")
+        tap("Close")
+        XCTAssertFalse(offer.waitForExistence(timeout: 5), "opened after closing the camera without sending")
+        sendAPhoto()
+        XCTAssertTrue(offer.waitForExistence(timeout: 15), "didn’t open after the first photo sent back")
+        see("$14.99", "21b The offer, by itself")
+        XCTAssertTrue(app.buttons["Close"].firstMatch.isHittable)
+        tap("Close")
+        see("Show Maya your day")
+        sendAPhoto()
+        XCTAssertFalse(offer.waitForExistence(timeout: 13), "opened a second time")
+        app.terminate()
+        start("answer", ["-demoKeep", "YES"])
+        sendAPhoto()
+        XCTAssertFalse(offer.waitForExistence(timeout: 13), "opened again after a restart")
+    }
+
+    private func sendAPhoto() {
+        tap("Show Maya your day")
+        tap("Take photo")
+        tap("Send to Maya")
+    }
+
     func testCancelledPurchaseIsCalm() async throws {
         let shop = try SKTestSession(configurationFileNamed: "Plus")
         shop.resetToDefaultState()

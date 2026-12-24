@@ -109,6 +109,8 @@ struct AppState: Codable, Equatable, Sendable {
     var personNeedsSaving = false
     var lastSync: Date?
     var hasSeenWidgetGuide = false
+    /// The offer has been on screen with its prices, whether it opened by itself or by a tap. It never opens by itself again.
+    var hasSeenOffer = false
     var isBarred = false
     /// Remembered so the name is asked only once, even with a new partner.
     var myName = ""
@@ -132,6 +134,7 @@ extension AppState {
         personNeedsSaving = read(.personNeedsSaving, false)
         lastSync = read(.lastSync, nil)
         hasSeenWidgetGuide = read(.hasSeenWidgetGuide, false)
+        hasSeenOffer = read(.hasSeenOffer, false)
         isBarred = read(.isBarred, false)
         myName = read(.myName, "")
     }

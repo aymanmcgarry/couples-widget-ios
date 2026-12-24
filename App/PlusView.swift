@@ -1,7 +1,7 @@
 import StoreKit
 import SwiftUI
 
-/// The offer. Opens only when someone taps a Plus feature or finds it in Settings.
+/// The offer. Opens when someone taps a Plus feature or finds it in Settings, and once by itself (`AppModel.showOfferOnce`).
 struct PlusView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -78,6 +78,7 @@ struct PlusView: View {
             .foregroundStyle(Color.ink)
             .frame(maxWidth: .infinity, minHeight: 44)
         }
+        .task(id: model.plus.products.isEmpty) { if !model.plus.products.isEmpty { model.offerWasSeen() } }
         .sheet(isPresented: $isReadingTerms) { LegalView() }
         .sheet(isPresented: $isSeeingNew) { NewView(offersPlus: false) }
     }

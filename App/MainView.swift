@@ -41,9 +41,14 @@ struct MainView: View {
         .onChange(of: model.sheet) { old, new in
             // Apple's own rating question, right after someone sends their 10th photo, and again at the 100th.
             let sent = model.state.photos.count(where: \.fromMe)
-            guard old == .compose, new == nil, [10, 100].contains(sent), model.askedForRatingAt != sent else { return }
-            model.askedForRatingAt = sent
-            requestReview()
+            guard old == .compose, new == nil, model.hasJustSent else { return }
+            model.hasJustSent = false
+            if [10, 100].contains(sent), model.askedForRatingAt != sent {
+                model.askedForRatingAt = sent
+                requestReview()
+            } else {
+                Task { await model.showOfferOnce() }
+            }
         }
     }
 

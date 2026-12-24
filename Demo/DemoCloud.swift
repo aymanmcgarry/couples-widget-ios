@@ -3,7 +3,7 @@ import Foundation
 import UIKit
 
 /// A pretend iCloud for the simulator, which has no Apple account. Left out of release builds
-/// (see EXCLUDED_SOURCE_FILE_NAMES in project.yml). Start it with: -demo new | inviting | invited | together | plus | many | covered | ended | offline | signedOut | usedLink | cameraOff
+/// (see EXCLUDED_SOURCE_FILE_NAMES in project.yml). Start it with: -demo new | inviting | invited | together | plus | many | covered | ended | offline | signedOut | usedLink | cameraOff | answer
 final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
     static let scene: String? = UserDefaults.standard.string(forKey: "demo")
     static var isOn: Bool { scene != nil }
@@ -24,7 +24,7 @@ final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
         isOn = scene == "covered"
         // -demoKeep YES uses one folder, to test closing and reopening the app.
         let keeps = UserDefaults.standard.bool(forKey: "demoKeep")
-        let folder = FileManager.default.temporaryDirectory.appending(path: "demo-" + (keeps ? "kept" : UUID().uuidString))
+        let folder = FileManager.default.temporaryDirectory.appending(path: "demo-" + (keeps ? "kept-" + scene : UUID().uuidString))
         store = Store(folder: folder)
         UserDefaults.standard.set(scene != "inviting", forKey: "inviteWasShown")
         try? store.update { self.fill(&$0) }
@@ -37,6 +37,8 @@ final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
 
     private func fill(_ state: inout AppState) {
         guard !["new", "invited", "usedLink", "cameraOff", "signedOut"].contains(scene) else { return }
+        // A kept folder carries on where it stopped.
+        guard state.couple == nil else { return }
         let now = Date.now, here = TimeZone.current.identifier, there = "Europe/Madrid"
         let partner = UserDefaults.standard.string(forKey: "demoPartner") ?? "Maya"
         let isWaiting = ["inviting", "waiting"].contains(scene)
@@ -44,12 +46,14 @@ final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
                               me: Person(name: "Leo", zone: here), partner: isWaiting ? nil : Person(name: partner, zone: there), partnerID: "maya-id",
                               inviteURL: URL(string: "https://www.icloud.com/share/demo"))
         state.hasSeenWidgetGuide = true
+        // "answer" is the moment before the first reply: her photo is here, and nothing has been sent back.
+        state.hasSeenOffer = scene != "answer"
         if scene == "plus" { state.couple?.partner?.plusUntil = now.addingTimeInterval(30 * 86400) }
         let samples: [(String, Bool, Double, String)] = isWaiting ? [("himp", true, 0.1, "hi from here")] : [
             ("her", false, 0.2, "miss you"), ("himp", true, 1, "hi from here"), ("harbor", false, 44, "lunch is this way"),
             ("pup", true, 60, "look who I met"), ("sea", false, 90, "wish you were here"), ("street", true, 100, ""),
         ]
-        let count = scene == "many" ? 54 : samples.count
+        let count = scene == "many" ? 54 : scene == "answer" ? 1 : samples.count
         for index in 0..<count {
             let (picture, mine, hours, words) = samples[index % samples.count]
             guard let data = Self.picture(picture) else { continue }

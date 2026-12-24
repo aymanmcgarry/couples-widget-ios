@@ -164,6 +164,33 @@ final class CoreTests: XCTestCase {
         XCTAssertTrue(state.hasPlus(at: now))
     }
 
+    func testTheOfferOpensByItselfOnlyOnceAndOnlyAfterPhotosWentBothWays() throws {
+        var state = AppState(couple: couple(), photos: [photo("theirs", mine: false, hoursAgo: 2)])
+        XCTAssertFalse(state.isOfferDue(at: now), "nothing sent yet")
+        state.photos.append(photo("mine", mine: true, hoursAgo: 1))
+        XCTAssertTrue(state.isOfferDue(at: now))
+
+        func not(_ why: String, _ edit: (inout AppState) -> Void) {
+            var changed = state
+            edit(&changed)
+            XCTAssertFalse(changed.isOfferDue(at: now), why)
+        }
+        not("still waiting for a signal") { $0.photos[1].delivered = false }
+        not("nothing from them") { $0.photos.removeFirst() }
+        not("their only photo is covered") { $0.photos[0].check = .covered }
+        not("photos with someone else") { $0.couple?.space = "another" }
+        not("nobody has joined") { $0.couple?.stage = .inviting }
+        not("they stopped") { $0.couple?.stage = .ended }
+        not("I pay") { $0.myPlusUntil = now.addingTimeInterval(60) }
+        not("they pay for both") { $0.couple?.partner?.plusUntil = now.addingTimeInterval(60) }
+        not("already seen") { $0.hasSeenOffer = true }
+
+        state.hasSeenOffer = true
+        state.stopSharing()
+        let reopened = try JSONDecoder().decode(AppState.self, from: JSONEncoder().encode(state))
+        XCTAssertTrue(reopened.hasSeenOffer, "remembered after closing the app and with a new partner")
+    }
+
     func testFreeOpensTheNewestTwenty() {
         var state = AppState(couple: couple(), photos: (0..<54).map { photo("p\($0)", mine: $0 % 2 == 0, hoursAgo: Double($0)) }.shuffled())
         XCTAssertEqual(state.openPhotos(at: now).map(\.id), (0..<20).map { "p\($0)" })

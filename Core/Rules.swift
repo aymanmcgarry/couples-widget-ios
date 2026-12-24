@@ -28,6 +28,14 @@ extension AppState {
         return theirs > now
     }
 
+    /// Whether the offer may open by itself. True once photos have gone both ways: theirs is here to see and one of ours has arrived.
+    /// Never once it has been seen, and never while either person pays.
+    func isOfferDue(at now: Date) -> Bool {
+        guard !hasSeenOffer, !isBarred, !hasPlus(at: now), let couple, couple.stage == .together else { return false }
+        let ours = photos.filter { $0.space == couple.space }
+        return ours.contains { $0.fromMe && $0.delivered } && ours.contains { !$0.fromMe && ($0.check == .clear || $0.check == .uncovered) }
+    }
+
     // MARK: Photos
 
     /// All photos, newest first.

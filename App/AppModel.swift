@@ -51,6 +51,8 @@ final class AppModel {
     var isBusy = false
     var alertsAreOn = false
     var alertsWereAsked = false
+    /// True from sending a photo until the main screen is back.
+    @ObservationIgnored var hasJustSent = false
     /// The invite sheet has been offered. Until then the invite screen stays up.
     var inviteWasShown: Bool {
         didSet { UserDefaults.standard.set(inviteWasShown, forKey: "inviteWasShown") }
@@ -125,6 +127,8 @@ final class AppModel {
         change { state in
             state.couple = couple
             state.myName = couple.me.name
+            // They were already sharing before this phone, so the offer doesn't open by itself again.
+            state.hasSeenOffer = true
             if couple.side == .guest { state.faces = Faces(me: .woman, partner: .man) }
             if state.blocked.isEmpty { state.blocked = blocked }
         }
@@ -273,6 +277,7 @@ final class AppModel {
             return false
         }
         store.deleteDraft()
+        hasJustSent = true
         change {
             $0.photos.append(Photo(id: id, space: couple.space, fromMe: true, name: couple.me.name, words: tidy(words, limit: Limits.words),
                                    sentAt: .now, zone: TimeZone.current.identifier, delivered: false, frame: hasPlus ? frame?.rawValue : nil))
@@ -350,6 +355,24 @@ final class AppModel {
     func setReplay(_ on: Bool) { change { $0.replay = on } }
     func setFaces(_ faces: Faces) { change { $0.faces = faces } }
     func finishWidgetGuide() { change { $0.hasSeenWidgetGuide = true } }
+
+    func offerWasSeen() {
+        if !state.hasSeenOffer { change { $0.hasSeenOffer = true } }
+    }
+
+    /// Opens the offer by itself, once ever, after someone sends a photo and it reaches their person.
+    /// Doing anything else in the meantime calls it off until the next photo they send.
+    func showOfferOnce() async {
+        for step in 1...20 {
+            try? await Task.sleep(for: .milliseconds(500))
+            guard !state.hasSeenOffer, sheet == nil, trouble == nil, invitation == nil, firstPhoto == nil,
+                  UIApplication.shared.applicationState == .active else { return }
+            // Two seconds to see their own screen again, then as soon as the photo has arrived.
+            guard step >= 4, state.isOfferDue(at: .now), !plus.products.isEmpty, !plus.couldNotLoad else { continue }
+            sheet = .plus
+            return
+        }
+    }
 
     private func plusChanged(_ until: Date?) {
         guard until != state.myPlusUntil else { return }

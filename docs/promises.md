@@ -32,6 +32,7 @@ Rules tests run anywhere with `swift test`. App and screen tests run on a Mac. "
 | Sent photos keep their frames, also after Plus ends, and both people see them | The frame is saved with the photo: `testInviteJoinAndAnswer`, `testAFrameFromANewerVersionIsHarmless`. Save to Photos saves the plain photo |
 | $14.99 a year or $1.99 a month, from Apple, no trial | `testPricesComeFromApple` |
 | Renews until cancelled, then locks again without losing photos | `testRenewalMovesTheEndDate`, `testExpiryLocksAgain`, `testPlusEndingChangesTheWidgetOnTime` |
+| The offer opens by itself once ever, after the first photo sent back has arrived. Never for a pair that already has Plus, and never together with Apple's rating or permission questions | `testTheOfferOpensByItselfOnlyOnceAndOnlyAfterPhotosWentBothWays`, `testOfferOpensOnceByItself` |
 | Restore works, and says so when there is nothing | `testRestoreFindsAPurchaseAndSaysWhenThereIsNone` |
 | Widgets keep their pictures in the Clear and Tinted Home Screen looks | `testTheSkyIsLeftOutWhenIOSPaintsTheWidgetWhite`, `testEveryWidgetPictureKeepsItsColors`. How it looks: phone |
 | Traveling never moves a photo to another day | Only the exact moment and its time zone are saved, never a bare date. `testClockChangesMidnightAndTravel` |
@@ -66,5 +67,7 @@ First photo to a sent invite, 6 taps and one name:
 The first result for the sender takes one tap more than the target of 5, because the invite itself needs a tap and a choice of app. Nothing else can go.
 
 Joining: tap the link, type a name, tap Join. The photo opens.
+
+Once ever, two seconds after a photo they sent has arrived, with the partner's photo on the main screen: the Plus offer opens. Close is there at once and leads back to the photo. It exists so people learn what Plus is before they need it (owner's decision, December 24, 2026).
 
 An ordinary day: open the app, Show … your day, shutter, Send: 3 taps after opening. Seeing a new photo takes none.
