@@ -29,11 +29,13 @@ Lo que hace diferente a Sill es A la misma hora. Cuando los dos toman una foto m
 - Cada foto muestra la hora local de quien la envió.
 - Agrega unas palabras, hasta 30 letras, o dibuja en la foto con el dedo.
 - ¿Hoy no hay foto? Envía solo palabras.
+- Responde a una foto con un corazón, de un toque.
+- Pon el día en que empezaron y mira cuántos días llevan juntos.
 - Sin cuenta, sin feed, sin anuncios.
 - Las fotos viajan por iCloud, de Apple, en un espacio privado que solo comparten ustedes dos. No podemos verlas.
 - Deja de compartir o bloquea en cualquier momento.
 
-Gratis: fotos ilimitadas en ambas direcciones, A la misma hora, dibujar, el widget pequeño y tus 20 fotos más recientes.
+Gratis: fotos ilimitadas en ambas direcciones, A la misma hora, dibujar, los corazones, los días juntos, el widget pequeño y tus 20 fotos más recientes.
 
 Plus, para los dos con un solo pago:
 - Widgets de fotos lado a lado, grandes y para la pantalla bloqueada
@@ -61,11 +63,13 @@ O que faz o Sill ser diferente é Na mesma hora. Quando vocês dois tiram uma fo
 - Cada foto mostra o horário local de quem enviou.
 - Escreva algumas palavras, até 30 letras, ou desenhe na foto com o dedo.
 - Sem foto hoje? Envie só palavras.
+- Responda a uma foto com um coração, em um toque.
+- Marque o dia em que começaram e veja há quantos dias estão juntos.
 - Sem conta, sem feed, sem anúncios.
 - As fotos viajam pelo iCloud, da Apple, em um espaço privado que só vocês dois compartilham. Não podemos ver as fotos.
 - Pare de compartilhar ou bloqueie quando quiser.
 
-Grátis: fotos ilimitadas dos dois lados, Na mesma hora, desenhar, o widget pequeno e suas 20 fotos mais recentes.
+Grátis: fotos ilimitadas dos dois lados, Na mesma hora, desenhar, os corações, os dias juntos, o widget pequeno e suas 20 fotos mais recentes.
 
 Plus, para os dois com um só pagamento:
 - Widgets lado a lado, grandes e para a Tela Bloqueada
@@ -93,11 +97,13 @@ Sillならではの特長は「同じ時刻」。それぞれの一日の同じ�
 - どの写真にも、送った人の現地時刻がつきます。
 - 30文字までのひとことを添えたり、指で写真に描いたりできます。
 - 写真がない日は、言葉だけでも送れます。
+- 写真にはワンタップでハートを返せます。
+- 付き合い始めた日を入れると、ふたりの日数がわかります。
 - アカウント不要、フィードなし、広告なし。
 - 写真はAppleのiCloudを通り、ふたりだけの非公開スペースで共有されます。私たちには見えません。
 - 共有の停止やブロックはいつでもできます。
 
-無料：お互いに送れる写真は無制限、「同じ時刻」、写真に描く機能、小さいウィジェット、最新20枚の写真。
+無料：お互いに送れる写真は無制限、「同じ時刻」、写真に描く機能、ハート、ふたりの日数、小さいウィジェット、最新20枚の写真。
 
 Plus（1人分のお支払いで、ふたりとも使えます）
 - ふたり並び、大きいサイズ、ロック画面のウィジェット
@@ -125,11 +131,13 @@ Das Besondere an Sill heißt „Zur gleichen Stunde“. Wenn ihr beide etwa zur 
 - Jedes Foto zeigt die Ortszeit der Person, die es gesendet hat.
 - Schreib ein paar Worte dazu, bis zu 30 Zeichen, oder zeichne mit dem Finger auf das Foto.
 - Heute kein Foto? Sende nur Worte.
+- Antworte auf ein Foto mit einem Herz, mit einem Tippen.
+- Trag den Tag ein, an dem ihr zusammengekommen seid, und sieh, wie viele Tage es schon sind.
 - Kein Konto, kein Feed, keine Werbung.
 - Die Fotos gehen über Apples iCloud, in einen privaten Bereich, den nur ihr zwei teilt. Wir können sie nicht sehen.
 - Teilen beenden oder blockieren geht jederzeit.
 
-Kostenlos: unbegrenzt Fotos in beide Richtungen, „Zur gleichen Stunde“, Zeichnen, das kleine Widget und deine 20 neuesten Fotos.
+Kostenlos: unbegrenzt Fotos in beide Richtungen, „Zur gleichen Stunde“, Zeichnen, Herzen, die Tage zusammen, das kleine Widget und deine 20 neuesten Fotos.
 
 Plus, mit einer Zahlung für euch beide:
 - Widgets Seite an Seite, groß und für den Sperrbildschirm
@@ -157,11 +165,13 @@ Ce qui rend Sill différent, c’est « À la même heure ». Quand vous prenez 
 - Chaque photo montre l’heure locale de la personne qui l’a envoyée.
 - Ajoute quelques mots, jusqu’à 30 caractères, ou dessine sur la photo avec le doigt.
 - Pas de photo aujourd’hui ? Envoie juste des mots.
+- Réponds à une photo par un cœur, d’un geste.
+- Indique le jour où vous vous êtes mis ensemble et vois depuis combien de jours.
 - Pas de compte, pas de fil d’actualité, pas de pub.
 - Les photos passent par iCloud, d’Apple, dans un espace privé que vous partagez à deux. Nous ne pouvons pas les voir.
 - Arrête le partage ou bloque à tout moment.
 
-Gratuit : photos illimitées dans les deux sens, « À la même heure », le dessin, le petit widget et tes 20 photos les plus récentes.
+Gratuit : photos illimitées dans les deux sens, « À la même heure », le dessin, les cœurs, les jours ensemble, le petit widget et tes 20 photos les plus récentes.
 
 Plus, pour vous deux avec un seul paiement :
 - Widgets côte à côte, grands et pour l’écran verrouillé
@@ -189,11 +199,13 @@ Lo que hace diferente a Sill es A la misma hora. Cuando los dos hacéis una foto
 - Cada foto muestra la hora local de quien la envió.
 - Añade unas palabras, hasta 30 letras, o dibuja en la foto con el dedo.
 - ¿Hoy no hay foto? Envía solo palabras.
+- Responde a una foto con un corazón, de un toque.
+- Pon el día en que empezasteis y mira cuántos días lleváis juntos.
 - Sin cuenta, sin feed, sin anuncios.
 - Las fotos viajan por iCloud, de Apple, en un espacio privado que compartís solo vosotros dos. No podemos verlas.
 - Deja de compartir o bloquea en cualquier momento.
 
-Gratis: fotos ilimitadas en ambas direcciones, A la misma hora, dibujar, el widget pequeño y tus 20 fotos más recientes.
+Gratis: fotos ilimitadas en ambas direcciones, A la misma hora, dibujar, los corazones, los días juntos, el widget pequeño y tus 20 fotos más recientes.
 
 Plus, para los dos con un solo pago:
 - Widgets uno al lado del otro, grandes y para la pantalla de bloqueo
@@ -221,11 +233,13 @@ Cosa rende Sill diverso: Alla stessa ora. Quando scattate tutti e due una foto p
 - Ogni foto mostra l’ora locale di chi l’ha inviata.
 - Aggiungi due parole, fino a 30 caratteri, o disegna sulla foto con il dito.
 - Oggi niente foto? Manda solo parole.
+- Rispondi a una foto con un cuore, con un tocco.
+- Metti il giorno in cui vi siete messi insieme e guarda da quanti giorni lo siete.
 - Niente account, niente feed, niente pubblicità.
 - Le foto passano da iCloud di Apple, in uno spazio privato condiviso solo da voi due. Non possiamo vederle.
 - Smetti di condividere o blocca quando vuoi.
 
-Gratis: foto illimitate in entrambe le direzioni, Alla stessa ora, il disegno, il widget piccolo e le tue 20 foto più recenti.
+Gratis: foto illimitate in entrambe le direzioni, Alla stessa ora, il disegno, i cuori, i giorni insieme, il widget piccolo e le tue 20 foto più recenti.
 
 Plus, per tutti e due con un solo pagamento:
 - Widget fianco a fianco, grandi e per la schermata di blocco
@@ -253,11 +267,13 @@ Sill이 다른 점은 ‘같은 시각’이에요. 두 사람이 각자의 하�
 - 모든 사진에 보낸 사람의 현지 시각이 표시돼요.
 - 최대 30자까지 한마디를 적거나, 손가락으로 사진에 그릴 수 있어요.
 - 오늘은 사진이 없나요? 글만 보내도 돼요.
+- 사진에 한 번의 탭으로 하트를 보내세요.
+- 사귀기 시작한 날을 넣으면 함께한 날수를 볼 수 있어요.
 - 계정도, 피드도, 광고도 없어요.
 - 사진은 Apple의 iCloud를 통해 두 사람만 공유하는 비공개 공간으로 전달돼요. 저희는 볼 수 없어요.
 - 언제든지 공유를 중단하거나 차단할 수 있어요.
 
-무료: 서로 무제한으로 보내는 사진, 같은 시각, 그리기, 작은 위젯, 최근 사진 20장.
+무료: 서로 무제한으로 보내는 사진, 같은 시각, 그리기, 하트, 함께한 날수, 작은 위젯, 최근 사진 20장.
 
 Plus, 한 번 결제로 두 사람이 함께:
 - 나란히 보기, 큰 위젯, 잠금 화면 위젯
@@ -285,11 +301,13 @@ Sill 不一樣的地方是「同一時刻」。當你們在各自一天中差不
 - 每張照片都會顯示傳送者的當地時間。
 - 可以寫上幾個字，最多 30 個字，也可以用手指在照片上畫畫。
 - 今天沒有照片？只傳文字也可以。
+- 點一下，就能用愛心回應照片。
+- 設定在一起的日子，看看已經幾天了。
 - 不用帳號、沒有動態消息、沒有廣告。
 - 照片透過 Apple 的 iCloud 傳送，放在只有你們兩個共享的私人空間。我們看不到。
 - 隨時可以停止分享或封鎖對方。
 
-免費：雙方無限傳送照片、「同一時刻」、在照片上畫畫、小型小工具，以及最新的 20 張照片。
+免費：雙方無限傳送照片、「同一時刻」、在照片上畫畫、愛心、在一起的天數、小型小工具，以及最新的 20 張照片。
 
 Plus，付一次，兩個人都能用：
 - 並排、大型和鎖定畫面小工具
