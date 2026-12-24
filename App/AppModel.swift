@@ -254,7 +254,7 @@ final class AppModel {
 
     /// Saves the photo on this phone and sends it. Without a signal it waits and goes by itself later.
     @discardableResult
-    func send(_ picture: Data, words: String) -> Bool {
+    func send(_ picture: Data, words: String, frame: PhotoFrame? = nil) -> Bool {
         guard let couple = state.couple, couple.stage != .ended else { return false }
         let id = UUID().uuidString
         guard let large = Pictures.shrink(picture, to: Pictures.sentSize), let small = Pictures.shrink(picture, to: Pictures.smallSize) else {
@@ -271,7 +271,7 @@ final class AppModel {
         store.deleteDraft()
         change {
             $0.photos.append(Photo(id: id, space: couple.space, fromMe: true, name: couple.me.name, words: tidy(words, limit: Limits.words),
-                                   sentAt: .now, zone: TimeZone.current.identifier, delivered: false))
+                                   sentAt: .now, zone: TimeZone.current.identifier, delivered: false, frame: hasPlus ? frame?.rawValue : nil))
         }
         Task {
             // Asks iOS for a little extra time, so closing the app right away doesn't stop the photo.

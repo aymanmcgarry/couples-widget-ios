@@ -58,6 +58,8 @@ struct PhotoWidgetView: View {
                 .frame(maxWidth: .infinity, alignment: isRight ? .trailing : .leading)
                 .background { Image(uiImage: .shade).resizable().widgetAccentedRenderingMode(.fullColor) }
             }
+            // Painted, so it would turn white in the Clear and Tinted looks.
+            .overlay { if look == .fullColor { FrameView(photo.frame) } }
             .clipped()
             .accessibilityElement(children: .combine)
             .accessibilityLabel("Photo from \(photo.fromMe ? "you" : photo.name). \(photo.words) \(detail)")

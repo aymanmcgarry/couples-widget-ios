@@ -57,7 +57,8 @@ final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
             try? data.write(to: store.photoFile(id))
             try? Pictures.shrink(data, to: Pictures.smallSize)?.write(to: store.smallFile(id))
             state.photos.append(Photo(id: id, space: "demo", fromMe: mine, name: mine ? "Leo" : partner, words: UserDefaults.standard.string(forKey: "demoWords") ?? words, sentAt: now.addingTimeInterval(-age * 3600),
-                                      zone: mine ? here : there, check: scene == "covered" && index == 0 ? .covered : .clear))
+                                      zone: mine ? here : there, check: scene == "covered" && index == 0 ? .covered : .clear,
+                                      frame: scene == "plus" ? PhotoFrame.allCases[index % PhotoFrame.allCases.count].rawValue : nil))
         }
         if scene == "offline" { state.photos[1].delivered = false }
     }

@@ -28,6 +28,8 @@ Rules tests run anywhere with `swift test`. App and screen tests run on a Mac. "
 | One payment covers both people while they share | `testPlusCoversBothUntilTheyStop`, `testPlusCoversThePartnerWithoutBuying` |
 | Plus: side by side, large and Lock Screen widgets | Real widgets on a Home Screen: phone |
 | Plus: old favorites come back on quiet days | `testReplayNeedsPlusAndAQuietDay` |
+| Plus: 1 new photo frame and 10 new photo ideas every month | The first six months are inside the app, dated: `testSixMonthsAreBuiltIn`, `testNewMonthsComeOutOnThePersonsOwnCalendar`. Using them: `testFramesAndIdeas`. `scripts/preflight.sh` refuses a release with fewer than five months left after the current one |
+| Sent photos keep their frames, also after Plus ends, and both people see them | The frame is saved with the photo: `testInviteJoinAndAnswer`, `testAFrameFromANewerVersionIsHarmless`. Save to Photos saves the plain photo |
 | $14.99 a year or $1.99 a month, from Apple, no trial | `testPricesComeFromApple` |
 | Renews until cancelled, then locks again without losing photos | `testRenewalMovesTheEndDate`, `testExpiryLocksAgain`, `testPlusEndingChangesTheWidgetOnTime` |
 | Restore works, and says so when there is nothing | `testRestoreFindsAPurchaseAndSaysWhenThereIsNone` |

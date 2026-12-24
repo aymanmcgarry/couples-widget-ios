@@ -313,7 +313,36 @@ final class WalkthroughTests: XCTestCase {
         see("Both of you")
         tap("Plus")
         see("On for you")
+        tap("See what’s new this month")
+        see("New this month", "P1 New each month")
+        tap("See the ideas")
+        see("first thing you see", "P2 Photo ideas")
         XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Get Plus'")).firstMatch.exists)
+    }
+
+    func testFramesAndIdeas() {
+        start("plus")
+        see("Show Maya your day", "P3 Main with a frame")
+        tap("All photos")
+        see("You and Maya", "P4 Every frame")
+        tap("Back")
+        tap("Show Maya your day")
+        tap("Photo idea")
+        see("What’s on your desk", "P5 Photo idea")
+        tap("Take photo")
+        tap("Photo frame")
+        tap("First light")
+        see("A few words?", "P6 Picked a frame")
+        app.terminate()
+        // Without Plus, picking a frame opens the offer and loses nothing.
+        start("together")
+        tap("Show Maya your day")
+        tap("Take photo")
+        tap("Photo frame")
+        tap("First light")
+        see("side by side", "P7 Offer from a frame")
+        tap("Close")
+        see("A few words?")
     }
 
     func testCancelledPurchaseIsCalm() async throws {

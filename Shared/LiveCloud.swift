@@ -133,6 +133,7 @@ struct LiveCloud: Cloud {
             let record = CKRecord(recordType: Kind.photo, recordID: CKRecord.ID(recordName: photo.id, zoneID: zone(couple)))
             record["picture"] = CKAsset(fileURL: file)
             record["words"] = photo.words
+            record["frame"] = photo.frame
             record["sentAt"] = photo.sentAt
             record["place"] = photo.zone
             record["side"] = couple.side.rawValue
@@ -220,7 +221,8 @@ struct LiveCloud: Cloud {
             guard let who = (record["side"] as? String).flatMap(Side.init(rawValue:)), let sentAt = record["sentAt"] as? Date else { return }
             changes.photos.append(ArrivedPhoto(
                 id: record.recordID.recordName, side: who, words: record["words"] as? String ?? "", sentAt: sentAt,
-                zone: record["place"] as? String ?? TimeZone.current.identifier, file: (record["picture"] as? CKAsset)?.fileURL
+                zone: record["place"] as? String ?? TimeZone.current.identifier, file: (record["picture"] as? CKAsset)?.fileURL,
+                frame: record["frame"] as? String
             ))
         case Kind.removed:
             if let id = record["photo"] as? String { changes.removed.append(id) }

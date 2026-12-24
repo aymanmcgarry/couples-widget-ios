@@ -42,6 +42,7 @@ struct AlbumView: View {
             if photo.check == .covered || photo.check == .waiting { CoveredPhoto(id: photo.id, compact: true) } else {
                 PhotoImage(id: photo.id, small: true)
                     .overlay(alignment: .bottom) { PhotoWords(words: photo.fromMe ? "You" : photo.name, detail: words.stamp(photo.sentAt, zone: photo.zone), size: 16) }
+                    .overlay { FrameView(photo.frame) }
             }
         }
         .aspectRatio(1.04, contentMode: .fit)

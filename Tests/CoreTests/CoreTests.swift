@@ -254,6 +254,37 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(try JSONDecoder().decode(AppState.self, from: JSONEncoder().encode(state)), state)
     }
 
+    func testSixMonthsAreBuiltIn() {
+        XCTAssertGreaterThanOrEqual(Monthly.sets.count, 6)
+        for (one, next) in zip(Monthly.sets, Monthly.sets.dropFirst()) { XCTAssertEqual(next.id, one.id + 1, "no month is skipped") }
+        XCTAssertEqual(Set(Monthly.sets.map(\.frame)).count, Monthly.sets.count)
+        let ideas = Monthly.sets.flatMap(\.ideas)
+        XCTAssertEqual(Set(ideas).count, ideas.count)
+        for set in Monthly.sets { XCTAssertEqual(set.ideas.count, 10) }
+    }
+
+    func testNewMonthsComeOutOnThePersonsOwnCalendar() {
+        func at(_ text: String) -> Date { ISO8601DateFormatter().date(from: text)! }
+        let texas = TimeZone(identifier: chicago)!, spain = TimeZone(identifier: madrid)!
+        XCTAssertEqual(Monthly.out(at: at("2026-12-24T12:00:00Z"), in: texas).map(\.month), [1], "something is there from day one")
+        XCTAssertEqual(Monthly.coming(at: at("2026-12-24T12:00:00Z"), in: texas).map(\.month), [2, 3, 4, 5, 6])
+        // Already February in Madrid, still January in Texas.
+        XCTAssertEqual(Monthly.out(at: at("2027-01-31T23:30:00Z"), in: spain).map(\.month), [2, 1])
+        XCTAssertEqual(Monthly.out(at: at("2027-01-31T23:30:00Z"), in: texas).map(\.month), [1])
+        XCTAssertEqual(Monthly.out(at: at("2030-01-01T12:00:00Z"), in: texas).count, Monthly.sets.count)
+        let january = Monthly.sets[0], english = Locale(identifier: "en_US")
+        XCTAssertEqual(january.name(now: at("2027-03-01T12:00:00Z"), zone: spain, locale: english), "January")
+        XCTAssertEqual(january.name(now: at("2026-12-24T12:00:00Z"), zone: spain, locale: english), "January 2027")
+    }
+
+    func testAFrameFromANewerVersionIsHarmless() {
+        var state = AppState(couple: couple())
+        var one = arrived("a", .guest); one.frame = "fromTheFuture"
+        _ = state.merge(CloudChanges(photos: [one]))
+        XCTAssertEqual(state.photos[0].frame, "fromTheFuture")
+        XCTAssertNil(PhotoFrame(rawValue: state.photos[0].frame!))
+    }
+
     /// In the Clear and Tinted Home Screen looks, iOS turns every picture without this mark into a white block.
     func testEveryWidgetPictureKeepsItsColors() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()

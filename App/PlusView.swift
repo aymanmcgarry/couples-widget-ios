@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 /// The offer. Opens only when someone taps a Plus feature or finds it in Settings.
@@ -8,6 +9,8 @@ struct PlusView: View {
     @State private var note: String?
     @State private var isReadingTerms = false
     @State private var isAddingWidget = false
+    @State private var isSeeingNew = false
+    @State private var isManaging = false
     @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
@@ -33,8 +36,11 @@ struct PlusView: View {
                 benefit("Side by side, large and Lock Screen widgets")
                 benefit("Every photo open, not just the last \(Limits.freePhotos)")
                 benefit("Old favorites come back on quiet days")
+                benefit("1 new photo frame and 10 new photo ideas every month")
             }
             .padding(.top, 12)
+            Button("See what’s new and coming") { isSeeingNew = true }
+                .font(.sans(16, .callout)).foregroundStyle(Color.sky).frame(minHeight: 44)
             if model.plus.products.isEmpty {
                 if model.plus.couldNotLoad {
                     Say("Prices couldn’t load. Check your connection.").padding(.top, 18)
@@ -51,7 +57,7 @@ struct PlusView: View {
                         }
                     }
                 }
-                .padding(.top, 18)
+                .padding(.top, 6)
                 Button("Get Plus for \(pair)") { Task { await buy() } }
                     .buttonStyle(BigButton())
                     .disabled(model.plus.isBuying)
@@ -73,6 +79,7 @@ struct PlusView: View {
             .frame(maxWidth: .infinity, minHeight: 44)
         }
         .sheet(isPresented: $isReadingTerms) { LegalView() }
+        .sheet(isPresented: $isSeeingNew) { NewView(offersPlus: false) }
     }
 
     @ViewBuilder private var smallPrint: some View {
@@ -138,11 +145,12 @@ struct PlusView: View {
                 Say("It covers your person too, as soon as they join.").padding(.top, 12)
             }
             Button("Add the wide widget") { isAddingWidget = true }.buttonStyle(BigButton()).padding(.top, 22)
-            if mine, let url = URL(string: "https://apps.apple.com/account/subscriptions") {
-                Link("Manage in your Apple subscriptions", destination: url).buttonStyle(SmallLink())
-            }
+            Button("See what’s new this month") { isSeeingNew = true }.buttonStyle(SmallLink())
+            if mine { Button("Manage subscription") { isManaging = true }.buttonStyle(SmallLink()) }
             Button("Done") { dismiss() }.buttonStyle(SmallLink())
         }
         .fullScreenCover(isPresented: $isAddingWidget) { WidgetGuideView() }
+        .sheet(isPresented: $isSeeingNew) { NewView(offersPlus: false) }
+        .manageSubscriptionsSheet(isPresented: $isManaging)
     }
 }

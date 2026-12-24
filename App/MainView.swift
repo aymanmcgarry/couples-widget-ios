@@ -64,6 +64,7 @@ struct MainView: View {
                     } else {
                         PhotoImage(id: photo.id)
                             .overlay(alignment: .bottom) { PhotoWords(words: photo.words, detail: "Sent " + words.stampThere(photo.sentAt, zone: photo.zone)) }
+                            .overlay { FrameView(photo.frame) }
                     }
                 }
                 .clipShape(shape)

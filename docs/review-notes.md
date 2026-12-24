@@ -16,4 +16,4 @@ This app shares photos between exactly two people who invited each other. There 
 
 **Services used:** CloudKit and StoreKit. No server of ours, no account, no outside code.
 
-**Plus** is an auto-renewing subscription. It adds the wide, large and Lock Screen widgets, opens photos older than the newest 20, and brings back old photos. One payment covers both people while they share. Sending photos is free without limit.
+**Plus** is an auto-renewing subscription. It adds the wide, large and Lock Screen widgets, opens photos older than the newest 20, brings back old photos, and adds 1 photo frame and 10 photo ideas every month. The first six months are already inside the app and open by date. Settings > New each month lists them all, including the ones still to come, so nothing is hidden. One payment covers both people while they share. Sending photos is free without limit.

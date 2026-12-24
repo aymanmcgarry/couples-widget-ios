@@ -57,7 +57,7 @@ struct PretendCloud: Cloud {
     func existingCouple() async throws -> Couple? { nil }
     func save(_ person: Person, in couple: Couple, tellPartner: Bool) async throws { try await space.write(.person(couple.side, person)) }
     func send(_ photo: Photo, file: URL, in couple: Couple) async throws {
-        try await space.write(.photo(ArrivedPhoto(id: photo.id, side: couple.side, words: photo.words, sentAt: photo.sentAt, zone: photo.zone, file: file)))
+        try await space.write(.photo(ArrivedPhoto(id: photo.id, side: couple.side, words: photo.words, sentAt: photo.sentAt, zone: photo.zone, file: file, frame: photo.frame)))
     }
     func remove(_ ids: [String], in couple: Couple) async throws {
         for id in ids { try await space.write(.removed(id)) }
@@ -103,7 +103,7 @@ struct Phone {
         let id = UUID().uuidString
         try Data(words.utf8).write(to: store.photoFile(id))
         try store.update {
-            $0.photos.append(Photo(id: id, space: "s", fromMe: true, name: "", words: words, sentAt: Date().addingTimeInterval(-minutesAgo * 60), zone: "GMT", delivered: false))
+            $0.photos.append(Photo(id: id, space: "s", fromMe: true, name: "", words: words, sentAt: Date().addingTimeInterval(-minutesAgo * 60), zone: "GMT", delivered: false, frame: "stamp"))
         }
         return id
     }
@@ -126,6 +126,7 @@ final class TwoPhonesTests: XCTestCase {
     func testInviteJoinAndAnswer() async throws {
         let (_, leo, maya) = try await pair()
         XCTAssertEqual(maya.words, ["first"])
+        XCTAssertEqual(maya.store.read().photos[0].frame, "stamp", "the frame arrives with the photo")
         let joined = await leo.engine.sync()
         XCTAssertTrue(joined.partnerJoined)
         XCTAssertEqual(leo.store.read().couple?.stage, .together)

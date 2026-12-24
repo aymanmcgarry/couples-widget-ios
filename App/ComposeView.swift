@@ -12,6 +12,9 @@ struct ComposeView: View {
     @State private var data: Data?
     @State private var words = ""
     @State private var name = ""
+    /// Saved, so closing the app keeps it with the unfinished photo.
+    @AppStorage("draftFrame") private var frame = ""
+    @State private var isSeeingPlus = false
 
     private var isFirst: Bool { model.state.couple == nil || model.state.couple?.stage == .ended }
 
@@ -25,6 +28,7 @@ struct ComposeView: View {
                 }
                 data = small
                 picture = image
+                frame = ""
                 model.store.saveDraft(small, words: words)
                 step = .words
             }
@@ -56,6 +60,8 @@ struct ComposeView: View {
                 .overlay(alignment: .bottom) {
                     PhotoWords(words: words, detail: TimeWords(now: .now, here: .current).clock(in: TimeZone.current.identifier), size: 21)
                 }
+                .overlay { FrameView(frame) }
+                .overlay(alignment: .topTrailing) { if !isFirst { frameMenu.padding(18) } }
                 .clipShape(RoundedRectangle(cornerRadius: 40))
                 .overlay { RoundedRectangle(cornerRadius: 40).strokeBorder(.white, lineWidth: 6) }
                 .aspectRatio(0.83, contentMode: .fit)
@@ -72,6 +78,23 @@ struct ComposeView: View {
         }
         .background { HStack(spacing: 0) { LinearGradient.day; LinearGradient.night }.ignoresSafeArea() }
         .preferredColorScheme(.dark)
+        .fullScreenCover(isPresented: $isSeeingPlus) { PlusView() }
+    }
+
+    /// Everyone sees the frames. Picking one without Plus opens the offer.
+    private var frameMenu: some View {
+        Menu {
+            Button("No frame") { frame = "" }
+            ForEach(Monthly.out(at: .now, in: .current)) { set in
+                Button(set.frame.title) { if model.hasPlus { frame = set.frame.rawValue } else { isSeeingPlus = true } }
+            }
+        } label: {
+            Image(systemName: "photo.artframe")
+        }
+        .menuStyle(.button)
+        .buttonStyle(GlassButton())
+        .accessibilityLabel("Photo frame")
+        .accessibilityValue(PhotoFrame(rawValue: frame)?.title ?? "None")
     }
 
     private var namePage: some View {
@@ -105,7 +128,7 @@ struct ComposeView: View {
         guard let data else { return }
         if isFirst {
             step = .name
-        } else if model.send(data, words: words) {
+        } else if model.send(data, words: words, frame: PhotoFrame(rawValue: frame)) {
             dismiss()
         }
     }
@@ -127,6 +150,7 @@ private struct CameraView: View {
     @State private var choice: PhotosPickerItem?
     @State private var angle: CGFloat = 90
     @State private var isTaking = false
+    @State private var idea = 0
 
     var body: some View {
         Group {
@@ -178,6 +202,21 @@ private struct CameraView: View {
         }
     }
 
+    /// This month's ideas first, then earlier ones.
+    private var ideaButton: some View {
+        let ideas = Monthly.out(at: .now, in: .current).flatMap(\.ideas)
+        return Button { idea += 1 } label: {
+            Label(ideas[idea % ideas.count], systemImage: "lightbulb")
+                .font(.sans(16, .callout)).foregroundStyle(.white).multilineTextAlignment(.leading)
+                .padding(.horizontal, 18).padding(.vertical, 12)
+                .background(Color.ink.opacity(0.6), in: RoundedRectangle(cornerRadius: 24))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Photo idea: \(ideas[idea % ideas.count])")
+        .accessibilityHint("Shows another idea")
+        .padding(.bottom, 14)
+    }
+
     private var viewfinder: some View {
         ZStack {
             Color.ink.ignoresSafeArea()
@@ -200,6 +239,7 @@ private struct CameraView: View {
                 }
                 .buttonStyle(GlassButton())
                 Spacer()
+                if model.hasPlus, !isFirst { ideaButton }
                 HStack {
                     PhotosPicker(selection: $choice, matching: .images) { Image(systemName: "photo.on.rectangle") }
                         .buttonStyle(GlassButton()).accessibilityLabel("Pick a photo")

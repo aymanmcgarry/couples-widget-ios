@@ -1,8 +1,9 @@
+import StoreKit
 import SwiftUI
 
 struct SettingsView: View {
     private enum Page: String, Identifiable {
-        case plus, widget, contact, legal, stop, block, faces, blocked
+        case plus, widget, contact, legal, stop, block, faces, blocked, new
         var id: String { rawValue }
     }
 
@@ -12,6 +13,7 @@ struct SettingsView: View {
     @State private var isRenaming = false
     @State private var name = ""
     @State private var restoreNote: String?
+    @State private var isManaging = false
 
     var body: some View {
         let state = model.state
@@ -31,6 +33,7 @@ struct SettingsView: View {
                     }
                     row("Your two faces") { page = .faces }
                     row("Plus", model.hasPlus ? (together ? "Both of you" : "On") : "") { page = .plus }
+                    row("New each month") { page = .new }
                     row("New photo notifications", model.alertsAreOn ? "On" : "Off") { Task { await openAlerts() } }
                     if model.hasPlus {
                         Toggle(isOn: Binding(get: { state.replay }, set: { model.setReplay($0) })) { Text("Replay old photos").font(.sans(17)) }
@@ -40,6 +43,7 @@ struct SettingsView: View {
                             .overlay(alignment: .bottom) { Color.line.frame(height: 1) }
                     }
                     row("How to add the widget") { page = .widget }
+                    if state.myPlusUntil != nil { row("Manage subscription") { isManaging = true } }
                     row("Restore purchase") {
                         Task { restoreNote = await model.plus.restore() ? "Plus is on." : "No Plus purchase was found for this Apple account." }
                     }
@@ -60,6 +64,7 @@ struct SettingsView: View {
         }
         .background(.white)
         .preferredColorScheme(.light)
+        .manageSubscriptionsSheet(isPresented: $isManaging)
         .fullScreenCover(item: Binding(get: { page.flatMap { [.plus, .widget].contains($0) ? $0 : nil } }, set: { page = $0 })) { page in
             if page == .plus { PlusView() } else { WidgetGuideView() }
         }
@@ -68,6 +73,7 @@ struct SettingsView: View {
             case .contact: ContactView()
             case .faces: FacesView()
             case .blocked: BlockedView()
+            case .new: NewView()
             case .stop: StopView()
             case .block: BlockView()
             default: LegalView()

@@ -9,6 +9,7 @@ struct ArrivedPhoto: Equatable, Sendable {
     var zone: String
     /// Where iCloud put the downloaded picture. Nil if the picture couldn't be read.
     var file: URL?
+    var frame: String?
 }
 
 /// Everything that changed in the shared space since the last look.
@@ -83,7 +84,8 @@ extension AppState {
                 name: (fromMe ? couple.me.name : couple.partner?.name) ?? "",
                 words: tidy(arrived.words, limit: Limits.words),
                 sentAt: arrived.sentAt, zone: arrived.zone,
-                check: fromMe ? .clear : .waiting
+                check: fromMe ? .clear : .waiting,
+                frame: arrived.frame.map { String($0.prefix(40)) }
             ))
             result.toSave.append(arrived)
             if !fromMe, arrived.sentAt > couple.me.seenThrough ?? .distantPast {
