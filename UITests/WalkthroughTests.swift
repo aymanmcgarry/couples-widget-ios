@@ -126,6 +126,50 @@ final class WalkthroughTests: XCTestCase {
         see("both phones", "20b Delete")
     }
 
+    func testSameHour() {
+        start("pair")
+        see("for both of you", "17d Same hour on the main screen")
+        app.buttons.matching(NSPredicate(format: "label CONTAINS 'for both of you'")).firstMatch.tap()
+        see("7 hours apart", "17e Same hour")
+        tap("Close")
+        tap("All photos")
+        see("Same hour", "19c Same hour in all photos")
+        app.buttons.matching(NSPredicate(format: "label CONTAINS '8:05' AND label CONTAINS '8:20'")).firstMatch.tap()
+        see("7 hours apart")
+    }
+
+    func testDrawOnAPhoto() {
+        start("together")
+        tap("Show Maya your day")
+        tap("Take photo")
+        tap("Draw on the photo")
+        let area = app.descendants(matching: .any)["Drawing area"].firstMatch
+        XCTAssertTrue(area.waitForExistence(timeout: 5))
+        func line(_ from: CGVector, _ to: CGVector) {
+            area.coordinate(withNormalizedOffset: from).press(forDuration: 0.05, thenDragTo: area.coordinate(withNormalizedOffset: to))
+        }
+        tap("Yellow")
+        line(CGVector(dx: 0.2, dy: 0.3), CGVector(dx: 0.7, dy: 0.4))
+        XCTAssertTrue(app.buttons["Undo"].isEnabled)
+        tap("Undo")
+        XCTAssertFalse(app.buttons["Undo"].isEnabled)
+        line(CGVector(dx: 0.2, dy: 0.5), CGVector(dx: 0.7, dy: 0.3))
+        see("Draw on it", "04b Draw on it")
+        tap("Done")
+        tap("Send to Maya")
+        see("Show Maya your day")
+    }
+
+    func testWordsWithoutAPhoto() {
+        start("together")
+        tap("Show Maya your day")
+        tap("Send words without a photo")
+        type("can’t wait for Friday", into: "Up to 30 letters")
+        see("Send to Maya", "17c Words without a photo")
+        tap("Send to Maya")
+        see("Show Maya your day")
+    }
+
     func testSendAnother() {
         start("together")
         tap("Show Maya your day")

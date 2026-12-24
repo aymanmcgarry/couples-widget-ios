@@ -10,6 +10,7 @@ struct MainView: View {
         let words = TimeWords(now: .now, here: .current)
         let halves = state.halves(at: words)
         let latest = state.latestFromPartner
+        let pair = state.hourPairs(at: .now).first { $0.theirs.id == latest?.id }
         GeometryReader { space in
             let sky = space.size.height * 0.42
             ZStack(alignment: .top) {
@@ -22,6 +23,9 @@ struct MainView: View {
                     card(latest, words)
                         .padding(.top, sky - 34)
                         .padding(.horizontal, 16)
+                    if note == nil, let pair {
+                        Button("\(words.hour(pair.hour)) for both of you. See them together") { model.sheet = .pair(pair) }.buttonStyle(SmallLink()).padding(.top, 4).padding(.horizontal, 18)
+                    }
                     if let note { Text(note).font(.sans(15, .callout, bold: false)).foregroundStyle(Color.inkSoft).multilineTextAlignment(.center).padding(.top, 10).padding(.horizontal, 24) }
                     HStack(spacing: 10) {
                         Button { model.sheet = .album } label: { Image(systemName: "square.grid.2x2") }.buttonStyle(RoundButton()).accessibilityLabel("All photos")

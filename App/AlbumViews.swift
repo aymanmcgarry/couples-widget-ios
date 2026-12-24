@@ -5,12 +5,14 @@ struct AlbumView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var opened: Photo?
+    @State private var openedPair: HourPair?
     @State private var isSeeingPlus = false
     @State private var isManaging = false
 
     var body: some View {
         let state = model.state
         let words = TimeWords(now: .now, here: .current)
+        let pairs = state.hourPairs(at: .now)
         let open = state.openPhotos(at: .now), older = state.olderPhotoCount(at: .now)
         VStack(spacing: 0) {
             HStack(spacing: 4) {
@@ -26,6 +28,7 @@ struct AlbumView: View {
             .padding(.horizontal, 12)
             .padding(.bottom, 8)
             ScrollView {
+                if !pairs.isEmpty { HourPairRow(pairs: pairs) { openedPair = $0 } }
                 if open.isEmpty { Say("Photos you send and receive show up here.").padding(24) }
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 10)], spacing: 10) {
                     ForEach(open) { photo in
@@ -39,6 +42,7 @@ struct AlbumView: View {
         .background(.white)
         .preferredColorScheme(.light)
         .fullScreenCover(item: $opened) { PhotoView(photo: $0) }
+        .fullScreenCover(item: $openedPair) { HourPairView(pair: $0) }
         .fullScreenCover(isPresented: $isSeeingPlus) { PlusView() }
         .sheet(isPresented: $isManaging) { YourPhotosView() }
     }

@@ -7,6 +7,10 @@ enum Limits {
     static let freePhotos = 20
     /// Each person's newest photos kept in iCloud, for a second device or a new phone.
     static let keptInCloud = 20
+    /// Two clock times this many minutes apart still count as the same hour.
+    static let sameHour = 45
+    /// Same-hour pairs are looked for among this many of the newest photos, so a large album stays quick.
+    static let pairedPhotos = 400
     static let replayAfter: TimeInterval = 24 * 3600
     static let replayStep: TimeInterval = 6 * 3600
 }

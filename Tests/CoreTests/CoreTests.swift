@@ -264,6 +264,76 @@ final class CoreTests: XCTestCase {
         XCTAssertFalse(words.isDay(in: "Asia/Tokyo"))
     }
 
+    // MARK: Same hour
+
+    /// A photo sent at a UTC time, in a place.
+    private func sent(_ id: String, _ time: String, _ zone: String, mine: Bool, check: PhotoCheck = .clear) -> Photo {
+        var photo = photo(id, mine: mine, hoursAgo: 0)
+        photo.sentAt = ISO8601DateFormatter().date(from: time)!
+        photo.zone = zone
+        photo.check = check
+        return photo
+    }
+
+    func testSameHourPairsPhotosOnTheirOwnClocks() {
+        // 8:05 in Madrid and 8:20 in Chicago, seven hours and 15 minutes later.
+        let hers = sent("hers", "2026-12-22T07:05:00Z", madrid, mine: false), his = sent("his", "2026-12-22T14:20:00Z", chicago, mine: true)
+        var state = AppState(couple: couple(), photos: [hers, his, sent("lunch", "2026-12-22T18:00:00Z", chicago, mine: true)])
+        let pair = state.hourPairs(at: now)
+        XCTAssertEqual(pair.map(\.id), ["hers"])
+        XCTAssertEqual(pair.first?.mine.id, "his")
+        XCTAssertEqual(pair.first?.hour, 8)
+        XCTAssertEqual(pair.first?.apart, 7.25 * 3600)
+        // Sent at the same moment, but 7 hours apart on the clock.
+        state.photos = [hers, sent("now", "2026-12-22T07:05:00Z", chicago, mine: true)]
+        XCTAssertTrue(state.hourPairs(at: now).isEmpty)
+        // The same hour on another day.
+        state.photos = [hers, sent("later", "2026-12-23T14:20:00Z", chicago, mine: true)]
+        XCTAssertTrue(state.hourPairs(at: now).isEmpty)
+    }
+
+    func testSameHourAcrossMidnightAndAtTheLimit() {
+        func hour(_ a: String, _ b: String) -> Int? {
+            AppState(couple: couple(), photos: [sent("a", a, "GMT", mine: false), sent("b", b, "GMT", mine: true)]).hourPairs(at: now).first?.hour
+        }
+        XCTAssertEqual(hour("2026-12-22T23:50:00Z", "2026-12-23T00:10:00Z"), 0)
+        XCTAssertEqual(hour("2026-12-23T00:10:00Z", "2026-12-22T23:50:00Z"), 0)
+        XCTAssertEqual(hour("2026-12-22T08:00:00Z", "2026-12-22T08:45:00Z"), 8)
+        XCTAssertNil(hour("2026-12-22T08:00:00Z", "2026-12-22T08:46:00Z"))
+        XCTAssertEqual(hour("2026-12-22T22:55:00Z", "2026-12-22T23:20:00Z"), 23)
+    }
+
+    func testSameHourUsesEachPhotoOnceAndTheClosest() {
+        let state = AppState(couple: couple(), photos: [
+            sent("t1", "2026-12-22T08:00:00Z", "GMT", mine: false), sent("t2", "2026-12-22T08:30:00Z", "GMT", mine: false),
+            sent("m1", "2026-12-22T08:05:00Z", "GMT", mine: true), sent("m2", "2026-12-22T08:28:00Z", "GMT", mine: true),
+        ])
+        XCTAssertEqual(state.hourPairs(at: now).map { $0.theirs.id + $0.mine.id }, ["t2m2", "t1m1"])
+    }
+
+    func testSameHourLeavesOutCoveredClosedAndEarlierPhotos() {
+        let his = sent("his", "2026-12-22T08:00:00Z", "GMT", mine: true)
+        for check in [PhotoCheck.covered, .waiting] {
+            XCTAssertTrue(AppState(couple: couple(), photos: [his, sent("hers", "2026-12-22T08:00:00Z", "GMT", mine: false, check: check)]).hourPairs(at: now).isEmpty)
+        }
+        var earlier = sent("ex", "2026-12-22T08:00:00Z", "GMT", mine: false)
+        earlier.space = "another"
+        XCTAssertTrue(AppState(couple: couple(), photos: [his, earlier]).hourPairs(at: now).isEmpty)
+        // Free opens the newest 20, and only those are paired. Plus pairs the rest.
+        let newer = (0..<20).map { photo("n\($0)", mine: true, hoursAgo: Double($0) * 0.01) }
+        var state = AppState(couple: couple(), photos: newer + [his, sent("hers", "2026-12-22T08:00:00Z", "GMT", mine: false)])
+        XCTAssertTrue(state.hourPairs(at: now).isEmpty)
+        state.myPlusUntil = now.addingTimeInterval(3600)
+        XCTAssertEqual(state.hourPairs(at: now).map(\.id), ["hers"])
+    }
+
+    func testHourWords() {
+        let here = TimeZone(identifier: chicago)!
+        XCTAssertEqual(TimeWords(now: now, here: here, locale: Locale(identifier: "en_US")).hour(20), "8 PM")
+        XCTAssertEqual(TimeWords(now: now, here: here, locale: Locale(identifier: "en_US")).hour(0), "12 AM")
+        XCTAssertTrue(TimeWords(now: now, here: here, locale: Locale(identifier: "de_DE")).hour(20).hasPrefix("20"))
+    }
+
     func testClockChangesMidnightAndTravel() {
         func at(_ text: String) -> Date { ISO8601DateFormatter().date(from: text)! }
         func words(_ now: String, _ here: String) -> TimeWords { TimeWords(now: at(now), here: TimeZone(identifier: here)!, locale: Locale(identifier: "en_US")) }

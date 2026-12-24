@@ -10,6 +10,9 @@ struct ComposeView: View {
     @State private var step = Step.camera
     @State private var picture: UIImage?
     @State private var data: Data?
+    @State private var strokes: [Stroke] = []
+    @State private var ink = Doodle.colors[0]
+    @State private var isDrawing = false
     @State private var words = ""
     @State private var name = ""
     /// Saved, so closing the app keeps it with the unfinished photo.
@@ -28,6 +31,7 @@ struct ComposeView: View {
                 }
                 data = small
                 picture = image
+                strokes = []
                 frame = ""
                 model.store.saveDraft(small, words: words)
                 step = .words
@@ -41,10 +45,10 @@ struct ComposeView: View {
     private var wordsPage: some View {
         VStack(spacing: 0) {
             HStack {
-                Button { step = .camera } label: { Image(systemName: "chevron.left").font(.system(size: 20, weight: .bold)).frame(width: 44, height: 44) }
+                Button { isDrawing = false; step = .camera } label: { Image(systemName: "chevron.left").font(.system(size: 20, weight: .bold)).frame(width: 44, height: 44) }
                     .accessibilityLabel("Back")
                 Spacer()
-                Text("A few words?").accessibilityAddTraits(.isHeader)
+                Text(isDrawing ? "Draw on it" : "A few words?").accessibilityAddTraits(.isHeader)
                 Spacer()
                 Button(isFirst ? "Next" : "Send", action: next).frame(minWidth: 44, minHeight: 44)
             }
@@ -57,18 +61,31 @@ struct ComposeView: View {
                         Image(uiImage: picture).resizable().scaledToFill()
                     }
                 }
+                .overlay { if let picture { DoodleLayer(picture: picture.size, color: ink, isDrawing: isDrawing, strokes: $strokes, finished: keepDrawing) } }
                 .overlay(alignment: .bottom) {
-                    PhotoWords(words: words, detail: TimeWords(now: .now, here: .current).clock(in: TimeZone.current.identifier), size: 21)
+                    PhotoWords(words: words, detail: TimeWords(now: .now, here: .current).clock(in: TimeZone.current.identifier), size: 21).allowsHitTesting(false)
                 }
-                .overlay { FrameView(frame) }
-                .overlay(alignment: .topTrailing) { if !isFirst { frameMenu.padding(18) } }
+                .overlay { FrameView(frame).allowsHitTesting(false) }
+                .overlay(alignment: .topTrailing) {
+                    HStack(spacing: 10) {
+                        if !isDrawing {
+                            Button { isDrawing = true } label: { Image(systemName: "scribble") }.buttonStyle(GlassButton()).accessibilityLabel("Draw on the photo")
+                            if !isFirst { frameMenu }
+                        }
+                    }
+                    .padding(18)
+                }
                 .clipShape(RoundedRectangle(cornerRadius: 40))
                 .overlay { RoundedRectangle(cornerRadius: 40).strokeBorder(.white, lineWidth: 6) }
                 .aspectRatio(0.83, contentMode: .fit)
                 .padding(.vertical, 14)
             VStack(spacing: 12) {
-                WordField(label: "Up to \(Limits.words) letters", text: $words, limit: Limits.words, submit: next)
-                if !isFirst { Button("Send to \(model.state.partnerInline)", action: next).buttonStyle(BigButton()) }
+                if isDrawing {
+                    DoodleBar(color: $ink, strokes: $strokes, changed: keepDrawing) { isDrawing = false }
+                } else {
+                    WordField(label: "Up to \(Limits.words) letters", text: $words, limit: Limits.words, submit: next)
+                    if !isFirst { Button("Send to \(model.state.partnerInline)", action: next).buttonStyle(BigButton()) }
+                }
             }
             .padding(.horizontal, 24)
             .padding(.vertical, 16)
@@ -124,6 +141,13 @@ struct ComposeView: View {
         step = .words
     }
 
+    /// Puts the lines on the picture and saves it, so closing the app loses neither.
+    private func keepDrawing() {
+        guard let picture, let drawn = Doodle.draw(strokes, on: picture).jpegData(compressionQuality: 0.9) else { return }
+        data = drawn
+        model.store.saveDraft(drawn, words: words)
+    }
+
     private func next() {
         guard let data else { return }
         if isFirst {
@@ -161,6 +185,7 @@ private struct CameraView: View {
             } else if camera.status == .refused {
                 TroublePage(icon: "camera", title: "The camera\nis off", text: "You can turn it on in Settings, or pick a photo you already have.") {
                     PhotosPicker(selection: $choice, matching: .images) { Text("Pick a photo") }.buttonStyle(BigButton())
+                    Button("Send words without a photo", action: writeOnly).buttonStyle(SmallLink())
                     Button("Open Settings") { if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) } }.buttonStyle(SmallLink())
                     Button("Close", action: close).buttonStyle(SmallLink())
                 }
@@ -179,6 +204,11 @@ private struct CameraView: View {
                 choice = nil
             }
         }
+    }
+
+    private func writeOnly() {
+        let isDay = TimeWords(now: .now, here: .current).isDay(in: TimeZone.current.identifier)
+        if let card = WordsCard.picture(isDay: isDay) { picked(card) }
     }
 
     private var canTake: Bool {
@@ -245,9 +275,14 @@ private struct CameraView: View {
                 Spacer()
                 if model.hasPlus, !isFirst { ideaButton }
                 HStack {
-                    PhotosPicker(selection: $choice, matching: .images) { Image(systemName: "photo.on.rectangle") }
-                        .buttonStyle(GlassButton()).accessibilityLabel("Pick a photo")
-                    Spacer()
+                    HStack(spacing: 12) {
+                        PhotosPicker(selection: $choice, matching: .images) { Image(systemName: "photo.on.rectangle") }
+                            .accessibilityLabel("Pick a photo")
+                        Button(action: writeOnly) { Image(systemName: "textformat") }
+                            .accessibilityLabel("Send words without a photo")
+                    }
+                    .buttonStyle(GlassButton())
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     Button {
                         isTaking = true
                         Task {
@@ -260,9 +295,9 @@ private struct CameraView: View {
                     .disabled(!canTake || isTaking)
                     .opacity(canTake ? 1 : 0.4)
                     .accessibilityLabel("Take photo")
-                    Spacer()
                     Button { camera.flip() } label: { Image(systemName: "arrow.triangle.2.circlepath") }
                         .buttonStyle(GlassButton()).accessibilityLabel("Switch camera")
+                        .frame(maxWidth: .infinity, alignment: .trailing)
                 }
                 .padding(.bottom, 20)
             }

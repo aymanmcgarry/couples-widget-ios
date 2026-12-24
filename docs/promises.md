@@ -14,6 +14,9 @@ Their person's newest photo is on their own Home Screen, and answering it takes 
 | Free: unlimited photos both ways | `testAnyOrderEndsTheSame`, `testFiveThousandPhotosStayQuick`. No code counts sent photos |
 | Free opens the newest 20. Older ones stay on the phone | `testFreeOpensTheNewestTwenty`, `testMainAndPhotos` |
 | Up to 30 letters on a photo | `testLongWordsAreCutOnArrival`, `testTidy` |
+| Same hour: a photo from each of you, taken within 45 minutes of the same clock time and less than a day apart, shown together. Free, among the photos that are open | `testSameHourPairsPhotosOnTheirOwnClocks`, `testSameHourAcrossMidnightAndAtTheLimit`, `testSameHourUsesEachPhotoOnceAndTheClosest`, `testSameHourLeavesOutCoveredClosedAndEarlierPhotos`, `testSameHour` |
+| Draw on a photo, in four colors, with undo. Free | `testDrawingEndsUpInThePicture`, `testDrawOnAPhoto`. The lines become part of the photo, so nothing new is stored |
+| Words without a photo, on a painted sky. Free | `testWordsWithoutAPhotoAreAPictureLikeAnyOther`, `testWordsWithoutAPhoto` |
 | Times are the sender's local time | `testTimesAreInTheSendersZone`, `testClockChangesMidnightAndTravel` |
 | The invite works once, for one person | iCloud enforces it: phone |
 | No account | There is no sign-up screen: `testStartAndInvite`, `testJoin` |

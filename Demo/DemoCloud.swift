@@ -3,7 +3,7 @@ import Foundation
 import UIKit
 
 /// A pretend iCloud for the simulator, which has no Apple account. Left out of release builds
-/// (see EXCLUDED_SOURCE_FILE_NAMES in project.yml). Start it with: -demo new | inviting | invited | together | plus | many | covered | ended | offline | signedOut | usedLink | cameraOff | cameraNew | answer
+/// (see EXCLUDED_SOURCE_FILE_NAMES in project.yml). Start it with: -demo new | inviting | invited | together | plus | many | covered | ended | offline | signedOut | usedLink | cameraOff | cameraNew | answer | pair
 final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
     static let scene: String? = UserDefaults.standard.string(forKey: "demo")
     static var isOn: Bool { scene != nil }
@@ -63,6 +63,18 @@ final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
             state.photos.append(Photo(id: id, space: "demo", fromMe: mine, name: mine ? "Leo" : partner, words: UserDefaults.standard.string(forKey: "demoWords") ?? words, sentAt: now.addingTimeInterval(-age * 3600),
                                       zone: mine ? here : there, check: scene == "covered" && index == 0 ? .covered : .clear,
                                       frame: scene == "plus" ? [Monthly.sets[0].frame, nil, "fromANewerVersion"][index % 3] : nil))
+        }
+        if scene == "pair" {
+            // 8:05 in Madrid, then 8:20 in Chicago on the same day.
+            var madrid = Calendar(identifier: .gregorian)
+            madrid.timeZone = TimeZone(identifier: there)!
+            let hers = madrid.nextDate(after: now.addingTimeInterval(-8 * 3600), matching: DateComponents(hour: 8, minute: 5), matchingPolicy: .nextTime, direction: .backward)!
+            var chicago = Calendar(identifier: .gregorian)
+            chicago.timeZone = TimeZone(identifier: "America/Chicago")!
+            let his = chicago.nextDate(after: hers, matching: DateComponents(hour: 8, minute: 20), matchingPolicy: .nextTime)!
+            state.photos[0].sentAt = hers
+            state.photos[1].sentAt = his
+            state.photos[1].zone = "America/Chicago"
         }
         if scene == "offline" { state.photos[1].delivered = false }
     }

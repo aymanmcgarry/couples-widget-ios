@@ -14,7 +14,7 @@ final class AppModel {
 
     enum Sheet: Identifiable, Equatable {
         case compose, plus, settings, album, widgetGuide
-        case photo(Photo)
+        case photo(Photo), pair(HourPair)
 
         var id: String {
             switch self {
@@ -24,6 +24,7 @@ final class AppModel {
             case .album: "album"
             case .widgetGuide: "widgetGuide"
             case .photo(let photo): photo.id
+            case .pair(let pair): "pair-" + pair.id
             }
         }
     }

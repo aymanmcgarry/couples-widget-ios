@@ -3,10 +3,10 @@
 Not submitted. The name still needs an App Store and trademark check.
 
 - **Name:** Couples Photo Widget: Sill (26 of 30 letters). Under the icon: Sill
-- **Subtitle:** Send pictures, see their time (29 of 30)
-- **Search words:** `long,distance,relationship,love,partner,boyfriend,girlfriend,ldr,home,screen,share,pics,lock` (92 of 100)
+- **Subtitle:** Your day next to theirs (23 of 30)
+- **Search words:** `long,distance,relationship,love,partner,boyfriend,girlfriend,ldr,home,screen,send,pics,doodle` (94 of 100)
 - **Searches to aim for:** none is both suggested by the App Store and full of small apps yet. Closest: widget for couples and long distance widget (4 of the top 10 apps are small in each). Harder: couples widget (3 of 10), couple widget (2 of 9). Checked December 24, 2026
-- **First picture says:** See their day and their time
+- **First picture says:** Your 8 AM, next to theirs
 - **Category:** Lifestyle
 - **Price:** free, with Plus at $14.99 a year or $1.99 a month
 
@@ -14,15 +14,17 @@ Not submitted. The name still needs an App Store and trademark check.
 
 Take a photo. It shows up on your partner's Home Screen, and theirs shows up on yours.
 
-What sets Sill apart: every photo carries the local time of the person who sent it. You see their picture and what time it is for them, near or far.
+What sets Sill apart is Same hour. When you both take a photo around the same time of your own day, Sill puts the two side by side: your 8 AM next to their 8 AM, even with an ocean between you.
 
 - Invite one person with one link. It works once, for them only.
-- Add a few words, up to 30 letters.
+- Every photo shows the local time where it was taken.
+- Add a few words, or draw on the photo with your finger.
+- No photo today? Send just words.
 - No account, no feed, no ads.
 - Photos travel through Apple's iCloud, in a private space only you two share. We can't see them.
 - Stop sharing or block at any time.
 
-Free: unlimited photos both ways, the small widget, and your newest 20 photos.
+Free: unlimited photos both ways, Same hour, drawing, the small widget, and your newest 20 photos.
 
 Plus, for both of you with one payment:
 - Side by side, large and Lock Screen widgets
@@ -43,9 +45,9 @@ Same name and description, with "favourites" spelled the local way. The price is
 
 | Store | Subtitle | Search words | Aim for |
 | --- | --- | --- | --- |
-| UK | Send pictures, see their time | `long,distance,relationship,love,partner,boyfriend,girlfriend,ldr,home,screen,share,pics,lock` | couples widget, couple widget, long distance relationship app (all suggested by the store; how many small apps rank is not counted yet) |
-| Australia | Send pictures, see their time | same as the UK | couples widget, couple widget, long distance relationship app (all suggested by the store; how many small apps rank is not counted yet) |
-| Canada | Send pictures, see their time | same as the UK | couples widget, couple widget, long distance relationship app (all suggested by the store; how many small apps rank is not counted yet) |
+| UK | Your day next to theirs | `long,distance,relationship,love,partner,boyfriend,girlfriend,ldr,home,screen,send,pics,doodle` | couples widget, couple widget, long distance relationship app (all suggested by the store; how many small apps rank is not counted yet) |
+| Australia | Your day next to theirs | same as the UK | couples widget, couple widget, long distance relationship app (all suggested by the store; how many small apps rank is not counted yet) |
+| Canada | Your day next to theirs | same as the UK | couples widget, couple widget, long distance relationship app (all suggested by the store; how many small apps rank is not counted yet) |
 
 Canada also gets the French page, in the update that brings French.
 
