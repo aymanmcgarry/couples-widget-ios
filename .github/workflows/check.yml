@@ -12,7 +12,8 @@ on:
   push:
     paths: [ci/mac-run.txt]
 permissions: { contents: write }
-concurrency: { group: "check ${{ inputs.device }} ${{ inputs.os }}", cancel-in-progress: true }
+# One Mac at a time for this app. Starting a third run drops the one that is waiting, so wait for it first.
+concurrency: { group: check, cancel-in-progress: false }
 jobs:
   check:
     runs-on: ${{ startsWith(inputs.os, '27') && 'xcode-27' || 'macos-15' }}
