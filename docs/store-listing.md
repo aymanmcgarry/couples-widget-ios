@@ -4,6 +4,7 @@ Not submitted. The name still needs an App Store and trademark check.
 
 - **Name:** Sill: Photo Widget for Two (26 of 30 letters)
 - **Subtitle:** Their day on your Home Screen (29 of 30)
+- **Search words:** `couple,long,distance,relationship,love,partner,boyfriend,girlfriend,share,picture,lock,together,time` (100 of 100)
 - **Category:** Lifestyle
 - **Price:** free, with Plus at $14.99 a year or $1.99 a month
 
@@ -33,3 +34,10 @@ Both people need an iPhone or iPad with iOS 26 and iCloud.
 
 Terms: https://jobcatcherapp.com/terms
 Privacy: https://jobcatcherapp.com/privacy/sill
+
+## Before submitting
+
+- The search words are a first guess. Search each country's App Store and pick them from what is there: separate pages for the US, UK, Australia and Canada.
+- The first picture shows her photo on his Home Screen, with a caption of about five words, such as "Their photo, on your Home Screen".
+- The first real update adds Spanish (Mexico), Portuguese (Brazil) and Japanese, in the app and the listing together. All text in the app is ready to translate; `testLongerLanguages` shows any that isn't and any screen a longer language breaks.
+- The app asks for a rating with Apple's own prompt right after the 10th and 100th photo someone sends, never on first open.

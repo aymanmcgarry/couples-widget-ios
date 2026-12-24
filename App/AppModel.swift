@@ -55,6 +55,10 @@ final class AppModel {
     var inviteWasShown: Bool {
         didSet { UserDefaults.standard.set(inviteWasShown, forKey: "inviteWasShown") }
     }
+    /// How many photos had been sent when we last asked for a rating, so closing the camera without sending never asks again.
+    @ObservationIgnored var askedForRatingAt = UserDefaults.standard.integer(forKey: "askedForRatingAt") {
+        didSet { UserDefaults.standard.set(askedForRatingAt, forKey: "askedForRatingAt") }
+    }
 
     init(store: Store, cloud: any Cloud, checker: any PhotoChecker) {
         self.store = store
