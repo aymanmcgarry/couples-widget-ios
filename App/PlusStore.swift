@@ -16,6 +16,7 @@ final class PlusStore {
     private(set) var isBuying = false
     @ObservationIgnored var onChange: (Date?) -> Void = { _ in }
     @ObservationIgnored private var updates: Task<Void, Never>?
+    @ObservationIgnored private var statusUpdates: Task<Void, Never>?
 
     func start() {
         updates = Task { [weak self] in
@@ -23,6 +24,13 @@ final class PlusStore {
                 guard case .verified(let transaction) = update else { continue }
                 await transaction.finish()
                 await self?.check(justArrived: transaction)
+            }
+        }
+        // A purchase approved or finished later can show up here before it does above.
+        statusUpdates = Task { [weak self] in
+            for await status in Product.SubscriptionInfo.Status.updates {
+                guard case .verified(let transaction) = status.transaction else { continue }
+                await self?.check(justArrived: status.state == .subscribed ? transaction : nil)
             }
         }
         Task {
