@@ -37,6 +37,17 @@ Both people need an iPhone or iPad with iOS 26 and iCloud.
 Terms: https://jobcatcherapp.com/terms
 Privacy: https://jobcatcherapp.com/privacy/sill
 
+## The two plans in App Store Connect
+
+Apple allows 30 characters for a name and 45 for a description. All fit. A fluent reader checks the translations.
+
+| Language | Yearly name | Monthly name | Description of both |
+| --- | --- | --- | --- |
+| English | Plus, yearly | Plus, monthly | Bigger widgets and every photo, for you both |
+| Spanish (Mexico) | Plus anual | Plus mensual | Más widgets y todas las fotos, para los dos |
+| Portuguese (Brazil) | Plus anual | Plus mensal | Mais widgets e todas as fotos, para os dois |
+| Japanese | Plus 年額 | Plus 月額 | ふたりで使える、大きいウィジェットとすべての写真 |
+
 ## Before submitting
 
 - The name, subtitle and search words are a draft for the US. Every word was checked against what the app does. Repeat the searches 4 weeks before launch, and search the UK, Australia and Canada stores for their own pages.
