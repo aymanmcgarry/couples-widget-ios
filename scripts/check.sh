@@ -23,5 +23,6 @@ else
   for test in $ONLY; do words+=(-only-testing:"$test"); done
   for test in $SKIP; do words+=(-skip-testing:"$test"); done
   run test "${FLAGS[@]}" -destination "platform=iOS Simulator,name=${DEVICE:-iPhone 17},OS=${OS:-26.2}" "${words[@]}" \
+    -test-timeouts-enabled YES -maximum-test-execution-time-allowance 300 \
     -resultBundlePath results/run.xcresult test
 fi
