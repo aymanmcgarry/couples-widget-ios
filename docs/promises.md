@@ -1,0 +1,66 @@
+# What the app promises, and what proves it (gate 1)
+
+Rules tests run anywhere with `swift test`. App and screen tests run on a Mac. "Phone" means only two real iPhones can prove it (`docs/iphone-test.md`).
+
+## Promises
+
+| Promise | Proved by |
+| --- | --- |
+| Your photo shows up on their Home Screen, theirs on yours | `testInviteJoinAndAnswer`. Real iCloud, and how long it takes: phone |
+| Free: unlimited photos both ways | `testAnyOrderEndsTheSame`, `testFiveThousandPhotosStayQuick`. No code counts sent photos |
+| Free opens the newest 20. Older ones stay on the phone | `testFreeOpensTheNewestTwenty`, `testMainAndPhotos` |
+| Up to 30 letters on a photo | `testLongWordsAreCutOnArrival`, `testTidy` |
+| Times are in the place the photo was taken | `testTimesAreInTheSendersZone`, `testClockChangesMidnightAndTravel` |
+| The invite works once, for one person | iCloud enforces it: phone |
+| No account | There is no sign-up screen: `testStartAndInvite`, `testJoin` |
+| Without a signal a photo waits and sends itself | `testNoSignalThenSendsItselfInOrder`, `testProblems` |
+| Delete takes a photo off both phones | `testDeleteReachesBothPhones` |
+| Closing the app loses nothing | `testDraftSurvivesClosing`, `testClosingTheAppKeepsAnUnfinishedPhoto`, `testDamagedFileFallsBackToTheLastGoodOne` |
+| Older copies leave iCloud once both phones have them | `testOldPhotosLeaveICloudButStayOnBothPhones` |
+| Location and camera details are removed before sending | `testLocationIsRemoved` |
+| We run no server and can't see photos | The only address the app talks to is Apple's. A report is the one exception, and the screen says so |
+| Stop sharing works at once, and both keep what they have | `testStoppingOffline`, `testGuestLeavingClearsTheSpace`, `testStopSharing` |
+| A blocked person can't join again, even with a new link | `testBlockedPersonCannotJoinAgain`, `testBlockedPersonUsingANewLinkGetsNothing`. Old links with real accounts: phone |
+| We don't say that you blocked them | `testPartnerLeaving`: stopping and blocking look the same |
+| A report sends the photo, its words, the reason and two codes | `PhotoReport` has nothing else. `testReportAndBlock` |
+| Flagged photos stay covered and off every widget | `testFlaggedPhotoIsCoveredAndStaysOffTheWidget`, `testWidgetNeverShowsFlaggedOrUncheckedPhotos`, `testCoveredPhoto` |
+| Whether a photo was flagged never leaves the phone | Nothing in `LiveCloud.swift` writes `check` |
+| One payment covers both people while they share | `testPlusCoversBothUntilTheyStop`, `testPlusCoversThePartnerWithoutBuying` |
+| Plus: side by side, large and Lock Screen widgets | Real widgets on a Home Screen: phone |
+| Plus: old favorites come back on quiet days | `testReplayNeedsPlusAndAQuietDay` |
+| $14.99 a year or $1.99 a month, from Apple, no trial | `testPricesComeFromApple` |
+| Renews until cancelled, then locks again without losing photos | `testRenewalMovesTheEndDate`, `testExpiryLocksAgain`, `testPlusEndingChangesTheWidgetOnTime` |
+| Restore works, and says so when there is nothing | `testRestoreFindsAPurchaseAndSaysWhenThereIsNone` |
+| Widgets never show a price or an upgrade message | The widget code has no such words. Looks: phone |
+
+## Payments going wrong
+
+Cancel `testCancelling`, `testCancelledPurchaseIsCalm`. Failed `testFailedPayment`. Parent approval `testAskToBuyApproved`, `testAskToBuyDeclined`. Interrupted `testInterruptedPurchaseFinishesOnce`. Refund `testRefundLocksAgain`. Failed card `testFailedCardKeepsPlusDuringApplesGracePeriod`. Store out of reach `testStoreOutOfReach`.
+
+## Limits
+
+| Limit | At it | One past it |
+| --- | --- | --- |
+| 20 open photos, free | All 20 open | The 21st closes under "older photos". Nothing is deleted, and Plus opens it |
+| 30 letters | Accepted | Typing stops |
+| 20 letters in a name | Accepted | Typing stops |
+| 2 people | Sharing | A second invite says to stop sharing first |
+
+## Every step, and why it exists
+
+First photo to a sent invite, 6 taps and one name:
+
+| Step | Why |
+| --- | --- |
+| Take the first photo | Says what the app does. iCloud is checked here, so no photo is taken that can't be sent |
+| Camera permission | Apple's question, asked when the camera opens |
+| Shutter | The photo |
+| Words, then Next | Optional. The words are what the Lock Screen shows |
+| First name, then Next | They need to know who it is from. Asked once, ever |
+| Send the invite | Opens Apple's share sheet |
+
+The first result for the sender takes one tap more than the target of 5, because the invite itself needs a tap and a choice of app. Nothing else can go.
+
+Joining: tap the link, type a name, tap Join. The photo opens.
+
+An ordinary day: open the app, Show … your day, shutter, Send: 3 taps after opening. Seeing a new photo takes none.
