@@ -20,8 +20,9 @@ final class PlusStore {
     func start() {
         updates = Task { [weak self] in
             for await update in Transaction.updates {
-                if case .verified(let transaction) = update { await transaction.finish() }
-                await self?.check()
+                guard case .verified(let transaction) = update else { continue }
+                await transaction.finish()
+                await self?.check(justArrived: transaction)
             }
         }
         Task {
@@ -66,9 +67,12 @@ final class PlusStore {
         return await check() != nil
     }
 
+    /// Apple's list can lag a moment behind a renewal that was just announced, so that one is counted as well.
     @discardableResult
-    private func check() async -> Date? {
+    private func check(justArrived: Transaction? = nil) async -> Date? {
         var until: Date?
+        if let justArrived, Plan(rawValue: justArrived.productID) != nil, justArrived.revocationDate == nil,
+           let end = justArrived.expirationDate, end > .now { until = end }
         for await entitlement in Transaction.currentEntitlements {
             guard case .verified(let transaction) = entitlement, Plan(rawValue: transaction.productID) != nil,
                   transaction.revocationDate == nil, let end = transaction.expirationDate else { continue }

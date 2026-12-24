@@ -129,7 +129,8 @@ struct SkyPage<Tags: View, Content: View>: View {
                     }
                 ScrollView { words.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { wordsHeight = $0 } }
                     .scrollBounceBehavior(.basedOnSize)
-                    .frame(height: min(wordsHeight, space.size.height * 0.7))
+                    // With the keyboard open on a small iPhone, the terms under the button need the room more than the picture does.
+                    .frame(height: min(wordsHeight, space.size.height * (space.size.height < 480 ? 0.82 : 0.7)))
                     .background(.white)
             }
             .ignoresSafeArea(edges: .top)
@@ -274,6 +275,8 @@ struct WordField: View {
                 .onSubmit(submit)
                 .onChange(of: text) { _, new in if new.count > limit { text = String(new.prefix(limit)) } }
                 .accessibilityLabel(Text(label))
+                // Keeps the keyboard light too, on pages with a dark status bar.
+                .environment(\.colorScheme, .light)
         }
         .padding(.horizontal, 18)
         .padding(.vertical, 12)
