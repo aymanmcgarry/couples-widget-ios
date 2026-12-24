@@ -70,6 +70,7 @@ Apple allows 30 characters for a name and 45 for a description. All fit. A fluen
 
 - `Couples Photo Widget: Sill` is searched for in the App Store once more on the day the iCloud container and the app record are made.
 - The name, subtitle and search words are a draft for the US. Every word was checked against what the app does. Repeat the searches when gate 3 passes. The UK, Australia and Canada pages are below.
+- Countries: leave the EU out of version 1 until the EU privacy check is done.
 - The first picture shows her photo on his Home Screen, with the caption above.
 - Nine more languages are written but left out of the first release. Their pages are in `store-listing-translations.md`.
 - The app asks for a rating with Apple's own prompt right after the 10th and 100th photo someone sends, never on first open.
