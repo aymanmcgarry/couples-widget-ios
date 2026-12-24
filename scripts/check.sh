@@ -40,6 +40,15 @@ else
   for test in $SKIP; do words+=(-skip-testing:"$test"); done
   FLAGS+=(-destination "platform=iOS Simulator,name=${DEVICE:-iPhone 17},OS=${OS:-26.2}")
   run compile 15 "${FLAGS[@]}" build-for-testing || exit 1
+  # A full battery and signal, for the store pictures. The clock stays real, because the app shows the time too.
+  phone=$(xcrun simctl list devices available -j | python3 -c '
+import json, sys
+name, system = sys.argv[1], "iOS-" + sys.argv[2].replace(".", "-")
+print(next((d["udid"] for k, v in json.load(sys.stdin)["devices"].items() if k.endswith(system) for d in v if d["name"] == name), ""))' "${DEVICE:-iPhone 17}" "${OS:-26.2}")
+  if [ -n "$phone" ]; then
+    xcrun simctl bootstatus "$phone" -b > /dev/null
+    xcrun simctl status_bar "$phone" override --dataNetwork wifi --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+  fi
   # Payments and store pictures first, each in its own part: a part that runs out of time loses all its pictures.
   failed=0
   for part in SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests; do

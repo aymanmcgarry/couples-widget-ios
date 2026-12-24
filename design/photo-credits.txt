@@ -7,7 +7,7 @@ coffee: "Did somebody say FRI-YAY? ☕️☕️ #lifeatlinkhumans #coffee" by Li
 pup: "Puppy face" by Hugo A. Quintero G., CC BY 2.0, https://www.flickr.com/photos/haquintero/6717756085
 street: "2005-04-03 19:50:50" by CGP Grey, CC BY 2.0, https://www.flickr.com/photos/cgpgrey/4887789380
 sea: "untitled-911" by Petra Bensted, CC BY 2.0, https://www.flickr.com/photos/chillmimi/15733584880
-cakes: "DSC_2491" by Noam, Jemima &amp; Lila, CC BY 2.0, https://www.flickr.com/photos/littlelila/15217366736
+cakes: "DSC_2491" by Noam, Jemima &amp; Lila, CC BY 2.0, https://www.flickr.com/photos/littlelila/15217366736 (in the app: cropped, background blurred so no brand can be read, brightened)
 night: "Night shoot 1 BKK" by Michael Rehfeldt, CC BY 2.0, https://www.flickr.com/photos/ipjmike/116132690
 harbor: "Copenhagen, Denmark" by 2benny, CC BY 2.0, https://www.flickr.com/photos/benedettobuono/8637548987
 kiss: "Augusto Guimarães" by misleneramoos, CC BY 2.0, https://www.flickr.com/photos/60525248@N02/5521072155

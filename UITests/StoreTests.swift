@@ -48,7 +48,13 @@ final class StoreTests: XCTestCase {
         XCTAssertTrue(area.waitForExistence(timeout: 5))
         // A heart in two strokes.
         func at(_ x: Double, _ y: Double) -> XCUICoordinate { area.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)) }
-        for points in [[(0.5, 0.36), (0.42, 0.24), (0.3, 0.26), (0.29, 0.4), (0.5, 0.62)], [(0.5, 0.36), (0.58, 0.24), (0.7, 0.26), (0.71, 0.4), (0.5, 0.62)]] {
+        for side in [-1.0, 1.0] {
+            // A drag is a straight line, so many short ones make the curve.
+            let points = (0...14).map { step -> (Double, Double) in
+                let t = Double(step) / 14 * Double.pi
+                let up = 13 * cos(t) - 5 * cos(2 * t) - 2 * cos(3 * t) - cos(4 * t)
+                return (0.5 + side * 16 * pow(sin(t), 3) * 0.0135, 0.42 - up * 0.0115)
+            }
             for (one, two) in zip(points, points.dropFirst()) { at(one.0, one.1).press(forDuration: 0.01, thenDragTo: at(two.0, two.1)) }
         }
         keep("drawing")

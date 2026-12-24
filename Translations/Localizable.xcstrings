@@ -13276,61 +13276,61 @@
         }
       }
     },
-    "The example partner’s photos are by 2benny, Noam, Jemima & Lila, Petra Bensted and Hugo A. Quintero G. on Flickr, cropped, used under CC BY 2.0.": {
+    "The example partner’s photos are by 2benny, Noam, Jemima & Lila, Petra Bensted and Hugo A. Quintero G. on Flickr, cropped or retouched, used under CC BY 2.0.": {
       "extractionState": "manual",
       "localizations": {
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las fotos del ejemplo son de 2benny, Noam, Jemima & Lila, Petra Bensted y Hugo A. Quintero G. en Flickr, recortadas y usadas bajo CC BY 2.0."
+            "value": "Las fotos del ejemplo son de 2benny, Noam, Jemima & Lila, Petra Bensted y Hugo A. Quintero G. en Flickr, recortadas o retocadas y usadas bajo CC BY 2.0."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "As fotos do exemplo são de 2benny, Noam, Jemima & Lila, Petra Bensted e Hugo A. Quintero G. no Flickr, recortadas e usadas sob CC BY 2.0."
+            "value": "As fotos do exemplo são de 2benny, Noam, Jemima & Lila, Petra Bensted e Hugo A. Quintero G. no Flickr, recortadas ou retocadas e usadas sob CC BY 2.0."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "例の写真は、Flickrの2benny、Noam, Jemima & Lila、Petra Bensted、Hugo A. Quintero G.の作品を切り抜いたもので、CC BY 2.0に基づいて使用しています。"
+            "value": "例の写真は、Flickrの2benny、Noam, Jemima & Lila、Petra Bensted、Hugo A. Quintero G.の作品を切り抜き、または加工したもので、CC BY 2.0に基づいて使用しています。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Beispielfotos stammen von 2benny, Noam, Jemima & Lila, Petra Bensted und Hugo A. Quintero G. auf Flickr, zugeschnitten, verwendet unter CC BY 2.0."
+            "value": "Die Beispielfotos stammen von 2benny, Noam, Jemima & Lila, Petra Bensted und Hugo A. Quintero G. auf Flickr, zugeschnitten oder bearbeitet, verwendet unter CC BY 2.0."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les photos de l’exemple sont de 2benny, Noam, Jemima & Lila, Petra Bensted et Hugo A. Quintero G. sur Flickr, recadrées, utilisées sous CC BY 2.0."
+            "value": "Les photos de l’exemple sont de 2benny, Noam, Jemima & Lila, Petra Bensted et Hugo A. Quintero G. sur Flickr, recadrées ou retouchées, utilisées sous CC BY 2.0."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las fotos del ejemplo son de 2benny, Noam, Jemima & Lila, Petra Bensted y Hugo A. Quintero G. en Flickr, recortadas y usadas bajo CC BY 2.0."
+            "value": "Las fotos del ejemplo son de 2benny, Noam, Jemima & Lila, Petra Bensted y Hugo A. Quintero G. en Flickr, recortadas o retocadas y usadas bajo CC BY 2.0."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le foto dell’esempio sono di 2benny, Noam, Jemima & Lila, Petra Bensted e Hugo A. Quintero G. su Flickr, ritagliate e usate con licenza CC BY 2.0."
+            "value": "Le foto dell’esempio sono di 2benny, Noam, Jemima & Lila, Petra Bensted e Hugo A. Quintero G. su Flickr, ritagliate o ritoccate e usate con licenza CC BY 2.0."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "예시 사진은 Flickr의 2benny, Noam, Jemima & Lila, Petra Bensted, Hugo A. Quintero G.의 작품을 잘라 CC BY 2.0에 따라 사용했어요."
+            "value": "예시 사진은 Flickr의 2benny, Noam, Jemima & Lila, Petra Bensted, Hugo A. Quintero G.의 작품을 자르거나 보정해 CC BY 2.0에 따라 사용했어요."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "範例照片出自 Flickr 上的 2benny、Noam, Jemima & Lila、Petra Bensted 和 Hugo A. Quintero G.，經裁切，依 CC BY 2.0 授權使用。"
+            "value": "範例照片出自 Flickr 上的 2benny、Noam, Jemima & Lila、Petra Bensted 和 Hugo A. Quintero G.，經裁切或修圖，依 CC BY 2.0 授權使用。"
           }
         }
       }
