@@ -13,7 +13,7 @@
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "毎月%@。Appleのサブスクリプションで解約するまで自動で更新されます。お支払いはふたりで1人分です。"
+            "value": "毎月%@。Appleのサブスクリプションで解約するまで自動で更新されます。お支払いは1人分で、ふたりとも使えます。"
           }
         },
         "pt-BR": {
@@ -36,7 +36,7 @@
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "毎年%@。Appleのサブスクリプションで解約するまで自動で更新されます。お支払いはふたりで1人分です。"
+            "value": "毎年%@。Appleのサブスクリプションで解約するまで自動で更新されます。お支払いは1人分で、ふたりとも使えます。"
           }
         },
         "pt-BR": {
@@ -1232,7 +1232,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "そばにあるもの"
+            "value": "あなたのそばに"
           }
         },
         "pt-BR": {
@@ -1899,7 +1899,7 @@
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "%@のPlusに登録"
+            "value": "%@で使うPlusに登録"
           }
         },
         "pt-BR": {
@@ -2146,7 +2146,7 @@
         "es-MX": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Si activaste la Advertencia de contenido delicado de Apple, tu teléfono revisa solo las fotos nuevas y cubre las que puedan contener desnudez. El resultado nunca sale de tu teléfono."
+            "value": "Si activaste la Advertencia de contenido íntimo de Apple, tu teléfono revisa solo las fotos nuevas y cubre las que puedan contener desnudez. El resultado nunca sale de tu teléfono."
           }
         },
         "ja": {
@@ -2422,7 +2422,7 @@
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Únete para poner fotos en la pantalla de inicio de cada quien. Solo ustedes dos pueden verlas."
+            "value": "Únete para que cada quien ponga fotos en la pantalla de inicio de la otra persona. Solo ustedes dos pueden verlas."
           }
         },
         "ja": {
@@ -3072,7 +3072,7 @@
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "写真を報告しないかぎり、何も受け取りません。報告すると、その写真と添えられた言葉、理由、ふたりそれぞれのiCloudのコードが送られます。報告への対応だけに使い、法律で保存が必要な場合を除いて、対応が終わったら削除します。このアプリの利用を停止したアカウントについては、停止を続けるために、元に戻せない形に変換したコードを保存します。"
+            "value": "写真を報告しないかぎり、何も受け取りません。報告すると、その写真と添えられた言葉、理由、ふたりそれぞれのiCloudのコードが送られます。報告への対応だけに使い、法律で保存が必要な場合を除いて、対応が終わったら削除します。私たちがこのアプリの利用を停止したアカウントについては、停止を続けるために、元に戻せない形に変換したコードを保存します。"
           }
         },
         "pt-BR": {
@@ -3233,7 +3233,7 @@
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "お支払いはふたりで1人分です。"
+            "value": "お支払いは1人分で、ふたりとも使えます。"
           }
         },
         "pt-BR": {
@@ -3256,7 +3256,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "新しい写真が届いたときだけお知らせします。ウィジェットの更新も早くなりやすくなります。"
+            "value": "新しい写真が届いたときだけお知らせします。ウィジェットの更新も早まりやすくなります。"
           }
         },
         "pt-BR": {
@@ -4538,7 +4538,7 @@
         "es-MX": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Dejan de compartir de inmediato, en ambas direcciones. Ya no podrá volver a unirse contigo, ni con un enlace nuevo. No le decimos que lo hiciste.\n\nPuedes deshacerlo en Configuración."
+            "value": "Dejan de compartir de inmediato, en ambas direcciones. Ya no podrá volver a unirse contigo, ni con un enlace nuevo. No le avisamos del bloqueo.\n\nPuedes deshacerlo en Configuración."
           }
         },
         "ja": {
@@ -5355,7 +5355,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O fim da linha"
+            "value": "O ponto final da linha"
           }
         }
       }
@@ -6758,7 +6758,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "De quem é?"
+            "value": "Quem está enviando?"
           }
         }
       }
@@ -6884,7 +6884,7 @@
         "es-MX": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "La ley debe permitirte compartir lo que envías. No se permite la desnudez, las amenazas, el acoso, el odio ni nada ilegal. No toleramos ningún abuso, ni contenido sexual que involucre a menores de 18 años, el cual reportamos a las autoridades."
+            "value": "La ley debe permitirte compartir lo que envías. No se permiten la desnudez, las amenazas, el acoso, el odio ni nada ilegal. No toleramos ningún abuso, ni contenido sexual que involucre a menores de 18 años, el cual reportamos a las autoridades."
           }
         },
         "ja": {
@@ -6896,7 +6896,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Você precisa ter o direito legal de compartilhar o que envia. Nudez, ameaças, bullying, ódio e qualquer coisa ilegal não são permitidos. Não toleramos nenhum abuso, nem conteúdo sexual que envolva menores de 18 anos, que denunciamos às autoridades."
+            "value": "Você precisa ter o direito legal de compartilhar o que envia. Nudez, ameaças, bullying, ódio e qualquer coisa ilegal não são permitidos. Não toleramos nenhum abuso, nem conteúdo sexual que envolva menores de 18 anos. Denunciamos esse tipo de conteúdo às autoridades."
           }
         }
       }
@@ -7396,7 +7396,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "いまいる場所と、あなたの靴"
+            "value": "どこにあってもいい、あなたの靴"
           }
         },
         "pt-BR": {
@@ -7459,7 +7459,7 @@
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sus dos caras"
+            "value": "Las caras de los dos"
           }
         },
         "ja": {
