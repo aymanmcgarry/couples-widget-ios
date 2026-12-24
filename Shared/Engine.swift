@@ -81,7 +81,7 @@ actor Engine {
     private func closeOldSpaces() async throws {
         let state = store.read()
         for space in state.toClose {
-            try await cloud.close(space, me: Person(name: "", zone: "GMT"))
+            try await cloud.close(space)
             try store.update { $0.toClose.removeAll { $0 == space } }
         }
     }

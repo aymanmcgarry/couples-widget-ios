@@ -59,7 +59,12 @@ extension AppState {
         }
 
         if let person = changes.people[couple.side.other] {
-            couple.partner = person
+            if person.hasLeft {
+                // The goodbye carries no name, so keep the one we have.
+                couple.partner?.hasLeft = true
+            } else {
+                couple.partner = person
+            }
             if couple.stage == .inviting, !person.hasLeft {
                 couple.stage = .together
                 couple.inviteURL = nil

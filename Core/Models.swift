@@ -4,6 +4,8 @@ import Foundation
 enum Side: String, Codable, Sendable {
     case host, guest
 
+    static let both: [Side] = [.host, .guest]
+
     var other: Side { self == .host ? .guest : .host }
 }
 

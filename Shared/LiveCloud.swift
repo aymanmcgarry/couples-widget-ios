@@ -59,7 +59,7 @@ struct LiveCloud: Cloud {
     /// Cancels the old unused link and makes a fresh one.
     func newLink(for couple: Couple) async throws -> URL {
         try await translate {
-            let share = try await share(for: couple)
+            let share = try await self.share(for: couple)
             for participant in share.participants where participant.role != .owner { share.removeParticipant(participant) }
             let invitee = CKShare.Participant.oneTimeURLParticipant()
             invitee.permission = .readWrite
@@ -95,6 +95,26 @@ struct LiveCloud: Cloud {
             let zone = share.recordID.zoneID
             try await write([record(for: me, side: .guest, in: zone), arrival(for: .host, in: zone)], to: container.sharedCloudDatabase)
             return SpaceToClose(space: zone.zoneName, spaceOwner: zone.ownerName, side: .guest)
+        }
+    }
+
+    /// Finds sharing that was set up on this person's other device, or on this phone before a reinstall.
+    func existingCouple() async throws -> Couple? {
+        try await translate {
+            for side in [Side.host, .guest] {
+                for zone in try await database(side).allRecordZones() where zone.zoneID.zoneName.hasPrefix("couple-") {
+                    let found = try await database(side).records(for: Side.both.map { CKRecord.ID(recordName: $0.rawValue, zoneID: zone.zoneID) })
+                    var changes = CloudChanges()
+                    for (_, result) in found { if let record = try? result.get() { read(record, side: side, into: &changes) } }
+                    guard let me = changes.people[side], !me.hasLeft, changes.people[side.other]?.hasLeft != true else { continue }
+                    var couple = Couple(space: zone.zoneID.zoneName, spaceOwner: zone.zoneID.ownerName, side: side,
+                                        stage: changes.people[side.other] == nil ? .inviting : .together,
+                                        me: me, partner: changes.people[side.other])
+                    if couple.stage == .inviting { couple.inviteURL = try? oneTimeLink(await self.share(for: couple)) }
+                    return couple
+                }
+            }
+            return nil
         }
     }
 
@@ -148,7 +168,7 @@ struct LiveCloud: Cloud {
 
     func changes(in couple: Couple, since bookmark: Data?) async throws -> CloudChanges {
         try await translate {
-            let database = database(couple.side), zone = zone(couple)
+            let database = self.database(couple.side), zone = self.zone(couple)
             var changes = CloudChanges()
             var token = bookmark.flatMap { try? NSKeyedUnarchiver.unarchivedObject(ofClass: CKServerChangeToken.self, from: $0) }
             var more = true
@@ -211,7 +231,7 @@ struct LiveCloud: Cloud {
 
     // MARK: Leaving
 
-    func close(_ space: SpaceToClose, me: Person?) async throws {
+    func close(_ space: SpaceToClose) async throws {
         try await translate {
             let zone = CKRecordZone.ID(zoneName: space.space, ownerName: space.spaceOwner)
             do {
@@ -219,10 +239,9 @@ struct LiveCloud: Cloud {
                     // Deletes every photo still in iCloud and ends the share for both.
                     try await container.privateCloudDatabase.deleteRecordZone(withID: zone)
                 } else {
-                    if var me {
-                        me.hasLeft = true
-                        try? await write([record(for: me, side: .guest, in: zone)], to: container.sharedCloudDatabase)
-                    }
+                    // Tells the host plainly. If this fails, the host still sees it in the share's list of people.
+                    let gone = Person(name: "", zone: "GMT", hasLeft: true)
+                    _ = try? await write([record(for: gone, side: .guest, in: zone)], to: container.sharedCloudDatabase)
                     // Deleting the share from the shared database removes only this person from it.
                     try await container.sharedCloudDatabase.deleteRecord(withID: CKRecord.ID(recordName: CKRecordNameZoneWideShare, zoneID: zone))
                 }

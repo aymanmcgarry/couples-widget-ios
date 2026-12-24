@@ -98,10 +98,11 @@ final class CoreTests: XCTestCase {
 
     func testPartnerLeaving() {
         for changes in [CloudChanges(spaceIsGone: true), CloudChanges(partnerIsGone: true),
-                        CloudChanges(people: [.guest: Person(name: "Maya", zone: madrid, hasLeft: true)])] {
+                        CloudChanges(people: [.guest: Person(name: "", zone: "GMT", hasLeft: true)])] {
             var state = AppState(couple: couple(), photos: [photo("a", mine: false, hoursAgo: 1)])
             XCTAssertTrue(state.merge(changes).ended)
             XCTAssertEqual(state.couple?.stage, .ended)
+            XCTAssertEqual(state.couple?.partner?.name, "Maya")
             XCTAssertEqual(state.photos.count, 1, "photos stay on the phone")
             XCTAssertNil(state.widgetPlan(from: now)[0].theirs, "but leave the widget")
             XCTAssertNil(state.widgetPlan(from: now)[0].mine)

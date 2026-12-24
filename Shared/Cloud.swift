@@ -42,6 +42,7 @@ protocol Cloud: Sendable {
     func createSpace(me: Person) async throws -> NewSpace
     func newLink(for couple: Couple) async throws -> URL
     func join(_ invitation: Invitation, me: Person) async throws -> SpaceToClose
+    func existingCouple() async throws -> Couple?
     func save(_ person: Person, in couple: Couple, tellPartner: Bool) async throws
     func send(_ photo: Photo, file: URL, in couple: Couple) async throws
     /// Deletes photos from both phones.
@@ -49,7 +50,7 @@ protocol Cloud: Sendable {
     /// Clears old copies from iCloud. Both phones keep theirs.
     func clear(_ ids: [String], in couple: Couple) async throws
     func changes(in couple: Couple, since bookmark: Data?) async throws -> CloudChanges
-    func close(_ space: SpaceToClose, me: Person?) async throws
+    func close(_ space: SpaceToClose) async throws
     func subscribe(as side: Side) async throws
     func report(_ report: PhotoReport) async throws
     /// True if this account was shut out after a report. The terms explain this.
