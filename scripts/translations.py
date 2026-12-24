@@ -10,7 +10,7 @@ import glob, json, re, sys
 CATALOG = "Translations/Localizable.xcstrings"
 LANGUAGES = ["es-MX", "pt-BR", "ja"]
 # Not shown to people, or the same in every language.
-SKIP = {"America/Chicago", "LLLL", "LLLL y", "MMMd", "yMMMd", "EEE", "No link", "No image", "%@", "%@, %@", "%lld", "%@ %@", "Sill",
+SKIP = {"America/Chicago", "LLLL", "LLLL y", "MMMd", "yMMMd", "yyyy-MM-dd HH.mm", "EEE", "No link", "No image", "%@", "%@, %@", "%lld", "%@ %@", "Sill",
         # iCloud record names and fonts.
         "ArrivalForGuest", "ArrivalForHost", "Barred", "Blocked", "Person", "Removed", "Report", "InstrumentSans-Medium", "InstrumentSans-SemiBold"}
 

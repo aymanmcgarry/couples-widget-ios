@@ -139,6 +139,29 @@
         }
       }
     },
+    "%@ photos": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos de %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos do %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@の写真"
+          }
+        }
+      }
+    },
     "%@ sent you a photo": {
       "extractionState": "manual",
       "localizations": {
@@ -204,6 +227,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "A primeira foto de %@ vai aparecer bem aqui."
+          }
+        }
+      }
+    },
+    "%@’s iCloud storage is full, so photos can’t be sent. They wait on this phone and send themselves once there is room.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El almacenamiento de iCloud de %@ está lleno, así que no se pueden enviar fotos. Esperan en este teléfono y se envían solas cuando haya espacio."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O armazenamento do iCloud de %@ está cheio, então não é possível enviar fotos. Elas esperam neste celular e são enviadas sozinhas quando houver espaço."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@のiCloudの空き容量がないため、写真を送信できません。写真はこのiPhoneに残り、空きができると自動で送信されます。"
+          }
+        }
+      }
+    },
+    "%@’s iCloud storage is full, so you can’t join yet. The link still works once there is room.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El almacenamiento de iCloud de %@ está lleno, así que todavía no puedes unirte. El enlace seguirá funcionando cuando haya espacio."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O armazenamento do iCloud de %@ está cheio, então você ainda não pode entrar. O link continua funcionando quando houver espaço."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@のiCloudの空き容量がないため、まだ参加できません。空きができれば、同じリンクで参加できます。"
           }
         }
       }
@@ -1335,6 +1404,75 @@
         }
       }
     },
+    "Copy or delete all photos": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar o eliminar todas las fotos"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar ou apagar todas as fotos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての写真をコピー・削除"
+          }
+        }
+      }
+    },
+    "Copying and deleting your data": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo copiar y eliminar tus datos"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como copiar e apagar seus dados"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "データのコピーと削除"
+          }
+        }
+      }
+    },
+    "Copying…": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiando…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiando…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コピー中…"
+          }
+        }
+      }
+    },
     "Covered photo. It may be sensitive.": {
       "extractionState": "manual",
       "localizations": {
@@ -1354,6 +1492,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "Foto coberta. Pode ser sensível."
+          }
+        }
+      }
+    },
+    "Covered photos are left out until you choose to see them.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las fotos cubiertas no se incluyen hasta que decidas verlas."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As fotos cobertas ficam de fora até você decidir vê-las."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隠された写真は、表示するまで含まれません。"
           }
         }
       }
@@ -1381,6 +1542,52 @@
         }
       }
     },
+    "Delete all photos": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar todas las fotos"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apagar todas as fotos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての写真を削除"
+          }
+        }
+      }
+    },
+    "Delete all photos?": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar todas las fotos?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apagar todas as fotos?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての写真を削除しますか？"
+          }
+        }
+      }
+    },
     "Delete this photo?": {
       "extractionState": "manual",
       "localizations": {
@@ -1400,52 +1607,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apagar esta foto?"
-          }
-        }
-      }
-    },
-    "Deleting a photo takes it off both phones, unless one of you saved it to Photos. Stopping sharing removes everything from the shared space in iCloud. Deleting the app removes the photos on this device.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es-MX": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Al eliminar una foto, se borra de los dos teléfonos, a menos que uno de ustedes la haya guardado en Fotos. Al dejar de compartir, se borra todo del espacio compartido en iCloud. Al eliminar la app, se borran las fotos de este dispositivo."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "写真を削除すると、どちらかが「写真」に保存していないかぎり、ふたりのiPhoneから消えます。共有を停止すると、iCloudの共有スペースからすべて削除されます。アプリを削除すると、このデバイスの写真が削除されます。"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Ao apagar uma foto, ela sai dos dois celulares, a menos que um de vocês a tenha salvado no Fotos. Ao parar de compartilhar, tudo é removido do espaço compartilhado no iCloud. Ao apagar o app, as fotos deste aparelho são removidas."
-          }
-        }
-      }
-    },
-    "Deleting your data": {
-      "extractionState": "manual",
-      "localizations": {
-        "es-MX": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cómo eliminar tus datos"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "データの削除"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Como apagar seus dados"
           }
         }
       }
@@ -4049,6 +4210,52 @@
         }
       }
     },
+    "Save a copy of all photos": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar una copia de todas las fotos"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvar uma cópia de todas as fotos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての写真のコピーを保存"
+          }
+        }
+      }
+    },
+    "Save a copy of every photo, yours and theirs, with the words and times. It’s one file you can keep in Files or send anywhere. Free, always.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda una copia de cada foto, las tuyas y las suyas, con las palabras y las horas. Es un solo archivo que puedes guardar en Archivos o enviar a donde quieras. Siempre gratis."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salve uma cópia de cada foto, as suas e as do seu amor, com as palavras e os horários. É um só arquivo, que você pode guardar no app Arquivos ou enviar para onde quiser. Sempre grátis."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自分と相手のすべての写真を、ことばと時刻つきでコピーします。1つのファイルになり、「ファイル」に保存したり、どこへでも送ったりできます。ずっと無料です。"
+          }
+        }
+      }
+    },
     "Save to Photos": {
       "extractionState": "manual",
       "localizations": {
@@ -4298,6 +4505,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "Envie uma foto. Ela aparece na Tela de Início do seu amor, e a dele ou dela aparece na sua."
+          }
+        }
+      }
+    },
+    "Send feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar comentarios"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar feedback"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フィードバックを送る"
           }
         }
       }
@@ -5337,6 +5567,29 @@
         }
       }
     },
+    "The copy couldn’t be made": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo hacer la copia"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível fazer a cópia"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コピーを作成できませんでした"
+          }
+        }
+      }
+    },
     "The end of the line": {
       "extractionState": "manual",
       "localizations": {
@@ -6004,25 +6257,25 @@
         }
       }
     },
-    "They haven’t joined yet. Their first photo will show up here.": {
+    "They haven’t joined yet. Your photo will look like this on their Home Screen.": {
       "extractionState": "manual",
       "localizations": {
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aún no se une. Su primera foto aparecerá aquí."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "まだ参加していません。最初の写真はここに届きます。"
+            "value": "Aún no se une. Así se verá tu foto en su pantalla de inicio."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seu amor ainda não entrou. A primeira foto vai aparecer aqui."
+            "value": "Seu amor ainda não entrou. Sua foto vai aparecer assim na Tela de Início do outro celular."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まだ参加していません。相手のホーム画面では、写真がこのように見えます。"
           }
         }
       }
@@ -6069,6 +6322,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esta conta não pode compartilhar fotos"
+          }
+        }
+      }
+    },
+    "This can’t be undone. Photos you two share now come off both phones, unless one of you already saved them.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esto no se puede deshacer. Las fotos que comparten ahora se borran de los dos teléfonos, a menos que uno de ustedes ya las haya guardado."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isso não pode ser desfeito. As fotos que vocês compartilham agora saem dos dois celulares, a menos que um de vocês já as tenha salvado."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この操作は取り消せません。いまふたりで共有している写真は、どちらかが保存していないかぎり、両方のiPhoneから消えます。"
+          }
+        }
+      }
+    },
+    "This can’t be undone. They come off this %@, unless you already saved them.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esto no se puede deshacer. Se borran de este %@, a menos que ya las hayas guardado."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isso não pode ser desfeito. Elas saem deste %@, a menos que você já as tenha salvado."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この操作は取り消せません。保存していない写真は、この%@から消えます。"
           }
         }
       }
@@ -6855,6 +7154,29 @@
         }
       }
     },
+    "You can save a copy of all your photos, or delete them all, under Settings or All photos. Both are free, with or without a partner. Deleting a photo takes it off both phones, unless one of you saved it to Photos. Stopping sharing removes everything from the shared space in iCloud. Deleting the app removes the photos on this device.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Puedes guardar una copia de todas tus fotos, o eliminarlas todas, en Configuración o en Todas las fotos. Ambas cosas son gratis, con o sin pareja. Al eliminar una foto, se borra de los dos teléfonos, a menos que uno de ustedes la haya guardado en Fotos. Al dejar de compartir, se borra todo del espacio compartido en iCloud. Al eliminar la app, se borran las fotos de este dispositivo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Você pode salvar uma cópia de todas as suas fotos, ou apagar todas, em Ajustes ou em Todas as fotos. As duas coisas são grátis, com ou sem alguém conectado. Ao apagar uma foto, ela sai dos dois celulares, a menos que um de vocês a tenha salvado no Fotos. Ao parar de compartilhar, tudo é removido do espaço compartilhado no iCloud. Ao apagar o app, as fotos deste aparelho são removidas."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "アプリの設定または「すべての写真」から、すべての写真のコピーを保存したり、すべて削除したりできます。相手がいてもいなくても、どちらも無料です。写真を削除すると、どちらかが「写真」に保存していないかぎり、ふたりのiPhoneから消えます。共有を停止すると、iCloudの共有スペースからすべて削除されます。アプリを削除すると、このデバイスの写真が削除されます。"
+          }
+        }
+      }
+    },
     "You can turn it on in Settings, or pick a photo you already have.": {
       "extractionState": "manual",
       "localizations": {
@@ -7058,6 +7380,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seu armazenamento do iCloud está cheio. Você pode liberar espaço em Ajustes."
+          }
+        }
+      }
+    },
+    "Your iPhone may be out of space. Nothing was changed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es posible que tu iPhone no tenga espacio. No se cambió nada."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu iPhone pode estar sem espaço. Nada foi alterado."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhoneの空き容量が足りない可能性があります。何も変更されていません。"
           }
         }
       }

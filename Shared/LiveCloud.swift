@@ -137,24 +137,32 @@ struct LiveCloud: Cloud {
             record["sentAt"] = photo.sentAt
             record["place"] = photo.zone
             record["side"] = couple.side.rawValue
+            record["version"] = Format.cloud
             try await write([record, arrival(for: couple.side.other, in: zone(couple))], to: database(couple.side))
         }
     }
 
     func remove(_ ids: [String], in couple: Couple) async throws {
         try await translate {
-            let marks = ids.map { id in
-                let record = CKRecord(recordType: Kind.removed, recordID: CKRecord.ID(recordName: "removed-" + id, zoneID: zone(couple)))
-                record["photo"] = id
-                return record
+            for ids in inBatches(ids) {
+                let marks = ids.map { id in
+                    let record = CKRecord(recordType: Kind.removed, recordID: CKRecord.ID(recordName: "removed-" + id, zoneID: zone(couple)))
+                    record["photo"] = id
+                    return record
+                }
+                try await write(marks, to: database(couple.side))
+                try await delete(ids, in: couple)
             }
-            try await write(marks, to: database(couple.side))
-            try await delete(ids, in: couple)
         }
     }
 
     func clear(_ ids: [String], in couple: Couple) async throws {
-        try await translate { try await delete(ids, in: couple) }
+        try await translate { for ids in inBatches(ids) { try await delete(ids, in: couple) } }
+    }
+
+    /// iCloud refuses more than 400 records in one request.
+    private func inBatches(_ ids: [String]) -> [[String]] {
+        stride(from: 0, to: ids.count, by: 200).map { Array(ids[$0..<min($0 + 200, ids.count)]) }
     }
 
     private func delete(_ ids: [String], in couple: Couple) async throws {
@@ -215,7 +223,8 @@ struct LiveCloud: Cloud {
                 zone: record["place"] as? String ?? TimeZone.current.identifier,
                 plusUntil: record["plusUntil"] as? Date,
                 seenThrough: record["seenThrough"] as? Date,
-                hasLeft: (record["hasLeft"] as? Int64 ?? 0) == 1
+                hasLeft: (record["hasLeft"] as? Int64 ?? 0) == 1,
+                format: (record["version"] as? Int64).map(Int.init)
             )
         case Kind.photo:
             guard let who = (record["side"] as? String).flatMap(Side.init(rawValue:)), let sentAt = record["sentAt"] as? Date else { return }
@@ -326,6 +335,7 @@ struct LiveCloud: Cloud {
         record["plusUntil"] = person.plusUntil
         record["seenThrough"] = person.seenThrough
         record["hasLeft"] = person.hasLeft ? 1 : 0
+        record["version"] = Format.cloud
         return record
     }
 

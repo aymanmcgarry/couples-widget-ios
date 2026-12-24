@@ -286,11 +286,12 @@ struct WordField: View {
 
 /// The share sheet, reporting back when it closes.
 struct ShareSheet: UIViewControllerRepresentable {
-    var text: String
+    var text = ""
+    var file: URL?
     var done: (Bool) -> Void
 
     func makeUIViewController(context: Context) -> UIActivityViewController {
-        let sheet = UIActivityViewController(activityItems: [text], applicationActivities: nil)
+        let sheet = UIActivityViewController(activityItems: [file ?? text], applicationActivities: nil)
         sheet.completionWithItemsHandler = { _, sent, _, _ in done(sent) }
         return sheet
     }

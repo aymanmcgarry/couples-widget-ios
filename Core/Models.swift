@@ -9,6 +9,9 @@ enum Side: String, Codable, Sendable {
     var other: Side { self == .host ? .guest : .host }
 }
 
+// Everything below is saved on the phone. A new field must be optional: a required one makes older files unreadable,
+// and the couple or its photos would be gone after an update. Tests/CoreTests/Saved holds a file from every version.
+
 struct Person: Codable, Equatable, Sendable {
     var name: String
     /// Time zone identifier, such as "America/Chicago".
@@ -19,6 +22,8 @@ struct Person: Codable, Equatable, Sendable {
     /// The sender uses it to know which photos are safe to clear from iCloud.
     var seenThrough: Date?
     var hasLeft = false
+    /// Which `Format` this person's app writes to iCloud. Missing means the first one. Check it before sending something older apps can't read.
+    var format: Int?
 }
 
 /// Whether a received photo may be shown. Own photos are always `clear`.
@@ -93,8 +98,16 @@ struct Faces: Codable, Equatable, Sendable {
     var partner: Face = .woman
 }
 
+/// The numbers of the saved file and of what goes to iCloud. Raise one when its meaning changes, and add the step to `AppState.migrated`.
+/// iCloud rule: only add, never rename or reuse. Two people can be on different versions, and Production can't take a field back.
+enum Format {
+    static let saved = 1
+    static let cloud = 1
+}
+
 /// Everything the app and the widget remember, saved as one file both can read.
 struct AppState: Codable, Equatable, Sendable {
+    var version = Format.saved
     var couple: Couple?
     var photos: [Photo] = []
     var blocked: [BlockedPerson] = []
@@ -122,6 +135,7 @@ extension AppState {
         let box = try decoder.container(keyedBy: CodingKeys.self)
         func read<T: Decodable>(_ key: CodingKeys, _ fallback: T) -> T { (try? box.decodeIfPresent(T.self, forKey: key)) ?? fallback }
         self.init()
+        version = read(.version, 0)
         couple = read(.couple, nil)
         photos = read(.photos, [Kept<Photo>]()).compactMap(\.value)
         blocked = read(.blocked, [Kept<BlockedPerson>]()).compactMap(\.value)
@@ -137,6 +151,18 @@ extension AppState {
         hasSeenOffer = read(.hasSeenOffer, false)
         isBarred = read(.isBarred, false)
         myName = read(.myName, "")
+    }
+
+    /// Brings a file from another version up to date.
+    func migrated() -> AppState {
+        guard version != Format.saved else { return self }
+        var state = self
+        state.version = Format.saved
+        // Look through iCloud from the start: an older version skipped anything it didn't know. Photos already here are not added twice.
+        state.bookmark = nil
+        // Tells the partner's phone which version is here now.
+        state.personNeedsSaving = state.couple != nil
+        return state
     }
 
     /// One item of a list. An unreadable one is skipped instead of losing the whole list.

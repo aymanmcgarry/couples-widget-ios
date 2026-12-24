@@ -2,6 +2,10 @@
 
 Rules tests run anywhere with `swift test`. App and screen tests run on a Mac. "Phone" means only two real iPhones can prove it (`docs/iphone-test.md`).
 
+## Why someone comes back next week
+
+Their person's newest photo is on their own Home Screen, and answering it takes three taps. (Rule 52. It holds without a notification, because the photo changes by itself.)
+
 ## Promises
 
 | Promise | Proved by |
@@ -35,6 +39,8 @@ Rules tests run anywhere with `swift test`. App and screen tests run on a Mac. "
 | The offer opens by itself once ever, after the first photo sent back has arrived. Never for a pair that already has Plus, and never together with Apple's rating or permission questions | `testTheOfferOpensByItselfOnlyOnceAndOnlyAfterPhotosWentBothWays`, `testOfferOpensOnceByItself` |
 | Restore works, and says so when there is nothing | `testRestoreFindsAPurchaseAndSaysWhenThereIsNone` |
 | Widgets keep their pictures in the Clear and Tinted Home Screen looks | `testTheSkyIsLeftOutWhenIOSPaintsTheWidgetWhite`, `testEveryWidgetPictureKeepsItsColors`. How it looks: phone |
+| Everyone can save a copy of all photos, or delete them all, free, with or without a partner | `testExportHasEverythingAndIsFree`, `testDeletingEverything`, `testCopyingAndDeletingAllPhotos` |
+| An update never loses photos, the couple or settings | `testFilesFromEveryVersionStillOpen`, `testAnUpdateFetchesAgainWithoutDoublesOrLosses` |
 | Traveling never moves a photo to another day | Only the exact moment and its time zone are saved, never a bare date. `testClockChangesMidnightAndTravel` |
 | Widgets never show a price or an upgrade message | The widget code has no such words. Looks: phone |
 

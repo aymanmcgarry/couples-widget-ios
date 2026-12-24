@@ -93,7 +93,7 @@ extension AppState {
         if couple.stage != .ended {
             toClose.append(SpaceToClose(space: couple.space, spaceOwner: couple.spaceOwner, side: couple.side))
         }
-        photos.removeAll { $0.fromMe && !$0.delivered && $0.space == couple.space }
+        // Photos that were still waiting to be sent stay on this phone.
         self.couple = nil
         bookmark = nil
         toRemove = []
@@ -102,9 +102,15 @@ extension AppState {
 
     mutating func blockPartner(at now: Date) {
         if let couple, let id = couple.partnerID, !isBlocked(id) {
-            blocked.append(BlockedPerson(id: id, name: couple.partner?.name ?? "Your person", date: now))
+            blocked.append(BlockedPerson(id: id, name: couple.partner?.name ?? local("Your person"), date: now))
         }
         stopSharing()
+    }
+
+    /// Empties the album. Photos shared with the current partner come off both phones, as when deleting one.
+    mutating func removeAllPhotos() {
+        toRemove += photos.filter { $0.space == couple?.space && $0.delivered }.map(\.id)
+        photos = []
     }
 
     mutating func removePhoto(_ id: String) {

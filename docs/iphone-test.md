@@ -25,6 +25,10 @@ Stop and rethink if the widget usually takes longer than an hour, or if anything
 - Plus bought on one phone turns on the other. Restore on a second device. Cancel, and wait for the end date.
 - An iPad on the same Apple account joins the couple by itself.
 - All widgets: small, wide, large, Lock Screen, in the clear and tinted looks. No prices anywhere.
+- Low Power Mode: take and send 10 photos in a row, and see whether alerts and widgets still change. The same on a warm phone after 10 minutes with the camera open. Write down which iPhone. If no old one was available, say so.
+- A phone call while the camera is open, and while a photo is sending.
+- Save a copy of all photos to Files, and open it on another device.
+- Time a fresh install: first opening to a sent invite and the example widget. Aim for 2 minutes.
 - Largest text size. VoiceOver through invite, send and report.
 
 **Last, on the TestFlight build:** the CloudKit part again, step 7 of `icloud-setup.md`. A build run from Xcode uses Development, so it can pass while Production is broken.

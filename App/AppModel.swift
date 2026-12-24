@@ -112,7 +112,7 @@ final class AppModel {
         isOffline = report.problem == .offline
         if report.problem == .signedOut, state.couple != nil { trouble = .noAccount }
         if report.refused { trouble = .refused }
-        if report.problem == .storageFull { trouble = .failed(String(localized: "Your iCloud storage is full, so photos can’t be sent. You can make room in the Settings app.")) }
+        if report.problem == .storageFull { trouble = .failed(storageFullNote) }
         if report.newPhotos > 0, !hadPhotos, !state.hasSeenWidgetGuide { firstPhoto = state.latestFromPartner }
         await checkBarred()
         return report.newPhotos > 0 || report.partnerJoined
@@ -254,7 +254,9 @@ final class AppModel {
             try? await cloud.subscribe(as: .guest)
         } catch {
             if error as? CloudProblem == .linkUsed { self.invitation = nil }
-            explain(error)
+            if error as? CloudProblem == .storageFull {
+                trouble = .failed(String(localized: "\(invitation.from.isEmpty ? String(localized: "Your person") : invitation.from)’s iCloud storage is full, so you can’t join yet. The link still works once there is room."))
+            } else { explain(error) }
         }
     }
 
@@ -294,6 +296,13 @@ final class AppModel {
     func delete(_ photo: Photo) {
         change { $0.removePhoto(photo.id) }
         store.deleteFiles([photo.id])
+        Task { await refresh() }
+    }
+
+    func deleteAllPhotos() {
+        let ids = state.photos.map(\.id)
+        change { $0.removeAllPhotos() }
+        store.deleteFiles(ids)
         Task { await refresh() }
     }
 
@@ -409,6 +418,13 @@ final class AppModel {
         guard url.scheme == "sill" else { return }
         sheet = nil
         if url.host() == "camera", state.couple?.stage == .together { sheet = .compose }
+    }
+
+    /// The shared photos count toward the iCloud storage of whoever sent the invite.
+    private var storageFullNote: String {
+        state.couple?.side == .guest
+            ? String(localized: "\(state.partnerName)’s iCloud storage is full, so photos can’t be sent. They wait on this phone and send themselves once there is room.")
+            : String(localized: "Your iCloud storage is full, so photos can’t be sent. You can make room in the Settings app.")
     }
 
     private func explain(_ error: any Error) {

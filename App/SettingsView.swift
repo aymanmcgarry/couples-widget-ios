@@ -3,7 +3,7 @@ import SwiftUI
 
 struct SettingsView: View {
     private enum Page: String, Identifiable {
-        case plus, widget, contact, legal, stop, block, faces, blocked, new
+        case plus, widget, contact, legal, stop, block, faces, blocked, new, photos
         var id: String { rawValue }
     }
 
@@ -47,6 +47,8 @@ struct SettingsView: View {
                     row("Restore purchase") {
                         Task { restoreNote = await model.plus.restore() ? String(localized: "Plus is on.") : String(localized: "No Plus purchase was found for this Apple account.") }
                     }
+                    if !state.photos.isEmpty { row("Copy or delete all photos") { page = .photos } }
+                    row("Send feedback") { sendFeedback() }
                     row("Contact us") { page = .contact }
                     row("Privacy and terms") { page = .legal }
                     if !state.blocked.isEmpty { row("Blocked people", "\(state.blocked.count)") { page = .blocked } }
@@ -75,6 +77,7 @@ struct SettingsView: View {
             case .blocked: BlockedView()
             case .new: NewView()
             case .stop: StopView()
+            case .photos: YourPhotosView()
             case .block: BlockView()
             default: LegalView()
             }
@@ -85,6 +88,12 @@ struct SettingsView: View {
             Button("Cancel", role: .cancel) {}
         } message: { Text("Your person sees this with your photos.") }
         .alert(restoreNote ?? "", isPresented: Binding(get: { restoreNote != nil }, set: { if !$0 { restoreNote = nil } })) { Button("OK") {} }
+    }
+
+    /// Opens an email to us. Without a mail app, the contact page shows the address.
+    private func sendFeedback() {
+        guard let url = URL(string: "mailto:\(AppInfo.contactAddress)?subject=\(AppInfo.name)%20feedback") else { return }
+        UIApplication.shared.open(url) { if !$0 { page = .contact } }
     }
 
     private func openAlerts() async {

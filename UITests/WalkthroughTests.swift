@@ -309,6 +309,28 @@ final class WalkthroughTests: XCTestCase {
         see("side by side", "D6 Offer")
     }
 
+    /// Free, also for photos that need Plus to open, and without a partner.
+    func testCopyingAndDeletingAllPhotos() {
+        start("ended")
+        tap("See our photos")
+        tap("Copy or delete all photos")
+        see("Free, always", "35 Copy or delete everything")
+        tap("Save a copy of all photos")
+        let sheet = app.otherElements["ActivityListView"].firstMatch
+        XCTAssertTrue(sheet.waitForExistence(timeout: 20), "no share sheet")
+        see("Sill photos", "36 The copy is ready")
+        app.terminate()
+        start("many")
+        tap("Settings")
+        tap("Copy or delete all photos")
+        tap("Delete all photos")
+        see("can’t be undone", "37 Delete everything")
+        app.buttons.matching(NSPredicate(format: "label == 'Delete all photos'")).allElementsBoundByIndex.last?.tap()
+        see("Send feedback")
+        app.buttons.matching(NSPredicate(format: "label == 'Close'")).firstMatch.tap()
+        see("Nothing here yet")
+    }
+
     func testTappingSendTwiceSendsOnce() {
         start("together")
         tap("Show Maya your day")

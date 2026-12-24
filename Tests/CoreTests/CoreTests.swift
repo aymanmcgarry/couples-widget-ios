@@ -132,7 +132,8 @@ final class CoreTests: XCTestCase {
         state.stopSharing()
         XCTAssertNil(state.couple)
         XCTAssertNil(state.bookmark)
-        XCTAssertEqual(state.photos.map(\.id), ["a"])
+        XCTAssertEqual(state.photos.map(\.id), ["a", "u"], "a photo still waiting to be sent is not lost")
+        XCTAssertTrue(state.waitingToSend.isEmpty)
         XCTAssertEqual(state.toClose, [SpaceToClose(space: "s1", spaceOwner: "me", side: .host)])
     }
 
@@ -162,6 +163,16 @@ final class CoreTests: XCTestCase {
         XCTAssertFalse(state.hasPlus(at: now))
         state.myPlusUntil = now.addingTimeInterval(60)
         XCTAssertTrue(state.hasPlus(at: now))
+    }
+
+    func testDeletingEverything() {
+        var unsent = photo("u", mine: true, hoursAgo: 0); unsent.delivered = false
+        var old = photo("old", mine: false, hoursAgo: 900); old.space = "someone before"
+        var state = AppState(couple: couple(), photos: [photo("a", mine: false, hoursAgo: 1), photo("b", mine: true, hoursAgo: 2), unsent, old])
+        state.removeAllPhotos()
+        XCTAssertTrue(state.photos.isEmpty)
+        XCTAssertEqual(state.toRemove.sorted(), ["a", "b"], "only what this partner has comes off both phones")
+        XCTAssertNotNil(state.couple, "still sharing")
     }
 
     func testTheOfferOpensByItselfOnlyOnceAndOnlyAfterPhotosWentBothWays() throws {

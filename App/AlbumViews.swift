@@ -6,6 +6,7 @@ struct AlbumView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var opened: Photo?
     @State private var isSeeingPlus = false
+    @State private var isManaging = false
 
     var body: some View {
         let state = model.state
@@ -17,6 +18,10 @@ struct AlbumView: View {
                     .accessibilityLabel("Back")
                 Title(state.couple?.partner == nil ? "Your photos" : "You and \(state.partnerInline)", size: 30).lineLimit(2)
                 Spacer()
+                if !state.photos.isEmpty {
+                    Button { isManaging = true } label: { Image(systemName: "ellipsis").font(.system(size: 21, weight: .bold)).foregroundStyle(Color.ink).frame(width: 44, height: 44) }
+                        .accessibilityLabel("Copy or delete all photos")
+                }
             }
             .padding(.horizontal, 12)
             .padding(.bottom, 8)
@@ -35,6 +40,7 @@ struct AlbumView: View {
         .preferredColorScheme(.light)
         .fullScreenCover(item: $opened) { PhotoView(photo: $0) }
         .fullScreenCover(isPresented: $isSeeingPlus) { PlusView() }
+        .sheet(isPresented: $isManaging) { YourPhotosView() }
     }
 
     private func tile(_ photo: Photo, _ words: TimeWords) -> some View {

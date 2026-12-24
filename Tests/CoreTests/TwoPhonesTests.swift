@@ -305,6 +305,77 @@ final class TwoPhonesTests: XCTestCase {
         XCTAssertEqual(store.read().myName, "Leo")
     }
 
+    /// Opens a file saved by every version so far. When Format.saved goes up, add an example of the new format to Saved.
+    func testFilesFromEveryVersionStillOpen() throws {
+        let saved = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Saved")
+        let files = try FileManager.default.contentsOfDirectory(at: saved, includingPropertiesForKeys: nil).filter { $0.pathExtension == "json" }
+        XCTAssertTrue(files.contains { $0.lastPathComponent == "state-v\(Format.saved).json" }, "no example of the current format")
+        for file in files {
+            let name = file.lastPathComponent, store = newStore()
+            let current = store.folder.appendingPathComponent("state.json"), before = try Data(contentsOf: file)
+            try before.write(to: current)
+            for step in ["opened", "changed"] {
+                let state = store.read()
+                XCTAssertEqual(state.version, Format.saved, name)
+                XCTAssertEqual(state.photos.map(\.id), ["one", "two", "three"], "\(name) \(step)")
+                XCTAssertEqual(state.photos.map(\.words), ["miss you", "", "on my way 🚲"], name)
+                XCTAssertEqual(state.photos.map(\.check), [.covered, .clear, .clear], name)
+                XCTAssertEqual(state.photos.map(\.delivered), [true, true, false], name)
+                XCTAssertEqual(state.couple?.stage, .together, name)
+                XCTAssertEqual(state.couple?.partner?.name, "Maya", name)
+                XCTAssertEqual(state.couple?.partnerID, "maya-id", name)
+                XCTAssertEqual(state.blocked.map(\.name), ["Sam"], name)
+                XCTAssertEqual(state.toRemove, ["gone"], name)
+                XCTAssertEqual(state.toClose.map(\.space), ["before"], name)
+                XCTAssertEqual(state.myPlusUntil, Date(timeIntervalSinceReferenceDate: 900_000_000), name)
+                XCTAssertFalse(state.replay, name)
+                XCTAssertTrue(state.hasSeenOffer, name)
+                XCTAssertEqual(state.myName, "Leo", name)
+                try store.update { $0.isBarred = false }
+            }
+            let isOld = try JSONDecoder().decode(AppState.self, from: before).version != Format.saved
+            XCTAssertEqual(try? Data(contentsOf: store.folder.appendingPathComponent("state-older.json")), isOld ? before : nil, "\(name): the old file is kept once")
+            XCTAssertEqual(store.read().bookmark == nil, isOld, "\(name): looks through iCloud again after an update")
+        }
+    }
+
+    func testAnUpdateFetchesAgainWithoutDoublesOrLosses() async throws {
+        let (_, leo, maya) = try await pair()
+        try maya.add("answer")
+        _ = await maya.engine.sync()
+        _ = await leo.engine.sync()
+        let before = leo.words
+        XCTAssertEqual(before.count, 2)
+        try leo.store.update { $0.version = 0 }
+        XCTAssertNil(leo.store.read().bookmark)
+        _ = await leo.engine.sync()
+        XCTAssertEqual(leo.words, before)
+        XCTAssertEqual(leo.store.read().version, Format.saved)
+        XCTAssertNotNil(leo.store.read().bookmark)
+    }
+
+    func testExportHasEverythingAndIsFree() throws {
+        let store = newStore(), folder = newStore().folder.appendingPathComponent("Sill photos")
+        let noon = Date(timeIntervalSince1970: 1_798_113_600)
+        var photos = (0..<30).map { number in
+            Photo(id: "p\(number)", space: number < 5 ? "someone before" : "s", fromMe: number % 2 == 0, name: number % 2 == 0 ? "Leo" : "Ma/ya: 🚲", words: number == 0 ? "first" : "",
+                  sentAt: noon.addingTimeInterval(Double(number / 2) * 60), zone: "Europe/Madrid")
+        }
+        photos.append(Photo(id: "same", space: "s", fromMe: true, name: "Leo", words: "", sentAt: noon, zone: "Europe/Madrid"))
+        photos.append(Photo(id: "covered", space: "s", fromMe: false, name: "Maya", words: "", sentAt: noon, zone: "GMT", check: .covered))
+        photos.append(Photo(id: "nofile", space: "s", fromMe: false, name: "Maya", words: "", sentAt: noon, zone: "GMT"))
+        for photo in photos where photo.id != "nofile" { try Data(photo.id.utf8).write(to: store.photoFile(photo.id)) }
+        XCTAssertEqual(try Export.copy(photos, from: store, to: folder), 31, "no Plus, no partner, and still every photo")
+        let names = try FileManager.default.contentsOfDirectory(atPath: folder.path)
+        XCTAssertEqual(names.filter { $0.hasSuffix(".jpg") }.count, 31)
+        XCTAssertTrue(names.contains("2026-12-24 13.00 Leo.jpg"), "\(names.sorted())")
+        XCTAssertTrue(names.contains("2026-12-24 13.00 Leo 2.jpg"))
+        XCTAssertTrue(names.contains("2026-12-24 13.00 Ma ya  🚲.jpg"))
+        let list = try String(contentsOf: folder.appendingPathComponent("photos.txt"), encoding: .utf8)
+        XCTAssertTrue(list.contains("2026-12-24 13.00 Leo: first\n"))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: store.photoFile("p0").path), "the original stays")
+    }
+
     func testOneBadPhotoDoesNotLoseTheRest() throws {
         let json = """
         {"photos": [{"id": "broken"}, {"id": "a", "space": "s", "fromMe": true, "name": "Leo", "words": "hi", "sentAt": 1, "zone": "GMT", "check": "clear", "delivered": true, "inCloud": true}], "somethingNew": 4}

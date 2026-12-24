@@ -19,8 +19,11 @@ struct Store: Sendable {
     /// The last version that was read back without trouble.
     private var backupFile: URL { folder.appending(path: "state-backup.json") }
 
+    /// The file as the version before this one left it.
+    private var olderFile: URL { folder.appending(path: "state-older.json") }
+
     func read() -> AppState {
-        decode(stateFile) ?? decode(backupFile) ?? AppState()
+        (decode(stateFile) ?? decode(backupFile))?.migrated() ?? AppState()
     }
 
     private func decode(_ file: URL) -> AppState? {
@@ -39,7 +42,12 @@ struct Store: Sendable {
             // Renaming is one step, so a crash can't leave both files half-written.
             if (try? JSONEncoder().encode(saved).write(to: backupFile, options: .atomic)) == nil { throw CocoaError(.fileWriteOutOfSpace) }
         }
-        var state = saved ?? read()
+        if let saved, saved.version != Format.saved {
+            // Kept until the next change of format, in case an update turns out to have lost something.
+            try? FileManager.default.removeItem(at: olderFile)
+            try? FileManager.default.copyItem(at: stateFile, to: olderFile)
+        }
+        var state = saved?.migrated() ?? read()
         let result = change(&state)
         let data = try JSONEncoder().encode(state)
         #if os(iOS)

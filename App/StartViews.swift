@@ -141,7 +141,18 @@ struct WaitingView: View {
             }
         } content: {
             Title("Saving them\na spot")
-            Say("They haven’t joined yet. Their first photo will show up here.").padding(.top, 12)
+            HStack(spacing: 16) {
+                if let photo = model.state.latestFromMe {
+                    // An example of the widget, so the wait starts with something to look forward to.
+                    PhotoImage(id: photo.id, small: true)
+                        .overlay(alignment: .bottom) { PhotoWords(words: photo.words, detail: words.stamp(photo.sentAt, zone: photo.zone), size: 13) }
+                        .frame(width: 124, height: 124)
+                        .clipShape(RoundedRectangle(cornerRadius: 26))
+                        .accessibilityHidden(true)
+                }
+                Say("They haven’t joined yet. Your photo will look like this on their Home Screen.")
+            }
+            .padding(.top, 14)
             Group {
                 if model.alertsAreOn {
                     Button("Send the link again") { isSharing = true }.buttonStyle(BigButton())

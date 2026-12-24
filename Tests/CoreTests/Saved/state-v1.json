@@ -1,0 +1,92 @@
+{
+  "blocked" : [
+    {
+      "date" : 800000000,
+      "id" : "sam-id",
+      "name" : "Sam"
+    }
+  ],
+  "bookmark" : "AQID",
+  "couple" : {
+    "me" : {
+      "hasLeft" : false,
+      "name" : "Leo",
+      "plusUntil" : 900000000,
+      "seenThrough" : 820000000,
+      "zone" : "America\/Chicago"
+    },
+    "partner" : {
+      "hasLeft" : false,
+      "name" : "Maya",
+      "seenThrough" : 820000100,
+      "zone" : "Europe\/Madrid"
+    },
+    "partnerID" : "maya-id",
+    "side" : "host",
+    "space" : "couple-1",
+    "spaceOwner" : "leo",
+    "stage" : "together"
+  },
+  "faces" : {
+    "me" : "man",
+    "partner" : "woman"
+  },
+  "hasSeenOffer" : true,
+  "hasSeenWidgetGuide" : true,
+  "isBarred" : false,
+  "lastSync" : 820000300,
+  "myName" : "Leo",
+  "myPlusUntil" : 900000000,
+  "personNeedsSaving" : false,
+  "photos" : [
+    {
+      "check" : "covered",
+      "delivered" : true,
+      "fromMe" : false,
+      "id" : "one",
+      "inCloud" : true,
+      "name" : "Maya",
+      "sentAt" : 820000000,
+      "space" : "couple-1",
+      "words" : "miss you",
+      "zone" : "Europe\/Madrid"
+    },
+    {
+      "check" : "clear",
+      "delivered" : true,
+      "frame" : "stamp",
+      "fromMe" : true,
+      "id" : "two",
+      "inCloud" : false,
+      "name" : "Leo",
+      "sentAt" : 810000000,
+      "space" : "before",
+      "words" : "",
+      "zone" : "America\/Chicago"
+    },
+    {
+      "check" : "clear",
+      "delivered" : false,
+      "fromMe" : true,
+      "id" : "three",
+      "inCloud" : true,
+      "name" : "Leo",
+      "sentAt" : 820000200,
+      "space" : "couple-1",
+      "words" : "on my way 🚲",
+      "zone" : "America\/Chicago"
+    }
+  ],
+  "replay" : false,
+  "toClose" : [
+    {
+      "side" : "guest",
+      "space" : "before",
+      "spaceOwner" : "sam"
+    }
+  ],
+  "toRemove" : [
+    "gone"
+  ],
+  "version" : 1
+}
