@@ -10,7 +10,7 @@ Rules tests run anywhere with `swift test`. App and screen tests run on a Mac. "
 | Free: unlimited photos both ways | `testAnyOrderEndsTheSame`, `testFiveThousandPhotosStayQuick`. No code counts sent photos |
 | Free opens the newest 20. Older ones stay on the phone | `testFreeOpensTheNewestTwenty`, `testMainAndPhotos` |
 | Up to 30 letters on a photo | `testLongWordsAreCutOnArrival`, `testTidy` |
-| Times are in the place the photo was taken | `testTimesAreInTheSendersZone`, `testClockChangesMidnightAndTravel` |
+| Times are the sender's local time | `testTimesAreInTheSendersZone`, `testClockChangesMidnightAndTravel` |
 | The invite works once, for one person | iCloud enforces it: phone |
 | No account | There is no sign-up screen: `testStartAndInvite`, `testJoin` |
 | Without a signal a photo waits and sends itself | `testNoSignalThenSendsItselfInOrder`, `testProblems` |

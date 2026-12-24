@@ -1,6 +1,6 @@
 # Notes for Apple's reviewer (draft)
 
-This app shares photos between exactly two people who invited each other. There is no feed, search, chat or contact with strangers.
+This app shares photos between exactly two people who invited each other. There is no feed, search, chat or contact with strangers. What makes it different: every photo shows the sender's local time, on the widget too, for couples in different places.
 
 **To try it** you need two devices with two Apple accounts. A recording from two real iPhones is attached.
 1. On the first, tap Take the first photo, add a name, and send the invite to the second.

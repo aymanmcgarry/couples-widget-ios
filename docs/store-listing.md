@@ -12,12 +12,12 @@ Not submitted. The name still needs an App Store and trademark check.
 
 Take a photo. It shows up on your partner's Home Screen, and theirs shows up on yours.
 
-Every photo carries the time where it was taken, so you always know what their day looks like, near or far.
+Every photo carries the local time of the person who sent it, so you always know what their day looks like, near or far.
 
 - Invite one person with one link. It works once, for them only.
 - Add a few words, up to 30 letters.
 - No account, no feed, no ads.
-- Photos travel through your own iCloud. We can't see them.
+- Photos travel through Apple's iCloud, in a private space only you two share. We can't see them.
 - Stop sharing or block at any time.
 
 Free: unlimited photos both ways, the small widget, and your newest 20 photos.

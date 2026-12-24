@@ -107,7 +107,7 @@ struct TroubleView: View {
     var body: some View {
         if trouble == .noAccount {
             TroublePage(icon: "icloud", title: "Sign in to\niCloud first",
-                        text: "Your photos travel through your own iCloud, not our servers. That’s why there is no account to make.") {
+                        text: "Your photos travel through Apple’s iCloud, not our servers. That’s why there is no account to make.") {
                 Button("Open Settings") { if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) } }.buttonStyle(BigButton())
                 Button("Not now") { model.trouble = nil }.buttonStyle(SmallLink())
             }
