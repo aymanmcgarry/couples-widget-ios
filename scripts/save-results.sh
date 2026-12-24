@@ -1,5 +1,6 @@
 #!/bin/bash
-# Puts the short logs and the screen pictures on the check-results branch.
+# Puts the short logs and the screen pictures on a branch named after the device.
+BRANCH=check-$(echo "${DEVICE:-iphone}" | tr 'A-Z ' 'a-z-' | tr -cd 'a-z0-9-')
 mkdir -p out
 cp results/*.txt out/ 2>/dev/null
 tail -c 60000 results/*.log > out/last-lines.txt 2>/dev/null
@@ -14,6 +15,6 @@ for test in json.load(open("shots/manifest.json")):
             subprocess.run(["sips", "-s", "format", "jpeg", "-Z", "1300", f"shots/{shot['exportedFileName']}", "--out", "out/" + os.path.splitext(name)[0] + ".jpg"], stdout=subprocess.DEVNULL)
 P
 fi
-cd out && git init -q -b check-results && git add -A
+cd out && git init -q -b "$BRANCH" && git add -A
 git -c user.name=check -c user.email=check@localhost commit -qm "Results for $GITHUB_SHA"
-git push -qf "https://x-access-token:${GITHUB_TOKEN:-$(git -C .. config --get http.https://github.com/.extraheader | sed 's/.*basic //' | base64 -d | cut -d: -f2)}@github.com/$GITHUB_REPOSITORY" check-results
+git push -qf "https://x-access-token:${GITHUB_TOKEN:-$(git -C .. config --get http.https://github.com/.extraheader | sed 's/.*basic //' | base64 -d | cut -d: -f2)}@github.com/$GITHUB_REPOSITORY" "$BRANCH"

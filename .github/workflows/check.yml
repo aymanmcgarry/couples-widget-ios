@@ -1,6 +1,6 @@
 name: Check
 # Uses the free Mac minutes shared by all our apps. Start it by hand, or by changing ci/mac-run.txt.
-# Results land on the check-results branch.
+# Results land on a branch named after the device, such as check-iphone-17.
 on:
   workflow_dispatch:
     inputs:
@@ -10,11 +10,11 @@ on:
   push:
     paths: [ci/mac-run.txt]
 permissions: { contents: write }
-concurrency: { group: check, cancel-in-progress: true }
+concurrency: { group: "check ${{ inputs.device }}", cancel-in-progress: true }
 jobs:
   check:
     runs-on: macos-15
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Settings

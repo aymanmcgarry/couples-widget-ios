@@ -21,7 +21,7 @@ No server, account, ads, tracking or outside packages. Photos go through the two
 - Rules: `swift test` (on Linux: `docker run --rm -v $PWD:/w -w /w swift:6.1-noble swift test`).
 - App: on a Mac with Xcode 26, `brew install xcodegen && xcodegen`, then open `Sill.xcodeproj`.
 - Every screen in the simulator: start with `-demo together` (see `Demo/DemoCloud.swift` for the others).
-- Mac check: run the "Check" action, or change `ci/mac-run.txt` and push. Results land on the `check-results` branch.
+- Mac check: run the "Check" action, or change `ci/mac-run.txt` and push. Results land on a branch named after the device, such as `check-iphone-17`.
 
 ## Rules
 
