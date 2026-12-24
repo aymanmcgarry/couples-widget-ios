@@ -64,7 +64,7 @@ First photo to a sent invite, 6 taps and one name:
 | Step | Why |
 | --- | --- |
 | Take the first photo | Says what the app does. iCloud is checked here, so no photo is taken that can't be sent |
-| Camera permission | Apple's question, asked when the camera opens |
+| Camera permission | A short page with Continue, then Apple's question: `testProblems` |
 | Shutter | The photo |
 | Words, then Next | Optional. The words are what the Lock Screen shows |
 | First name, then Next | They need to know who it is from. Asked once, ever |

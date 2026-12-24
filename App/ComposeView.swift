@@ -154,7 +154,11 @@ private struct CameraView: View {
 
     var body: some View {
         Group {
-            if camera.status == .refused {
+            if camera.status == .asking {
+                TroublePage(icon: "camera", title: "Show them\nwhat you see", text: "To take photos here, \(AppInfo.name) needs the camera. iOS asks you next.") {
+                    Button("Continue") { Task { await camera.start() } }.buttonStyle(BigButton())
+                }
+            } else if camera.status == .refused {
                 TroublePage(icon: "camera", title: "The camera\nis off", text: "You can turn it on in Settings, or pick a photo you already have.") {
                     PhotosPicker(selection: $choice, matching: .images) { Text("Pick a photo") }.buttonStyle(BigButton())
                     Button("Open Settings") { if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) } }.buttonStyle(SmallLink())

@@ -4,7 +4,8 @@ import SwiftUI
 /// A small camera: front and back, flash, one photo at a time.
 @MainActor @Observable
 final class Camera: NSObject {
-    enum Status { case unknown, ready, refused, missing }
+    /// `asking`: iOS has never asked, so the page that explains it comes first.
+    enum Status { case unknown, asking, ready, refused, missing }
 
     private(set) var status = Status.unknown
     private(set) var isFront = false
@@ -17,8 +18,10 @@ final class Camera: NSObject {
     func start() async {
         #if DEBUG
         if DemoCloud.scene == "cameraOff" { status = .refused; return }
+        if DemoCloud.scene == "cameraNew", status == .unknown { status = .asking; return }
         #endif
         guard AVCaptureDevice.default(for: .video) != nil else { status = .missing; return }
+        if status == .unknown, AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined { status = .asking; return }
         guard await AVCaptureDevice.requestAccess(for: .video) else { status = .refused; return }
         configure()
         let session = session

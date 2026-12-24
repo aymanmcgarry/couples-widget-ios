@@ -149,7 +149,7 @@ struct SkyPage<Tags: View, Content: View>: View {
     }
 }
 
-/// A page about something that went wrong: the icon sits on the sun and moon.
+/// A page about something that went wrong or is needed first: the icon sits on the sun and moon.
 struct TroublePage<Buttons: View>: View {
     var icon: String
     var title: LocalizedStringResource

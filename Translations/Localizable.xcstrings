@@ -16933,6 +16933,183 @@
           }
         }
       }
+    },
+    "Show them\nwhat you see": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muéstrale\nlo que ves"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostre\no que você vê"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いま見ているものを\n相手にも"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeig,\nwas du siehst"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Montre\nce que tu vois"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enséñale\nlo que ves"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra\nquello che vedi"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금 보이는 것을\n보여 주세요"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讓對方看見\n你看見的"
+          }
+        }
+      }
+    },
+    "To take photos here, %@ needs the camera. iOS asks you next.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para tomar fotos aquí, %@ necesita la cámara. A continuación, iOS te pedirá permiso."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para tirar fotos aqui, o %@ precisa da câmera. Em seguida, o iOS vai pedir sua permissão."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ここで写真を撮るには、%@がカメラを使う必要があります。次に、iOSから確認があります。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um hier Fotos zu machen, braucht %@ die Kamera. Gleich fragt dich iOS danach."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour prendre des photos ici, %@ a besoin de l’appareil photo. iOS va te demander l’autorisation."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para hacer fotos aquí, %@ necesita la cámara. A continuación, iOS te pedirá permiso."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per scattare foto qui, %@ ha bisogno della fotocamera. Tra poco iOS ti chiederà il permesso."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여기서 사진을 찍으려면 %@에 카메라가 필요해요. 이어서 iOS가 허용할지 물어봐요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要在這裡拍照，%@需要使用相機。接下來 iOS 會詢問你是否允許。"
+          }
+        }
+      }
+    },
+    "iOS asks you next. %@ can only add photos. It can’t see the ones you have.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A continuación, iOS te pedirá permiso. %@ solo puede agregar fotos. No puede ver las que ya tienes."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em seguida, o iOS vai pedir sua permissão. O %@ só pode adicionar fotos. Ele não vê as que você já tem."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次に、iOSから確認があります。%@は写真を追加するだけです。すでにある写真は見えません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gleich fragt dich iOS. %@ kann nur Fotos hinzufügen und sieht nicht, welche du schon hast."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS va te demander l’autorisation. %@ peut seulement ajouter des photos, pas voir celles que tu as."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A continuación, iOS te pedirá permiso. %@ solo puede añadir fotos. No puede ver las que ya tienes."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tra poco iOS ti chiederà il permesso. %@ può solo aggiungere foto. Non può vedere quelle che hai già."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이어서 iOS가 허용할지 물어봐요. %@은 사진을 추가할 수만 있고, 가지고 있는 사진은 볼 수 없어요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接下來 iOS 會詢問你是否允許。%@只能加入照片，看不到你原有的照片。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

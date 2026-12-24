@@ -37,28 +37,39 @@ Both people need an iPhone or iPad with iOS 26 and iCloud.
 Terms: https://jobcatcherapp.com/terms
 Privacy: https://jobcatcherapp.com/privacy/sill
 
+## The other English pages
+
+Same name and description, with "favourites" spelled the local way. The price is different: leave the numbers out ("Plus renews every year or every month. The price is shown in the app before you buy."), because these stores use their own money. No search words are the same as in the name or subtitle.
+
+| Store | Subtitle | Search words | Aim for |
+| --- | --- | --- | --- |
+| UK | Send pictures, see their time | `long,distance,relationship,love,partner,boyfriend,girlfriend,ldr,home,screen,share,pics,lock` | couples widget, couple widget, long distance relationship app (all suggested by the store; how many small apps rank is not counted yet) |
+| Australia | Send pictures, see their time | same as the UK | couples widget, couple widget, long distance relationship app (all suggested by the store; how many small apps rank is not counted yet) |
+| Canada | Send pictures, see their time | same as the UK | couples widget, couple widget, long distance relationship app (all suggested by the store; how many small apps rank is not counted yet) |
+
+Canada also gets the French page, in the update that brings French.
+
 ## The two plans in App Store Connect
 
 Apple allows 30 characters for a name and 45 for a description. All fit. A fluent reader checks the translations.
 
-| Language | Yearly name | Monthly name | Description of both |
-| --- | --- | --- | --- |
-| English | Plus, yearly | Plus, monthly | Bigger widgets and every photo, for you both |
-| Spanish (Mexico) | Plus anual | Plus mensual | Más widgets y todas las fotos, para los dos |
-| Portuguese (Brazil) | Plus anual | Plus mensal | Mais widgets e todas as fotos, para os dois |
-| Japanese | Plus 年額 | Plus 月額 | ふたりで使える、大きいウィジェットとすべての写真 |
-| German | Plus, jährlich | Plus, monatlich | Mehr Widgets und alle Fotos, für euch beide |
-| French | Plus annuel | Plus mensuel | Plus de widgets, toutes les photos, à deux |
-| Spanish (Spain) | Plus anual | Plus mensual | Más widgets y todas las fotos, para los dos |
-| Italian | Plus annuale | Plus mensile | Più widget e tutte le foto, per tutti e due |
-| Korean | Plus 연간 | Plus 월간 | 더 많은 위젯과 모든 사진을 두 사람이 함께 |
-| Chinese (Traditional) | Plus 年繳 | Plus 月繳 | 更多小工具和所有照片，兩個人一起用 |
+| Language | Yearly name | Monthly name | Yearly description | Monthly description |
+| --- | --- | --- | --- | --- |
+| English | Plus, yearly | Plus, monthly | A year of big widgets and new monthly frames | Bigger widgets, all photos, monthly extras |
+| Spanish (Mexico) | Plus anual | Plus mensual | Un año de más widgets y marcos cada mes | Más widgets, todas las fotos, marcos nuevos |
+| Portuguese (Brazil) | Plus anual | Plus mensal | Um ano de mais widgets e molduras todo mês | Mais widgets, todas as fotos, molduras novas |
+| Japanese | Plus 年額 | Plus 月額 | 1年間、大きいウィジェットと毎月の新フレーム | 大きいウィジェット、すべての写真、毎月の新フレーム |
+| German | Plus, jährlich | Plus, monatlich | Ein Jahr mehr Widgets, monatlich neue Rahmen | Mehr Widgets, alle Fotos, monatlich Neues |
+| French | Plus annuel | Plus mensuel | Un an de widgets et de nouveaux cadres | Widgets, toutes les photos, nouveaux cadres |
+| Spanish (Spain) | Plus anual | Plus mensual | Un año de más widgets y marcos cada mes | Más widgets, todas las fotos, marcos nuevos |
+| Italian | Plus annuale | Plus mensile | Un anno di widget e nuove cornici ogni mese | Più widget, tutte le foto, novità ogni mese |
+| Korean | Plus 연간 | Plus 월간 | 1년 동안 더 많은 위젯과 매달 새 프레임 | 더 많은 위젯, 모든 사진, 매달 새 프레임 |
+| Chinese (Traditional) | Plus 年繳 | Plus 月繳 | 一整年更多小工具，每月新相框 | 更多小工具、所有照片、每月新相框 |
 
 ## Before submitting
 
 - `Couples Photo Widget: Sill` is searched for in the App Store once more on the day the iCloud container and the app record are made.
-
-- The name, subtitle and search words are a draft for the US. Every word was checked against what the app does. Repeat the searches 4 weeks before launch, and search the UK, Australia and Canada stores for their own pages.
+- The name, subtitle and search words are a draft for the US. Every word was checked against what the app does. Repeat the searches when gate 3 passes. The UK, Australia and Canada pages are below.
 - The first picture shows her photo on his Home Screen, with the caption above.
 - Nine more languages are written but left out of the first release. Their pages are in `store-listing-translations.md`.
 - The app asks for a rating with Apple's own prompt right after the 10th and 100th photo someone sends, never on first open.

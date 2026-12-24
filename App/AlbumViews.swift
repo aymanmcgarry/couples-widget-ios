@@ -166,11 +166,12 @@ struct PhotoView: View {
     @State private var isDeleting = false
     @State private var saved = false
     @State private var cannotSave = false
+    @State private var isExplaining = false
 
     var body: some View {
         PhotoPage(photo: photo, close: { dismiss() }) {
             HStack(spacing: 10) {
-                Button(saved ? "Saved" : "Save to Photos") { Task { await save() } }.buttonStyle(BigButton()).disabled(saved)
+                Button(saved ? "Saved" : "Save to Photos", action: startSaving).buttonStyle(BigButton()).disabled(saved)
                 Button("Delete") { isDeleting = true }.buttonStyle(BigButton(fill: .mist, text: .ink))
             }
         }
@@ -180,6 +181,9 @@ struct PhotoView: View {
                 dismiss()
             }
         } message: { Text(deleteNote) }
+        .alert("Save to Photos", isPresented: $isExplaining) {
+            Button("Continue") { Task { await save() } }
+        } message: { Text("iOS asks you next. \(AppInfo.name) can only add photos. It can’t see the ones you have.") }
         .alert("It couldn’t be saved", isPresented: $cannotSave) {
             Button("Open Settings") { if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) } }
             Button("OK", role: .cancel) {}
@@ -190,6 +194,11 @@ struct PhotoView: View {
         photo.space == model.state.couple?.space && model.state.couple?.stage != .ended
             ? String(localized: "It comes off both phones, unless one of you already saved it to Photos.")
             : String(localized: "It comes off this \(UIDevice.current.model), unless you already saved it to Photos.")
+    }
+
+    /// The first time, a word of explanation comes before the question from iOS.
+    private func startSaving() {
+        if PHPhotoLibrary.authorizationStatus(for: .addOnly) == .notDetermined { isExplaining = true } else { Task { await save() } }
     }
 
     private func save() async {

@@ -3,7 +3,7 @@ import Foundation
 import UIKit
 
 /// A pretend iCloud for the simulator, which has no Apple account. Left out of release builds
-/// (see EXCLUDED_SOURCE_FILE_NAMES in project.yml). Start it with: -demo new | inviting | invited | together | plus | many | covered | ended | offline | signedOut | usedLink | cameraOff | answer
+/// (see EXCLUDED_SOURCE_FILE_NAMES in project.yml). Start it with: -demo new | inviting | invited | together | plus | many | covered | ended | offline | signedOut | usedLink | cameraOff | cameraNew | answer
 final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
     static let scene: String? = UserDefaults.standard.string(forKey: "demo")
     static var isOn: Bool { scene != nil }
@@ -36,7 +36,7 @@ final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
     }
 
     private func fill(_ state: inout AppState) {
-        guard !["new", "invited", "usedLink", "cameraOff", "signedOut"].contains(scene) else { return }
+        guard !["new", "invited", "usedLink", "cameraOff", "cameraNew", "signedOut"].contains(scene) else { return }
         // A kept folder carries on where it stopped.
         guard state.couple == nil else { return }
         let now = Date.now, here = TimeZone.current.identifier, there = "Europe/Madrid"
