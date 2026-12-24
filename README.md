@@ -11,6 +11,7 @@ No server, account, ads, tracking or outside packages. Photos go through the two
 | `Core/` | The rules: merging changes, clearing iCloud, Plus, blocking, what a widget shows. No Apple-only code, so it is tested anywhere. |
 | `Shared/` | iCloud sharing (`LiveCloud.swift`), photo shrinking, colors and the two drawn faces. Used by the app and the widgets. |
 | `App/` | Every screen. `RootView` picks the screen, `AppModel` holds the state. |
+| `Translations/` | Spanish (Mexico), Portuguese (Brazil) and Japanese. Not in the released app yet: `translated.yml` adds them. After changing any text, run `python3 scripts/translations.py`. |
 | `Widget/` | Home Screen and Lock Screen widgets. |
 | `Demo/` | A pretend iCloud and sample photos for the simulator. Never in a release build; `scripts/check.sh` checks. |
 | `design/` | The approved screens and the scripts that draw them. `export_art.js` writes the faces and the icon. |

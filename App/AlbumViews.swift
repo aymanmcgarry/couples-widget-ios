@@ -53,7 +53,7 @@ struct AlbumView: View {
     private func olderCard(_ count: Int) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(count == 1 ? "1 older photo" : "\(count) older photos").font(.sans(21, .title3))
-            Text("Safe on this \(UIDevice.current.model). Plus opens \(count == 1 ? "it" : "them").").font(.sans(16, .callout, bold: false))
+            Text(count == 1 ? "Safe on this \(UIDevice.current.model). Plus opens it." : "Safe on this \(UIDevice.current.model). Plus opens them.").font(.sans(16, .callout, bold: false))
             Button("See Plus") { isSeeingPlus = true }.buttonStyle(BigButton(fill: .sun, text: .ink)).padding(.top, 10)
         }
         .foregroundStyle(.white)

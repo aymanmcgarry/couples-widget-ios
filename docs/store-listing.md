@@ -5,7 +5,8 @@ Not submitted. The name still needs an App Store and trademark check.
 - **Name:** Sill: Couples Photo Widget (26 of 30 letters)
 - **Subtitle:** Send pictures, see their time (29 of 30)
 - **Search words:** `long,distance,relationship,love,partner,boyfriend,girlfriend,ldr,home,screen,share,pics,lock` (92 of 100)
-- **Searches to aim for:** couples photo widget (6 of the top 10 apps are small, checked December 24, 2026). Harder: photo widget for couples, long distance widget, send photo to widget (4 of 10, 4 of 10, 4 of 9)
+- **Searches to aim for:** none is both suggested by the App Store and full of small apps yet. Closest: widget for couples and long distance widget (4 of the top 10 apps are small in each). Harder: couples widget (3 of 10), couple widget (2 of 9). Checked December 24, 2026
+- **First picture says:** See their day and their time
 - **Category:** Lifestyle
 - **Price:** free, with Plus at $14.99 a year or $1.99 a month
 
@@ -39,8 +40,8 @@ Privacy: https://jobcatcherapp.com/privacy/sill
 ## Before submitting
 
 - The name, subtitle and search words are a draft for the US. Every word was checked against what the app does. Repeat the searches 4 weeks before launch, and search the UK, Australia and Canada stores for their own pages.
-- The first picture shows her photo on his Home Screen, with a caption of about five words, such as "Their photo, on your Home Screen".
-- The first real update adds Spanish (Mexico), Portuguese (Brazil) and Japanese, in the app and the listing together. All text in the app is ready to translate; `testLongerLanguages` shows any that isn't and any screen a longer language breaks. First searches to build those pages from: widget para parejas (Mexico, 5 of 10), widget para casal (Brazil, 5 of 10), カップル ウィジェット (Japan, 7 of 10).
+- The first picture shows her photo on his Home Screen, with the caption above.
+- Spanish (Mexico), Portuguese (Brazil) and Japanese are written but left out of the first release. Their pages are in `store-listing-translations.md`.
 - The app asks for a rating with Apple's own prompt right after the 10th and 100th photo someone sends, never on first open.
 - iCloud: every step of `icloud-setup.md` is done, including the second test on the TestFlight build.
 - Both plans, yearly and monthly, have all details filled in and a review screenshot of the Plus screen, and both are ticked on this version's submission page.

@@ -1,0 +1,9 @@
+# The app with Spanish (Mexico), Portuguese (Brazil) and Japanese: `xcodegen --spec translated.yml`.
+# project.yml alone makes the English version, and that is what ships first. To release the languages, have a fluent
+# reader check the texts marked needs_review, then use this file in ci_scripts/ci_post_clone.sh.
+include: [project.yml]
+targets:
+  Sill:
+    sources: [Translations/Localizable.xcstrings, Translations/InfoPlist.xcstrings]
+  SillWidget:
+    sources: [Translations/Localizable.xcstrings]

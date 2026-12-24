@@ -1,0 +1,64 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To take photos for your partner’s Home Screen, such as the view from your window."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para tomar fotos para la pantalla de inicio de tu pareja, como la vista desde tu ventana."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para tirar fotos para a Tela de Início do seu amor, como a vista da sua janela."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窓からの眺めなど、お相手のホーム画面に届ける写真を撮るために使います。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To save a photo from Sill to your library, such as one your partner sent you."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para guardar una foto de Sill en tu fototeca, como una que te envió tu pareja."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para salvar uma foto do Sill na sua fototeca, como uma que seu amor enviou."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "お相手から届いた写真など、Sillの写真をライブラリに保存するために使います。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

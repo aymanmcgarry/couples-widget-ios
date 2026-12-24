@@ -261,6 +261,38 @@ final class WalkthroughTests: XCTestCase {
         }
     }
 
+    func testSpanish() { walk("es-MX", first: "Lejos", main: "Muéstrale tu día a Maya", album: "Todas las fotos", albumTitle: "Tú y Maya", back: "Atrás", settings: "Configuración", offer: "lado a lado", waiting: "Le guardamos", ended: "Ya no están") }
+    func testPortuguese() { walk("pt-BR", first: "Longe", main: "Mostre seu dia para Maya", album: "Todas as fotos", albumTitle: "Você e Maya", back: "Voltar", settings: "Ajustes", offer: "lado a lado", waiting: "Guardando", ended: "Vocês não estão") }
+    func testJapanese() { walk("ja", first: "離れていても", main: "Mayaに今日を見せる", album: "すべての写真", albumTitle: "あなたとMaya", back: "戻る", settings: "設定", offer: "となり同士に", waiting: "お相手を", ended: "共有は") }
+
+    /// The main screens in one language, with a picture of each. The prices only show on iOS 26.2.
+    private func walk(_ language: String, first: String, main: String, album: String, albumTitle: String, back: String, settings: String, offer: String, waiting: String, ended: String) {
+        checksAccess = false
+        executionTimeAllowance = 300
+        let speaks = ["-AppleLanguages", "(\(language))", "-AppleLocale", language.replacingOccurrences(of: "-", with: "_")]
+        let shop = try? SKTestSession(configurationFileNamed: "Plus")
+        shop?.resetToDefaultState()
+        shop?.clearTransactions()
+        start("new", speaks)
+        see(first, "\(language) 1 First open")
+        app.terminate()
+        start("inviting", speaks)
+        see(waiting, "\(language) 2 Waiting")
+        app.terminate()
+        start("ended", speaks)
+        see(ended, "\(language) 3 Ended")
+        app.terminate()
+        start("together", speaks)
+        see(main, "\(language) 4 Main")
+        tap(album)
+        see(albumTitle, "\(language) 5 Album")
+        tap(back)
+        tap(settings)
+        see("Plus", "\(language) 6 Settings")
+        tap("Plus")
+        see(offer, "\(language) 7 Offer")
+    }
+
     /// Apple's stand-in for a long language: every translated text is shown twice. Text shown once can't be translated.
     func testLongerLanguages() {
         checksAccess = false
