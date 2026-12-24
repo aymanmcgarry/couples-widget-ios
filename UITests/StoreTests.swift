@@ -1,3 +1,4 @@
+import StoreKitTest
 import XCTest
 
 /// Takes the pictures for the App Store page, with sample photos that show no faces. Run it by itself:
@@ -73,5 +74,24 @@ final class StoreTests: XCTestCase {
         tap("Try it with an example partner")
         tap("See Maya")
         keep("their side")
+    }
+
+    /// The two pictures Apple asks for with the plans, and the page that says both people have it. Needs iOS 26.2.
+    func testPlanPictures() throws {
+        let shop = try SKTestSession(configurationFileNamed: "Plus")
+        shop.resetToDefaultState()
+        shop.clearTransactions()
+        shop.disableDialogs = true
+        start()
+        tap("Settings")
+        tap("Plus")
+        XCTAssertTrue(button("Subscribe for $14.99").waitForExistence(timeout: 15))
+        keep("plan yearly")
+        tap("$1.99")
+        XCTAssertTrue(button("Subscribe for $1.99").waitForExistence(timeout: 5))
+        keep("plan monthly")
+        tap("Subscribe for")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'On for you'")).firstMatch.waitForExistence(timeout: 15))
+        keep("both of you")
     }
 }
