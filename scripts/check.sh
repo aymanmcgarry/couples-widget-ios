@@ -40,15 +40,17 @@ else
   for test in $SKIP; do words+=(-skip-testing:"$test"); done
   FLAGS+=(-destination "platform=iOS Simulator,name=${DEVICE:-iPhone 17},OS=${OS:-26.2}")
   run compile 15 "${FLAGS[@]}" build-for-testing || exit 1
-  # Payments and pictures first: they are quick, and their results survive if the screens get stuck.
+  # Payments and store pictures first, each in its own part: a part that runs out of time loses all its pictures.
   failed=0
-  for part in SillAppTests SillUITests; do
+  for part in SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests; do
+    name=${part#*/}
     only=("${words[@]}")
-    if [ -z "$ONLY" ]; then only+=(-only-testing:"$part"); elif [[ "$ONLY" != *$part* ]]; then continue; fi
-    TEST_RUNNER_AUDIT=$AUDIT run "$part" $([ -n "$AUDIT" ] && echo 55 || echo 45) "${FLAGS[@]}" "${only[@]}" \
+    if [ -z "$ONLY" ]; then only+=(-only-testing:"$part"); elif [[ "$ONLY" != *$part* ]]; then continue
+    else only=(); for test in $ONLY; do [[ "$test" == $part* ]] && only+=(-only-testing:"$test"); done
+      for test in $SKIP; do only+=(-skip-testing:"$test"); done; fi
+    TEST_RUNNER_AUDIT=$AUDIT run "$name" $([ -n "$AUDIT" ] && echo 55 || echo 45) "${FLAGS[@]}" "${only[@]}" \
       -test-timeouts-enabled YES -default-test-execution-time-allowance 180 -maximum-test-execution-time-allowance 600 \
-      -resultBundlePath "results/$part.xcresult" test-without-building || failed=1
-    [ -n "$ONLY" ] && break
+      -resultBundlePath "results/$name.xcresult" test-without-building || failed=1
   done
   exit $failed
 fi
