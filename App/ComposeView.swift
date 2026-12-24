@@ -18,17 +18,19 @@ struct ComposeView: View {
     var body: some View {
         switch step {
         case .camera:
-            CameraView(isFirst: isFirst) { dismiss() } picked: { picked in
+            CameraView(isFirst: isFirst) { model.store.deleteDraft(); dismiss() } picked: { picked in
                 guard let small = Pictures.shrink(picked, to: Pictures.sentSize), let image = UIImage(data: small) else {
                     model.trouble = .failed("That photo couldn’t be read. Please try another one.")
                     return
                 }
                 data = small
                 picture = image
+                model.store.saveDraft(small, words: words)
                 step = .words
             }
-        case .words: wordsPage
-        case .name: namePage
+            .onAppear(perform: resume)
+        case .words: wordsPage.onChange(of: words) { _, new in if let data { model.store.saveDraft(data, words: new) } }
+        case .name: namePage.onAppear { if name.isEmpty { name = model.state.myName } }
         }
     }
 
@@ -88,6 +90,15 @@ struct ComposeView: View {
                 .agreementNote()
                 .padding(.top, 12)
         }
+    }
+
+    /// Picks up a photo left unfinished when the app was closed.
+    private func resume() {
+        guard data == nil, let draft = model.store.draft, let image = UIImage(data: draft.picture) else { return }
+        data = draft.picture
+        picture = image
+        words = draft.words
+        step = .words
     }
 
     private func next() {

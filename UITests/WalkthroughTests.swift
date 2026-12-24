@@ -4,15 +4,37 @@ import XCTest
 /// Walks every screen with the pretend iCloud and keeps a picture of each.
 final class WalkthroughTests: XCTestCase {
     private var app: XCUIApplication!
+    private var problems: [String] = []
 
     override func setUp() {
         continueAfterFailure = false
         app = XCUIApplication()
+        problems = []
     }
 
-    private func start(_ scene: String) {
-        app.launchArguments = ["-demo", scene]
+    override func tearDown() {
+        guard !problems.isEmpty else { return }
+        let note = XCTAttachment(string: problems.joined(separator: "\n"))
+        note.name = "accessibility " + name.filter(\.isLetter)
+        note.lifetime = .keepAlways
+        add(note)
+        XCTFail("Apple’s accessibility check: " + problems.joined(separator: "; "))
+    }
+
+    private func start(_ scene: String, _ more: [String] = []) {
+        app.launchArguments = ["-demo", scene] + more
         app.launch()
+    }
+
+    /// Apple's own check for weak contrast, tiny buttons, cut-off text and unnamed buttons.
+    private func audit(_ page: String) {
+        try? app.performAccessibilityAudit { issue in
+            let element = issue.element
+            // Words over a photo sit on a dark shade that the check can't measure.
+            if issue.auditType == .contrast, element?.label.contains("miss you") == true || element?.label.contains("From ") == true { return true }
+            self.problems.append("\(page): \(issue.compactDescription) [\(element?.label.prefix(60) ?? "no element")]")
+            return true
+        }
     }
 
     private func see(_ text: String, _ picture: String? = nil, file: StaticString = #filePath, line: UInt = #line) {
@@ -24,7 +46,11 @@ final class WalkthroughTests: XCTestCase {
         shot.name = picture
         shot.lifetime = .keepAlways
         add(shot)
+        if checksAccess { audit(picture) }
     }
+
+    /// Off for runs in other languages and text sizes, which are for the pictures.
+    private var checksAccess = true
 
     private func tap(_ label: String, file: StaticString = #filePath, line: UInt = #line) {
         let button = app.buttons.matching(NSPredicate(format: "label BEGINSWITH[c] %@", label)).firstMatch
@@ -183,5 +209,111 @@ final class WalkthroughTests: XCTestCase {
         see("You and Maya")
         for _ in 0..<14 { app.swipeUp(velocity: .fast) }
         XCTAssertFalse(app.buttons["See Plus"].exists)
+    }
+
+    // MARK: Odd situations
+
+    func testLargestText() {
+        checksAccess = false
+        let large = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        start("new", large)
+        see("Far apart", "L1 First open, largest text")
+        app.terminate()
+        start("together", large)
+        see("Show Maya your day", "L2 Main, largest text")
+        tap("Settings")
+        see("Your name", "L3 Settings, largest text")
+        tap("Plus")
+        see("side by side", "L4 Offer, largest text")
+        XCTAssertTrue(app.buttons["Close"].firstMatch.isHittable)
+    }
+
+    func testLongAndUnusualNames() {
+        checksAccess = false
+        for (index, name) in ["Maximiliana-Rosalind", "محمد عبد الرحمن", "👩‍❤️‍👨🎉🚲"].enumerated() {
+            start("together", ["-demoPartner", name, "-demoWords", index == 1 ? "أفتقدك كثيرا يا حبيبي" : "WWWWWWWWWW WWWWWWWWWW WWWWWWWW"])
+            see("your day", "N\(index + 1) Unusual name")
+            tap("All photos")
+            see("You and", "N\(index + 1)b Album")
+            app.terminate()
+        }
+    }
+
+    func testOtherRegions() {
+        checksAccess = false
+        for (language, region) in [("de", "de_DE"), ("th", "th_TH"), ("ar", "ar_SA")] {
+            start("together", ["-AppleLanguages", "(\(language))", "-AppleLocale", region])
+            see("your day", "R \(region)")
+            app.terminate()
+        }
+    }
+
+    func testTappingSendTwiceSendsOnce() {
+        start("together")
+        tap("Show Maya your day")
+        tap("Take photo")
+        let send = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Send to Maya'")).firstMatch
+        XCTAssertTrue(send.waitForExistence(timeout: 10))
+        send.doubleTap()
+        tap("All photos")
+        see("You and Maya")
+        let mine = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'You,'")).count
+        XCTAssertEqual(mine, 4, "three of Leo’s photos and one new one")
+    }
+
+    func testClosingTheAppKeepsAnUnfinishedPhoto() {
+        start("new", ["-demoKeep", "YES"])
+        tap("Take the first photo")
+        tap("Take photo")
+        type("half written", into: "Up to 30 letters")
+        app.terminate()
+        start("new", ["-demoKeep", "YES"])
+        XCTAssertTrue(app.textFields["Up to 30 letters"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.textFields["Up to 30 letters"].value as? String, "half written")
+        tap("Back")
+        tap("Close")
+        see("Far apart")
+    }
+
+    /// Three hundred taps in random places, the same ones each time. Nothing may crash or get stuck.
+    func testRandomTapping() {
+        start("together")
+        see("Show Maya your day")
+        var number: UInt64 = 7
+        func next() -> Double { number = number &* 6364136223846793005 &+ 1442695040888963407; return Double(number >> 33) / Double(1 << 31) }
+        for _ in 0..<300 {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.05 + next() * 0.9, dy: 0.08 + next() * 0.86)).tap()
+            if app.state != .runningForeground {
+                XCTAssertNotEqual(app.state, .notRunning, "the app crashed")
+                app.activate()
+            }
+        }
+        app.terminate()
+        start("together")
+        see("Show Maya your day")
+    }
+
+    func testPlusCoversThePartnerWithoutBuying() {
+        start("plus")
+        tap("Settings")
+        see("Both of you")
+        tap("Plus")
+        see("On for you")
+        XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Get Plus'")).firstMatch.exists)
+    }
+
+    func testCancelledPurchaseIsCalm() async throws {
+        let shop = try SKTestSession(configurationFileNamed: "Plus")
+        shop.resetToDefaultState()
+        shop.clearTransactions()
+        try await shop.setSimulatedError(.generic(.userCancelled), forAPI: .purchase)
+        await MainActor.run {
+            start("many")
+            tap("Settings")
+            tap("Plus")
+            tap("Get Plus for you and Maya")
+            see("side by side")
+            XCTAssertFalse(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'go through'")).firstMatch.waitForExistence(timeout: 2))
+        }
     }
 }

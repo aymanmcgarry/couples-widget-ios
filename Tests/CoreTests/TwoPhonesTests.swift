@@ -251,10 +251,98 @@ final class TwoPhonesTests: XCTestCase {
         XCTAssertEqual(maya.words.count, 11)
     }
 
-    func testUnreadableStateIsKeptAside() throws {
-        let store = Store(folder: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
-        try Data("broken".utf8).write(to: store.folder.appendingPathComponent("state.json"))
+    /// Two phones do random things in a random order, sometimes without a signal, and must agree in the end.
+    func testAnyOrderEndsTheSame() async throws {
+        for seed in 1...40 {
+            var dice = SeededDice(seed: UInt64(seed))
+            let (space, leo, maya) = try await pair()
+            _ = await leo.engine.sync()
+            for step in 0..<40 {
+                let phone = Bool.random(using: &dice) ? leo : maya
+                switch Int.random(in: 0..<8, using: &dice) {
+                case 0...2: try phone.add("\(seed)-\(step)", minutesAgo: Double(40 - step) / 10)
+                case 3: if let photo = phone.store.read().photos.randomElement(using: &dice) {
+                    try phone.store.update { $0.removePhoto(photo.id) }
+                    phone.store.deleteFiles([photo.id])
+                }
+                case 4: await space.set(offline: Bool.random(using: &dice))
+                case 5: _ = await phone.widget.sync()
+                default: _ = await phone.engine.sync()
+                }
+            }
+            await space.set(offline: false)
+            for _ in 0..<4 { _ = await leo.engine.sync(); _ = await maya.engine.sync() }
+            XCTAssertEqual(leo.words, maya.words, "seed \(seed)")
+            for photo in leo.store.read().photos {
+                XCTAssertTrue(leo.hasFile(photo.id) && maya.hasFile(photo.id), "seed \(seed): a photo without its picture")
+            }
+            // Then one of them leaves or blocks, and the other keeps what they have.
+            let (quitter, other) = seed % 2 == 0 ? (leo, maya) : (maya, leo)
+            let kept = other.words
+            try quitter.store.update { if seed % 3 == 0 { $0.blockPartner(at: Date()) } else { $0.stopSharing() } }
+            _ = await quitter.engine.sync()
+            _ = await other.engine.sync()
+            XCTAssertEqual(other.store.read().couple?.stage, .ended, "seed \(seed)")
+            XCTAssertEqual(other.words, kept)
+            XCTAssertNil(other.store.read().widgetPlan(from: Date())[0].theirs)
+            try? FileManager.default.removeItem(at: leo.store.folder)
+            try? FileManager.default.removeItem(at: maya.store.folder)
+        }
+    }
+
+    // MARK: Saved files
+
+    private func newStore() -> Store { Store(folder: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)) }
+
+    func testDamagedFileFallsBackToTheLastGoodOne() throws {
+        let store = newStore()
+        try store.update { $0.myName = "Leo" }
         try store.update { $0.replay = false }
-        XCTAssertEqual(try Data(contentsOf: store.folder.appendingPathComponent("state-unreadable.json")), Data("broken".utf8))
+        try Data("{\"photos\": [{\"id".utf8).write(to: store.folder.appendingPathComponent("state.json"))
+        XCTAssertEqual(store.read().myName, "Leo")
+        try store.update { $0.isBarred = false }
+        XCTAssertEqual(store.read().myName, "Leo")
+    }
+
+    func testOneBadPhotoDoesNotLoseTheRest() throws {
+        let json = """
+        {"photos": [{"id": "broken"}, {"id": "a", "space": "s", "fromMe": true, "name": "Leo", "words": "hi", "sentAt": 1, "zone": "GMT", "check": "clear", "delivered": true, "inCloud": true}], "somethingNew": 4}
+        """
+        let state = try JSONDecoder().decode(AppState.self, from: Data(json.utf8))
+        XCTAssertEqual(state.photos.map(\.id), ["a"])
+        XCTAssertTrue(state.replay)
+    }
+
+    func testDraftSurvivesClosing() {
+        let store = newStore()
+        XCTAssertNil(store.draft)
+        store.saveDraft(Data([1, 2]), words: "on my way 🚲")
+        XCTAssertEqual(store.draft?.words, "on my way 🚲")
+        store.deleteDraft()
+        XCTAssertNil(store.draft)
+    }
+
+    func testFiveThousandPhotosStayQuick() throws {
+        let store = newStore()
+        try store.update { state in
+            state.couple = Couple(space: "s", spaceOwner: "leo", side: .host, stage: .together, me: Person(name: "Leo", zone: "GMT"), partner: Person(name: "Maya", zone: "GMT"))
+            state.photos = (0..<5000).map { Photo(id: "\($0)", space: "s", fromMe: $0 % 2 == 0, name: "Leo", words: "hi", sentAt: Date(timeIntervalSince1970: Double($0)), zone: "GMT") }
+        }
+        let start = Date()
+        XCTAssertEqual(store.read().openPhotos(at: Date()).count, 20)
+        XCTAssertLessThan(Date().timeIntervalSince(start), 1)
+    }
+}
+
+/// The same "random" choices every time for the same seed, so a failure can be repeated.
+struct SeededDice: RandomNumberGenerator {
+    private var state: UInt64
+    init(seed: UInt64) { state = seed &* 0x9E3779B97F4A7C15 }
+    mutating func next() -> UInt64 {
+        state &+= 0x9E3779B97F4A7C15
+        var mixed = state
+        mixed = (mixed ^ (mixed >> 30)) &* 0xBF58476D1CE4E5B9
+        mixed = (mixed ^ (mixed >> 27)) &* 0x94D049BB133111EB
+        return mixed ^ (mixed >> 31)
     }
 }

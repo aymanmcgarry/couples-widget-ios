@@ -226,6 +226,28 @@ final class CoreTests: XCTestCase {
         XCTAssertFalse(words.isDay(in: "Asia/Tokyo"))
     }
 
+    func testClockChangesMidnightAndTravel() {
+        func at(_ text: String) -> Date { ISO8601DateFormatter().date(from: text)! }
+        func words(_ now: String, _ here: String) -> TimeWords { TimeWords(now: at(now), here: TimeZone(identifier: here)!, locale: Locale(identifier: "en_US")) }
+        // Clocks go forward in Madrid at 1:00 UTC on March 28, 2027.
+        XCTAssertEqual(words("2027-03-28T00:59:00Z", chicago).clock(in: madrid), "1:59 AM")
+        XCTAssertEqual(words("2027-03-28T01:00:00Z", chicago).clock(in: madrid), "3:00 AM")
+        // Two minutes ago, but yesterday on the sender's clock.
+        XCTAssertEqual(words("2026-12-31T23:01:00Z", chicago).stamp(at("2026-12-31T22:59:00Z"), zone: madrid), "Thu 11:59 PM")
+        XCTAssertEqual(words("2028-02-29T12:00:00Z", madrid).stamp(at("2028-02-01T12:00:00Z"), zone: madrid), "Feb 1")
+        // A phone whose clock is behind never shows a photo from the future oddly.
+        XCTAssertEqual(words("2026-12-24T10:00:00Z", madrid).stamp(at("2026-12-24T10:05:00Z"), zone: madrid), "11:05 AM")
+        XCTAssertEqual(words("2026-12-24T10:00:00Z", madrid).stampThere(at("2026-12-24T09:00:00Z"), zone: "Not/AZone"), "10:00 AM")
+    }
+
+    func testOtherCalendarsAndClocks() {
+        let german = TimeWords(now: now, here: TimeZone(identifier: chicago)!, locale: Locale(identifier: "de_DE"))
+        XCTAssertEqual(german.clock(in: madrid), "16:41")
+        let thai = TimeWords(now: now, here: TimeZone(identifier: chicago)!, locale: Locale(identifier: "th_TH@calendar=buddhist"))
+        XCTAssertFalse(thai.stamp(now.addingTimeInterval(-20 * 86400), zone: madrid).isEmpty)
+        XCTAssertTrue(thai.isDay(in: chicago))
+    }
+
     func testStateSurvivesSaving() throws {
         var state = AppState(couple: couple(), photos: [photo("a", mine: false, hoursAgo: 1)])
         state.blockPartner(at: now)

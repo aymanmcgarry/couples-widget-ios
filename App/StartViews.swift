@@ -187,6 +187,7 @@ struct JoinView: View {
                 .agreementNote()
                 .padding(.top, 12)
         }
+        .onAppear { if name.isEmpty { name = model.state.myName } }
     }
 
     private func join() {

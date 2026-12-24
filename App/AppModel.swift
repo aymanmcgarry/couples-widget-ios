@@ -65,6 +65,8 @@ final class AppModel {
         inviteWasShown = UserDefaults.standard.bool(forKey: "inviteWasShown")
         plus.onChange = { [weak self] until in self?.plusChanged(until) }
         plus.start()
+        // Someone who left in the middle of a photo comes back to it.
+        if store.draft != nil, state.couple == nil || state.couple?.stage != .ended { sheet = .compose }
     }
 
     var hasPlus: Bool { state.hasPlus(at: .now) }
@@ -118,6 +120,7 @@ final class AppModel {
         inviteWasShown = true
         change { state in
             state.couple = couple
+            state.myName = couple.me.name
             if couple.side == .guest { state.faces = Faces(me: .woman, partner: .man) }
             if state.blocked.isEmpty { state.blocked = blocked }
         }
@@ -162,6 +165,7 @@ final class AppModel {
             change { state in
                 state.stopSharing()
                 state.couple = Couple(space: space.space, spaceOwner: space.spaceOwner, side: .host, stage: .inviting, me: me, inviteURL: space.inviteURL)
+                state.myName = me.name
             }
             guard send(picture, words: words) else { return false }
             try? await cloud.subscribe(as: .host)
@@ -227,6 +231,7 @@ final class AppModel {
                 state.couple = Couple(space: space.space, spaceOwner: space.spaceOwner, side: .guest, stage: .together, me: me,
                                       partner: Person(name: invitation.from, zone: me.zone), partnerID: invitation.fromID)
                 state.faces = Faces(me: .woman, partner: .man)
+                state.myName = me.name
                 for photo in early {
                     var moved = photo
                     moved.space = space.space
@@ -263,6 +268,7 @@ final class AppModel {
             trouble = .failed("This couldn’t be saved. Your iPhone may be out of space.")
             return false
         }
+        store.deleteDraft()
         change {
             $0.photos.append(Photo(id: id, space: couple.space, fromMe: true, name: couple.me.name, words: tidy(words, limit: Limits.words),
                                    sentAt: .now, zone: TimeZone.current.identifier, delivered: false))
@@ -333,7 +339,7 @@ final class AppModel {
     func rename(_ name: String) {
         let name = tidy(name, limit: Limits.name)
         guard !name.isEmpty, name != state.couple?.me.name else { return }
-        change { $0.couple?.me.name = name; $0.personNeedsSaving = true }
+        change { $0.couple?.me.name = name; $0.myName = name; $0.personNeedsSaving = true }
         Task { await refresh() }
     }
 

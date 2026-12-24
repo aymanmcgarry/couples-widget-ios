@@ -78,9 +78,18 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.sill.couple.uitests
         GENERATE_INFOPLIST_FILE: YES
+  SillAppTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [AppTests, Resources/Plus.storekit]
+    dependencies: [{ target: Sill }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.sill.couple.apptests
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   Sill:
     build: { targets: { Sill: all } }
     run: { config: Debug, storeKitConfiguration: Resources/Plus.storekit }
-    test: { config: Debug, targets: [SillUITests] }
+    test: { config: Debug, targets: [SillAppTests, SillUITests], commandLineArguments: { "-demo new": true } }
     archive: { config: Release }

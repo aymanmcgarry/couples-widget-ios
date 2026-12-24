@@ -22,7 +22,9 @@ final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
     private init(scene: String) {
         self.scene = scene
         isOn = scene == "covered"
-        let folder = FileManager.default.temporaryDirectory.appending(path: "demo-" + UUID().uuidString)
+        // -demoKeep YES uses one folder, to test closing and reopening the app.
+        let keeps = UserDefaults.standard.bool(forKey: "demoKeep")
+        let folder = FileManager.default.temporaryDirectory.appending(path: "demo-" + (keeps ? "kept" : UUID().uuidString))
         store = Store(folder: folder)
         UserDefaults.standard.set(scene != "inviting", forKey: "inviteWasShown")
         try? store.update { self.fill(&$0) }
@@ -36,12 +38,13 @@ final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
     private func fill(_ state: inout AppState) {
         guard !["new", "invited", "signedOut"].contains(scene) else { return }
         let now = Date.now, here = TimeZone.current.identifier, there = "Europe/Madrid"
+        let partner = UserDefaults.standard.string(forKey: "demoPartner") ?? "Maya"
         let isWaiting = ["inviting", "waiting"].contains(scene)
         state.couple = Couple(space: "demo", spaceOwner: "me", side: .host, stage: isWaiting ? .inviting : scene == "ended" ? .ended : .together,
-                              me: Person(name: "Leo", zone: here), partner: isWaiting ? nil : Person(name: "Maya", zone: there), partnerID: "maya-id",
+                              me: Person(name: "Leo", zone: here), partner: isWaiting ? nil : Person(name: partner, zone: there), partnerID: "maya-id",
                               inviteURL: URL(string: "https://www.icloud.com/share/demo"))
         state.hasSeenWidgetGuide = true
-        if ["plus", "ended"].contains(scene) { state.myPlusUntil = scene == "plus" ? now.addingTimeInterval(30 * 86400) : nil }
+        if scene == "plus" { state.couple?.partner?.plusUntil = now.addingTimeInterval(30 * 86400) }
         let samples: [(String, Bool, Double, String)] = isWaiting ? [("himp", true, 0.1, "hi from here")] : [
             ("her", false, 0.2, "miss you"), ("himp", true, 1, "hi from here"), ("harbor", false, 44, "lunch is this way"),
             ("pup", true, 60, "look who I met"), ("sea", false, 90, "wish you were here"), ("street", true, 100, ""),
@@ -53,7 +56,7 @@ final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
             let id = "demo-\(index)", age = hours + Double(index / samples.count) * 120
             try? data.write(to: store.photoFile(id))
             try? Pictures.shrink(data, to: Pictures.smallSize)?.write(to: store.smallFile(id))
-            state.photos.append(Photo(id: id, space: "demo", fromMe: mine, name: mine ? "Leo" : "Maya", words: words, sentAt: now.addingTimeInterval(-age * 3600),
+            state.photos.append(Photo(id: id, space: "demo", fromMe: mine, name: mine ? "Leo" : partner, words: UserDefaults.standard.string(forKey: "demoWords") ?? words, sentAt: now.addingTimeInterval(-age * 3600),
                                       zone: mine ? here : there, check: scene == "covered" && index == 0 ? .covered : .clear))
         }
         if scene == "offline" { state.photos[1].delivered = false }

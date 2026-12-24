@@ -16,27 +16,30 @@ struct Store: Sendable {
     /// A smaller copy, because widgets have very little memory.
     func smallFile(_ id: String) -> URL { folder.appending(path: "photos/\(id)-small.jpg") }
 
+    /// The last version that was read back without trouble.
+    private var backupFile: URL { folder.appending(path: "state-backup.json") }
+
     func read() -> AppState {
-        guard let data = try? Data(contentsOf: stateFile) else { return AppState() }
-        return (try? JSONDecoder().decode(AppState.self, from: data)) ?? AppState()
+        decode(stateFile) ?? decode(backupFile) ?? AppState()
+    }
+
+    private func decode(_ file: URL) -> AppState? {
+        (try? Data(contentsOf: file)).flatMap { try? JSONDecoder().decode(AppState.self, from: $0) }
     }
 
     /// Reads, changes and saves in one locked step.
     @discardableResult
     func update<T>(_ change: (inout AppState) -> T) throws -> T {
-        let lock = open(folder.appending(path: "lock").path(percentEncoded: false), O_CREAT | O_RDWR, 0o600)
+        let lock = open(folder.appending(path: "lock").path, O_CREAT | O_RDWR, 0o600)
         if lock >= 0 { flock(lock, LOCK_EX) }
         defer { if lock >= 0 { flock(lock, LOCK_UN); close(lock) } }
 
-        var state = AppState()
-        if let data = try? Data(contentsOf: stateFile) {
-            do {
-                state = try JSONDecoder().decode(AppState.self, from: data)
-            } catch {
-                // Never overwrite a file we can't read. Keep it aside first.
-                try? FileManager.default.copyItem(at: stateFile, to: folder.appending(path: "state-unreadable.json"))
-            }
+        let saved = decode(stateFile)
+        if let saved {
+            // Renaming is one step, so a crash can't leave both files half-written.
+            if (try? JSONEncoder().encode(saved).write(to: backupFile, options: .atomic)) == nil { throw CocoaError(.fileWriteOutOfSpace) }
         }
+        var state = saved ?? read()
         let result = change(&state)
         let data = try JSONEncoder().encode(state)
         #if os(iOS)
@@ -46,6 +49,27 @@ struct Store: Sendable {
         try data.write(to: stateFile, options: .atomic)
         #endif
         return result
+    }
+
+    // MARK: A photo not sent yet
+
+    private var draftFile: URL { folder.appending(path: "draft.jpg") }
+    private var draftWordsFile: URL { folder.appending(path: "draft.txt") }
+
+    /// Keeps the photo and words someone is working on, so closing the app loses nothing.
+    func saveDraft(_ picture: Data, words: String) {
+        try? picture.write(to: draftFile, options: .atomic)
+        try? Data(words.utf8).write(to: draftWordsFile, options: .atomic)
+    }
+
+    var draft: (picture: Data, words: String)? {
+        guard let picture = try? Data(contentsOf: draftFile) else { return nil }
+        return (picture, (try? String(contentsOf: draftWordsFile, encoding: .utf8)) ?? "")
+    }
+
+    func deleteDraft() {
+        try? FileManager.default.removeItem(at: draftFile)
+        try? FileManager.default.removeItem(at: draftWordsFile)
     }
 
     func deleteFiles(_ ids: [String]) {

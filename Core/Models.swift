@@ -108,4 +108,35 @@ struct AppState: Codable, Equatable, Sendable {
     var lastSync: Date?
     var hasSeenWidgetGuide = false
     var isBarred = false
+    /// Remembered so the name is asked only once, even with a new partner.
+    var myName = ""
+}
+
+extension AppState {
+    /// Reads files saved by any version, and keeps whatever parts of a damaged one still make sense.
+    init(from decoder: any Decoder) throws {
+        let box = try decoder.container(keyedBy: CodingKeys.self)
+        func read<T: Decodable>(_ key: CodingKeys, _ fallback: T) -> T { (try? box.decodeIfPresent(T.self, forKey: key)) ?? fallback }
+        self.init()
+        couple = read(.couple, nil)
+        photos = read(.photos, [Kept<Photo>]()).compactMap(\.value)
+        blocked = read(.blocked, [Kept<BlockedPerson>]()).compactMap(\.value)
+        toClose = read(.toClose, [Kept<SpaceToClose>]()).compactMap(\.value)
+        toRemove = read(.toRemove, [])
+        bookmark = read(.bookmark, nil)
+        myPlusUntil = read(.myPlusUntil, nil)
+        replay = read(.replay, true)
+        faces = read(.faces, Faces())
+        personNeedsSaving = read(.personNeedsSaving, false)
+        lastSync = read(.lastSync, nil)
+        hasSeenWidgetGuide = read(.hasSeenWidgetGuide, false)
+        isBarred = read(.isBarred, false)
+        myName = read(.myName, "")
+    }
+
+    /// One item of a list. An unreadable one is skipped instead of losing the whole list.
+    private struct Kept<Value: Decodable>: Decodable {
+        var value: Value?
+        init(from decoder: any Decoder) throws { value = try? Value(from: decoder) }
+    }
 }

@@ -19,7 +19,9 @@ if [ "$WHAT" = build ]; then
   run release "${FLAGS[@]}" -destination "generic/platform=iOS" -configuration Release build || exit 1
   if find build/Build/Products/Release-iphoneos/Sill.app -name "demo-*" | grep -q .; then echo "Sample photos are in the release build"; exit 1; fi
 else
-  # Test purchases only work in the iOS 26.2 simulator, not in 26.3 to 26.5.
-  run test "${FLAGS[@]}" -destination "platform=iOS Simulator,name=${DEVICE:-iPhone 17},OS=26.2" ${ONLY:+-only-testing:"$ONLY"} \
+  words=()
+  for test in $ONLY; do words+=(-only-testing:"$test"); done
+  for test in $SKIP; do words+=(-skip-testing:"$test"); done
+  run test "${FLAGS[@]}" -destination "platform=iOS Simulator,name=${DEVICE:-iPhone 17},OS=${OS:-26.2}" "${words[@]}" \
     -resultBundlePath results/run.xcresult test
 fi
