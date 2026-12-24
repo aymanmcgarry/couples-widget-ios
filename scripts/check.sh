@@ -31,6 +31,8 @@ if [ "$WHAT" = build ]; then
   xcodegen --quiet || exit 1
   run release 20 "${FLAGS[@]}" -destination "generic/platform=iOS" -configuration Release build || exit 1
   if find build/Build/Products/Release-iphoneos/Sill.app -name "demo-*" | grep -q .; then echo "Sample photos are in the release build"; exit 1; fi
+  # Nothing hidden: neither the pretend iCloud nor its launch options may be in the app people get.
+  if strings -a build/Build/Products/Release-iphoneos/Sill.app/Sill | grep -E "DemoCloud|demoKeep|demoPartner"; then echo "Test code is in the release build"; exit 1; fi
   if ! grep -q translated.yml ci_scripts/ci_post_clone.sh && find build/Build/Products/Release-iphoneos/Sill.app -name "*.lproj" | grep -E "/(es|pt|ja|de|fr|it|ko|zh)[^/]*\.lproj"; then echo "A language that isn't released yet is in the release build"; exit 1; fi
 else
   words=()

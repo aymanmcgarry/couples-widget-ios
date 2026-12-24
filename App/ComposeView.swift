@@ -220,14 +220,14 @@ private struct CameraView: View {
 
     private func takePhoto() async -> Data? {
         #if DEBUG
-        if DemoCloud.isOn { return DemoCloud.picture("himp") }
+        if DemoCloud.isOn { return DemoCloud.picture(DemoCloud.scene == "pair" ? "cakes" : "himp") }
         #endif
         return await camera.take(angle: angle)
     }
 
     @ViewBuilder private var missing: some View {
         #if DEBUG
-        if DemoCloud.isOn, let data = DemoCloud.picture("himp"), let image = UIImage(data: data) {
+        if DemoCloud.isOn, let data = DemoCloud.picture(DemoCloud.scene == "pair" ? "cakes" : "himp"), let image = UIImage(data: data) {
             Color.clear.overlay { Image(uiImage: image).resizable().scaledToFill() }.clipped().ignoresSafeArea()
         }
         #endif

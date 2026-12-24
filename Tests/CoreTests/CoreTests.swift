@@ -332,6 +332,9 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(TimeWords(now: now, here: here, locale: Locale(identifier: "en_US")).hour(20), "8 PM")
         XCTAssertEqual(TimeWords(now: now, here: here, locale: Locale(identifier: "en_US")).hour(0), "12 AM")
         XCTAssertTrue(TimeWords(now: now, here: here, locale: Locale(identifier: "de_DE")).hour(20).hasPrefix("20"))
+        for place in ["en_GB", "it_IT", "es_ES", "ja_JP", "fr_FR", "ko_KR", "zh_Hant_TW", "pt_BR", "es_MX"] {
+            XCTAssertFalse(TimeWords(now: now, here: here, locale: Locale(identifier: place)).hour(8).allSatisfy(\.isNumber), place)
+        }
     }
 
     func testClockChangesMidnightAndTravel() {

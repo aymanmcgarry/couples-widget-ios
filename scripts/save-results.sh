@@ -15,6 +15,8 @@ for test in json.load(open("shots/manifest.json")):
         name = re.sub(r"_\d+_[0-9A-F-]{36}(\.\w+)$", r"\1", shot["suggestedHumanReadableName"])
         if name.endswith(".txt"):
             os.replace(f"shots/{shot['exportedFileName']}", "out/" + name)
+        elif name.startswith("Store "):
+            os.replace(f"shots/{shot['exportedFileName']}", "out/" + name)
         elif name.endswith((".png", ".heic")):
             subprocess.run(["sips", "-s", "format", "jpeg", "-Z", "1300", f"shots/{shot['exportedFileName']}", "--out", "out/" + os.path.splitext(name)[0] + ".jpg"], stdout=subprocess.DEVNULL)
 P

@@ -9,7 +9,8 @@ final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
     static var isOn: Bool { scene != nil }
 
     static func picture(_ name: String) -> Data? {
-        Bundle.main.url(forResource: "demo-" + name, withExtension: "jpg").flatMap { try? Data(contentsOf: $0) }
+        // The photos of the example partner are in the app anyway.
+        (Bundle.main.url(forResource: "demo-" + name, withExtension: "jpg") ?? Bundle.main.url(forResource: "example-" + name, withExtension: "jpg")).flatMap { try? Data(contentsOf: $0) }
     }
 
     let store: Store
@@ -49,7 +50,10 @@ final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
         // "answer" is the moment before the first reply: her photo is here, and nothing has been sent back.
         state.hasSeenOffer = scene != "answer"
         if scene == "plus" { state.couple?.partner?.plusUntil = now.addingTimeInterval(30 * 86400) }
-        let samples: [(String, Bool, Double, String)] = isWaiting ? [("himp", true, 0.1, "hi from here")] : [
+        // No faces in the pictures for the App Store.
+        let samples: [(String, Bool, Double, String)] = scene == "pair" ? [
+            ("harbor", false, 0, "on my way to work"), ("cakes", true, 0, "breakfast here"), ("pup", true, 60, "look who I met"), ("sea", false, 90, "wish you were here"),
+        ] : isWaiting ? [("himp", true, 0.1, "hi from here")] : [
             ("her", false, 0.2, "miss you"), ("himp", true, 1, "hi from here"), ("harbor", false, 44, "lunch is this way"),
             ("pup", true, 60, "look who I met"), ("sea", false, 90, "wish you were here"), ("street", true, 100, ""),
         ]

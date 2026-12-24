@@ -22,7 +22,9 @@ struct TimeWords {
     /// "8 AM", or "8 Uhr" in German. The hour is the same on both clocks, so no place is needed.
     func hour(_ hour: Int) -> String {
         let zone = TimeZone(secondsFromGMT: 0) ?? here
-        return format(Date(timeIntervalSince1970: Double(hour) * 3600), "j", in: zone)
+        let date = Date(timeIntervalSince1970: Double(hour) * 3600), short = format(date, "j", in: zone)
+        // "08" alone doesn't read as a time.
+        return short.allSatisfy(\.isNumber) ? format(date, "jmm", in: zone) : short
     }
 
     /// "5:29 PM" today, "Tue 1:12 PM" this week, "Dec 3" before that. All in the sender's time zone.
