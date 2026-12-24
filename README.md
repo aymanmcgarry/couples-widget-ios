@@ -4,9 +4,10 @@ Send a photo and it shows up on your partner's Home Screen. Theirs shows up on y
 
 **Status: design and plan only. No app code until the look, logo, price and plan are approved.**
 
-- Design page (5 looks, 5 logos, 31 workflow screens): https://claude.ai/artifact/4NhSPxXvyeGURHzJWNacNP, copy in `design/page/`
+- Design page (4 versions of Two skies with a man and a woman, the first 5 looks and logos, 31 workflow screens): https://claude.ai/artifact/4NhSPxXvyeGURHzJWNacNP, copy in `design/page/`
 - A to Z plan: https://claude.ai/artifact/EaYRjdonKoRezrh8nYkFRe
 - `design/source/`: HTML and scripts that draw the screens. `design/photo-credits.txt`: sample photos, for mockups only.
+- `design/source/people/`: the man and woman are traced from a CC0 MakeHuman body model, with hair and clothes drawn by hand in `duoart.js`, so the art can ship in the app.
 
 ## Rules
 
