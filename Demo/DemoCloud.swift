@@ -3,7 +3,7 @@ import Foundation
 import UIKit
 
 /// A pretend iCloud for the simulator, which has no Apple account. Left out of release builds
-/// (see EXCLUDED_SOURCE_FILE_NAMES in project.yml). Start it with: -demo new | inviting | invited | together | plus | many | covered | ended | offline | signedOut
+/// (see EXCLUDED_SOURCE_FILE_NAMES in project.yml). Start it with: -demo new | inviting | invited | together | plus | many | covered | ended | offline | signedOut | usedLink | cameraOff
 final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
     static let scene: String? = UserDefaults.standard.string(forKey: "demo")
     static var isOn: Bool { scene != nil }
@@ -28,7 +28,7 @@ final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
         store = Store(folder: folder)
         UserDefaults.standard.set(scene != "inviting", forKey: "inviteWasShown")
         try? store.update { self.fill(&$0) }
-        if ["invited"].contains(scene) {
+        if ["invited", "usedLink"].contains(scene) {
             Task { @MainActor in
                 AppModel.shared.receive(Invitation(id: "demo", from: "Leo", fromID: "leo-id"), isMine: false)
             }
@@ -36,7 +36,7 @@ final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
     }
 
     private func fill(_ state: inout AppState) {
-        guard !["new", "invited", "signedOut"].contains(scene) else { return }
+        guard !["new", "invited", "usedLink", "cameraOff", "signedOut"].contains(scene) else { return }
         let now = Date.now, here = TimeZone.current.identifier, there = "Europe/Madrid"
         let partner = UserDefaults.standard.string(forKey: "demoPartner") ?? "Maya"
         let isWaiting = ["inviting", "waiting"].contains(scene)
@@ -68,7 +68,10 @@ final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
     func account() async -> CloudAccount { scene == "signedOut" ? .signedOut : .ready }
     func createSpace(me: Person) async throws -> NewSpace { NewSpace(space: "demo", spaceOwner: "me", inviteURL: URL(string: "https://www.icloud.com/share/demo")!) }
     func newLink(for couple: Couple) async throws -> URL { URL(string: "https://www.icloud.com/share/demo2")! }
-    func join(_ invitation: Invitation, me: Person) async throws -> SpaceToClose { SpaceToClose(space: "demo", spaceOwner: "leo", side: .guest) }
+    func join(_ invitation: Invitation, me: Person) async throws -> SpaceToClose {
+        if scene == "usedLink" { throw CloudProblem.linkUsed }
+        return SpaceToClose(space: "demo", spaceOwner: "leo", side: .guest)
+    }
     func existingCouple() async throws -> Couple? { nil }
     func save(_ person: Person, in couple: Couple, tellPartner: Bool) async throws { try check() }
     func send(_ photo: Photo, file: URL, in couple: Couple) async throws { try check() }

@@ -15,6 +15,13 @@ final class PlusStoreTests: XCTestCase {
         shop.resetToDefaultState()
         shop.clearTransactions()
         shop.disableDialogs = true
+        // Apple's test store takes a moment to forget the previous test's purchase.
+        for _ in 0..<100 {
+            var left = 0
+            for await _ in Transaction.currentEntitlements { left += 1 }
+            if left == 0 { break }
+            try await Task.sleep(for: .milliseconds(100))
+        }
         until = nil
         plus = PlusStore()
         plus.onChange = { [weak self] in self?.until = $0 }

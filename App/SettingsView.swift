@@ -91,11 +91,12 @@ struct SettingsView: View {
 
     private func row(_ title: String, _ value: String = "", color: Color = .ink, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            HStack {
-                Text(title).multilineTextAlignment(.leading)
-                Spacer()
-                Text(value).font(.sans(17, .body, bold: false)).foregroundStyle(Color.inkSoft).lineLimit(1)
+            let detail = Text(value).font(.sans(17, .body, bold: false)).foregroundStyle(Color.inkSoft).lineLimit(1)
+            ViewThatFits(in: .horizontal) {
+                HStack { Text(title).lineLimit(1); Spacer(); detail }
+                VStack(alignment: .leading) { Text(title).multilineTextAlignment(.leading); if !value.isEmpty { detail } }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .font(.sans(17))
             .foregroundStyle(color)
             .padding(.vertical, 10)
@@ -161,6 +162,7 @@ struct FacesView: View {
                 Text("Woman").tag(Faces.Face.woman)
             }
             .pickerStyle(.segmented)
+            .environment(\.colorScheme, .light)
         }
     }
 }

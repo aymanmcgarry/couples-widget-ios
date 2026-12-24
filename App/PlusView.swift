@@ -8,6 +8,7 @@ struct PlusView: View {
     @State private var note: String?
     @State private var isReadingTerms = false
     @State private var isAddingWidget = false
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         if model.hasPlus { owned } else { offer }
@@ -42,9 +43,13 @@ struct PlusView: View {
                     ProgressView().tint(.ink).frame(maxWidth: .infinity).padding(.vertical, 40)
                 }
             } else {
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 10) { plans }
-                    VStack(spacing: 10) { plans }
+                Group {
+                    if textSize.isAccessibilitySize { VStack(spacing: 10) { plans } } else {
+                        ViewThatFits(in: .horizontal) {
+                            HStack(spacing: 10) { plans }
+                            VStack(spacing: 10) { plans }
+                        }
+                    }
                 }
                 .padding(.top, 18)
                 Button("Get Plus for \(pair)") { Task { await buy() } }
@@ -59,16 +64,21 @@ struct PlusView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity)
                 .padding(.top, 10)
-            HStack(spacing: 22) {
-                Button("Restore") { Task { if await !model.plus.restore() { note = "No Plus purchase was found for this Apple account." } } }
-                Link("Terms", destination: AppInfo.appleTerms)
-                Button("Privacy") { isReadingTerms = true }
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 22) { smallPrint }
+                VStack(spacing: 14) { smallPrint }
             }
             .font(.sans(15, .callout))
             .foregroundStyle(Color.ink)
             .frame(maxWidth: .infinity, minHeight: 44)
         }
         .sheet(isPresented: $isReadingTerms) { LegalView() }
+    }
+
+    @ViewBuilder private var smallPrint: some View {
+        Button("Restore") { Task { if await !model.plus.restore() { note = "No Plus purchase was found for this Apple account." } } }
+        Link("Terms", destination: AppInfo.appleTerms)
+        Button("Privacy") { isReadingTerms = true }
     }
 
     @ViewBuilder private var plans: some View {
@@ -80,7 +90,7 @@ struct PlusView: View {
                         Text(option == .yearly ? "a year, for both" : "a month, for both").font(.sans(15, .callout, bold: false))
                     }
                     .foregroundStyle(Color.ink)
-                    .fixedSize()
+                    .fixedSize(horizontal: !textSize.isAccessibilitySize, vertical: true)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 12)
                     .frame(maxWidth: .infinity, alignment: .leading)

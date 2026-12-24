@@ -85,10 +85,11 @@ struct PhotoPage<Buttons: View>: View {
                             .foregroundStyle(.white).multilineTextAlignment(.center).padding(24).padding(.top, 150)
                         }
                     } else {
-                        // The whole photo, never cropped, over a soft copy of itself.
+                        // A photo shaped much like the screen fills it. Any other is shown whole, over a soft copy of itself.
                         PhotoImage(id: photo.id, small: true)
                             .blur(radius: 40, opaque: true)
-                            .overlay { WholePhoto(id: photo.id).padding(.top, space.safeAreaInsets.top) }
+                            .overlay { WholePhoto(id: photo.id, top: space.safeAreaInsets.top) }
+                            .overlay(alignment: .top) { LinearGradient(colors: [.ink.opacity(0.45), .clear], startPoint: .top, endPoint: .bottom).frame(height: space.safeAreaInsets.top * 1.6) }
                             .overlay(alignment: .bottom) {
                                 PhotoWords(words: photo.words, detail: "From \(photo.fromMe ? "you" : photo.name), " + words.stampThere(photo.sentAt, zone: photo.zone), size: 32)
                             }
@@ -128,10 +129,20 @@ struct PhotoPage<Buttons: View>: View {
 
 private struct WholePhoto: View {
     var id: String
+    var top: CGFloat
     @State private var image: UIImage?
 
     var body: some View {
-        ZStack { if let image { Image(uiImage: image).resizable().scaledToFit() } }
+        GeometryReader { space in
+            if let image {
+                let stretch = (space.size.height / space.size.width) / (image.size.height / image.size.width)
+                let fills = (0.8...1.25).contains(stretch)
+                Image(uiImage: image).resizable().aspectRatio(contentMode: fills ? .fill : .fit)
+                    .padding(.top, fills ? 0 : top)
+                    .frame(width: space.size.width, height: space.size.height)
+                    .clipped()
+            }
+        }
             .task(id: id) { image = UIImage(contentsOfFile: AppModel.shared.store.photoFile(id).path(percentEncoded: false)) }
             .accessibilityLabel("Photo")
     }

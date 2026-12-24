@@ -189,6 +189,15 @@ final class WalkthroughTests: XCTestCase {
         start("signedOut")
         tap("Take the first photo")
         see("Sign in to", "32 Not signed in")
+        app.terminate()
+        start("cameraOff")
+        tap("Take the first photo")
+        see("The camera", "31 Camera is off")
+        app.terminate()
+        start("usedLink")
+        type("Maya", into: "Your first name")
+        tap("Join Leo")
+        see("already used", "34 Used link")
     }
 
     func testPlusUnlocksEverything() throws {
@@ -226,7 +235,10 @@ final class WalkthroughTests: XCTestCase {
         see("Your name", "L3 Settings, largest text")
         tap("Plus")
         see("side by side", "L4 Offer, largest text")
-        XCTAssertTrue(app.buttons["Close"].firstMatch.isHittable)
+        let close = app.buttons.matching(NSPredicate(format: "label == 'Close'")).allElementsBoundByIndex
+        XCTAssertTrue(close.contains { $0.isHittable })
+        app.swipeUp(); app.swipeUp()
+        see("Restore", "L5 Offer, largest text, end")
     }
 
     func testLongAndUnusualNames() {

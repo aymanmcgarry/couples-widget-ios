@@ -101,6 +101,8 @@ struct ClockTag: View {
             .foregroundStyle(.white)
             .shadow(color: .ink.opacity(0.35), radius: 5, y: 1)
         }
+        // Bigger than this, two clocks side by side cover the faces.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .accessibilityElement(children: .combine)
     }
 }
@@ -245,6 +247,7 @@ struct PhotoWords: View {
         .padding(.top, size * 2)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(LinearGradient.shade)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .accessibilityElement(children: .combine)
     }
 }

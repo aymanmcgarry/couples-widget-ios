@@ -22,6 +22,8 @@ struct SillApp: App {
 final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         UNUserNotificationCenter.current().delegate = self
+        // Screens with a sky on top count as dark, so their clock is white. The keyboard sits on white.
+        UITextField.appearance().keyboardAppearance = .light
         // Lets iCloud wake the app for new photos, even with alerts turned off.
         application.registerForRemoteNotifications()
         return true

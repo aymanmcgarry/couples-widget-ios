@@ -15,6 +15,9 @@ final class Camera: NSObject {
     @ObservationIgnored private var waiting: CheckedContinuation<Data?, Never>?
 
     func start() async {
+        #if DEBUG
+        if DemoCloud.scene == "cameraOff" { status = .refused; return }
+        #endif
         guard AVCaptureDevice.default(for: .video) != nil else { status = .missing; return }
         guard await AVCaptureDevice.requestAccess(for: .video) else { status = .refused; return }
         configure()

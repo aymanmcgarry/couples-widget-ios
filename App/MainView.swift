@@ -24,7 +24,7 @@ struct MainView: View {
                     HStack(spacing: 10) {
                         Button { model.sheet = .album } label: { Image(systemName: "square.grid.2x2") }.buttonStyle(RoundButton()).accessibilityLabel("All photos")
                         Button { model.sheet = .compose } label: {
-                            Label("Show \(state.partnerInline) your day", systemImage: "camera").lineLimit(2).minimumScaleFactor(0.8)
+                            Text("Show \(state.partnerInline) your day").lineLimit(2).minimumScaleFactor(0.6).dynamicTypeSize(...DynamicTypeSize.accessibility1)
                         }
                         .buttonStyle(BigButton())
                         Button { model.sheet = .settings } label: { Image(systemName: "gearshape") }.buttonStyle(RoundButton()).accessibilityLabel("Settings")
