@@ -26,3 +26,5 @@ Stop and rethink if the widget usually takes longer than an hour, or if anything
 - An iPad on the same Apple account joins the couple by itself.
 - All widgets: small, wide, large, Lock Screen, in the clear and tinted looks. No prices anywhere.
 - Largest text size. VoiceOver through invite, send and report.
+
+**Last, on the TestFlight build:** the CloudKit part again, step 7 of `icloud-setup.md`. A build run from Xcode uses Development, so it can pass while Production is broken.

@@ -42,3 +42,6 @@ Privacy: https://jobcatcherapp.com/privacy/sill
 - The first picture shows her photo on his Home Screen, with a caption of about five words, such as "Their photo, on your Home Screen".
 - The first real update adds Spanish (Mexico), Portuguese (Brazil) and Japanese, in the app and the listing together. All text in the app is ready to translate; `testLongerLanguages` shows any that isn't and any screen a longer language breaks. First searches to build those pages from: widget para parejas (Mexico, 5 of 10), widget para casal (Brazil, 5 of 10), カップル ウィジェット (Japan, 7 of 10).
 - The app asks for a rating with Apple's own prompt right after the 10th and 100th photo someone sends, never on first open.
+- iCloud: every step of `icloud-setup.md` is done, including the second test on the TestFlight build.
+- Both plans, yearly and monthly, have all details filled in and a review screenshot of the Plus screen, and both are ticked on this version's submission page.
+- The app was tested on iOS 26.0, the oldest it supports. Every feature in the store pictures was tested on the exact build being submitted.
