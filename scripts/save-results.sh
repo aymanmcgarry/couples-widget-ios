@@ -4,8 +4,10 @@ BRANCH=check-$(echo "${DEVICE:-iphone}-$OS" | tr 'A-Z .' 'a-z--' | tr -cd 'a-z0-
 mkdir -p out
 cp results/*.txt out/ 2>/dev/null
 tail -c 60000 results/*.log > out/last-lines.txt 2>/dev/null
-if [ -d results/run.xcresult ]; then
-  xcrun xcresulttool export attachments --path results/run.xcresult --output-path shots
+for bundle in results/*.xcresult; do
+  [ -d "$bundle" ] || continue
+  rm -rf shots
+  xcrun xcresulttool export attachments --path "$bundle" --output-path shots || continue
   python3 - <<'P'
 import json, os, re, subprocess
 for test in json.load(open("shots/manifest.json")):
@@ -16,7 +18,7 @@ for test in json.load(open("shots/manifest.json")):
         elif name.endswith((".png", ".heic")):
             subprocess.run(["sips", "-s", "format", "jpeg", "-Z", "1300", f"shots/{shot['exportedFileName']}", "--out", "out/" + os.path.splitext(name)[0] + ".jpg"], stdout=subprocess.DEVNULL)
 P
-fi
+done
 cd out && git init -q -b "$BRANCH" && git add -A
 git -c user.name=check -c user.email=check@localhost commit -qm "Results for $GITHUB_SHA"
 git push -qf "https://x-access-token:${GITHUB_TOKEN:-$(git -C .. config --get http.https://github.com/.extraheader | sed 's/.*basic //' | base64 -d | cut -d: -f2)}@github.com/$GITHUB_REPOSITORY" "$BRANCH"

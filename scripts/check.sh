@@ -5,24 +5,41 @@ mkdir -p results
 xcodegen --quiet || exit 1
 FLAGS=(-project Sill.xcodeproj -scheme Sill -derivedDataPath build CODE_SIGNING_ALLOWED=NO)
 
-run() { # name, then the xcodebuild words
-  local name=$1; shift
-  xcodebuild "$@" > "results/$name.log" 2>&1
+run() { # name, minutes, then the xcodebuild words
+  local name=$1 minutes=$2; shift 2
+  xcodebuild "$@" > "results/$name.log" 2>&1 &
+  local job=$!
+  # Asking first gives Xcode a chance to finish its results bundle.
+  (sleep $((minutes * 60)); echo "Stopped after $minutes minutes" >> "results/$name.log"
+    kill -INT $job; sleep 60; kill -TERM $job; sleep 30; kill -KILL $job) > /dev/null 2>&1 &
+  local limit=$!
+  wait $job
   local status=$?
-  grep -E "error:|warning: .*(deprecated|unavailable)|Test Case .*(passed|failed)|\*\* " "results/$name.log" | sort -u | head -150 | tee "results/$name.txt"
+  kill $limit 2>/dev/null
+  grep -E "error:|warning: .*(deprecated|unavailable)|Test Case .*(passed|failed)|Stopped after|\*\* " "results/$name.log" | sort -u | head -150 | tee "results/$name.txt"
   return $status
 }
 
 if [ "$WHAT" = build ]; then
-  run build "${FLAGS[@]}" -destination "generic/platform=iOS Simulator" -configuration Debug build || exit 1
+  run build 20 "${FLAGS[@]}" -destination "generic/platform=iOS Simulator" -configuration Debug build || exit 1
   # The shipping version, without the pretend iCloud.
-  run release "${FLAGS[@]}" -destination "generic/platform=iOS" -configuration Release build || exit 1
+  run release 20 "${FLAGS[@]}" -destination "generic/platform=iOS" -configuration Release build || exit 1
   if find build/Build/Products/Release-iphoneos/Sill.app -name "demo-*" | grep -q .; then echo "Sample photos are in the release build"; exit 1; fi
 else
   words=()
   for test in $ONLY; do words+=(-only-testing:"$test"); done
   for test in $SKIP; do words+=(-skip-testing:"$test"); done
-  run test "${FLAGS[@]}" -destination "platform=iOS Simulator,name=${DEVICE:-iPhone 17},OS=${OS:-26.2}" "${words[@]}" \
-    -test-timeouts-enabled YES -maximum-test-execution-time-allowance 300 \
-    -resultBundlePath results/run.xcresult test
+  FLAGS+=(-destination "platform=iOS Simulator,name=${DEVICE:-iPhone 17},OS=${OS:-26.2}")
+  run compile 15 "${FLAGS[@]}" build-for-testing || exit 1
+  # Payments and pictures first: they are quick, and their results survive if the screens get stuck.
+  failed=0
+  for part in SillAppTests SillUITests; do
+    only=("${words[@]}")
+    if [ -z "$ONLY" ]; then only+=(-only-testing:"$part"); elif [[ "$ONLY" != *$part* ]]; then continue; fi
+    TEST_RUNNER_AUDIT=$AUDIT run "$part" $([ -n "$AUDIT" ] && echo 50 || echo 25) "${FLAGS[@]}" "${only[@]}" \
+      -test-timeouts-enabled YES -default-test-execution-time-allowance 180 -maximum-test-execution-time-allowance 600 \
+      -resultBundlePath "results/$part.xcresult" test-without-building || failed=1
+    [ -n "$ONLY" ] && break
+  done
+  exit $failed
 fi

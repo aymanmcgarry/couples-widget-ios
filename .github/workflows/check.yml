@@ -9,6 +9,7 @@ on:
       skip: { description: "Tests to leave out", default: "" }
       device: { description: "Simulator", default: "iPhone 17" }
       os: { description: "26.2, 27.0 or 27.2. Test purchases need 26.2", default: "26.2" }
+      audit: { description: "1 to also run Apple's accessibility check on every screen (slow)", default: "" }
   push:
     paths: [ci/mac-run.txt]
 permissions: { contents: write }
@@ -17,11 +18,12 @@ concurrency: { group: check, cancel-in-progress: false }
 jobs:
   check:
     runs-on: ${{ startsWith(inputs.os, '27') && 'xcode-27' || 'macos-15' }}
-    timeout-minutes: 60
+    timeout-minutes: 85
     env:
       WHAT: ${{ inputs.what }}
       ONLY: ${{ inputs.only }}
       SKIP: ${{ inputs.skip }}
+      AUDIT: ${{ inputs.audit }}
       DEVICE: ${{ inputs.device || 'iPhone 17' }}
       OS: ${{ inputs.os || '26.2' }}
     steps:
@@ -36,4 +38,5 @@ jobs:
         run: bash scripts/check.sh
       - name: Save the results
         if: always()
+        timeout-minutes: 10
         run: bash scripts/save-results.sh

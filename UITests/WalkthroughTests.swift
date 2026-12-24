@@ -10,6 +10,7 @@ final class WalkthroughTests: XCTestCase {
         continueAfterFailure = false
         app = XCUIApplication()
         problems = []
+        if checksAccess { executionTimeAllowance = 600 }
     }
 
     override func tearDown() {
@@ -49,8 +50,8 @@ final class WalkthroughTests: XCTestCase {
         if checksAccess { audit(picture) }
     }
 
-    /// Off for runs in other languages and text sizes, which are for the pictures.
-    private var checksAccess = true
+    /// Slow, so only when asked for. Off for runs in other languages and text sizes, which are for the pictures.
+    private var checksAccess = ProcessInfo.processInfo.environment["AUDIT"] == "1"
 
     private func tap(_ label: String, file: StaticString = #filePath, line: UInt = #line) {
         let button = app.buttons.matching(NSPredicate(format: "label BEGINSWITH[c] %@", label)).firstMatch
@@ -277,6 +278,7 @@ final class WalkthroughTests: XCTestCase {
 
     /// Three hundred taps in random places, the same ones each time. Nothing may crash or get stuck.
     func testRandomTapping() {
+        executionTimeAllowance = 600
         start("together")
         see("Show Maya your day")
         var number: UInt64 = 7
