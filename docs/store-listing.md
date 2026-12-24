@@ -6,7 +6,7 @@ Not submitted. The name still needs an App Store and trademark check.
 - **Subtitle:** Your day next to theirs (23 of 30)
 - **Search words:** `long,distance,relationship,love,partner,boyfriend,girlfriend,ldr,home,screen,send,pics,doodle` (93 of 100)
 - **Searches to aim for:** none is both suggested by the App Store and full of small apps yet. Closest: widget for couples and long distance widget (4 of the top 10 apps are small in each). Harder: couples widget (3 of 10), couple widget (2 of 9). Checked December 24, 2026
-- **First picture says:** Your 8 AM, next to theirs
+- **First picture says:** Your 8 AM, next to theirs. Smaller line under it: Matched by each person's own clock. Never present photos side by side as the new part, another app has that
 - **Category:** Lifestyle
 - **Price:** free, with Plus at $14.99 a year or $1.99 a month
 
@@ -14,7 +14,7 @@ Not submitted. The name still needs an App Store and trademark check.
 
 Take a photo. It shows up on your partner's Home Screen, and theirs shows up on yours.
 
-What sets Sill apart is Same hour. When you both take a photo around the same time of your own day, Sill puts the two side by side: your 8 AM next to their 8 AM, even with an ocean between you.
+What sets Sill apart is Same hour. When you both take a photo around the same time of your own day, Sill finds the match by each person's own clock and pairs them: your 8 AM with their 8 AM, even with an ocean between you.
 
 - Invite one person with one link. It works once, for them only.
 - Every photo shows its sender's local time.
