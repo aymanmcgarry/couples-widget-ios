@@ -31,6 +31,8 @@ Rules tests run anywhere with `swift test`. App and screen tests run on a Mac. "
 | $14.99 a year or $1.99 a month, from Apple, no trial | `testPricesComeFromApple` |
 | Renews until cancelled, then locks again without losing photos | `testRenewalMovesTheEndDate`, `testExpiryLocksAgain`, `testPlusEndingChangesTheWidgetOnTime` |
 | Restore works, and says so when there is nothing | `testRestoreFindsAPurchaseAndSaysWhenThereIsNone` |
+| Widgets keep their pictures in the Clear and Tinted Home Screen looks | `testTheSkyIsLeftOutWhenIOSPaintsTheWidgetWhite`, `testEveryWidgetPictureKeepsItsColors`. How it looks: phone |
+| Traveling never moves a photo to another day | Only the exact moment and its time zone are saved, never a bare date. `testClockChangesMidnightAndTravel` |
 | Widgets never show a price or an upgrade message | The widget code has no such words. Looks: phone |
 
 ## Payments going wrong

@@ -253,4 +253,14 @@ final class CoreTests: XCTestCase {
         state.blockPartner(at: now)
         XCTAssertEqual(try JSONDecoder().decode(AppState.self, from: JSONEncoder().encode(state)), state)
     }
+
+    /// In the Clear and Tinted Home Screen looks, iOS turns every picture without this mark into a white block.
+    func testEveryWidgetPictureKeepsItsColors() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let source = try String(contentsOf: root.appendingPathComponent("Shared/WidgetViews.swift"), encoding: .utf8)
+        let pictures = source.split(separator: "\n").filter { $0.contains("Image(uiImage:") }
+        XCTAssertEqual(pictures.count, 2)
+        for line in pictures { XCTAssertTrue(line.contains(".widgetAccentedRenderingMode(.fullColor)"), String(line)) }
+        XCTAssertFalse(source.contains("LinearGradient."), "a painted shade turns white and hides the words")
+    }
 }

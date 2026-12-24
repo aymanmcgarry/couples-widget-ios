@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 
 extension Color {
     init(hex: UInt32) {
@@ -49,6 +50,8 @@ struct FaceToFace: View {
     var right: SkyHalf
     /// How much of the height the faces fill, measured from the bottom.
     var fill: CGFloat = 0.72
+    /// Off in a widget that iOS paints in one color, where a sky would become a white block.
+    var hasSky = true
 
     var body: some View {
         GeometryReader { space in
@@ -56,17 +59,19 @@ struct FaceToFace: View {
             let height = min(space.size.height * fill, half * 1.4)
             let disc = height * 0.8
             ZStack(alignment: .bottom) {
-                HStack(spacing: 0) {
-                    left.isDay ? LinearGradient.day : .night
-                    right.isDay ? LinearGradient.day : .night
+                if hasSky {
+                    HStack(spacing: 0) {
+                        left.isDay ? LinearGradient.day : .night
+                        right.isDay ? LinearGradient.day : .night
+                    }
+                    HStack(spacing: 0) {
+                        left.isDay ? Color.sun : .moon
+                        right.isDay ? Color.sun : .moon
+                    }
+                    .frame(width: disc, height: disc)
+                    .clipShape(Circle())
+                    .padding(.bottom, height - disc - 4)
                 }
-                HStack(spacing: 0) {
-                    left.isDay ? Color.sun : .moon
-                    right.isDay ? Color.sun : .moon
-                }
-                .frame(width: disc, height: disc)
-                .clipShape(Circle())
-                .padding(.bottom, height - disc - 4)
                 HStack(spacing: 8) {
                     face(left, facingRight: true, height: height, width: half - 4, alignment: .bottomTrailing)
                     face(right, facingRight: false, height: height, width: half - 4, alignment: .bottomLeading)
@@ -83,6 +88,7 @@ struct FaceToFace: View {
         return image
             .renderingMode(half.isMissing ? .template : .original)
             .resizable()
+            .widgetAccentedRenderingMode(half.isMissing ? nil : .fullColor)
             .scaledToFit()
             .foregroundStyle(.white.opacity(0.25))
             .scaleEffect(x: (half.face == .man) == facingRight ? 1 : -1)
