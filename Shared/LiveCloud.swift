@@ -84,7 +84,7 @@ struct LiveCloud: Cloud {
     }
 
     func join(_ invitation: Invitation, me: Person) async throws -> SpaceToClose {
-        guard let metadata = invitation.metadata else { throw CloudProblem.linkUsed }
+        guard let metadata = invitation.metadata as? CKShare.Metadata else { throw CloudProblem.linkUsed }
         return try await translate {
             let share: CKShare
             do {

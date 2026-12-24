@@ -1,25 +1,36 @@
-# Couples photo widget (iPhone)
+# Couples photo widget (iPhone and iPad)
 
-Send a photo and it shows up on your partner's Home Screen. Theirs shows up on yours.
+Send a photo and it shows up on your partner's Home Screen. Theirs shows up on yours. Every photo shows the time where they are.
 
-**Status: look and logo (2A Face to face) and price ($14.99 a year or $1.99 a month, covers both people) approved. No app code until the plan is approved.**
+No server, account, ads, tracking or outside packages. Photos go through the two people's own iCloud.
 
-- Design page (chosen look, all 35 phone screens and two iPad screens, options not picked): https://claude.ai/artifact/4NhSPxXvyeGURHzJWNacNP, copy in `design/page/`
-- A to Z plan: https://claude.ai/artifact/EaYRjdonKoRezrh8nYkFRe
-- `design/source/`: HTML and scripts that draw the screens. `design/photo-credits.txt`: sample photos, for mockups only.
-- `design/source/people/`: the man and woman are traced from a CC0 MakeHuman body model, with hair and clothes drawn by hand in `duoart.js`, so the art can ship in the app.
+## Where things are
+
+| Folder | What |
+| --- | --- |
+| `Core/` | The rules: merging changes, clearing iCloud, Plus, blocking, what a widget shows. No Apple-only code, so it is tested anywhere. |
+| `Shared/` | iCloud sharing (`LiveCloud.swift`), photo shrinking, colors and the two drawn faces. Used by the app and the widgets. |
+| `App/` | Every screen. `RootView` picks the screen, `AppModel` holds the state. |
+| `Widget/` | Home Screen and Lock Screen widgets. |
+| `Demo/` | A pretend iCloud and sample photos for the simulator. Never in a release build; `scripts/check.sh` checks. |
+| `design/` | The approved screens and the scripts that draw them. `export_art.js` writes the faces and the icon. |
+| `docs/` | iCloud setup, the real-iPhone test, and notes for Apple's reviewer. |
+
+## Build and test
+
+- Rules: `swift test` (on Linux: `docker run --rm -v $PWD:/w -w /w swift:6.1-noble swift test`).
+- App: on a Mac with Xcode 26, `brew install xcodegen && xcodegen`, then open `Sill.xcodeproj`.
+- Every screen in the simulator: start with `-demo together` (see `Demo/DemoCloud.swift` for the others).
+- Mac check: run the "Check" action, or change `ci/mac-run.txt` and push. Results land on the `check-results` branch.
 
 ## Rules
 
-- Zero running cost: no server, account, ads, tracking or outside packages. Sync uses CloudKit sharing.
-- iOS 26 or newer, SwiftUI, StoreKit 2.
-- First build step is a bare sync test on two iPhones with two Apple accounts, measuring speed and cost. Stop if it is too slow or not free.
-- Photo alerts subscribe to a separate `Arrival` record type, so clearing old photos never sends a false alert.
-- Never claim the widget updates instantly.
-- Mac builds are started by hand only and use the free minutes shared with the other apps.
-- Report, Block, Stop sharing and Contact are in from the first version. A report sends only that photo and the reason.
-- Photos flagged by Apple's on-device sensitive content check stay covered and never reach the widget unless the person shows them. Never send off the device whether a photo was flagged.
-- Widgets and Lock Screen widgets never show a price, an ad or an upgrade message. Without Plus, a Plus widget shows the latest photo.
-- Runs on iPad with its own layout.
-- To fill in before submission: `[contact address]` and `[privacy page link]`.
-- No starter code copied from our other apps. No hidden features or remote switches.
+- Alerts listen to the two `Arrival` record types only, so clearing old photos never sends one.
+- Never claim the widget updates instantly. Apple doesn't promise when.
+- Report, Block, Stop sharing and Contact stay one tap from where they're needed. A report sends only that photo, its words, the reason and iCloud's codes for the two people.
+- Photos flagged by Apple's on-device check stay covered and never reach a widget. Never send off the device whether a photo was flagged.
+- Widgets never show a price, an ad or an upgrade message, and neither do their descriptions.
+- To fill in before submitting: the three values in `Shared/AppInfo.swift`. `scripts/preflight.sh` checks them.
+- The name is a working name. Check it before making the iCloud container, which can't be renamed or deleted.
+
+Sample photos are CC BY 2.0 and credited in `design/photo-credits.txt`. The typeface is Instrument Sans (SIL Open Font License).

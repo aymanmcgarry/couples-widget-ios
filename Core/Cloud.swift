@@ -1,4 +1,3 @@
-import CloudKit
 import Foundation
 
 enum CloudAccount: Sendable { case ready, signedOut, unavailable }
@@ -21,11 +20,12 @@ struct NewSpace: Sendable {
 }
 
 /// An invite someone tapped, before they decide.
-struct Invitation: Identifiable, @unchecked Sendable {
+struct Invitation: Identifiable, Sendable {
     var id: String
     var from: String
     var fromID: String?
-    var metadata: CKShare.Metadata?
+    /// iCloud's own record of the invite. Only `LiveCloud` looks inside.
+    var metadata: (any Sendable)?
 }
 
 struct PhotoReport: Sendable {

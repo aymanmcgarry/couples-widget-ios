@@ -5,13 +5,6 @@ import Foundation
 struct Store: Sendable {
     let folder: URL
 
-    static let shared: Store = {
-        let manager = FileManager.default
-        let base = manager.containerURL(forSecurityApplicationGroupIdentifier: AppInfo.group)
-            ?? manager.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        return Store(folder: base.appending(path: "Sill", directoryHint: .isDirectory))
-    }()
-
     init(folder: URL) {
         self.folder = folder
         try? FileManager.default.createDirectory(at: folder.appending(path: "photos"), withIntermediateDirectories: true)
@@ -46,7 +39,12 @@ struct Store: Sendable {
         }
         let result = change(&state)
         let data = try JSONEncoder().encode(state)
+        #if os(iOS)
+        // Widgets must be able to read this while the phone is locked.
         try data.write(to: stateFile, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+        #else
+        try data.write(to: stateFile, options: .atomic)
+        #endif
         return result
     }
 

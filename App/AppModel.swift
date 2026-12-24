@@ -59,7 +59,7 @@ final class AppModel {
     init(store: Store, cloud: any Cloud, checker: any PhotoChecker) {
         self.store = store
         self.cloud = cloud
-        engine = Engine(store: store, cloud: cloud, checker: checker)
+        engine = Engine(store: store, cloud: cloud, checker: checker) { Pictures.shrink($0, to: Pictures.smallSize) }
         plus = PlusStore()
         state = store.read()
         inviteWasShown = UserDefaults.standard.bool(forKey: "inviteWasShown")

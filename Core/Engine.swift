@@ -1,22 +1,10 @@
 import Foundation
 
-#if canImport(SensitiveContentAnalysis)
-import SensitiveContentAnalysis
-#endif
-
 /// Apple's on-device check for nudity and similar. It works only for people who turned on
 /// Sensitive Content Warning, or children whose parents did. The answer never leaves the phone.
 protocol PhotoChecker: Sendable {
     var isOn: Bool { get }
     func isSensitive(_ file: URL) async throws -> Bool
-}
-
-struct AppleChecker: PhotoChecker {
-    var isOn: Bool { SCSensitivityAnalyzer().analysisPolicy != .disabled }
-
-    func isSensitive(_ file: URL) async throws -> Bool {
-        try await SCSensitivityAnalyzer().analyzeImage(at: file).isSensitive
-    }
 }
 
 struct SyncReport: Sendable {
@@ -35,13 +23,16 @@ actor Engine {
     let cloud: any Cloud
     let checker: any PhotoChecker
     private let caller: Caller
+    /// Makes the small copy of a photo that widgets use.
+    private let shrink: @Sendable (URL) -> Data?
     private var running: Task<SyncReport, Never>?
 
-    init(store: Store = .shared, cloud: any Cloud, checker: any PhotoChecker = AppleChecker(), caller: Caller = .app) {
+    init(store: Store, cloud: any Cloud, checker: any PhotoChecker, caller: Caller = .app, shrink: @escaping @Sendable (URL) -> Data?) {
         self.store = store
         self.cloud = cloud
         self.checker = checker
         self.caller = caller
+        self.shrink = shrink
     }
 
     /// Sends what is waiting, then fetches what is new. Calls that overlap share one run.
@@ -117,7 +108,7 @@ actor Engine {
         // Copy pictures first. If the phone is full, the bookmark doesn't move and the next run tries again.
         for photo in changes.photos {
             guard let file = photo.file, !FileManager.default.fileExists(atPath: store.photoFile(photo.id).path(percentEncoded: false)) else { continue }
-            guard let small = Pictures.shrink(file, to: Pictures.smallSize) else { continue }
+            guard let small = shrink(file) else { continue }
             try small.write(to: store.smallFile(photo.id), options: .atomic)
             try FileManager.default.copyItem(at: file, to: store.photoFile(photo.id))
         }

@@ -35,7 +35,7 @@ struct Plan: TimelineProvider {
             // The app usually fetches first. If it hasn't for a while, the widget looks by itself.
             let last = store.read().lastSync ?? .distantPast
             if store.read().couple != nil, last < .now.addingTimeInterval(-10 * 60) {
-                _ = await Engine(store: store, cloud: LiveCloud(), caller: .widget).sync()
+                _ = await Engine(store: store, cloud: LiveCloud(), checker: AppleChecker(), caller: .widget) { Pictures.shrink($0, to: Pictures.smallSize) }.sync()
             }
             let moments = moments(store.read())
             if showsClock, let first = moments.first, first.isTogether, !first.plan.hasPlus {
