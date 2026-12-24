@@ -112,7 +112,7 @@ Plusは年額または月額のサブスクリプションです。料金は購�
 
 Mach ein Foto. Es erscheint auf dem Home-Bildschirm deines Schatzes, und das Foto von dort erscheint auf deinem.
 
-Das Besondere an Sill: Jedes Foto zeigt die Ortszeit der Person, die es gesendet hat. Du siehst das Bild und wie spät es dort gerade war, ob nah oder fern.
+Das Besondere an Sill: Jedes Foto zeigt die Ortszeit der Person, die es gesendet hat. Du siehst das Bild und wie spät es dort war, ob nah oder fern.
 
 - Lade eine Person mit einem Link ein. Er gilt einmal, nur für diese Person.
 - Schreib ein paar Worte dazu, bis zu 30 Zeichen.
@@ -165,7 +165,7 @@ Il faut à chacun un iPhone ou un iPad avec iOS 26 et iCloud.
 ## Spanish (Spain)
 
 - **Name:** `Widget pareja con fotos: Sill`
-- **Subtitle:** `Relación a distancia y su hora`
+- **Subtitle:** `Relación a distancia en fotos`
 - **Search words:** `amor,novios,novio,novia,parejas,lejos,pantalla,inicio,bloqueo,compartir,enviar,imagen,juntos,privado`
 - **Aim for:** relación a distancia (9 of 10 small, suggested by the store), widget pareja (6 of 10 small, suggested)
 - **Captions:** Mira su día y su hora / Envía una foto, aparece allí / Lado a lado, cada uno en su hora / Solo vosotros dos / Un marco nuevo cada mes, con Plus
@@ -195,7 +195,7 @@ Los dos necesitáis un iPhone o iPad con iOS 26 e iCloud.
 ## Italian
 
 - **Name:** `Widget coppia con foto: Sill`
-- **Subtitle:** `Relazione a distanza e sua ora`
+- **Subtitle:** `Relazione a distanza in foto`
 - **Search words:** `amore,fidanzato,fidanzata,ragazzo,ragazza,partner,lontano,schermata,home,blocco,condividere,insieme`
 - **Aim for:** widget coppia (6 of 10 small, suggested by the store), relazione a distanza (not checked yet)
 - **Captions:** Guarda la sua giornata e la sua ora / Mandi una foto, appare là / Fianco a fianco, ognuno alla sua ora / Solo voi due / Una nuova cornice ogni mese, con Plus

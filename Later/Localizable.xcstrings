@@ -326,7 +326,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un endroit où vous êtes allés ensemble"
+            "value": "Un endroit que vous avez visité ensemble"
           }
         },
         "it": {
@@ -892,7 +892,7 @@
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Amistades que debería conocer"
+            "value": "Amistades que tu pareja debería conocer"
           }
         },
         "ja": {
@@ -940,7 +940,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Amigos que debería conocer"
+            "value": "Amigos que tu pareja debería conocer"
           }
         }
       }
@@ -1600,7 +1600,7 @@
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Algo que te regaló"
+            "value": "Algo que te regaló tu pareja"
           }
         },
         "ja": {
@@ -1648,7 +1648,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Algo que te ha regalado"
+            "value": "Algo que te ha regalado tu pareja"
           }
         }
       }
@@ -2680,7 +2680,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Worauf du gerade Lust hast zu essen"
+            "value": "Worauf du gerade Appetit hast"
           }
         },
         "fr": {
@@ -3046,7 +3046,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dove porteresti per primo chi ami"
+            "value": "Il primo posto dove porteresti chi ami"
           }
         },
         "ko": {
@@ -3123,7 +3123,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu mejor sonrisa, por tres segundos"
+            "value": "Tu mejor sonrisa, durante tres segundos"
           }
         }
       }
