@@ -17,7 +17,6 @@ struct PlusView: View {
         if model.hasPlus { owned } else { offer }
     }
 
-    private var pair: String { model.state.couple?.partner == nil ? String(localized: "both of you") : String(localized: "you and \(model.state.partnerInline)") }
 
     private var closeButton: some View {
         HStack {
@@ -39,7 +38,7 @@ struct PlusView: View {
                 benefit("1 new photo frame and 10 new photo ideas every month")
             }
             .padding(.top, 12)
-            Button("See what’s new and coming") { isSeeingNew = true }
+            Button("See the newest frame and ideas") { isSeeingNew = true }
                 .font(.sans(16, .callout)).foregroundStyle(Color.sky).frame(minHeight: 44)
             if model.plus.products.isEmpty {
                 if model.plus.couldNotLoad {
@@ -58,7 +57,7 @@ struct PlusView: View {
                     }
                 }
                 .padding(.top, 6)
-                Button("Get Plus for \(pair)") { Task { await buy() } }
+                Button(subscribe) { Task { await buy() } }
                     .buttonStyle(BigButton())
                     .disabled(model.plus.isBuying)
                     .padding(.top, 12)
@@ -111,6 +110,11 @@ struct PlusView: View {
         }
     }
 
+    private var subscribe: String {
+        let price = model.plus.products[plan]?.displayPrice ?? ""
+        return plan == .yearly ? String(localized: "Subscribe for \(price) a year") : String(localized: "Subscribe for \(price) a month")
+    }
+
     private var renewal: String {
         guard let product = model.plus.products[plan] else { return String(localized: "One payment covers both people.") }
         return plan == .yearly
@@ -148,7 +152,7 @@ struct PlusView: View {
                 Say("It covers your person too, as soon as they join.").padding(.top, 12)
             }
             Button("Add the wide widget") { isAddingWidget = true }.buttonStyle(BigButton()).padding(.top, 22)
-            Button("See what’s new this month") { isSeeingNew = true }.buttonStyle(SmallLink())
+            Button("See the newest frame and ideas") { isSeeingNew = true }.buttonStyle(SmallLink())
             if mine { Button("Manage subscription") { isManaging = true }.buttonStyle(SmallLink()) }
             Button("Done") { dismiss() }.buttonStyle(SmallLink())
         }

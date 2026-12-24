@@ -26,6 +26,12 @@ final class PictureTests: XCTestCase {
         return CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any] ?? [:]
     }
 
+    func testEveryFrameIsDrawn() {
+        for set in Monthly.sets { XCTAssertNotNil(FrameView(set.frame), set.title) }
+        XCTAssertNil(FrameView("fromANewerVersion"))
+        XCTAssertNil(FrameView(nil))
+    }
+
     /// Settings promises this: location and camera details never leave the phone.
     func testLocationIsRemoved() throws {
         let original = try jpeg(CGSize(width: 3000, height: 2000), location: true)

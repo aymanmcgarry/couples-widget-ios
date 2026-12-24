@@ -27,6 +27,42 @@
             "state": "translated",
             "value": "窓からの眺めなど、お相手のホーム画面に届ける写真を撮るために使います。"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um Fotos für den Home-Bildschirm deines Schatzes aufzunehmen, zum Beispiel den Blick aus deinem Fenster."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour prendre des photos pour l’écran d’accueil de ta moitié, comme la vue de ta fenêtre."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per scattare foto per la schermata Home di chi ami, come la vista dalla tua finestra."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "창밖 풍경처럼 연인의 홈 화면에 보낼 사진을 찍는 데 사용해요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用來拍照放到另一半的主畫面，例如你窗外的風景。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para hacer fotos para la pantalla de inicio de tu pareja, como la vista desde tu ventana."
+          }
         }
       }
     },
@@ -55,6 +91,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "お相手から届いた写真など、Sillの写真をライブラリに保存するために使います。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um ein Foto aus Sill in deiner Mediathek zu sichern, zum Beispiel eins von deinem Schatz."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour enregistrer une photo de Sill dans ta photothèque, comme celle que ta moitié t’a envoyée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per salvare una foto di Sill nella tua libreria, come una che ti ha mandato chi ami."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연인이 보낸 사진처럼 Sill의 사진을 보관함에 저장하는 데 사용해요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用來將 Sill 裡的照片存到你的圖庫，例如另一半傳給你的照片。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para guardar una foto de Sill en tu fototeca, como una que te ha enviado tu pareja."
           }
         }
       }

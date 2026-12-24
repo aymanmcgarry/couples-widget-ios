@@ -24,14 +24,14 @@ run() { # name, minutes, then the xcodebuild words
 
 if [ "$WHAT" = build ]; then
   run build 20 "${FLAGS[@]}" -destination "generic/platform=iOS Simulator" -configuration Debug build || exit 1
-  for language in es-MX pt-BR ja; do
+  for language in es-MX pt-BR ja de fr es it ko zh-Hant; do
     ls -d build/Build/Products/Debug-iphonesimulator/Sill.app/{,PlugIns/*.appex/}$language.lproj || { echo "$language is missing from the app"; exit 1; }
   done
   # The shipping version, without the pretend iCloud.
   xcodegen --quiet || exit 1
   run release 20 "${FLAGS[@]}" -destination "generic/platform=iOS" -configuration Release build || exit 1
   if find build/Build/Products/Release-iphoneos/Sill.app -name "demo-*" | grep -q .; then echo "Sample photos are in the release build"; exit 1; fi
-  if ! grep -q translated.yml ci_scripts/ci_post_clone.sh && find build/Build/Products/Release-iphoneos/Sill.app -name "*.lproj" | grep -E "/(es|pt|ja)[^/]*\.lproj"; then echo "A language that isn't released yet is in the release build"; exit 1; fi
+  if ! grep -q translated.yml ci_scripts/ci_post_clone.sh && find build/Build/Products/Release-iphoneos/Sill.app -name "*.lproj" | grep -E "/(es|pt|ja|de|fr|it|ko|zh)[^/]*\.lproj"; then echo "A language that isn't released yet is in the release build"; exit 1; fi
 else
   words=()
   for test in $ONLY; do words+=(-only-testing:"$test"); done

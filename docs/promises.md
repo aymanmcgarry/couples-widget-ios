@@ -32,7 +32,7 @@ Their person's newest photo is on their own Home Screen, and answering it takes 
 | One payment covers both people while they share | `testPlusCoversBothUntilTheyStop`, `testPlusCoversThePartnerWithoutBuying` |
 | Plus: side by side, large and Lock Screen widgets | Real widgets on a Home Screen: phone |
 | Plus: old favorites come back on quiet days | `testReplayNeedsPlusAndAQuietDay` |
-| Plus: 1 new photo frame and 10 new photo ideas every month | The first six months are inside the app, dated: `testSixMonthsAreBuiltIn`, `testNewMonthsComeOutOnThePersonsOwnCalendar`. Using them: `testFramesAndIdeas`. `scripts/preflight.sh` refuses a release with fewer than five months left after the current one |
+| Plus: 1 new photo frame and 10 new photo ideas every month | A real update every month, nothing locked by date. The app shows only what its version contains: `testEveryMonthIsComplete`, `testEveryFrameIsDrawn`, `testFramesAndIdeas`. The next months wait in `Later/`: `testTheNextTwoMonthsAreReady`, and `scripts/preflight.sh` refuses a release with fewer than two waiting |
 | Sent photos keep their frames, also after Plus ends, and both people see them | The frame is saved with the photo: `testInviteJoinAndAnswer`, `testAFrameFromANewerVersionIsHarmless`. Save to Photos saves the plain photo |
 | $14.99 a year or $1.99 a month, from Apple, no trial | `testPricesComeFromApple` |
 | Renews until cancelled, then locks again without losing photos | `testRenewalMovesTheEndDate`, `testExpiryLocksAgain`, `testPlusEndingChangesTheWidgetOnTime` |

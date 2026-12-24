@@ -52,7 +52,7 @@ struct Photo: Codable, Identifiable, Equatable, Sendable {
     var delivered = true
     /// Own photos only: true while the copy in iCloud still exists.
     var inCloud = true
-    /// A `PhotoFrame` name. Kept as text, because a newer version may send one this version doesn't know.
+    /// A `MonthlySet.frame` name. Kept as text, because a newer version may send one this version doesn't know.
     var frame: String?
 }
 

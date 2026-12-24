@@ -85,8 +85,8 @@ struct ComposeView: View {
     private var frameMenu: some View {
         Menu {
             Button("No frame") { frame = "" }
-            ForEach(Monthly.out(at: .now, in: .current)) { set in
-                Button(set.frame.title) { if model.hasPlus { frame = set.frame.rawValue } else { isSeeingPlus = true } }
+            ForEach(Monthly.sets) { set in
+                Button(set.title) { if model.hasPlus { frame = set.frame } else { isSeeingPlus = true } }
             }
         } label: {
             Image(systemName: "photo.artframe")
@@ -94,7 +94,7 @@ struct ComposeView: View {
         .menuStyle(.button)
         .buttonStyle(GlassButton())
         .accessibilityLabel("Photo frame")
-        .accessibilityValue(PhotoFrame(rawValue: frame)?.title ?? "None")
+        .accessibilityValue(Monthly.set(named: frame)?.title ?? "None")
     }
 
     private var namePage: some View {
@@ -128,7 +128,7 @@ struct ComposeView: View {
         guard let data else { return }
         if isFirst {
             step = .name
-        } else if model.send(data, words: words, frame: PhotoFrame(rawValue: frame)) {
+        } else if model.send(data, words: words, frame: Monthly.set(named: frame)?.frame) {
             dismiss()
         }
     }
@@ -202,9 +202,9 @@ private struct CameraView: View {
         }
     }
 
-    /// This month's ideas first, then earlier ones.
+    /// The newest ideas first.
     private var ideaButton: some View {
-        let ideas = Monthly.out(at: .now, in: .current).flatMap(\.ideas)
+        let ideas = Monthly.sets.flatMap(\.ideas)
         return Button { idea += 1 } label: {
             Label(ideas[idea % ideas.count], systemImage: "lightbulb")
                 .font(.sans(16, .callout)).foregroundStyle(.white).multilineTextAlignment(.leading)

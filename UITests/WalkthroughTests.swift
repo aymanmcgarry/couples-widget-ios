@@ -210,7 +210,7 @@ final class WalkthroughTests: XCTestCase {
         tap("Plus")
         see("$14.99", "21 The offer")
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS '$1.99'")).firstMatch.exists)
-        tap("Get Plus for you and Maya")
+        tap("Subscribe for")
         see("On for you", "22 You both have it")
         tap("Done")
         see("Both of you")
@@ -264,6 +264,12 @@ final class WalkthroughTests: XCTestCase {
     func testSpanish() { walk("es-MX", first: "Lejos", main: "Muéstrale tu día a Maya", album: "Todas las fotos", albumTitle: "Tú y Maya", back: "Atrás", settings: "Configuración", offer: "lado a lado", waiting: "Le guardamos", ended: "Ya no están") }
     func testPortuguese() { walk("pt-BR", first: "Longe", main: "Mostre seu dia para Maya", album: "Todas as fotos", albumTitle: "Você e Maya", back: "Voltar", settings: "Ajustes", offer: "lado a lado", waiting: "Guardando", ended: "Vocês não estão") }
     func testJapanese() { walk("ja", first: "離れていても", main: "Mayaに今日を見せる", album: "すべての写真", albumTitle: "あなたとMaya", back: "戻る", settings: "設定", offer: "となり同士に", waiting: "お相手を", ended: "共有は") }
+    func testGerman() { walk("de", first: "Weit weg", main: "Zeig Maya deinen Tag", album: "Alle Fotos", albumTitle: "Du und Maya", back: "Zurück", settings: "Einstellungen", offer: "Seite an Seite", waiting: "Der Platz", ended: "Ihr teilt") }
+    func testFrench() { walk("fr", first: "Loin des yeux", main: "Montre ta journée à Maya", album: "Toutes les photos", albumTitle: "Toi et Maya", back: "Retour", settings: "Réglages", offer: "côte à côte", waiting: "Sa place", ended: "Le partage") }
+    func testSpanishInSpain() { walk("es-ES", first: "Lejos", main: "Enséñale tu día a Maya", album: "Todas las fotos", albumTitle: "Tú y Maya", back: "Atrás", settings: "Ajustes", offer: "lado a lado", waiting: "Le guardamos", ended: "Ya no estáis") }
+    func testItalian() { walk("it", first: "Lontani", main: "Mostra la tua giornata a Maya", album: "Tutte le foto", albumTitle: "Tu e Maya", back: "Indietro", settings: "Impostazioni", offer: "fianco a fianco", waiting: "Il posto", ended: "Non state più") }
+    func testKorean() { walk("ko", first: "멀리 있어도", main: "Maya님에게 내 하루 보여 주기", album: "모든 사진", albumTitle: "나와 Maya님", back: "뒤로", settings: "설정", offer: "나란히", waiting: "자리를", ended: "공유가") }
+    func testTraditionalChinese() { walk("zh-Hant", first: "相隔再遠", main: "讓Maya看看你的一天", album: "所有照片", albumTitle: "你和Maya", back: "返回", settings: "設定", offer: "肩並肩", waiting: "位置", ended: "你們已經") }
 
     /// The main screens in one language, with a picture of each. The prices only show on iOS 26.2.
     private func walk(_ language: String, first: String, main: String, album: String, albumTitle: String, back: String, settings: String, offer: String, waiting: String, ended: String) {
@@ -383,18 +389,18 @@ final class WalkthroughTests: XCTestCase {
         see("Both of you")
         tap("Plus")
         see("On for you")
-        tap("See what’s new this month")
-        see("New this month", "P1 New each month")
+        tap("See the newest frame and ideas")
+        see("Newest", "P1 New each month")
         tap("See the ideas")
         see("first thing you see", "P2 Photo ideas")
-        XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Get Plus'")).firstMatch.exists)
+        XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Subscribe for'")).firstMatch.exists)
     }
 
     func testFramesAndIdeas() {
         start("plus")
         see("Show Maya your day", "P3 Main with a frame")
         tap("All photos")
-        see("You and Maya", "P4 Every frame")
+        see("You and Maya", "P4 Photos with and without a frame")
         tap("Back")
         tap("Show Maya your day")
         tap("Photo idea")
@@ -421,7 +427,7 @@ final class WalkthroughTests: XCTestCase {
         let shop = try SKTestSession(configurationFileNamed: "Plus")
         shop.resetToDefaultState()
         shop.clearTransactions()
-        let offer = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Get Plus'")).firstMatch
+        let offer = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Subscribe for'")).firstMatch
         start("answer", ["-demoKeep", "YES"])
         see("Show Maya your day")
         XCTAssertFalse(offer.waitForExistence(timeout: 5), "opened before anything was sent")
@@ -457,7 +463,7 @@ final class WalkthroughTests: XCTestCase {
             start("many")
             tap("Settings")
             tap("Plus")
-            tap("Get Plus for you and Maya")
+            tap("Subscribe for")
             see("side by side")
             XCTAssertFalse(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'go through'")).firstMatch.waitForExistence(timeout: 2))
         }
