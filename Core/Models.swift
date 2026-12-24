@@ -1,0 +1,109 @@
+import Foundation
+
+/// The two seats in a shared space. The host sent the invite and owns the iCloud space.
+enum Side: String, Codable, Sendable {
+    case host, guest
+
+    var other: Side { self == .host ? .guest : .host }
+}
+
+struct Person: Codable, Equatable, Sendable {
+    var name: String
+    /// Time zone identifier, such as "America/Chicago".
+    var zone: String
+    /// Set by whoever bought Plus. Covers both people until this date.
+    var plusUntil: Date?
+    /// The send time of the newest photo this person's phone has saved.
+    /// The sender uses it to know which photos are safe to clear from iCloud.
+    var seenThrough: Date?
+    var hasLeft = false
+}
+
+/// Whether a received photo may be shown. Own photos are always `clear`.
+enum PhotoCheck: String, Codable, Sendable {
+    /// Checked, or the person has Apple's sensitive photo warning turned off.
+    case clear
+    /// Downloaded by the widget, which can't run the check. The app checks it next time it runs.
+    case waiting
+    /// Flagged on this phone. Covered until the person chooses to see it.
+    case covered
+    /// Flagged, and the person chose to see it in the app. Still never on a widget.
+    case uncovered
+}
+
+struct Photo: Codable, Identifiable, Equatable, Sendable {
+    var id: String
+    /// The shared space it was sent in, so photos from an earlier partner never reach the widget.
+    var space: String
+    var fromMe: Bool
+    var name: String
+    var words: String
+    var sentAt: Date
+    var zone: String
+    var check: PhotoCheck = .clear
+    /// Own photos only: false until iCloud has it.
+    var delivered = true
+    /// Own photos only: true while the copy in iCloud still exists.
+    var inCloud = true
+}
+
+struct Couple: Codable, Equatable, Sendable {
+    enum Stage: String, Codable, Sendable {
+        /// The invite is made and nobody has joined.
+        case inviting
+        case together
+        /// The other person stopped sharing. Looks the same if they blocked.
+        case ended
+    }
+
+    var space: String
+    /// iCloud's name for the owner of the space. The host's own space uses CloudKit's default owner name.
+    var spaceOwner: String
+    var side: Side
+    var stage: Stage
+    var me: Person
+    var partner: Person?
+    /// iCloud's ID for the partner in this app. Used only for blocking and reports.
+    var partnerID: String?
+    var inviteURL: URL?
+}
+
+struct BlockedPerson: Codable, Equatable, Identifiable, Sendable {
+    var id: String
+    var name: String
+    var date: Date
+}
+
+/// A shared space this phone still has to leave or delete in iCloud.
+struct SpaceToClose: Codable, Equatable, Sendable {
+    var space: String
+    var spaceOwner: String
+    var side: Side
+}
+
+/// The two faces drawn at the top of the app. Left is always the person whose name is on the left.
+struct Faces: Codable, Equatable, Sendable {
+    enum Face: String, Codable, CaseIterable, Sendable { case man, woman }
+
+    var me: Face = .man
+    var partner: Face = .woman
+}
+
+/// Everything the app and the widget remember, saved as one file both can read.
+struct AppState: Codable, Equatable, Sendable {
+    var couple: Couple?
+    var photos: [Photo] = []
+    var blocked: [BlockedPerson] = []
+    var toClose: [SpaceToClose] = []
+    /// Photos the person deleted whose deletion hasn't reached iCloud yet.
+    var toRemove: [String] = []
+    /// iCloud's bookmark for what this phone has already downloaded.
+    var bookmark: Data?
+    var myPlusUntil: Date?
+    var replay = true
+    var faces = Faces()
+    var personNeedsSaving = false
+    var lastSync: Date?
+    var hasSeenWidgetGuide = false
+    var isBarred = false
+}
