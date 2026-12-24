@@ -4,7 +4,7 @@ Not submitted. The name still needs an App Store and trademark check.
 
 - **Name:** Couples Photo Widget: Sill (26 of 30 letters). Under the icon: Sill
 - **Subtitle:** Your day next to theirs (23 of 30)
-- **Search words:** `long,distance,relationship,love,partner,boyfriend,girlfriend,ldr,home,screen,send,pics,doodle` (94 of 100)
+- **Search words:** `long,distance,relationship,love,partner,boyfriend,girlfriend,ldr,home,screen,send,pics,doodle` (93 of 100)
 - **Searches to aim for:** none is both suggested by the App Store and full of small apps yet. Closest: widget for couples and long distance widget (4 of the top 10 apps are small in each). Harder: couples widget (3 of 10), couple widget (2 of 9). Checked December 24, 2026
 - **First picture says:** Your 8 AM, next to theirs
 - **Category:** Lifestyle
