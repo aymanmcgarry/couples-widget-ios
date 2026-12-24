@@ -332,7 +332,7 @@ final class WalkthroughTests: XCTestCase {
 
     func testOtherRegions() {
         checksAccess = false
-        for (language, region) in [("de", "de_DE"), ("th", "th_TH"), ("ar", "ar_SA")] {
+        for (language, region) in [("da", "da_DK"), ("th", "th_TH"), ("ar", "ar_SA")] {
             start("together", ["-AppleLanguages", "(\(language))", "-AppleLocale", region])
             see("your day", "R \(region)")
             app.terminate()
@@ -360,7 +360,7 @@ final class WalkthroughTests: XCTestCase {
         start("new", speaks)
         see(first, "\(language) 1 First open")
         app.terminate()
-        start("inviting", speaks)
+        start("waiting", speaks)
         see(waiting, "\(language) 2 Waiting")
         app.terminate()
         start("ended", speaks)
@@ -381,7 +381,7 @@ final class WalkthroughTests: XCTestCase {
     func testLongerLanguages() {
         checksAccess = false
         let double = ["-NSDoubleLocalizedStrings", "YES"]
-        for (scene, first, picture) in [("new", "Far apart", "D1 First open"), ("together", "Maya", "D2 Main"), ("inviting", "Saving them", "D3 Waiting"), ("ended", "Sharing has", "D4 Ended")] {
+        for (scene, first, picture) in [("new", "Far apart", "D1 First open"), ("together", "Maya", "D2 Main"), ("waiting", "Saving them", "D3 Waiting"), ("ended", "Sharing has", "D4 Ended")] {
             start(scene, double)
             see(first, picture)
             app.terminate()

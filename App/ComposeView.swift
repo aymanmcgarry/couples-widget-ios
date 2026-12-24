@@ -66,19 +66,22 @@ struct ComposeView: View {
                     PhotoWords(words: words, detail: TimeWords(now: .now, here: .current).clock(in: TimeZone.current.identifier), size: 21).allowsHitTesting(false)
                 }
                 .overlay { FrameView(frame).allowsHitTesting(false) }
-                .overlay(alignment: .topTrailing) {
-                    HStack(spacing: 10) {
-                        if !isDrawing {
-                            Button { isDrawing = true } label: { Image(systemName: "scribble") }.buttonStyle(GlassButton()).accessibilityLabel("Draw on the photo")
-                            if !isFirst { frameMenu }
-                        }
-                    }
-                    .padding(18)
-                }
                 .clipShape(RoundedRectangle(cornerRadius: 40))
                 .overlay { RoundedRectangle(cornerRadius: 40).strokeBorder(.white, lineWidth: 6) }
                 .aspectRatio(0.83, contentMode: .fit)
-                .padding(.vertical, 14)
+                .padding(14)
+                // Takes the room the keyboard leaves free while drawing.
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                // Beside the photo while the keyboard keeps it small, so they don't cover a face.
+                .overlay(alignment: .topTrailing) {
+                    if !isDrawing {
+                        VStack(spacing: 10) {
+                            Button { isDrawing = true } label: { Image(systemName: "scribble") }.buttonStyle(GlassButton()).accessibilityLabel("Draw on the photo")
+                            if !isFirst { frameMenu }
+                        }
+                        .padding(28)
+                    }
+                }
             VStack(spacing: 12) {
                 if isDrawing {
                     DoodleBar(color: $ink, strokes: $strokes, changed: keepDrawing) { isDrawing = false }

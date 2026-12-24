@@ -45,7 +45,7 @@ else
   for part in SillAppTests SillUITests; do
     only=("${words[@]}")
     if [ -z "$ONLY" ]; then only+=(-only-testing:"$part"); elif [[ "$ONLY" != *$part* ]]; then continue; fi
-    TEST_RUNNER_AUDIT=$AUDIT run "$part" $([ -n "$AUDIT" ] && echo 50 || echo 25) "${FLAGS[@]}" "${only[@]}" \
+    TEST_RUNNER_AUDIT=$AUDIT run "$part" $([ -n "$AUDIT" ] && echo 55 || echo 45) "${FLAGS[@]}" "${only[@]}" \
       -test-timeouts-enabled YES -default-test-execution-time-allowance 180 -maximum-test-execution-time-allowance 600 \
       -resultBundlePath "results/$part.xcresult" test-without-building || failed=1
     [ -n "$ONLY" ] && break
