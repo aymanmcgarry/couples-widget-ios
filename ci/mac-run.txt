@@ -1,0 +1,5 @@
+Change this file and push it to run the Mac check. It uses the free minutes shared by all our apps.
+WHAT=build
+ONLY=
+DEVICE=iPhone 17
+RUN=1

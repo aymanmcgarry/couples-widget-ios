@@ -1,0 +1,34 @@
+name: Check
+# Uses the free Mac minutes shared by all our apps. Start it by hand, or by changing ci/mac-run.txt.
+# Results land on the check-results branch.
+on:
+  workflow_dispatch:
+    inputs:
+      what: { description: "build or test", default: test }
+      only: { description: "One test, such as SillUITests/WalkthroughTests/testJoin", default: "" }
+      device: { description: "Simulator", default: "iPhone 17" }
+  push:
+    paths: [ci/mac-run.txt]
+permissions: { contents: write }
+concurrency: { group: check, cancel-in-progress: true }
+jobs:
+  check:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Settings
+        run: |
+          # From the form when started by hand, from the file otherwise.
+          if [ "${{ github.event_name }}" = workflow_dispatch ]; then
+            { echo "WHAT=${{ inputs.what }}"; echo "ONLY=${{ inputs.only }}"; echo "DEVICE=${{ inputs.device }}"; } >> "$GITHUB_ENV"
+          else
+            grep -E '^(WHAT|ONLY|DEVICE)=' ci/mac-run.txt >> "$GITHUB_ENV"
+          fi
+          sudo xcode-select -s /Applications/Xcode_26.2.app
+          brew install --quiet xcodegen
+      - name: Build and test
+        run: bash scripts/check.sh
+      - name: Save the results
+        if: always()
+        run: bash scripts/save-results.sh
