@@ -1,0 +1,390 @@
+import SwiftUI
+import UserNotifications
+import WidgetKit
+
+/// The state behind every screen.
+@MainActor @Observable
+final class AppModel {
+    static let shared: AppModel = {
+        #if DEBUG
+        if let demo = DemoCloud.fromLaunchArguments() { return AppModel(store: demo.store, cloud: demo, checker: demo) }
+        #endif
+        return AppModel(store: .shared, cloud: LiveCloud(), checker: AppleChecker())
+    }()
+
+    enum Sheet: Identifiable, Equatable {
+        case compose, plus, settings, album, widgetGuide
+        case photo(Photo)
+
+        var id: String {
+            switch self {
+            case .compose: "compose"
+            case .plus: "plus"
+            case .settings: "settings"
+            case .album: "album"
+            case .widgetGuide: "widgetGuide"
+            case .photo(let photo): photo.id
+            }
+        }
+    }
+
+    enum Trouble: Identifiable, Equatable {
+        case noAccount, linkUsed, ownLink, alreadySharing, blockedPerson(BlockedPerson), refused
+        case failed(String)
+
+        var id: String { String(describing: self) }
+    }
+
+    private(set) var state: AppState
+    let store: Store
+    let cloud: any Cloud
+    let plus: PlusStore
+    private let engine: Engine
+
+    var sheet: Sheet?
+    var trouble: Trouble?
+    var invitation: Invitation?
+    /// Shown right after the partner's first photo arrives on a new phone.
+    var firstPhoto: Photo?
+    var isLookingForInvite = false
+    var isOffline = false
+    var isBusy = false
+    var alertsAreOn = false
+    var alertsWereAsked = false
+    /// The invite sheet has been offered. Until then the invite screen stays up.
+    var inviteWasShown: Bool {
+        didSet { UserDefaults.standard.set(inviteWasShown, forKey: "inviteWasShown") }
+    }
+
+    init(store: Store, cloud: any Cloud, checker: any PhotoChecker) {
+        self.store = store
+        self.cloud = cloud
+        engine = Engine(store: store, cloud: cloud, checker: checker)
+        plus = PlusStore()
+        state = store.read()
+        inviteWasShown = UserDefaults.standard.bool(forKey: "inviteWasShown")
+        plus.onChange = { [weak self] until in self?.plusChanged(until) }
+        plus.start()
+    }
+
+    var hasPlus: Bool { state.hasPlus(at: .now) }
+
+    private func change(_ edit: (inout AppState) -> Void) {
+        do {
+            try store.update(edit)
+        } catch {
+            trouble = .failed("This couldn’t be saved. Your iPhone may be out of space.")
+        }
+        reload()
+    }
+
+    private func reload() {
+        var fresh = store.read()
+        fresh.lastSync = state.lastSync
+        guard fresh != state else { return }
+        state = fresh
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    // MARK: Keeping up to date
+
+    /// Returns true if something new came in.
+    @discardableResult
+    func refresh() async -> Bool {
+        await readAlertSetting()
+        if state.couple == nil, state.photos.isEmpty { await findExistingCouple() }
+
+        let zone = TimeZone.current.identifier
+        if let couple = state.couple, couple.me.zone != zone {
+            change { $0.couple?.me.zone = zone; $0.personNeedsSaving = true }
+        }
+        let hadPhotos = state.latestFromPartner != nil
+        let report = await engine.sync()
+        reload()
+        isOffline = report.problem == .offline
+        if report.problem == .signedOut, state.couple != nil { trouble = .noAccount }
+        if report.refused { trouble = .refused }
+        if report.problem == .storageFull { trouble = .failed("Your iCloud storage is full, so photos can’t be sent. You can make room in the Settings app.") }
+        if report.newPhotos > 0, !hadPhotos, !state.hasSeenWidgetGuide { firstPhoto = state.latestFromPartner }
+        await checkBarred()
+        return report.newPhotos > 0 || report.partnerJoined
+    }
+
+    /// A second device, or this phone after a reinstall, picks up where the other left off.
+    private func findExistingCouple() async {
+        guard await cloud.account() == .ready, let couple = try? await cloud.existingCouple() else { return }
+        let blocked = (try? await cloud.blockList()) ?? []
+        guard state.couple == nil else { return }
+        inviteWasShown = true
+        change { state in
+            state.couple = couple
+            if couple.side == .guest { state.faces = Faces(me: .woman, partner: .man) }
+            if state.blocked.isEmpty { state.blocked = blocked }
+        }
+        try? await cloud.subscribe(as: couple.side)
+    }
+
+    private func checkBarred() async {
+        let key = "barCheckedOn", today = Calendar.current.startOfDay(for: .now)
+        guard state.couple != nil, UserDefaults.standard.object(forKey: key) as? Date != today || state.isBarred else { return }
+        guard let barred = try? await cloud.isBarred() else { return }
+        UserDefaults.standard.set(today, forKey: key)
+        if barred != state.isBarred { change { $0.isBarred = barred } }
+    }
+
+    // MARK: Starting
+
+    /// iCloud is checked before the camera, so nobody takes a photo that can't be sent.
+    func startFirstPhoto() async {
+        guard await accountIsReady() else { return }
+        sheet = .compose
+    }
+
+    private func accountIsReady() async -> Bool {
+        isBusy = true
+        defer { isBusy = false }
+        switch await cloud.account() {
+        case .ready: return true
+        case .signedOut: trouble = .noAccount
+        case .unavailable: trouble = .failed("iCloud isn’t answering right now. Please try again in a moment.")
+        }
+        return false
+    }
+
+    /// Makes the shared space and queues the first photo. Returns false if it didn't work, so the photo isn't lost.
+    func createSpace(name: String, picture: Data, words: String) async -> Bool {
+        isBusy = true
+        defer { isBusy = false }
+        let me = person(named: name)
+        do {
+            let space = try await cloud.createSpace(me: me)
+            inviteWasShown = false
+            change { state in
+                state.stopSharing()
+                state.couple = Couple(space: space.space, spaceOwner: space.spaceOwner, side: .host, stage: .inviting, me: me, inviteURL: space.inviteURL)
+            }
+            guard send(picture, words: words) else { return false }
+            try? await cloud.subscribe(as: .host)
+            return true
+        } catch {
+            explain(error)
+            return false
+        }
+    }
+
+    private func person(named name: String) -> Person {
+        Person(name: tidy(name, limit: Limits.name), zone: TimeZone.current.identifier, plusUntil: state.myPlusUntil)
+    }
+
+    func newInviteLink() async {
+        guard let couple = state.couple, couple.stage == .inviting else { return }
+        isBusy = true
+        defer { isBusy = false }
+        do {
+            let url = try await cloud.newLink(for: couple)
+            change { $0.couple?.inviteURL = url }
+        } catch { explain(error) }
+    }
+
+    var inviteMessage: String {
+        guard let link = state.couple?.inviteURL else { return "" }
+        return """
+        I put a photo on your phone. Get \(AppInfo.name) first, then tap the second link.
+
+        1. Get \(AppInfo.name): \(AppInfo.storePage)
+        2. Open my photo: \(link.absoluteString)
+        """
+    }
+
+    // MARK: Joining
+
+    func receive(_ new: Invitation, isMine: Bool) {
+        sheet = nil
+        if isMine {
+            trouble = .ownLink
+        } else if let id = new.fromID, let person = state.blocked.first(where: { $0.id == id }) {
+            trouble = .blockedPerson(person)
+        } else if new.id == state.couple?.space {
+            return
+        } else if state.couple?.stage == .together {
+            trouble = .alreadySharing
+        } else {
+            invitation = new
+        }
+    }
+
+    func join(_ invitation: Invitation, name: String) async {
+        guard await accountIsReady() else { return }
+        isBusy = true
+        defer { isBusy = false }
+        let me = person(named: name)
+        do {
+            let space = try await cloud.join(invitation, me: me)
+            change { state in
+                // Someone who had already taken a first photo for their own invite sends it here instead.
+                let early = state.couple?.stage == .inviting ? state.photos.filter { $0.fromMe && $0.space == state.couple?.space } : []
+                state.stopSharing()
+                state.couple = Couple(space: space.space, spaceOwner: space.spaceOwner, side: .guest, stage: .together, me: me,
+                                      partner: Person(name: invitation.from, zone: me.zone), partnerID: invitation.fromID)
+                state.faces = Faces(me: .woman, partner: .man)
+                for photo in early {
+                    var moved = photo
+                    moved.space = space.space
+                    moved.delivered = false
+                    state.photos.removeAll { $0.id == photo.id }
+                    state.photos.append(moved)
+                }
+            }
+            self.invitation = nil
+            isLookingForInvite = false
+            await refresh()
+            try? await cloud.subscribe(as: .guest)
+        } catch {
+            if error as? CloudProblem == .linkUsed { self.invitation = nil }
+            explain(error)
+        }
+    }
+
+    // MARK: Photos
+
+    /// Saves the photo on this phone and sends it. Without a signal it waits and goes by itself later.
+    @discardableResult
+    func send(_ picture: Data, words: String) -> Bool {
+        guard let couple = state.couple, couple.stage != .ended else { return false }
+        let id = UUID().uuidString
+        guard let large = Pictures.shrink(picture, to: Pictures.sentSize), let small = Pictures.shrink(picture, to: Pictures.smallSize) else {
+            trouble = .failed("That photo couldn’t be read. Please try another one.")
+            return false
+        }
+        do {
+            try large.write(to: store.photoFile(id), options: .atomic)
+            try small.write(to: store.smallFile(id), options: .atomic)
+        } catch {
+            trouble = .failed("This couldn’t be saved. Your iPhone may be out of space.")
+            return false
+        }
+        change {
+            $0.photos.append(Photo(id: id, space: couple.space, fromMe: true, name: couple.me.name, words: tidy(words, limit: Limits.words),
+                                   sentAt: .now, zone: TimeZone.current.identifier, delivered: false))
+        }
+        Task {
+            // Asks iOS for a little extra time, so closing the app right away doesn't stop the photo.
+            let task = UIApplication.shared.beginBackgroundTask()
+            await refresh()
+            UIApplication.shared.endBackgroundTask(task)
+        }
+        return true
+    }
+
+    func delete(_ photo: Photo) {
+        change { $0.removePhoto(photo.id) }
+        store.deleteFiles([photo.id])
+        Task { await refresh() }
+    }
+
+    func uncover(_ photo: Photo) {
+        change { state in
+            if let index = state.photos.firstIndex(where: { $0.id == photo.id }) { state.photos[index].check = .uncovered }
+        }
+    }
+
+    /// The newest saved version of a photo, since a check may finish while it is on screen.
+    func current(_ photo: Photo) -> Photo { state.photos.first { $0.id == photo.id } ?? photo }
+
+    // MARK: Safety
+
+    func report(_ photo: Photo, reason: String, alsoBlock: Bool) async -> Bool {
+        isBusy = true
+        defer { isBusy = false }
+        do {
+            try await cloud.report(PhotoReport(photoFile: store.photoFile(photo.id), words: photo.words, reason: reason, senderID: state.couple?.partnerID))
+            if alsoBlock, photo.space == state.couple?.space { block() }
+            return true
+        } catch {
+            explain(error)
+            return false
+        }
+    }
+
+    func stopSharing() {
+        change { $0.stopSharing() }
+        sheet = nil
+        Task { await refresh() }
+    }
+
+    func block() {
+        change { $0.blockPartner(at: .now) }
+        sheet = nil
+        let list = state.blocked
+        Task {
+            await refresh()
+            try? await cloud.saveBlockList(list)
+        }
+    }
+
+    func unblock(_ person: BlockedPerson) {
+        change { $0.blocked.removeAll { $0.id == person.id } }
+        let list = state.blocked
+        Task { try? await cloud.saveBlockList(list) }
+    }
+
+    // MARK: Settings
+
+    func rename(_ name: String) {
+        let name = tidy(name, limit: Limits.name)
+        guard !name.isEmpty, name != state.couple?.me.name else { return }
+        change { $0.couple?.me.name = name; $0.personNeedsSaving = true }
+        Task { await refresh() }
+    }
+
+    func setReplay(_ on: Bool) { change { $0.replay = on } }
+    func setFaces(_ faces: Faces) { change { $0.faces = faces } }
+    func finishWidgetGuide() { change { $0.hasSeenWidgetGuide = true } }
+
+    private func plusChanged(_ until: Date?) {
+        guard until != state.myPlusUntil else { return }
+        change { state in
+            state.myPlusUntil = until
+            if state.couple != nil {
+                state.couple?.me.plusUntil = until
+                state.personNeedsSaving = true
+            }
+        }
+        Task { await refresh() }
+    }
+
+    // MARK: Alerts
+
+    private func readAlertSetting() async {
+        let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+        alertsAreOn = status == .authorized || status == .provisional
+        alertsWereAsked = status != .notDetermined
+    }
+
+    func askForAlerts() async {
+        if alertsWereAsked, !alertsAreOn {
+            if let url = URL(string: UIApplication.openNotificationSettingsURLString) { await UIApplication.shared.open(url) }
+            return
+        }
+        _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])
+        await readAlertSetting()
+    }
+
+    // MARK: Links and problems
+
+    func open(_ url: URL) {
+        guard url.scheme == "sill" else { return }
+        sheet = nil
+        if url.host() == "camera", state.couple?.stage == .together { sheet = .compose }
+    }
+
+    private func explain(_ error: any Error) {
+        switch error as? CloudProblem {
+        case .offline: trouble = .failed("There’s no connection to iCloud right now. Nothing is lost. Please try again in a moment.")
+        case .signedOut: trouble = .noAccount
+        case .linkUsed: trouble = .linkUsed
+        case .storageFull: trouble = .failed("Your iCloud storage is full. You can make room in the Settings app.")
+        default: trouble = .failed("iCloud couldn’t do that just now. Please try again.")
+        }
+    }
+}

@@ -1,0 +1,86 @@
+import SwiftUI
+
+struct MainView: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        let state = model.state
+        let words = TimeWords(now: .now, here: .current)
+        let halves = state.halves(at: words)
+        let latest = state.latestFromPartner
+        GeometryReader { space in
+            let sky = space.size.height * 0.42
+            ZStack(alignment: .top) {
+                Color.white.ignoresSafeArea()
+                FaceToFace(left: halves.left, right: halves.right, fill: 0.68)
+                    .frame(height: sky + space.safeAreaInsets.top)
+                    .overlay(alignment: .top) { tags(words).padding(.top, space.safeAreaInsets.top + 4) }
+                    .offset(y: -space.safeAreaInsets.top)
+                VStack(spacing: 0) {
+                    card(latest, words)
+                        .padding(.top, sky - 34)
+                        .padding(.horizontal, 16)
+                    if let note { Text(note).font(.sans(15, .callout, bold: false)).foregroundStyle(Color.inkSoft).multilineTextAlignment(.center).padding(.top, 10).padding(.horizontal, 24) }
+                    HStack(spacing: 10) {
+                        Button { model.sheet = .album } label: { Image(systemName: "square.grid.2x2") }.buttonStyle(RoundButton()).accessibilityLabel("All photos")
+                        Button { model.sheet = .compose } label: {
+                            Label("Show \(state.partnerInline) your day", systemImage: "camera").lineLimit(2).minimumScaleFactor(0.8)
+                        }
+                        .buttonStyle(BigButton())
+                        Button { model.sheet = .settings } label: { Image(systemName: "gearshape") }.buttonStyle(RoundButton()).accessibilityLabel("Settings")
+                    }
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 14)
+                }
+                .frame(maxWidth: 640)
+            }
+        }
+        .preferredColorScheme(.dark)
+    }
+
+    private var note: String? {
+        let waiting = model.state.waitingToSend.count
+        guard model.isOffline, waiting > 0 else { return nil }
+        return waiting == 1 ? "Your photo is waiting for a signal. It sends itself." : "\(waiting) photos are waiting for a signal. They send themselves."
+    }
+
+    private func tags(_ words: TimeWords) -> some View {
+        let you = ClockTag(name: "You", zone: words.here.identifier, isRight: model.state.partnerIsLeft)
+        let them = ClockTag(name: model.state.partnerName, zone: model.state.couple?.partner?.zone, isRight: !model.state.partnerIsLeft)
+        return HStack(alignment: .top) {
+            if model.state.partnerIsLeft { them; Spacer(); you } else { you; Spacer(); them }
+        }
+        .padding(.horizontal, 24)
+        .frame(maxWidth: 1100)
+    }
+
+    @ViewBuilder private func card(_ photo: Photo?, _ words: TimeWords) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 40)
+        if let photo {
+            Button { model.sheet = .photo(photo) } label: {
+                Group {
+                    if photo.check == .covered || photo.check == .waiting {
+                        CoveredPhoto(id: photo.id)
+                    } else {
+                        PhotoImage(id: photo.id)
+                            .overlay(alignment: .bottom) { PhotoWords(words: photo.words, detail: "Sent " + words.stampThere(photo.sentAt, zone: photo.zone)) }
+                    }
+                }
+                .clipShape(shape)
+                .overlay { shape.strokeBorder(.white, lineWidth: 6) }
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Opens the photo")
+        } else {
+            VStack(spacing: 10) {
+                Title("Nothing here yet", size: 26)
+                Text("\(model.state.partnerName)’s first photo will land right here.")
+                    .font(.sans(17, .body, bold: false)).foregroundStyle(Color.inkSoft).multilineTextAlignment(.center)
+            }
+            .padding(24)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color.mist, in: shape)
+            .overlay { shape.strokeBorder(.white, lineWidth: 6) }
+        }
+    }
+}

@@ -1,0 +1,195 @@
+import PhotosUI
+import SwiftUI
+
+/// Camera, then a few words, then (the first time) a name.
+struct ComposeView: View {
+    private enum Step { case camera, words, name }
+
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @State private var step = Step.camera
+    @State private var picture: UIImage?
+    @State private var data: Data?
+    @State private var words = ""
+    @State private var name = ""
+
+    private var isFirst: Bool { model.state.couple == nil || model.state.couple?.stage == .ended }
+
+    var body: some View {
+        switch step {
+        case .camera:
+            CameraView(isFirst: isFirst) { dismiss() } picked: { picked in
+                guard let small = Pictures.shrink(picked, to: Pictures.sentSize), let image = UIImage(data: small) else {
+                    model.trouble = .failed("That photo couldn’t be read. Please try another one.")
+                    return
+                }
+                data = small
+                picture = image
+                step = .words
+            }
+        case .words: wordsPage
+        case .name: namePage
+        }
+    }
+
+    private var wordsPage: some View {
+        VStack(spacing: 0) {
+            HStack {
+                Button { step = .camera } label: { Image(systemName: "chevron.left").font(.system(size: 20, weight: .bold)).frame(width: 44, height: 44) }
+                    .accessibilityLabel("Back")
+                Spacer()
+                Text("A few words?").accessibilityAddTraits(.isHeader)
+                Spacer()
+                Button(isFirst ? "Next" : "Send", action: next).frame(minWidth: 44, minHeight: 44)
+            }
+            .font(.sans(19, .headline))
+            .foregroundStyle(.white)
+            .padding(.horizontal, 16)
+            Color.clear
+                .overlay {
+                    if let picture {
+                        Image(uiImage: picture).resizable().scaledToFill()
+                    }
+                }
+                .overlay(alignment: .bottom) {
+                    PhotoWords(words: words, detail: TimeWords(now: .now, here: .current).clock(in: TimeZone.current.identifier), size: 21)
+                }
+                .clipShape(RoundedRectangle(cornerRadius: 40))
+                .overlay { RoundedRectangle(cornerRadius: 40).strokeBorder(.white, lineWidth: 6) }
+                .aspectRatio(0.83, contentMode: .fit)
+                .padding(.vertical, 14)
+            VStack(spacing: 12) {
+                WordField(label: "Up to \(Limits.words) letters", text: $words, limit: Limits.words, submit: next)
+                if !isFirst { Button("Send to \(model.state.partnerInline)", action: next).buttonStyle(BigButton()) }
+            }
+            .padding(.horizontal, 24)
+            .padding(.vertical, 16)
+            .frame(maxWidth: 560)
+            .frame(maxWidth: .infinity)
+            .background(.white)
+        }
+        .background { HStack(spacing: 0) { LinearGradient.day; LinearGradient.night }.ignoresSafeArea() }
+        .preferredColorScheme(.dark)
+    }
+
+    private var namePage: some View {
+        SkyPage(left: SkyHalf(face: .man, isDay: true), right: SkyHalf(face: .woman, isDay: false, isMissing: true), fill: 0.8) {
+            HStack {
+                Button { step = .words } label: { Image(systemName: "chevron.left") }.buttonStyle(GlassButton()).accessibilityLabel("Back")
+                Spacer()
+            }
+        } content: {
+            Title("Who’s it from?", size: 34)
+            Say("They’ll see this name with your photos.").padding(.top, 8)
+            WordField(label: "Your first name", text: $name, limit: Limits.name, contentType: .givenName, submit: create).padding(.top, 14)
+            Button("Next", action: create)
+                .buttonStyle(BigButton())
+                .disabled(tidy(name, limit: Limits.name).isEmpty || model.isBusy)
+                .agreementNote()
+                .padding(.top, 12)
+        }
+    }
+
+    private func next() {
+        guard let data else { return }
+        if isFirst {
+            step = .name
+        } else if model.send(data, words: words) {
+            dismiss()
+        }
+    }
+
+    private func create() {
+        guard let data, !tidy(name, limit: Limits.name).isEmpty, !model.isBusy else { return }
+        Task { if await model.createSpace(name: name, picture: data, words: words) { model.sheet = nil } }
+    }
+}
+
+private struct CameraView: View {
+    var isFirst: Bool
+    var close: () -> Void
+    var picked: (Data) -> Void
+
+    @Environment(AppModel.self) private var model
+    @Environment(\.openURL) private var openURL
+    @State private var camera = Camera()
+    @State private var choice: PhotosPickerItem?
+    @State private var angle: CGFloat = 90
+    @State private var isTaking = false
+
+    var body: some View {
+        Group {
+            if camera.status == .refused {
+                TroublePage(icon: "camera", title: "The camera\nis off", text: "You can turn it on in Settings, or pick a photo you already have.") {
+                    PhotosPicker(selection: $choice, matching: .images) { Text("Pick a photo") }.buttonStyle(BigButton())
+                    Button("Open Settings") { if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) } }.buttonStyle(SmallLink())
+                    Button("Close", action: close).buttonStyle(SmallLink())
+                }
+            } else {
+                viewfinder
+            }
+        }
+        .task { await camera.start() }
+        .onDisappear { camera.stop() }
+        .onChange(of: choice) { _, item in
+            guard let item else { return }
+            Task {
+                if let data = try? await item.loadTransferable(type: Data.self) { picked(data) } else {
+                    model.trouble = .failed("That photo couldn’t be opened. Please try another one.")
+                }
+                choice = nil
+            }
+        }
+    }
+
+    private var viewfinder: some View {
+        ZStack {
+            Color.ink.ignoresSafeArea()
+            if camera.status == .ready {
+                CameraPreview(camera: camera) { angle = $0 }.ignoresSafeArea().accessibilityHidden(true)
+            } else if camera.status == .missing {
+                Text("No camera here. Pick a photo instead.").font(.sans(17)).foregroundStyle(.white)
+            }
+            VStack {
+                HStack {
+                    Button(action: close) { Image(systemName: "xmark") }.accessibilityLabel("Close")
+                    Spacer()
+                    Text(isFirst ? "First photo" : "To \(model.state.partnerInline)")
+                        .font(.sans(17)).foregroundStyle(.white).lineLimit(1)
+                        .padding(.horizontal, 16).padding(.vertical, 10)
+                        .background(Color.ink.opacity(0.42), in: Capsule())
+                    Spacer()
+                    Button { camera.flash.toggle() } label: { Image(systemName: camera.flash ? "bolt.fill" : "bolt.slash.fill") }
+                        .accessibilityLabel(camera.flash ? "Flash on" : "Flash off")
+                }
+                .buttonStyle(GlassButton())
+                Spacer()
+                HStack {
+                    PhotosPicker(selection: $choice, matching: .images) { Image(systemName: "photo.on.rectangle") }
+                        .buttonStyle(GlassButton()).accessibilityLabel("Pick a photo")
+                    Spacer()
+                    Button {
+                        isTaking = true
+                        Task {
+                            if let data = await camera.take(angle: angle) { picked(data) }
+                            isTaking = false
+                        }
+                    } label: {
+                        Circle().fill(.white).frame(width: 64, height: 64).padding(7).overlay { Circle().strokeBorder(.white, lineWidth: 5) }
+                    }
+                    .disabled(camera.status != .ready || isTaking)
+                    .opacity(camera.status == .ready ? 1 : 0.4)
+                    .accessibilityLabel("Take photo")
+                    Spacer()
+                    Button { camera.flip() } label: { Image(systemName: "arrow.triangle.2.circlepath") }
+                        .buttonStyle(GlassButton()).accessibilityLabel("Switch camera")
+                }
+                .padding(.bottom, 20)
+            }
+            .padding(.horizontal, 22)
+            .padding(.top, 6)
+            .frame(maxWidth: 700)
+        }
+        .preferredColorScheme(.dark)
+    }
+}

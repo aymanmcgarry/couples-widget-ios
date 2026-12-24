@@ -35,6 +35,12 @@ struct SkyHalf: Equatable {
     var isDay: Bool
     /// Not here yet: shown as a pale outline.
     var isMissing = false
+
+    func missing(_ isGone: Bool) -> SkyHalf {
+        var copy = self
+        copy.isMissing = isGone
+        return copy
+    }
 }
 
 /// The two people face to face, under a disc that is half sun, half moon.

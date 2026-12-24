@@ -1,0 +1,181 @@
+import Photos
+import SwiftUI
+
+struct AlbumView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @State private var opened: Photo?
+    @State private var isSeeingPlus = false
+
+    var body: some View {
+        let state = model.state
+        let words = TimeWords(now: .now, here: .current)
+        let open = state.openPhotos(at: .now), older = state.olderPhotoCount(at: .now)
+        VStack(spacing: 0) {
+            HStack(spacing: 4) {
+                Button { dismiss() } label: { Image(systemName: "chevron.left").font(.system(size: 21, weight: .bold)).foregroundStyle(Color.ink).frame(width: 44, height: 44) }
+                    .accessibilityLabel("Back")
+                Title(state.couple?.partner == nil ? "Your photos" : "You and \(state.partnerInline)", size: 30).lineLimit(2)
+                Spacer()
+            }
+            .padding(.horizontal, 12)
+            .padding(.bottom, 8)
+            ScrollView {
+                if open.isEmpty { Say("Photos you send and receive show up here.").padding(24) }
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 10)], spacing: 10) {
+                    ForEach(open) { photo in
+                        Button { opened = photo } label: { tile(photo, words) }.buttonStyle(.plain)
+                    }
+                }
+                .padding(.horizontal, 16)
+                if older > 0 { olderCard(older).padding(16) }
+            }
+        }
+        .background(.white)
+        .preferredColorScheme(.light)
+        .fullScreenCover(item: $opened) { PhotoView(photo: $0) }
+        .fullScreenCover(isPresented: $isSeeingPlus) { PlusView() }
+    }
+
+    private func tile(_ photo: Photo, _ words: TimeWords) -> some View {
+        Group {
+            if photo.check == .covered || photo.check == .waiting { CoveredPhoto(id: photo.id, compact: true) } else {
+                PhotoImage(id: photo.id, small: true)
+                    .overlay(alignment: .bottom) { PhotoWords(words: photo.fromMe ? "You" : photo.name, detail: words.stamp(photo.sentAt, zone: photo.zone), size: 16) }
+            }
+        }
+        .aspectRatio(1.04, contentMode: .fit)
+        .clipShape(RoundedRectangle(cornerRadius: 30))
+        .contentShape(RoundedRectangle(cornerRadius: 30))
+    }
+
+    private func olderCard(_ count: Int) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(count == 1 ? "1 older photo" : "\(count) older photos").font(.sans(21, .title3))
+            Text("Safe on this \(UIDevice.current.model). Plus opens \(count == 1 ? "it" : "them").").font(.sans(16, .callout, bold: false))
+            Button("See Plus") { isSeeingPlus = true }.buttonStyle(BigButton(fill: .sun, text: .ink)).padding(.top, 10)
+        }
+        .foregroundStyle(.white)
+        .padding(20)
+        .background(Color.ink, in: RoundedRectangle(cornerRadius: 32))
+    }
+}
+
+/// One photo, big, with its words and buttons under it.
+struct PhotoPage<Buttons: View>: View {
+    var photo: Photo
+    var close: (() -> Void)?
+    @ViewBuilder var buttons: Buttons
+    @Environment(AppModel.self) private var model
+    @State private var isReporting = false
+
+    var body: some View {
+        let photo = model.current(photo)
+        let isCovered = photo.check == .covered || photo.check == .waiting
+        let words = TimeWords(now: .now, here: .current)
+        GeometryReader { space in
+            VStack(spacing: 0) {
+                Group {
+                    if isCovered {
+                        CoveredPhoto(id: photo.id).overlay(alignment: .center) {
+                            VStack(spacing: 8) {
+                                Text("This may be sensitive").font(.sans(30, .title))
+                                Text("Nobody else knows it was covered.").font(.sans(17, .body, bold: false))
+                            }
+                            .foregroundStyle(.white).multilineTextAlignment(.center).padding(24).padding(.top, 150)
+                        }
+                    } else {
+                        // The whole photo, never cropped, over a soft copy of itself.
+                        PhotoImage(id: photo.id, small: true)
+                            .blur(radius: 40, opaque: true)
+                            .overlay { WholePhoto(id: photo.id).padding(.top, space.safeAreaInsets.top) }
+                            .overlay(alignment: .bottom) {
+                                PhotoWords(words: photo.words, detail: "From \(photo.fromMe ? "you" : photo.name), " + words.stampThere(photo.sentAt, zone: photo.zone), size: 32)
+                            }
+                            .clipped()
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .overlay(alignment: .topLeading) {
+                    if let close {
+                        Button(action: close) { Image(systemName: "xmark") }.buttonStyle(GlassButton()).accessibilityLabel("Close")
+                            .padding(.leading, 20).padding(.top, space.safeAreaInsets.top + 6)
+                    }
+                }
+                VStack(spacing: 4) {
+                    if isCovered {
+                        HStack(spacing: 10) {
+                            Button("Keep it covered") { if let close { close() } else { model.firstPhoto = nil } }.buttonStyle(BigButton())
+                            Button("Show it") { model.uncover(photo) }.buttonStyle(BigButton(fill: .mist, text: .ink))
+                        }
+                    } else {
+                        buttons
+                    }
+                    if !photo.fromMe { Button("Report this photo") { isReporting = true }.buttonStyle(SmallLink()) }
+                }
+                .padding(.horizontal, 24)
+                .padding(.top, 20)
+                .padding(.bottom, 8)
+                .frame(maxWidth: 560)
+            }
+            .ignoresSafeArea(edges: .top)
+        }
+        .background(.white)
+        .preferredColorScheme(.dark)
+        .sheet(isPresented: $isReporting) { ReportView(photo: photo) }
+    }
+}
+
+private struct WholePhoto: View {
+    var id: String
+    @State private var image: UIImage?
+
+    var body: some View {
+        ZStack { if let image { Image(uiImage: image).resizable().scaledToFit() } }
+            .task(id: id) { image = UIImage(contentsOfFile: AppModel.shared.store.photoFile(id).path(percentEncoded: false)) }
+            .accessibilityLabel("Photo")
+    }
+}
+
+struct PhotoView: View {
+    var photo: Photo
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @State private var isDeleting = false
+    @State private var saved = false
+    @State private var cannotSave = false
+
+    var body: some View {
+        PhotoPage(photo: photo, close: { dismiss() }) {
+            HStack(spacing: 10) {
+                Button(saved ? "Saved" : "Save to Photos") { Task { await save() } }.buttonStyle(BigButton()).disabled(saved)
+                Button("Delete") { isDeleting = true }.buttonStyle(BigButton(fill: .mist, text: .ink))
+            }
+        }
+        .confirmationDialog("Delete this photo?", isPresented: $isDeleting, titleVisibility: .visible) {
+            Button("Delete", role: .destructive) {
+                model.delete(photo)
+                dismiss()
+            }
+        } message: { Text(deleteNote) }
+        .alert("It couldn’t be saved", isPresented: $cannotSave) {
+            Button("Open Settings") { if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) } }
+            Button("OK", role: .cancel) {}
+        } message: { Text("\(AppInfo.name) needs permission to add photos to your library.") }
+    }
+
+    private var deleteNote: String {
+        photo.space == model.state.couple?.space && model.state.couple?.stage != .ended
+            ? "It comes off both phones, unless one of you already saved it to Photos."
+            : "It comes off this \(UIDevice.current.model), unless you already saved it to Photos."
+    }
+
+    private func save() async {
+        let file = model.store.photoFile(photo.id)
+        guard await PHPhotoLibrary.requestAuthorization(for: .addOnly) == .authorized else { cannotSave = true; return }
+        do {
+            try await PHPhotoLibrary.shared().performChanges { PHAssetChangeRequest.creationRequestForAssetFromImage(atFileURL: file) }
+            saved = true
+        } catch { cannotSave = true }
+    }
+}
