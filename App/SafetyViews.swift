@@ -123,8 +123,12 @@ struct ReportView: View {
     private var canBlock: Bool { photo.space == model.state.couple?.space && model.state.couple?.stage == .together }
 
     var body: some View {
-        if isSent {
-            AskPage(title: "Report sent", text: "Thank you. We read every report. If someone is in danger right now, call your local emergency number.") {
+        if isSent, model.isExample {
+            AskPage(title: "That’s how it works", text: "This was the example, so no report was sent. A real one reaches us with the photo, and we act on it within 24 hours.") {
+                Button("Done") { dismiss() }.buttonStyle(BigButton())
+            }
+        } else if isSent {
+            AskPage(title: "Report sent", text: "Thank you. We read every report and act within 24 hours. If someone is in danger right now, call your local emergency number.") {
                 Button("Done") { dismiss() }.buttonStyle(BigButton())
             }
         } else {
@@ -165,7 +169,7 @@ struct ReportView: View {
                     guard let reason else { return }
                     Task {
                         failed = false
-                        let sent = await model.report(photo, reason: reason.rawValue, alsoBlock: canBlock && alsoBlock)
+                        let sent = await model.report(photo, reason: reason.rawValue, alsoBlock: canBlock && alsoBlock && !model.isExample)
                         model.trouble = nil
                         failed = !sent
                         isSent = sent
@@ -247,7 +251,7 @@ struct LegalView: View {
         ("Copying and deleting your data", "You can save a copy of all your photos, or delete them all, under Settings or All photos. Both are free, with or without a partner. Deleting a photo takes it off both phones, unless one of you saved it to Photos. Stopping sharing removes everything from the shared space in iCloud. Deleting the app removes the photos on this device."),
         ("Terms", nil),
         ("Be decent", "You must be allowed by law to share what you send. Nudity, threats, bullying, hate and anything illegal are not allowed. There is no tolerance for abuse, and none for sexual content involving anyone under 18, which we report to the authorities."),
-        ("Reports and closed accounts", "Anyone can report a photo or block the other person at any time. We read every report. If it shows abuse, we close the sender’s Apple account to this app. That stops it from sending or receiving here on any phone."),
+        ("Reports and closed accounts", "Anyone can report a photo or block the other person at any time. We read every report and act on it within 24 hours. If it shows abuse, we close the sender’s Apple account to this app. That stops it from sending or receiving here on any phone."),
         ("Plus", "Plus is a subscription, by the month or the year, charged to your Apple account. It renews until you cancel at least a day before the period ends, in your Apple subscriptions. One payment covers both people while you share. If you stop sharing, it stays with the person who paid."),
         ("What we can’t promise", "Apple decides how often widgets change, so a new photo can take a while to show up there. Opening the app always gets it."),
     ]
@@ -267,6 +271,7 @@ struct LegalView: View {
                     }
                     Link("Full terms on our website", destination: AppInfo.termsPage).font(.sans(16, .callout)).foregroundStyle(Color.ink).frame(minHeight: 44)
                     Link("Apple’s standard terms also apply", destination: AppInfo.appleTerms).font(.sans(16, .callout)).foregroundStyle(Color.ink).frame(minHeight: 44)
+                    Text("The example partner’s photos are by 2benny, Noam, Jemima & Lila, Petra Bensted and Hugo A. Quintero G. on Flickr, cropped, used under CC BY 2.0.").font(.sans(14, .footnote, bold: false)).foregroundStyle(Color.inkSoft)
                     Text("The typeface is Instrument Sans, used under the SIL Open Font License.").font(.sans(14, .footnote, bold: false)).foregroundStyle(Color.inkSoft)
                 }
                 .padding(.horizontal, 24)

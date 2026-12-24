@@ -17,7 +17,7 @@ LANGUAGES = ["es-MX", "pt-BR", "ja", "de", "fr", "es", "it", "ko", "zh-Hant"]
 # What the next update brings. The rest follow in the one after it: add them here then.
 NEXT_UPDATE = ["es-MX", "pt-BR", "ja", "de"]
 # Not shown to people, or the same in every language.
-SKIP = {"America/Chicago", "LLLL", "LLLL y", "MMMd", "yMMMd", "yyyy-MM-dd HH.mm", "EEE", "No link", "No image", "%@", "%@, %@", "%lld", "%@ %@", "Sill",
+SKIP = {"America/Chicago", "Europe/Copenhagen", "Maya", "LLLL", "LLLL y", "MMMd", "yMMMd", "yyyy-MM-dd HH.mm", "EEE", "No link", "No image", "%@", "%@, %@", "%lld", "%@ %@", "Sill",
         # iCloud record names and fonts.
         "ArrivalForGuest", "ArrivalForHost", "Barred", "Blocked", "Person", "Removed", "Report", "InstrumentSans-Medium", "InstrumentSans-SemiBold"}
 

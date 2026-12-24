@@ -9,13 +9,20 @@ struct SillApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environment(AppModel.shared)
+            Home()
                 .onOpenURL { AppModel.shared.open($0) }
         }
         .onChange(of: phase) { _, new in
             if new == .active { Task { await AppModel.shared.refresh() } }
         }
+    }
+}
+
+/// The real screens, or the same screens with the example partner.
+private struct Home: View {
+    var body: some View {
+        let example = AppModel.shared.example
+        RootView().environment(example ?? .shared).id(example != nil)
     }
 }
 

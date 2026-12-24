@@ -19,6 +19,7 @@ struct IntroView: View {
                 .disabled(model.isBusy)
                 .padding(.top, 22)
             Button("I got an invite") { model.isLookingForInvite = true }.buttonStyle(SmallLink())
+            Button("Try it with an example partner") { model.startExample() }.buttonStyle(SmallLink())
             if !model.state.photos.isEmpty {
                 Button("See our photos") { model.sheet = .album }.buttonStyle(SmallLink())
             }

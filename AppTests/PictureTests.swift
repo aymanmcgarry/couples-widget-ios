@@ -80,6 +80,35 @@ final class PictureTests: XCTestCase {
         XCTAssertEqual(try details(sent)[kCGImagePropertyPixelHeight] as? Int, 1440)
     }
 
+    /// The example must show a same-hour pair wherever and whenever it is opened, and never a photo from the future.
+    func testTheExampleAlwaysHasAPair() throws {
+        for zone in ["America/Chicago", "Europe/Copenhagen", "Asia/Tokyo", "Pacific/Auckland", "Pacific/Honolulu", "Asia/Kolkata"] {
+            for hour in 0..<48 {
+                let now = Date(timeIntervalSince1970: 1_798_126_860 + Double(hour) * 3600)
+                let (theirs, mine) = ExampleCloud.morning(before: now, here: zone)
+                XCTAssertLessThanOrEqual(max(theirs, mine), now, zone)
+                let couple = Couple(space: "s", spaceOwner: "o", side: .host, stage: .together, me: Person(name: "A", zone: zone), partner: Person(name: "B", zone: ExampleCloud.there))
+                let photos = [Photo(id: "a", space: "s", fromMe: true, name: "A", words: "", sentAt: mine, zone: zone), Photo(id: "b", space: "s", fromMe: false, name: "B", words: "", sentAt: theirs, zone: ExampleCloud.there)]
+                XCTAssertEqual(AppState(couple: couple, photos: photos).hourPairs(at: now).first?.hour, 8, "\(zone) \(hour)")
+            }
+        }
+    }
+
+    func testTheExampleAnswersAndKeepsToItself() async throws {
+        let example = ExampleCloud()
+        let state = example.store.read()
+        XCTAssertEqual(state.photos.count, 3, "its pictures are in the app")
+        XCTAssertNotEqual(example.store.folder, Store.shared.folder)
+        let couple = try XCTUnwrap(state.couple)
+        let before = try await example.changes(in: couple, since: nil)
+        XCTAssertTrue(before.photos.isEmpty)
+        try await example.send(state.photos[0], file: example.store.photoFile("example-cakes"), in: couple)
+        let after = try await example.changes(in: couple, since: nil)
+        XCTAssertEqual(after.photos.map(\.side), [.guest])
+        let again = try await example.changes(in: couple, since: nil)
+        XCTAssertTrue(again.photos.isEmpty)
+    }
+
     func testOddFiles() throws {
         XCTAssertNil(Pictures.shrink(Data("not a photo".utf8), to: 100))
         XCTAssertNotNil(Pictures.shrink(try jpeg(CGSize(width: 1, height: 1)), to: 100))

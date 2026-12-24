@@ -87,6 +87,34 @@ final class WalkthroughTests: XCTestCase {
         see("Saving them", "07 Waiting for them")
     }
 
+    /// Everything a person with one phone and no partner can try, reviewers included.
+    func testExamplePartner() {
+        start("new")
+        tap("Try it with an example partner")
+        see("This is an example", "02 Example partner")
+        app.buttons.matching(NSPredicate(format: "label CONTAINS 'for both of you'")).firstMatch.tap()
+        see("same hour of your days", "02b Example, same hour")
+        tap("Close")
+        tap("Show Maya your day")
+        tap("Take photo")
+        type("hi from here", into: "Up to 30 letters")
+        tap("Send to Maya")
+        see("wish you were here", "02c Example, the answer")
+        tap("See Maya’s side")
+        see("On Maya’s Home Screen", "02d Example, their side")
+        tap("Back")
+        app.buttons.matching(NSPredicate(format: "label CONTAINS 'wish you were here'")).firstMatch.tap()
+        tap("Report this photo")
+        tap("Something else")
+        tap("Send report")
+        see("no report was sent", "02e Example, report")
+        tap("Done")
+        tap("Close")
+        tap("Leave the example")
+        see("Far apart")
+        XCTAssertFalse(app.buttons["See our photos"].exists, "nothing from the example stays")
+    }
+
     func testFindTheMessage() {
         start("new")
         tap("I got an invite")

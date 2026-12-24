@@ -36,6 +36,17 @@ final class AppModel {
         var id: String { String(describing: self) }
     }
 
+    /// Set while the example partner is open. It has its own album and never touches this one.
+    private(set) var example: AppModel?
+    var isExample: Bool { cloud is ExampleCloud }
+
+    func startExample() {
+        let cloud = ExampleCloud()
+        example = AppModel(store: cloud.store, cloud: cloud, checker: cloud)
+    }
+
+    func endExample() { example = nil }
+
     private(set) var state: AppState
     let store: Store
     let cloud: any Cloud
@@ -138,7 +149,7 @@ final class AppModel {
 
     private func checkBarred() async {
         let key = "barCheckedOn", today = Calendar.current.startOfDay(for: .now)
-        guard state.couple != nil, UserDefaults.standard.object(forKey: key) as? Date != today || state.isBarred else { return }
+        guard !isExample, state.couple != nil, UserDefaults.standard.object(forKey: key) as? Date != today || state.isBarred else { return }
         guard let barred = try? await cloud.isBarred() else { return }
         UserDefaults.standard.set(today, forKey: key)
         if barred != state.isBarred { change { $0.isBarred = barred } }
@@ -212,6 +223,7 @@ final class AppModel {
     // MARK: Joining
 
     func receive(_ new: Invitation, isMine: Bool) {
+        endExample()
         sheet = nil
         if isMine {
             trouble = .ownLink
@@ -332,12 +344,14 @@ final class AppModel {
     }
 
     func stopSharing() {
+        if isExample { return Self.shared.endExample() }
         change { $0.stopSharing() }
         sheet = nil
         Task { await refresh() }
     }
 
     func block() {
+        if isExample { return Self.shared.endExample() }
         change { $0.blockPartner(at: .now) }
         sheet = nil
         let list = state.blocked

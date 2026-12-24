@@ -1,4 +1,4 @@
-Sample photos used in the mockups only. All CC BY 2.0, from Flickr via Open Images. The shipped app contains no photos of people.
+Sample photos used in the mockups only. All CC BY 2.0, from Flickr via Open Images. The shipped app contains no photos of people. The four in Resources/Example (harbor, cakes, sea, pup) are in the app and credited under Privacy and terms; their license was read on Flickr on December 24, 2026.
 maya: "Amore!" by Francesco Zaia, CC BY 2.0, https://www.flickr.com/photos/rohypnol/2138511593
 two: "#oneplus us One See with a singer of the PB Underground at Lambert Country's Show 2015" by See Li, CC BY 2.0, https://www.flickr.com/photos/phototoday2008/19853042842
 sil: "Riviera Nayarit" by Steven Leonti, CC BY 2.0, https://www.flickr.com/photos/stevenleonti/5883915318

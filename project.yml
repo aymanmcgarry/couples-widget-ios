@@ -21,7 +21,7 @@ targets:
   Sill:
     type: application
     platform: iOS
-    sources: [App, Shared, Core, Demo, Resources/Assets.xcassets, Resources/PrivacyInfo.xcprivacy, { path: Resources/Fonts, excludes: ["OFL.txt"] }]
+    sources: [App, Shared, Core, Demo, Resources/Assets.xcassets, Resources/PrivacyInfo.xcprivacy, Resources/Example, { path: Resources/Fonts, excludes: ["OFL.txt"] }]
     dependencies: [{ target: SillWidget }]
     settings:
       base:

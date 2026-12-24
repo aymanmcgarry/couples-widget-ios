@@ -1830,61 +1830,61 @@
         }
       }
     },
-    "Anyone can report a photo or block the other person at any time. We read every report. If it shows abuse, we close the sender’s Apple account to this app. That stops it from sending or receiving here on any phone.": {
+    "Anyone can report a photo or block the other person at any time. We read every report and act on it within 24 hours. If it shows abuse, we close the sender’s Apple account to this app. That stops it from sending or receiving here on any phone.": {
       "extractionState": "manual",
       "localizations": {
         "es-MX": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Cualquiera puede reportar una foto o bloquear a la otra persona en cualquier momento. Leemos cada reporte. Si muestra abuso, cerramos el acceso a esta app de la cuenta de Apple que la envió. Así ya no puede enviar ni recibir aquí en ningún teléfono."
+            "value": "Cualquiera puede reportar una foto o bloquear a la otra persona en cualquier momento. Leemos cada reporte y actuamos en menos de 24 horas. Si muestra abuso, cerramos el acceso a esta app de la cuenta de Apple que la envió. Así ya no puede enviar ni recibir aquí en ningún teléfono."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "いつでも写真を報告したり、相手をブロックしたりできます。報告はすべて読みます。嫌がらせや悪用が確認された場合、送信者のApple Accountではこのアプリを使えなくします。どのiPhoneからも送受信できなくなります。"
+            "value": "いつでも写真を報告したり、相手をブロックしたりできます。報告はすべて読み、24時間以内に対応します。嫌がらせや悪用が確認された場合、送信者のApple Accountではこのアプリを使えなくします。どのiPhoneからも送受信できなくなります。"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Qualquer pessoa pode denunciar uma foto ou bloquear a outra a qualquer momento. Lemos todas as denúncias. Se houver abuso, fechamos o acesso a este app da Conta Apple que enviou a foto. Assim, ela não pode mais enviar nem receber aqui em nenhum celular."
+            "value": "Qualquer pessoa pode denunciar uma foto ou bloquear a outra a qualquer momento. Lemos todas as denúncias e agimos em até 24 horas. Se houver abuso, fechamos o acesso a este app da Conta Apple que enviou a foto. Assim, ela não pode mais enviar nem receber aqui em nenhum celular."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Jeder kann jederzeit ein Foto melden oder die andere Person blockieren. Wir lesen jede Meldung. Zeigt sie Missbrauch, sperren wir den Apple Account, der das Foto gesendet hat, für diese App. Er kann hier dann auf keinem Gerät mehr senden oder empfangen."
+            "value": "Jeder kann jederzeit ein Foto melden oder die andere Person blockieren. Wir lesen jede Meldung und handeln innerhalb von 24 Stunden. Zeigt sie Missbrauch, sperren wir den Apple Account, der das Foto gesendet hat, für diese App. Er kann hier dann auf keinem Gerät mehr senden oder empfangen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Chacun peut signaler une photo ou bloquer l’autre personne à tout moment. Nous lisons chaque signalement. S’il révèle un abus, nous fermons l’accès à cette app au compte Apple qui a envoyé la photo. Il ne peut alors plus rien envoyer ni recevoir ici, sur aucun téléphone."
+            "value": "Chacun peut signaler une photo ou bloquer l’autre personne à tout moment. Nous lisons chaque signalement et agissons sous 24 heures. S’il révèle un abus, nous fermons l’accès à cette app au compte Apple qui a envoyé la photo. Il ne peut alors plus rien envoyer ni recevoir ici, sur aucun téléphone."
           }
         },
         "it": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Chiunque può segnalare una foto o bloccare l’altra persona in qualsiasi momento. Leggiamo ogni segnalazione. Se mostra un abuso, chiudiamo l’accesso a questa app all’account Apple che ha inviato la foto. Da quel momento non può più inviare né ricevere qui, su nessun telefono."
+            "value": "Chiunque può segnalare una foto o bloccare l’altra persona in qualsiasi momento. Leggiamo ogni segnalazione e interveniamo entro 24 ore. Se mostra un abuso, chiudiamo l’accesso a questa app all’account Apple che ha inviato la foto. Da quel momento non può più inviare né ricevere qui, su nessun telefono."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "누구나 언제든지 사진을 신고하거나 상대를 차단할 수 있어요. 모든 신고를 읽어요. 악용이나 학대가 확인되면 사진을 보낸 Apple 계정의 이 앱 이용을 막아요. 그러면 그 계정으로는 어떤 휴대폰에서도 여기서 사진을 보내거나 받을 수 없어요."
+            "value": "누구나 언제든지 사진을 신고하거나 상대를 차단할 수 있어요. 모든 신고를 읽고 24시간 안에 조치해요. 악용이나 학대가 확인되면 사진을 보낸 Apple 계정의 이 앱 이용을 막아요. 그러면 그 계정으로는 어떤 휴대폰에서도 여기서 사진을 보내거나 받을 수 없어요."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "任何人都可以隨時檢舉照片或封鎖對方。我們會讀每一則檢舉。如果確認有濫用行為，我們會停止傳送者的 Apple 帳號使用這個 App。之後不論用哪支手機，都無法在這裡傳送或接收照片。"
+            "value": "任何人都可以隨時檢舉照片或封鎖對方。我們會讀每一則檢舉，並在 24 小時內處理。如果確認有濫用行為，我們會停止傳送者的 Apple 帳號使用這個 App。之後不論用哪支手機，都無法在這裡傳送或接收照片。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Cualquiera puede denunciar una foto o bloquear a la otra persona en cualquier momento. Leemos cada denuncia. Si muestra un abuso, cerramos el acceso a esta app de la cuenta de Apple que la envió. Desde entonces no puede enviar ni recibir aquí en ningún móvil."
+            "value": "Cualquiera puede denunciar una foto o bloquear a la otra persona en cualquier momento. Leemos cada denuncia y actuamos en menos de 24 horas. Si muestra un abuso, cerramos el acceso a esta app de la cuenta de Apple que la envió. Desde entonces no puede enviar ni recibir aquí en ningún móvil."
           }
         }
       }
@@ -5901,6 +5901,65 @@
         }
       }
     },
+    "Leave the example": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salir del ejemplo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sair do exemplo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "例を終える"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beispiel beenden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter l’exemple"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salir del ejemplo"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esci dall’esempio"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "예시 끝내기"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "離開範例"
+          }
+        }
+      }
+    },
     "Make a new link": {
       "extractionState": "manual",
       "localizations": {
@@ -7431,6 +7490,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "Activado"
+          }
+        }
+      }
+    },
+    "On %@’s Home Screen": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la pantalla de inicio de %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na Tela de Início de %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@のホーム画面"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf %@s Home-Bildschirm"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur l’écran d’accueil de %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la pantalla de inicio de %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nella schermata Home di %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@의 홈 화면"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@的主畫面"
           }
         }
       }
@@ -10031,6 +10149,65 @@
         }
       }
     },
+    "See %@’s side": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver el lado de %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver o lado de %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@の画面を見る"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@s Seite ansehen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir le côté de %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver el lado de %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda il lato di %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@의 화면 보기"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "看看%@的畫面"
+          }
+        }
+      }
+    },
     "See Plus": {
       "extractionState": "manual",
       "localizations": {
@@ -12568,61 +12745,61 @@
         }
       }
     },
-    "Thank you. We read every report. If someone is in danger right now, call your local emergency number.": {
+    "Thank you. We read every report and act within 24 hours. If someone is in danger right now, call your local emergency number.": {
       "extractionState": "manual",
       "localizations": {
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gracias. Leemos cada reporte. Si alguien está en peligro ahora mismo, llama al número de emergencias de tu localidad."
+            "value": "Gracias. Leemos cada reporte y actuamos en menos de 24 horas. Si alguien está en peligro ahora mismo, llama al número de emergencias de tu localidad."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ありがとうございます。報告はすべて読みます。だれかに今すぐ危険がある場合は、お住まいの地域の緊急通報番号に電話してください。"
+            "value": "ありがとうございます。報告はすべて読み、24時間以内に対応します。だれかに今すぐ危険がある場合は、お住まいの地域の緊急通報番号に電話してください。"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Agradecemos o aviso. Lemos todas as denúncias. Se alguém estiver em perigo agora, ligue para o número de emergência da sua região."
+            "value": "Agradecemos o aviso. Lemos todas as denúncias e agimos em até 24 horas. Se alguém estiver em perigo agora, ligue para o número de emergência da sua região."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Danke. Wir lesen jede Meldung. Wenn gerade jemand in Gefahr ist, ruf den Notruf vor Ort an."
+            "value": "Danke. Wir lesen jede Meldung und handeln innerhalb von 24 Stunden. Wenn gerade jemand in Gefahr ist, ruf den Notruf vor Ort an."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Merci. Nous lisons chaque signalement. Si quelqu’un est en danger en ce moment, appelle les secours de ta région."
+            "value": "Merci. Nous lisons chaque signalement et agissons sous 24 heures. Si quelqu’un est en danger en ce moment, appelle les secours de ta région."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Grazie. Leggiamo ogni segnalazione. Se qualcuno è in pericolo in questo momento, chiama il numero di emergenza della tua zona."
+            "value": "Grazie. Leggiamo ogni segnalazione e interveniamo entro 24 ore. Se qualcuno è in pericolo in questo momento, chiama il numero di emergenza della tua zona."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "고마워요. 모든 신고를 읽어요. 지금 위험한 사람이 있다면 가까운 긴급 전화번호로 연락하세요."
+            "value": "고마워요. 모든 신고를 읽고 24시간 안에 조치해요. 지금 위험한 사람이 있다면 가까운 긴급 전화번호로 연락하세요."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "謝謝你。我們會讀每一則檢舉。如果有人現在有危險，請撥打當地的緊急電話。"
+            "value": "謝謝你。我們會讀每一則檢舉，並在 24 小時內處理。如果有人現在有危險，請撥打當地的緊急電話。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gracias. Leemos cada denuncia. Si alguien está en peligro ahora mismo, llama al número de emergencias de tu zona."
+            "value": "Gracias. Leemos cada denuncia y actuamos en menos de 24 horas. Si alguien está en peligro ahora mismo, llama al número de emergencias de tu zona."
           }
         }
       }
@@ -12863,6 +13040,65 @@
         }
       }
     },
+    "That’s how it works": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Así funciona"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "É assim que funciona"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このような流れです"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So funktioniert es"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voilà comment ça marche"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Así funciona"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ecco come funziona"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이렇게 진행돼요"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "流程就是這樣"
+          }
+        }
+      }
+    },
     "The camera\nis off": {
       "extractionState": "manual",
       "localizations": {
@@ -13036,6 +13272,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se ha podido hacer la copia"
+          }
+        }
+      }
+    },
+    "The example partner’s photos are by 2benny, Noam, Jemima & Lila, Petra Bensted and Hugo A. Quintero G. on Flickr, cropped, used under CC BY 2.0.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las fotos del ejemplo son de 2benny, Noam, Jemima & Lila, Petra Bensted y Hugo A. Quintero G. en Flickr, recortadas y usadas bajo CC BY 2.0."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As fotos do exemplo são de 2benny, Noam, Jemima & Lila, Petra Bensted e Hugo A. Quintero G. no Flickr, recortadas e usadas sob CC BY 2.0."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "例の写真は、Flickrの2benny、Noam, Jemima & Lila、Petra Bensted、Hugo A. Quintero G.の作品を切り抜いたもので、CC BY 2.0に基づいて使用しています。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Beispielfotos stammen von 2benny, Noam, Jemima & Lila, Petra Bensted und Hugo A. Quintero G. auf Flickr, zugeschnitten, verwendet unter CC BY 2.0."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les photos de l’exemple sont de 2benny, Noam, Jemima & Lila, Petra Bensted et Hugo A. Quintero G. sur Flickr, recadrées, utilisées sous CC BY 2.0."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las fotos del ejemplo son de 2benny, Noam, Jemima & Lila, Petra Bensted y Hugo A. Quintero G. en Flickr, recortadas y usadas bajo CC BY 2.0."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le foto dell’esempio sono di 2benny, Noam, Jemima & Lila, Petra Bensted e Hugo A. Quintero G. su Flickr, ritagliate e usate con licenza CC BY 2.0."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "예시 사진은 Flickr의 2benny, Noam, Jemima & Lila, Petra Bensted, Hugo A. Quintero G.의 작품을 잘라 CC BY 2.0에 따라 사용했어요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "範例照片出自 Flickr 上的 2benny、Noam, Jemima & Lila、Petra Bensted 和 Hugo A. Quintero G.，經裁切，依 CC BY 2.0 授權使用。"
           }
         }
       }
@@ -14338,6 +14633,65 @@
         }
       }
     },
+    "This is an example. Nothing you do here is sent.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esto es un ejemplo. Nada de lo que hagas aquí se envía."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este é um exemplo. Nada do que você fizer aqui é enviado."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これは例です。ここでの操作は何も送信されません。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das ist ein Beispiel. Nichts davon wird gesendet."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ceci est un exemple. Rien de ce que tu fais ici n’est envoyé."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esto es un ejemplo. Nada de lo que hagas aquí se envía."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo è un esempio. Niente di ciò che fai qui viene inviato."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "예시 화면이에요. 여기서 하는 일은 전송되지 않아요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "這是範例，你在這裡做的一切都不會傳送出去。"
+          }
+        }
+      }
+    },
     "This link is for them": {
       "extractionState": "manual",
       "localizations": {
@@ -14574,6 +14928,65 @@
         }
       }
     },
+    "This was the example, so no report was sent. A real one reaches us with the photo, and we act on it within 24 hours.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esto era el ejemplo, así que no se envió ningún reporte. Uno real nos llega con la foto y actuamos en menos de 24 horas."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este era o exemplo, então nenhuma denúncia foi enviada. Uma denúncia real chega até nós com a foto, e agimos em até 24 horas."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これは例なので、報告は送信されていません。実際の報告は写真と一緒に届き、24時間以内に対応します。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das war das Beispiel, es wurde also keine Meldung gesendet. Eine echte erreicht uns mit dem Foto, und wir handeln innerhalb von 24 Stunden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C’était l’exemple, donc aucun signalement n’a été envoyé. Un vrai nous parvient avec la photo, et nous agissons sous 24 heures."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esto era el ejemplo, así que no se ha enviado ninguna denuncia. Una real nos llega con la foto y actuamos en menos de 24 horas."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo era l’esempio, quindi non è stata inviata alcuna segnalazione. Una vera ci arriva con la foto e interveniamo entro 24 ore."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "예시라서 신고는 전송되지 않았어요. 실제 신고는 사진과 함께 접수되며, 24시간 안에 조치해요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "這只是範例，所以沒有送出檢舉。真正的檢舉會連同照片送達，我們會在 24 小時內處理。"
+          }
+        }
+      }
+    },
     "Three taps to\nyour Home Screen": {
       "extractionState": "manual",
       "localizations": {
@@ -14806,6 +15219,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "Intentar de nuevo"
+          }
+        }
+      }
+    },
+    "Try it with an example partner": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pruébala con una pareja de ejemplo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teste com um par de exemplo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "例の相手で試してみる"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit einem Beispielpartner ausprobieren"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essayer avec un partenaire d’exemple"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pruébala con una pareja de ejemplo"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prova con un partner di esempio"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "예시 상대와 먼저 써 보기"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用範例伴侶試試看"
           }
         }
       }
@@ -16698,6 +17170,65 @@
         }
       }
     },
+    "Your newest photo sits there with your local time, and changes when you send another.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahí está tu foto más reciente con tu hora local, y cambia cuando envías otra."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua foto mais recente fica lá com o seu horário local e muda quando você envia outra."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたの最新の写真が、あなたの現地時刻と一緒に表示され、次を送ると入れ替わります。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dort steht dein neuestes Foto mit deiner Ortszeit. Es wechselt, wenn du ein neues sendest."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta dernière photo y apparaît avec ton heure locale, et change quand tu en envoies une autre."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahí está tu foto más reciente con tu hora local, y cambia cuando envías otra."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lì c’è la tua foto più recente con la tua ora locale, e cambia quando ne invii un’altra."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 최신 사진이 내 현지 시각과 함께 보이고, 새로 보내면 바뀌어요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你最新的照片會連同你的當地時間顯示在那裡，傳送下一張時就會更換。"
+          }
+        }
+      }
+    },
     "Your older photos are open now. %@’s phone switches on by itself.": {
       "extractionState": "manual",
       "localizations": {
@@ -17642,6 +18173,65 @@
         }
       }
     },
+    "breakfast here": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "desayunando aquí"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "café da manhã aqui"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "こっちは朝ごはん"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frühstück bei mir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "petit-déj ici"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "desayunando aquí"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "qui si fa colazione"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여긴 아침 식사 중"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我在吃早餐"
+          }
+        }
+      }
+    },
     "iCloud couldn’t do that just now. Please try again.": {
       "extractionState": "manual",
       "localizations": {
@@ -17815,6 +18405,183 @@
           "stringUnit": {
             "state": "translated",
             "value": "接下來 iOS 會詢問你是否允許。%@只能加入照片，看不到你原有的照片。"
+          }
+        }
+      }
+    },
+    "look who I met": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mira a quién conocí"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "olha quem eu conheci"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この子に会ったよ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "schau, wen ich traf"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "regarde qui j’ai croisé"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mira a quién he conocido"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "guarda chi ho incontrato"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "누굴 만났게?"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "看我遇見誰"
+          }
+        }
+      }
+    },
+    "on my way to work": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "camino al trabajo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "indo para o trabalho"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これから仕事"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "auf dem Weg zur Arbeit"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en route pour le travail"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "de camino al trabajo"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vado al lavoro"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "출근하는 길"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上班路上"
+          }
+        }
+      }
+    },
+    "wish you were here": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ojalá estuvieras aquí"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "queria você aqui"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一緒に来たかったな"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wärst du nur hier"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "j’aimerais que tu sois là"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ojalá estuvieras aquí"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vorrei che fossi qui"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "너도 왔으면"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "好希望你也在"
           }
         }
       }

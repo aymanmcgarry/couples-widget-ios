@@ -195,6 +195,7 @@ struct TroublePage<Buttons: View>: View {
 struct PhotoImage: View {
     var id: String
     var small = false
+    @Environment(AppModel.self) private var model
     @State private var image: UIImage?
 
     var body: some View {
@@ -204,7 +205,7 @@ struct PhotoImage: View {
             }
             .clipped()
             .task(id: id) {
-                let store = AppModel.shared.store
+                let store = model.store
                 let file = small ? store.smallFile(id) : store.photoFile(id)
                 image = await Task.detached { UIImage(contentsOfFile: file.path(percentEncoded: false))?.preparingForDisplay() }.value
             }

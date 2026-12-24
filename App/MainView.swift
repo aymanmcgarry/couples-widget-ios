@@ -37,6 +37,7 @@ struct MainView: View {
                     }
                     .padding(.horizontal, 18)
                     .padding(.vertical, 14)
+                    if model.isExample { ExampleBar() }
                 }
                 .frame(maxWidth: 640)
             }
@@ -47,7 +48,7 @@ struct MainView: View {
             let sent = model.state.photos.count(where: \.fromMe)
             guard old == .compose, new == nil, model.hasJustSent else { return }
             model.hasJustSent = false
-            if [10, 100].contains(sent), model.askedForRatingAt != sent {
+            if [10, 100].contains(sent), !model.isExample, model.askedForRatingAt != sent {
                 model.askedForRatingAt = sent
                 requestReview()
             } else {

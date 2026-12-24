@@ -145,6 +145,7 @@ private func from(_ photo: Photo, _ time: String) -> String {
 private struct WholePhoto: View {
     var id: String
     var top: CGFloat
+    @Environment(AppModel.self) private var model
     @State private var image: UIImage?
 
     var body: some View {
@@ -158,7 +159,7 @@ private struct WholePhoto: View {
                     .clipped()
             }
         }
-            .task(id: id) { image = UIImage(contentsOfFile: AppModel.shared.store.photoFile(id).path(percentEncoded: false)) }
+            .task(id: id) { image = UIImage(contentsOfFile: model.store.photoFile(id).path(percentEncoded: false)) }
             .accessibilityLabel("Photo")
     }
 }
