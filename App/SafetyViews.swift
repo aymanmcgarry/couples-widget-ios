@@ -184,7 +184,8 @@ struct ContactView: View {
                     Say("Questions, problems or something that worried you. A person reads every message.").padding(.bottom, 10)
                     Button { if let url = URL(string: "mailto:" + AppInfo.contactAddress) { openURL(url) } } label: { card("envelope", "Email us", AppInfo.contactAddress) }
                     card("flag", "Report a photo", "Open the photo, then tap Report this photo")
-                    Button { if let url = URL(string: AppInfo.privacyPage) { openURL(url) } } label: { card("lock", "Privacy page", AppInfo.privacyPage) }
+                    Button { if let url = URL(string: AppInfo.helpPage) { openURL(url) } } label: { card("questionmark.circle", "Help page", "Answers to common questions") }
+                    Button { if let url = URL(string: AppInfo.privacyPage) { openURL(url) } } label: { card("lock", "Privacy page", "What the app keeps, and where") }
                 }
                 .buttonStyle(.plain)
                 .padding(.horizontal, 24)
@@ -227,7 +228,7 @@ struct LegalView: View {
         ("Privacy", ""),
         ("Where your photos go", "Your photos go through Apple’s iCloud, in a private space shared by the two of you. We run no server and can’t see them. Each phone keeps its own copy. Older copies are cleared from iCloud once both phones have them."),
         ("What the other person sees", "Your first name, the photos and words you send, the time you sent them, and your time zone. Never your exact location. Location and camera details are removed from every photo before it is sent."),
-        ("What we get", "Nothing, unless you report a photo. A report sends us that photo with its words, your reason, and a code from iCloud for each of you. We use it only to act on the report, and delete it when that is done."),
+        ("What we get", "Nothing, unless you report a photo. A report sends us that photo with its words, your reason, and a code from iCloud for each of you. We use it only to act on the report, and delete it when that is done, unless the law says we must keep it. If we close an account to this app, we keep a scrambled code for it so it stays closed."),
         ("What we don’t do", "No ads, no tracking, no selling data, no account."),
         ("Sensitive photos", "If you turned on Apple’s Sensitive Content Warning, your phone checks new photos by itself and covers any that may contain nudity. The result never leaves your phone."),
         ("Deleting your data", "Deleting a photo takes it off both phones, unless one of you saved it to Photos. Stopping sharing removes everything from the shared space in iCloud. Deleting the app removes the photos on this device."),
@@ -249,6 +250,7 @@ struct LegalView: View {
                             Say(part.1)
                         }
                     }
+                    Link("Full terms on our website", destination: AppInfo.termsPage).font(.sans(16, .callout)).foregroundStyle(Color.ink).frame(minHeight: 44)
                     Link("Apple’s standard terms also apply", destination: AppInfo.appleTerms).font(.sans(16, .callout)).foregroundStyle(Color.ink).frame(minHeight: 44)
                     Text("The typeface is Instrument Sans, used under the SIL Open Font License.").font(.sans(14, .footnote, bold: false)).foregroundStyle(Color.inkSoft)
                 }
