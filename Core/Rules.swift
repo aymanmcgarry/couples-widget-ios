@@ -82,7 +82,7 @@ extension AppState {
     /// Ends sharing on this phone at once. iCloud is told as soon as there is a connection.
     mutating func stopSharing() {
         guard let couple else { return }
-        if couple.stage != .ended || couple.side == .host {
+        if couple.stage != .ended {
             toClose.append(SpaceToClose(space: couple.space, spaceOwner: couple.spaceOwner, side: couple.side))
         }
         photos.removeAll { $0.fromMe && !$0.delivered && $0.space == couple.space }

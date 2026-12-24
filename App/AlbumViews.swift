@@ -174,8 +174,13 @@ struct PhotoView: View {
         let file = model.store.photoFile(photo.id)
         guard await PHPhotoLibrary.requestAuthorization(for: .addOnly) == .authorized else { cannotSave = true; return }
         do {
-            try await PHPhotoLibrary.shared().performChanges { PHAssetChangeRequest.creationRequestForAssetFromImage(atFileURL: file) }
+            try await addToLibrary(file)
             saved = true
         } catch { cannotSave = true }
     }
+}
+
+/// Photos runs its change on its own queue, so this stays off the main actor.
+private nonisolated func addToLibrary(_ file: URL) async throws {
+    try await PHPhotoLibrary.shared().performChanges { _ = PHAssetChangeRequest.creationRequestForAssetFromImage(atFileURL: file) }
 }

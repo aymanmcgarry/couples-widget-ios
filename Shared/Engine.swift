@@ -133,7 +133,7 @@ actor Engine {
         report.partnerJoined = result.partnerJoined
         report.ended = result.ended
         report.refused = result.refused
-        if result.refused { try await closeOldSpaces() }
+        if result.refused || result.ended, caller == .app { try await closeOldSpaces() }
         // With the warning off there is nothing to check, so the widget can show new photos by itself.
         if !checker.isOn { try clearWaiting() }
     }

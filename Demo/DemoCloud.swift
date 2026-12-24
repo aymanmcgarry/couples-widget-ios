@@ -1,0 +1,92 @@
+#if DEBUG
+import Foundation
+import UIKit
+
+/// A pretend iCloud for the simulator, which has no Apple account. Left out of release builds
+/// (see EXCLUDED_SOURCE_FILE_NAMES in project.yml). Start it with: -demo new | inviting | invited | together | plus | many | covered | ended | offline | signedOut
+final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
+    static let scene: String? = UserDefaults.standard.string(forKey: "demo")
+    static var isOn: Bool { scene != nil }
+
+    static func picture(_ name: String) -> Data? {
+        Bundle.main.url(forResource: "demo-" + name, withExtension: "jpg").flatMap { try? Data(contentsOf: $0) }
+    }
+
+    let store: Store
+    private let scene: String
+    private(set) var isOn: Bool
+    private var partnerHasLeft = false
+
+    static func fromLaunchArguments() -> DemoCloud? { scene.map(DemoCloud.init) }
+
+    private init(scene: String) {
+        self.scene = scene
+        isOn = scene == "covered"
+        let folder = FileManager.default.temporaryDirectory.appending(path: "demo-" + UUID().uuidString)
+        store = Store(folder: folder)
+        UserDefaults.standard.set(scene != "inviting", forKey: "inviteWasShown")
+        try? store.update { self.fill(&$0) }
+        if ["invited"].contains(scene) {
+            Task { @MainActor in
+                AppModel.shared.receive(Invitation(id: "demo", from: "Leo", fromID: "leo-id"), isMine: false)
+            }
+        }
+    }
+
+    private func fill(_ state: inout AppState) {
+        guard !["new", "invited", "signedOut"].contains(scene) else { return }
+        let now = Date.now, here = TimeZone.current.identifier, there = "Europe/Madrid"
+        let isWaiting = ["inviting", "waiting"].contains(scene)
+        state.couple = Couple(space: "demo", spaceOwner: "me", side: .host, stage: isWaiting ? .inviting : scene == "ended" ? .ended : .together,
+                              me: Person(name: "Leo", zone: here), partner: isWaiting ? nil : Person(name: "Maya", zone: there), partnerID: "maya-id",
+                              inviteURL: URL(string: "https://www.icloud.com/share/demo"))
+        state.hasSeenWidgetGuide = true
+        if ["plus", "ended"].contains(scene) { state.myPlusUntil = scene == "plus" ? now.addingTimeInterval(30 * 86400) : nil }
+        let samples: [(String, Bool, Double, String)] = isWaiting ? [("himp", true, 0.1, "hi from here")] : [
+            ("her", false, 0.2, "miss you"), ("himp", true, 1, "hi from here"), ("harbor", false, 44, "lunch is this way"),
+            ("pup", true, 60, "look who I met"), ("sea", false, 90, "wish you were here"), ("street", true, 100, ""),
+        ]
+        let count = scene == "many" ? 54 : samples.count
+        for index in 0..<count {
+            let (picture, mine, hours, words) = samples[index % samples.count]
+            guard let data = Self.picture(picture) else { continue }
+            let id = "demo-\(index)", age = hours + Double(index / samples.count) * 120
+            try? data.write(to: store.photoFile(id))
+            try? Pictures.shrink(data, to: Pictures.smallSize)?.write(to: store.smallFile(id))
+            state.photos.append(Photo(id: id, space: "demo", fromMe: mine, name: mine ? "Leo" : "Maya", words: words, sentAt: now.addingTimeInterval(-age * 3600),
+                                      zone: mine ? here : there, check: scene == "covered" && index == 0 ? .covered : .clear))
+        }
+        if scene == "offline" { state.photos[1].delivered = false }
+    }
+
+    private func check() throws { if scene == "offline" { throw CloudProblem.offline } }
+
+    func isSensitive(_ file: URL) async throws -> Bool { true }
+    func account() async -> CloudAccount { scene == "signedOut" ? .signedOut : .ready }
+    func createSpace(me: Person) async throws -> NewSpace { NewSpace(space: "demo", spaceOwner: "me", inviteURL: URL(string: "https://www.icloud.com/share/demo")!) }
+    func newLink(for couple: Couple) async throws -> URL { URL(string: "https://www.icloud.com/share/demo2")! }
+    func join(_ invitation: Invitation, me: Person) async throws -> SpaceToClose { SpaceToClose(space: "demo", spaceOwner: "leo", side: .guest) }
+    func existingCouple() async throws -> Couple? { nil }
+    func save(_ person: Person, in couple: Couple, tellPartner: Bool) async throws { try check() }
+    func send(_ photo: Photo, file: URL, in couple: Couple) async throws { try check() }
+    func remove(_ ids: [String], in couple: Couple) async throws { try check() }
+    func clear(_ ids: [String], in couple: Couple) async throws { try check() }
+    func close(_ space: SpaceToClose) async throws { try check() }
+    func subscribe(as side: Side) async throws {}
+    func report(_ report: PhotoReport) async throws { try check() }
+    func isBarred() async throws -> Bool { false }
+    func saveBlockList(_ people: [BlockedPerson]) async throws {}
+    func blockList() async throws -> [BlockedPerson] { [] }
+
+    func changes(in couple: Couple, since bookmark: Data?) async throws -> CloudChanges {
+        try check()
+        guard couple.side == .guest, bookmark == nil else { return CloudChanges() }
+        // The invited person receives Leo's first photo.
+        let file = FileManager.default.temporaryDirectory.appending(path: "first.jpg")
+        try Self.picture("himp")?.write(to: file)
+        return CloudChanges(people: [.host: Person(name: "Leo", zone: "America/Chicago")],
+                            photos: [ArrivedPhoto(id: "first", side: .host, words: "hi from here", sentAt: .now.addingTimeInterval(-600), zone: "America/Chicago", file: file)],
+                            bookmark: Data([1]))
+    }
+}
+#endif

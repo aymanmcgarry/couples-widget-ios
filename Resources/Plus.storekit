@@ -1,0 +1,30 @@
+{
+  "identifier": "5A1E7C02",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {},
+  "subscriptionGroups": [
+    {
+      "id": "21600001",
+      "localizations": [],
+      "name": "Plus",
+      "subscriptions": [
+        {
+          "adHocOffers": [], "codeOffers": [], "displayPrice": "14.99", "familyShareable": false, "groupNumber": 1,
+          "internalID": "21600002", "introductoryOffer": null,
+          "localizations": [{ "description": "Bigger widgets and every photo, for both of you", "displayName": "Plus, yearly", "locale": "en_US" }],
+          "productID": "sill.plus.yearly", "recurringSubscriptionPeriod": "P1Y", "referenceName": "Plus yearly",
+          "subscriptionGroupID": "21600001", "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [], "codeOffers": [], "displayPrice": "1.99", "familyShareable": false, "groupNumber": 1,
+          "internalID": "21600003", "introductoryOffer": null,
+          "localizations": [{ "description": "Bigger widgets and every photo, for both of you", "displayName": "Plus, monthly", "locale": "en_US" }],
+          "productID": "sill.plus.monthly", "recurringSubscriptionPeriod": "P1M", "referenceName": "Plus monthly",
+          "subscriptionGroupID": "21600001", "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": { "major": 3, "minor": 0 }
+}

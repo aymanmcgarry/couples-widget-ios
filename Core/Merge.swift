@@ -98,6 +98,8 @@ extension AppState {
         if couple.stage == .together, changes.partnerIsGone || couple.partner?.hasLeft == true {
             couple.stage = .ended
             result.ended = true
+            // The host's space has no more use, so everything in it is deleted from iCloud.
+            if couple.side == .host { toClose.append(SpaceToClose(space: couple.space, spaceOwner: couple.spaceOwner, side: .host)) }
         }
         self.couple = couple
         if let bookmark = changes.bookmark { self.bookmark = bookmark }

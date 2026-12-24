@@ -1,0 +1,86 @@
+# Makes Sill.xcodeproj with XcodeGen (`xcodegen`). Change this file, not the project.
+name: Sill
+options:
+  bundleIdPrefix: app.sill
+  deploymentTarget: { iOS: "26.0" }
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1,2"
+    GENERATE_INFOPLIST_FILE: NO
+    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+  configs:
+    release:
+      # The pretend iCloud and its sample photos never ship.
+      EXCLUDED_SOURCE_FILE_NAMES: "Demo*.swift demo-*.jpg"
+targets:
+  Sill:
+    type: application
+    platform: iOS
+    sources: [App, Shared, Core, Demo, Resources/Assets.xcassets, Resources/PrivacyInfo.xcprivacy, { path: Resources/Fonts, excludes: ["OFL.txt"] }]
+    dependencies: [{ target: SillWidget }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.sill.couple
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Generated/App-Info.plist
+      properties:
+        CFBundleDisplayName: Sill
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CKSharingSupported: true
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.lifestyle
+        NSCameraUsageDescription: So you can take photos for your partner’s Home Screen.
+        NSPhotoLibraryAddUsageDescription: So you can save photos from Sill to your own library.
+        UIAppFonts: [InstrumentSans-Medium.ttf, InstrumentSans-SemiBold.ttf]
+        UIBackgroundModes: [remote-notification]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        "UISupportedInterfaceOrientations~ipad": [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        CFBundleURLTypes: [{ CFBundleURLName: app.sill.couple, CFBundleURLSchemes: [sill] }]
+    entitlements:
+      path: Generated/App.entitlements
+      properties: &access
+        com.apple.developer.icloud-container-identifiers: [iCloud.app.sill.couple]
+        com.apple.developer.icloud-services: [CloudKit]
+        com.apple.security.application-groups: [group.app.sill.couple]
+        com.apple.developer.sensitivecontentanalysis.client: [analysis]
+        aps-environment: development
+  SillWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Shared, Core, Resources/Assets.xcassets, Resources/PrivacyInfo.xcprivacy, { path: Resources/Fonts, excludes: ["OFL.txt"] }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.sill.couple.widget
+    info:
+      path: Generated/Widget-Info.plist
+      properties:
+        CFBundleDisplayName: Sill
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UIAppFonts: [InstrumentSans-Medium.ttf, InstrumentSans-SemiBold.ttf]
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
+    entitlements:
+      path: Generated/Widget.entitlements
+      properties: *access
+  SillUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests, Resources/Plus.storekit]
+    dependencies: [{ target: Sill }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.sill.couple.uitests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Sill:
+    build: { targets: { Sill: all } }
+    run: { config: Debug, storeKitConfiguration: Resources/Plus.storekit }
+    test: { config: Debug, targets: [SillUITests] }
+    archive: { config: Release }

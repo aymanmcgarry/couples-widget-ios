@@ -109,6 +109,17 @@ final class CoreTests: XCTestCase {
         }
     }
 
+    func testHostClearsICloudWhenThePartnerLeaves() {
+        var state = AppState(couple: couple())
+        _ = state.merge(CloudChanges(partnerIsGone: true))
+        XCTAssertEqual(state.toClose.count, 1)
+        state.stopSharing()
+        XCTAssertEqual(state.toClose.count, 1)
+        var guest = AppState(couple: couple(side: .guest))
+        _ = guest.merge(CloudChanges(spaceIsGone: true))
+        XCTAssertTrue(guest.toClose.isEmpty)
+    }
+
     func testNobodyJoinedYetIsNotLeaving() {
         var state = AppState(couple: couple(.inviting))
         XCTAssertFalse(state.merge(CloudChanges(partnerIsGone: true)).ended)

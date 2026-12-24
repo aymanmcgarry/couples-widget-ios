@@ -142,13 +142,38 @@ private struct CameraView: View {
         }
     }
 
+    private var canTake: Bool {
+        #if DEBUG
+        if DemoCloud.isOn { return true }
+        #endif
+        return camera.status == .ready
+    }
+
+    private func takePhoto() async -> Data? {
+        #if DEBUG
+        if DemoCloud.isOn { return DemoCloud.picture("himp") }
+        #endif
+        return await camera.take(angle: angle)
+    }
+
+    @ViewBuilder private var missing: some View {
+        #if DEBUG
+        if DemoCloud.isOn, let data = DemoCloud.picture("himp"), let image = UIImage(data: data) {
+            Color.clear.overlay { Image(uiImage: image).resizable().scaledToFill() }.clipped().ignoresSafeArea()
+        }
+        #endif
+        if canTake == false {
+            Text("No camera here. Pick a photo instead.").font(.sans(17)).foregroundStyle(.white)
+        }
+    }
+
     private var viewfinder: some View {
         ZStack {
             Color.ink.ignoresSafeArea()
             if camera.status == .ready {
                 CameraPreview(camera: camera) { angle = $0 }.ignoresSafeArea().accessibilityHidden(true)
             } else if camera.status == .missing {
-                Text("No camera here. Pick a photo instead.").font(.sans(17)).foregroundStyle(.white)
+                missing
             }
             VStack {
                 HStack {
@@ -171,14 +196,14 @@ private struct CameraView: View {
                     Button {
                         isTaking = true
                         Task {
-                            if let data = await camera.take(angle: angle) { picked(data) }
+                            if let data = await takePhoto() { picked(data) }
                             isTaking = false
                         }
                     } label: {
                         Circle().fill(.white).frame(width: 64, height: 64).padding(7).overlay { Circle().strokeBorder(.white, lineWidth: 5) }
                     }
-                    .disabled(camera.status != .ready || isTaking)
-                    .opacity(camera.status == .ready ? 1 : 0.4)
+                    .disabled(!canTake || isTaking)
+                    .opacity(canTake ? 1 : 0.4)
                     .accessibilityLabel("Take photo")
                     Spacer()
                     Button { camera.flip() } label: { Image(systemName: "arrow.triangle.2.circlepath") }
