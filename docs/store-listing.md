@@ -17,7 +17,7 @@ Take a photo. It shows up on your partner's Home Screen, and theirs shows up on 
 What sets Sill apart is Same hour. When you both take a photo around the same time of your own day, Sill puts the two side by side: your 8 AM next to their 8 AM, even with an ocean between you.
 
 - Invite one person with one link. It works once, for them only.
-- Every photo shows the local time where it was taken.
+- Every photo shows its sender's local time.
 - Add a few words, or draw on the photo with your finger.
 - No photo today? Send just words.
 - No account, no feed, no ads.
@@ -73,7 +73,7 @@ Apple allows 30 characters for a name and 45 for a description. All fit. A fluen
 - `Couples Photo Widget: Sill` is searched for in the App Store once more on the day the iCloud container and the app record are made.
 - The name, subtitle and search words are a draft for the US. Every word was checked against what the app does. Repeat the searches when gate 3 passes. The UK, Australia and Canada pages are below.
 - Countries: leave the EU out of version 1 until the EU privacy check is done.
-- The first picture shows her photo on his Home Screen, with the caption above.
+- The first picture shows Same hour, with the caption above. Store pictures never show the sample people, only things and drawings.
 - Nine more languages are written but left out of the first release. Their pages are in `store-listing-translations.md`.
 - The app asks for a rating with Apple's own prompt right after the 10th and 100th photo someone sends, never on first open.
 - iCloud: every step of `icloud-setup.md` is done, including the second test on the TestFlight build.

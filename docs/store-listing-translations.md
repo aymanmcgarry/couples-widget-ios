@@ -26,7 +26,7 @@ Toma una foto. Aparece en la pantalla de inicio de tu pareja, y la suya aparece 
 Lo que hace diferente a Sill es A la misma hora. Cuando los dos toman una foto más o menos a la misma hora de su propio día, Sill las pone una junto a la otra: tus 8 de la mañana junto a sus 8 de la mañana, aunque haya un océano de por medio.
 
 - Invita a una sola persona con un enlace. Funciona una vez, solo para esa persona.
-- Cada foto muestra la hora local de donde se tomó.
+- Cada foto muestra la hora local de quien la envió.
 - Agrega unas palabras, hasta 30 letras, o dibuja en la foto con el dedo.
 - ¿Hoy no hay foto? Envía solo palabras.
 - Sin cuenta, sin feed, sin anuncios.
@@ -58,7 +58,7 @@ Tire uma foto. Ela aparece na Tela de Início do seu amor, e a dele ou dela apar
 O que faz o Sill ser diferente é Na mesma hora. Quando vocês dois tiram uma foto mais ou menos na mesma hora do próprio dia, o Sill coloca uma ao lado da outra: suas 8 da manhã ao lado das 8 da manhã de lá, mesmo com um oceano no meio.
 
 - Convide uma pessoa com um link. Ele funciona uma vez, só para ela.
-- Cada foto mostra o horário local de onde foi tirada.
+- Cada foto mostra o horário local de quem enviou.
 - Escreva algumas palavras, até 30 letras, ou desenhe na foto com o dedo.
 - Sem foto hoje? Envie só palavras.
 - Sem conta, sem feed, sem anúncios.
@@ -90,7 +90,7 @@ Os dois precisam de um iPhone ou iPad com iOS 26 e iCloud.
 Sillならではの特長は「同じ時刻」。それぞれの一日の同じころに撮った写真を、となり同士に並べます。海をへだてていても、あなたの朝8時の横に、相手の朝8時。
 
 - リンクで1人だけを招待。使えるのは1回、その人だけです。
-- どの写真にも、撮った場所の現地時刻がつきます。
+- どの写真にも、送った人の現地時刻がつきます。
 - 30文字までのひとことを添えたり、指で写真に描いたりできます。
 - 写真がない日は、言葉だけでも送れます。
 - アカウント不要、フィードなし、広告なし。
@@ -122,7 +122,7 @@ Mach ein Foto. Es erscheint auf dem Home-Bildschirm deines Schatzes, und das Fot
 Das Besondere an Sill heißt „Zur gleichen Stunde“. Wenn ihr beide etwa zur gleichen Zeit eures eigenen Tages ein Foto macht, stellt Sill sie nebeneinander: dein 8 Uhr morgens neben dem 8 Uhr morgens dort, auch wenn ein Ozean dazwischenliegt.
 
 - Lade eine Person mit einem Link ein. Er gilt einmal, nur für diese Person.
-- Jedes Foto zeigt die Ortszeit, zu der es gesendet wurde.
+- Jedes Foto zeigt die Ortszeit der Person, die es gesendet hat.
 - Schreib ein paar Worte dazu, bis zu 30 Zeichen, oder zeichne mit dem Finger auf das Foto.
 - Heute kein Foto? Sende nur Worte.
 - Kein Konto, kein Feed, keine Werbung.
@@ -154,7 +154,7 @@ Prends une photo. Elle s’affiche sur l’écran d’accueil de ta moitié, et 
 Ce qui rend Sill différent, c’est « À la même heure ». Quand vous prenez tous les deux une photo vers la même heure de votre propre journée, Sill les met côte à côte : tes 8 h du matin à côté de ses 8 h du matin, même avec un océan entre vous.
 
 - Invite une personne avec un lien. Il marche une fois, pour elle seulement.
-- Chaque photo montre l’heure locale de l’endroit où elle a été prise.
+- Chaque photo montre l’heure locale de la personne qui l’a envoyée.
 - Ajoute quelques mots, jusqu’à 30 caractères, ou dessine sur la photo avec le doigt.
 - Pas de photo aujourd’hui ? Envoie juste des mots.
 - Pas de compte, pas de fil d’actualité, pas de pub.
@@ -186,7 +186,7 @@ Haz una foto. Aparece en la pantalla de inicio de tu pareja, y la suya aparece e
 Lo que hace diferente a Sill es A la misma hora. Cuando los dos hacéis una foto más o menos a la misma hora de vuestro propio día, Sill las pone una al lado de la otra: tus 8 de la mañana junto a sus 8 de la mañana, aunque haya un océano entre vosotros.
 
 - Invita a una sola persona con un enlace. Funciona una vez, solo para esa persona.
-- Cada foto muestra la hora local de donde se hizo.
+- Cada foto muestra la hora local de quien la envió.
 - Añade unas palabras, hasta 30 letras, o dibuja en la foto con el dedo.
 - ¿Hoy no hay foto? Envía solo palabras.
 - Sin cuenta, sin feed, sin anuncios.
@@ -218,7 +218,7 @@ Scatta una foto. Appare sulla schermata Home di chi ami, e la sua appare sulla t
 Cosa rende Sill diverso: Alla stessa ora. Quando scattate tutti e due una foto più o meno alla stessa ora della vostra giornata, Sill le mette una accanto all’altra: le tue 8 del mattino accanto alle sue 8 del mattino, anche con un oceano in mezzo.
 
 - Invita una persona con un link. Funziona una volta, solo per lei.
-- Ogni foto mostra l’ora locale di dove è stata scattata.
+- Ogni foto mostra l’ora locale di chi l’ha inviata.
 - Aggiungi due parole, fino a 30 caratteri, o disegna sulla foto con il dito.
 - Oggi niente foto? Manda solo parole.
 - Niente account, niente feed, niente pubblicità.
@@ -250,7 +250,7 @@ Serve a entrambi un iPhone o iPad con iOS 26 e iCloud.
 Sill이 다른 점은 ‘같은 시각’이에요. 두 사람이 각자의 하루에서 비슷한 시각에 사진을 찍으면, Sill이 나란히 놓아 줘요. 바다를 사이에 두고 있어도, 나의 아침 8시 옆에 너의 아침 8시가 있어요.
 
 - 링크 하나로 한 사람만 초대하세요. 그 사람만, 한 번만 쓸 수 있어요.
-- 모든 사진에 찍은 곳의 현지 시각이 표시돼요.
+- 모든 사진에 보낸 사람의 현지 시각이 표시돼요.
 - 최대 30자까지 한마디를 적거나, 손가락으로 사진에 그릴 수 있어요.
 - 오늘은 사진이 없나요? 글만 보내도 돼요.
 - 계정도, 피드도, 광고도 없어요.
@@ -282,7 +282,7 @@ Plus는 연간 또는 월간 구독이에요. 가격은 구입하기 전에 앱�
 Sill 不一樣的地方是「同一時刻」。當你們在各自一天中差不多的時間拍了照片，Sill 會把兩張並排放在一起：你的早上 8 點，旁邊就是對方的早上 8 點，即使隔著一片海。
 
 - 用一個連結邀請一個人。只有對方能用，而且只能用一次。
-- 每張照片都會顯示拍攝地的當地時間。
+- 每張照片都會顯示傳送者的當地時間。
 - 可以寫上幾個字，最多 30 個字，也可以用手指在照片上畫畫。
 - 今天沒有照片？只傳文字也可以。
 - 不用帳號、沒有動態消息、沒有廣告。
