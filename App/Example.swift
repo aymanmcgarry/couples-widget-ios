@@ -9,7 +9,7 @@ final class ExampleCloud: Cloud, PhotoChecker, @unchecked Sendable {
     let store: Store
     let isOn = false
     private let lock = NSLock()
-    private var owesReply = false
+    private var toAnswer: [String] = []
 
     init(now: Date = .now) {
         let folder = FileManager.default.temporaryDirectory.appending(path: "example")
@@ -18,7 +18,8 @@ final class ExampleCloud: Cloud, PhotoChecker, @unchecked Sendable {
         let here = TimeZone.current.identifier, start = Self.morning(before: now, here: here)
         _ = try? store.update { state in
             state.couple = Couple(space: "example", spaceOwner: "example", side: .host, stage: .together,
-                                  me: Person(name: local("You"), zone: here), partner: Person(name: Self.partner, zone: Self.there), partnerID: "example")
+                                  me: Person(name: local("You"), zone: here), partner: Person(name: Self.partner, zone: Self.there), partnerID: "example",
+                                  since: Together.text(now.addingTimeInterval(-412 * 86400), in: .current))
             state.hasSeenWidgetGuide = true
             state.hasSeenOffer = true
             for (picture, fromMe, words, sentAt) in [
@@ -58,15 +59,16 @@ final class ExampleCloud: Cloud, PhotoChecker, @unchecked Sendable {
 
     // MARK: Answering
 
-    func send(_ photo: Photo, file: URL, in couple: Couple) async throws { lock.withLock { owesReply = true } }
+    func send(_ photo: Photo, file: URL, in couple: Couple) async throws { lock.withLock { toAnswer.append(photo.id) } }
 
-    /// Every photo sent is answered, so the other half of the app can be seen too.
+    /// Every photo sent gets a heart and an answer, so the other half of the app can be seen too.
     func changes(in couple: Couple, since bookmark: Data?) async throws -> CloudChanges {
-        let isDue = lock.withLock { let due = owesReply; owesReply = false; return due }
-        guard isDue, let data = Self.picture("sea") else { return CloudChanges() }
+        let sent = lock.withLock { let sent = toAnswer; toAnswer = []; return sent }
+        guard !sent.isEmpty, let data = Self.picture("sea") else { return CloudChanges() }
         let file = FileManager.default.temporaryDirectory.appending(path: "example-reply.jpg")
         try data.write(to: file)
-        return CloudChanges(photos: [ArrivedPhoto(id: UUID().uuidString, side: .guest, words: local("wish you were here"), sentAt: .now, zone: Self.there, file: file)])
+        return CloudChanges(photos: [ArrivedPhoto(id: UUID().uuidString, side: .guest, words: local("wish you were here"), sentAt: .now, zone: Self.there, file: file)],
+                            hearts: sent.map { ArrivedHeart(photo: $0, side: .guest, at: .now) })
     }
 
     func isSensitive(_ file: URL) async throws -> Bool { false }
@@ -76,6 +78,8 @@ final class ExampleCloud: Cloud, PhotoChecker, @unchecked Sendable {
     func join(_ invitation: Invitation, me: Person) async throws -> SpaceToClose { throw CloudProblem.offline }
     func existingCouple() async throws -> Couple? { nil }
     func save(_ person: Person, in couple: Couple, tellPartner: Bool) async throws {}
+    func sendHeart(_ photo: String, at date: Date?, in couple: Couple) async throws {}
+    func saveSince(_ day: String?, in couple: Couple) async throws {}
     func remove(_ ids: [String], in couple: Couple) async throws {}
     func clear(_ ids: [String], in couple: Couple) async throws {}
     func close(_ space: SpaceToClose) async throws {}

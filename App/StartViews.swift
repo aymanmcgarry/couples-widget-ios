@@ -242,7 +242,7 @@ struct AlertsView: View {
         let halves = model.state.halves(at: TimeWords(now: .now, here: .current))
         SkyPage(left: halves.left, right: halves.right) { EmptyView() } content: {
             Title("Know the moment\none arrives")
-            Say("One when a new photo arrives, nothing else. It also helps your widget change faster.").padding(.top, 12)
+            Say("One when a photo or a heart arrives, nothing else. It also helps your widget change faster.").padding(.top, 12)
             // Apple asks for a neutral button here: the choice belongs to its own question.
             Button("Continue") { Task { await model.askForAlerts(); done() } }.buttonStyle(BigButton()).padding(.top, 22)
         }

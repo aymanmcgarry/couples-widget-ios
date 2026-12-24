@@ -16,7 +16,7 @@ struct YourPhotosView: View {
             PageTop("Your photos") { dismiss() }
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Say("Save a copy of every photo, yours and theirs, with the words and times. It’s one file you can keep in Files or send anywhere. Free, always.")
+                    Say("Save a copy of every photo, yours and theirs, with the words, hearts and times. It’s one file you can keep in Files or send anywhere. Free, always.")
                     if hasCovered { Say("Covered photos are left out until you choose to see them.") }
                     Button(isCopying ? "Copying…" : "Save a copy of all photos") { Task { await makeCopy() } }
                         .buttonStyle(BigButton())
@@ -48,9 +48,9 @@ struct YourPhotosView: View {
     private func makeCopy() async {
         isCopying = true
         defer { isCopying = false }
-        let photos = model.state.photos, store = model.store
+        let photos = model.state.photos, since = model.state.couple?.since, store = model.store
         let name = String(localized: "\(AppInfo.name) photos")
-        copy = await Task.detached { try? zip(photos, store, name: name) }.value
+        copy = await Task.detached { try? zip(photos, since, store, name: name) }.value
         couldNotCopy = copy == nil
     }
 
@@ -61,11 +61,11 @@ struct YourPhotosView: View {
 }
 
 /// iOS makes the zip file itself when asked for a folder in a form that can be uploaded.
-private func zip(_ photos: [Photo], _ store: Store, name: String) throws -> URL {
+private func zip(_ photos: [Photo], _ since: String?, _ store: Store, name: String) throws -> URL {
     let place = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
     let folder = place.appending(path: name), file = place.appending(path: name + ".zip")
     do {
-        _ = try Export.copy(photos, from: store, to: folder)
+        _ = try Export.copy(photos, since: since, from: store, to: folder)
         var problem: NSError?, failure: (any Error)?
         NSFileCoordinator().coordinate(readingItemAt: folder, options: .forUploading, error: &problem) { made in
             do { try FileManager.default.moveItem(at: made, to: file) } catch { failure = error }

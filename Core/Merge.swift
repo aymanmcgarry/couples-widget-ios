@@ -18,6 +18,9 @@ struct CloudChanges: Sendable {
     var photos: [ArrivedPhoto] = []
     /// Photos someone chose to delete from both phones.
     var removed: [String] = []
+    var hearts: [ArrivedHeart] = []
+    /// Set if the "together since" date was changed or removed.
+    var since: ArrivedSince?
     var partnerID: String?
     /// The host's list says the other person is no longer in the space.
     var partnerIsGone = false
@@ -93,6 +96,12 @@ extension AppState {
                 personNeedsSaving = true
             }
         }
+
+        // Whatever iCloud has last counts, so both phones end up with the same date.
+        if let since = changes.since, couple.sinceIsWaiting != true {
+            couple.since = since.day.flatMap { Together.date($0, in: .current) == nil ? nil : $0 }
+        }
+        merge(changes.hearts, for: couple, known: known)
 
         result.toDelete = photos.filter { removed.contains($0.id) }.map(\.id)
         photos.removeAll { removed.contains($0.id) }

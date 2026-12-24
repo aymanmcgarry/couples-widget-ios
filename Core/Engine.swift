@@ -13,6 +13,15 @@ struct SyncReport: Sendable {
     var ended = false
     var refused = false
     var problem: CloudProblem?
+
+    /// Adds a run that followed right after. Its problem counts, because it tried everything again.
+    mutating func add(_ next: SyncReport) {
+        newPhotos += next.newPhotos
+        partnerJoined = partnerJoined || next.partnerJoined
+        ended = ended || next.ended
+        refused = refused || next.refused
+        problem = next.problem
+    }
 }
 
 /// Keeps this phone and iCloud in step. Used by the app, by background wake-ups and by the widget.
@@ -26,6 +35,8 @@ actor Engine {
     /// Makes the small copy of a photo that widgets use.
     private let shrink: @Sendable (URL) -> Data?
     private var running: Task<SyncReport, Never>?
+    /// Something was asked for while a run was on. That run may already be past it.
+    private var isAskedAgain = false
 
     init(store: Store, cloud: any Cloud, checker: any PhotoChecker, caller: Caller = .app, shrink: @escaping @Sendable (URL) -> Data?) {
         self.store = store
@@ -35,12 +46,22 @@ actor Engine {
         self.shrink = shrink
     }
 
-    /// Sends what is waiting, then fetches what is new. Calls that overlap share one run.
+    /// Sends what is waiting, then fetches what is new. Calls that overlap share the work: one more run follows for all of them.
     func sync() async -> SyncReport {
-        if let running { return await running.value }
-        let task = Task { await run() }
+        if let running {
+            isAskedAgain = true
+            return await running.value
+        }
+        let task = Task {
+            var report = await run()
+            while isAskedAgain {
+                isAskedAgain = false
+                report.add(await run())
+            }
+            running = nil
+            return report
+        }
         running = task
-        defer { running = nil }
         return await task.value
     }
 
@@ -98,6 +119,19 @@ actor Engine {
                     state.toRemove.append(photo.id)
                 }
             }
+        }
+        for photo in state.heartsToSend {
+            try await cloud.sendHeart(photo.id, at: photo.heartedAt, in: couple)
+            try store.update { state in
+                // Tapped again in the meantime: the newer one still has to go.
+                if let index = state.photos.firstIndex(where: { $0.id == photo.id }), state.photos[index].heartedAt == photo.heartedAt {
+                    state.photos[index].heartIsWaiting = nil
+                }
+            }
+        }
+        if couple.sinceIsWaiting == true {
+            try await cloud.saveSince(couple.since, in: couple)
+            try store.update { if $0.couple?.space == couple.space, $0.couple?.since == couple.since { $0.couple?.sinceIsWaiting = nil } }
         }
     }
 

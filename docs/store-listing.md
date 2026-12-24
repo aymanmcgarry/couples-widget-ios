@@ -20,11 +20,13 @@ What sets Sill apart is Same hour. When you both take a photo around the same ti
 - Every photo shows its sender's local time.
 - Add a few words, or draw on the photo with your finger.
 - No photo today? Send just words.
+- Answer a photo with a heart, in one tap.
+- Set the day you got together, and see how many days it has been.
 - No account, no feed, no ads.
 - Photos travel through Apple's iCloud, in a private space only you two share. We can't see them.
 - Stop sharing or block at any time.
 
-Free: unlimited photos both ways, Same hour, drawing, the small widget, and your newest 20 photos.
+Free: unlimited photos both ways, Same hour, drawing, hearts, the day count, the small widget, and your newest 20 photos.
 
 Plus, for both of you with one payment:
 - Side by side, large and Lock Screen widgets

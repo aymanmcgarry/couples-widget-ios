@@ -80,6 +80,12 @@ final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
             state.photos[1].sentAt = his
             state.photos[1].zone = "America/Chicago"
         }
+        if ["pair", "many"].contains(scene) {
+            state.couple?.since = Together.text(now.addingTimeInterval(-412 * 86400), in: .current)
+            // Maya's heart on his newest photo.
+            state.photos[1].heartedAt = now
+            state.photos[1].heartIsNew = scene == "many"
+        }
         if scene == "offline" { state.photos[1].delivered = false }
     }
 
@@ -96,6 +102,8 @@ final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
     func existingCouple() async throws -> Couple? { nil }
     func save(_ person: Person, in couple: Couple, tellPartner: Bool) async throws { try check() }
     func send(_ photo: Photo, file: URL, in couple: Couple) async throws { try check() }
+    func sendHeart(_ photo: String, at date: Date?, in couple: Couple) async throws { try check() }
+    func saveSince(_ day: String?, in couple: Couple) async throws { try check() }
     func remove(_ ids: [String], in couple: Couple) async throws { try check() }
     func clear(_ ids: [String], in couple: Couple) async throws { try check() }
     func close(_ space: SpaceToClose) async throws { try check() }

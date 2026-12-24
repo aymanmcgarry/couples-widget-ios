@@ -53,6 +53,7 @@ struct AlbumView: View {
                 PhotoImage(id: photo.id, small: true)
                     .overlay(alignment: .bottom) { PhotoWords(words: photo.fromMe ? String(localized: "You") : photo.name, detail: words.stamp(photo.sentAt, zone: photo.zone), size: 16) }
                     .overlay { FrameView(photo.frame) }
+                    .overlay(alignment: .topTrailing) { if photo.heartedAt != nil { HeartBadge().padding(12) } }
             }
         }
         .aspectRatio(1.04, contentMode: .fit)
@@ -114,6 +115,9 @@ struct PhotoPage<Buttons: View>: View {
                             .padding(.leading, 20).padding(.top, space.safeAreaInsets.top + 6)
                     }
                 }
+                .overlay(alignment: .topTrailing) {
+                    if !isCovered { HeartOnPhoto(photo: photo).padding(.trailing, 20).padding(.top, space.safeAreaInsets.top + 6) }
+                }
                 VStack(spacing: 4) {
                     if isCovered {
                         HStack(spacing: 10) {
@@ -135,6 +139,7 @@ struct PhotoPage<Buttons: View>: View {
         .background(.white)
         .preferredColorScheme(.dark)
         .sheet(isPresented: $isReporting) { ReportView(photo: photo) }
+        .onAppear { if photo.heartedAt != nil { model.heartsWereSeen() } }
     }
 }
 

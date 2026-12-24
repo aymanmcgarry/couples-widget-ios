@@ -8,13 +8,15 @@ import Foundation
 ///   Person   one per side, named "host" and "guest"
 ///   Photo    the picture, its words, when and where it was sent
 ///   Removed  a photo someone deleted from both phones (a plain deletion only means "cleared from iCloud")
+///   Heart    a heart on a received photo, one per photo. Not on once it was taken back
+///   Together the one "together since" date, for both
 ///   ArrivalForHost / ArrivalForGuest   one record each, rewritten when there is something new.
 ///            Alerts listen to these alone, so clearing old photos never sends one.
 struct LiveCloud: Cloud {
     private var container: CKContainer { CKContainer(identifier: AppInfo.cloud) }
 
     private enum Kind {
-        static let person = "Person", photo = "Photo", removed = "Removed", report = "Report", barred = "Barred", blocked = "Blocked"
+        static let person = "Person", photo = "Photo", removed = "Removed", report = "Report", barred = "Barred", blocked = "Blocked", heart = "Heart", together = "Together"
         static func arrival(for side: Side) -> String { side == .host ? "ArrivalForHost" : "ArrivalForGuest" }
     }
 
@@ -151,8 +153,32 @@ struct LiveCloud: Cloud {
                     return record
                 }
                 try await write(marks, to: database(couple.side))
-                try await delete(ids, in: couple)
+                try await delete(ids + ids.map(heartName), in: couple)
             }
+        }
+    }
+
+    private func heartName(_ photo: String) -> String { "heart-" + photo }
+
+    func sendHeart(_ photo: String, at date: Date?, in couple: Couple) async throws {
+        try await translate {
+            let record = CKRecord(recordType: Kind.heart, recordID: CKRecord.ID(recordName: heartName(photo), zoneID: zone(couple)))
+            record["photo"] = photo
+            record["side"] = couple.side.rawValue
+            // iCloud keeps a field that is only left empty, so taking a heart back is written out.
+            record["isOn"] = date == nil ? 0 : 1
+            record["at"] = date ?? .now
+            // Taking a heart back is quiet.
+            try await write(date == nil ? [record] : [record, arrival(for: couple.side.other, in: zone(couple))], to: database(couple.side))
+        }
+    }
+
+    func saveSince(_ day: String?, in couple: Couple) async throws {
+        try await translate {
+            let record = CKRecord(recordType: Kind.together, recordID: CKRecord.ID(recordName: "together", zoneID: zone(couple)))
+            // Empty means removed. A missing field would leave the old date in iCloud.
+            record["since"] = day ?? ""
+            try await write([record], to: database(couple.side))
         }
     }
 
@@ -235,6 +261,11 @@ struct LiveCloud: Cloud {
             ))
         case Kind.removed:
             if let id = record["photo"] as? String { changes.removed.append(id) }
+        case Kind.heart:
+            guard let id = record["photo"] as? String, let who = (record["side"] as? String).flatMap(Side.init(rawValue:)) else { return }
+            changes.hearts.append(ArrivedHeart(photo: id, side: who, at: (record["isOn"] as? Int64) == 1 ? record["at"] as? Date ?? record.modificationDate ?? .now : nil))
+        case Kind.together:
+            changes.since = ArrivedSince(day: record["since"] as? String)  // An empty one isn't a real day, so the date goes.
         default:
             break
         }

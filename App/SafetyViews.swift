@@ -244,7 +244,7 @@ struct LegalView: View {
     private let parts: [(title: LocalizedStringResource, text: LocalizedStringResource?)] = [
         ("Privacy", nil),
         ("Where your photos go", "Your photos go through Apple’s iCloud, in a private space shared by the two of you. We run no server and can’t see them. Each phone keeps its own copy. Older copies are cleared from iCloud once both phones have them."),
-        ("What the other person sees", "Your first name, the photos and words you send, the time you sent them, and your time zone. Never your exact location. Location and camera details are removed from every photo before it is sent."),
+        ("What the other person sees", "Your first name, the photos, words and hearts you send, the time you sent them, the date you’ve been together since, and your time zone. Never your exact location. Location and camera details are removed from every photo before it is sent."),
         ("What we get", "Nothing, unless you report a photo. A report sends us that photo with its words, your reason, and a code from iCloud for each of you. We use it only to act on the report, and delete it when that is done, unless the law says we must keep it. If we close an account to this app, we keep a scrambled code for it so it stays closed."),
         ("What we don’t do", "No ads, no tracking, no selling data, no account."),
         ("Sensitive photos", "If you turned on Apple’s Sensitive Content Warning, your phone checks new photos by itself and covers any that may contain nudity. The result never leaves your phone."),

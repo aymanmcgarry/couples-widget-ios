@@ -105,6 +105,7 @@ final class PictureTests: XCTestCase {
         try await example.send(state.photos[0], file: example.store.photoFile("example-cakes"), in: couple)
         let after = try await example.changes(in: couple, since: nil)
         XCTAssertEqual(after.photos.map(\.side), [.guest])
+        XCTAssertEqual(after.hearts.map(\.photo), [state.photos[0].id], "and a heart comes with the answer")
         let again = try await example.changes(in: couple, since: nil)
         XCTAssertTrue(again.photos.isEmpty)
     }

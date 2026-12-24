@@ -33,6 +33,7 @@ final class StoreTests: XCTestCase {
     func testStorePictures() {
         start()
         XCTAssertTrue(button("for both of you").waitForExistence(timeout: 10))
+        tap("Send a heart")
         keep("main")
         tap("for both of you")
         keep("same hour")

@@ -3,7 +3,7 @@ import SwiftUI
 
 struct SettingsView: View {
     private enum Page: String, Identifiable {
-        case plus, widget, contact, legal, stop, block, faces, blocked, new, photos
+        case plus, widget, contact, legal, stop, block, faces, blocked, new, photos, together
         var id: String { rawValue }
     }
 
@@ -31,10 +31,13 @@ struct SettingsView: View {
                     if let couple = state.couple {
                         row("Your name", couple.me.name) { name = couple.me.name; isRenaming = true }
                     }
+                    if together {
+                        row("Together since", state.couple?.since.flatMap { Together.date($0, in: .current) }?.formatted(date: .abbreviated, time: .omitted) ?? String(localized: "Add a date")) { page = .together }
+                    }
                     row("Your two faces") { page = .faces }
                     row("Plus", model.hasPlus ? (together ? String(localized: "Both of you") : String(localized: "On")) : "") { page = .plus }
                     row("New each month") { page = .new }
-                    row("New photo notifications", model.alertsAreOn ? String(localized: "On") : String(localized: "Off")) { Task { await openAlerts() } }
+                    row("Notifications", model.alertsAreOn ? String(localized: "On") : String(localized: "Off")) { Task { await openAlerts() } }
                     if model.hasPlus {
                         Toggle(isOn: Binding(get: { state.replay }, set: { model.setReplay($0) })) { Text("Replay old photos").font(.sans(17)) }
                             .tint(.sky)
@@ -78,6 +81,7 @@ struct SettingsView: View {
             case .new: NewView()
             case .stop: StopView()
             case .photos: YourPhotosView()
+            case .together: TogetherView()
             case .block: BlockView()
             default: LegalView()
             }

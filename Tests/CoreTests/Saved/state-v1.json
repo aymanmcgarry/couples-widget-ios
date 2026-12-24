@@ -23,6 +23,7 @@
     },
     "partnerID" : "maya-id",
     "side" : "host",
+    "since" : "2024-02-14",
     "space" : "couple-1",
     "spaceOwner" : "leo",
     "stage" : "together"
@@ -56,6 +57,7 @@
       "delivered" : true,
       "frame" : "stamp",
       "fromMe" : true,
+      "heartedAt" : 810000500,
       "id" : "two",
       "inCloud" : false,
       "name" : "Leo",

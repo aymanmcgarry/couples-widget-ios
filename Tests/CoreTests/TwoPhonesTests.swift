@@ -3,7 +3,7 @@ import XCTest
 
 /// One pretend iCloud space that two phones share, with the same rules as the real one.
 actor PretendSpace {
-    enum Item { case person(Side, Person), photo(ArrivedPhoto), removed(String) }
+    enum Item { case person(Side, Person), photo(ArrivedPhoto), removed(String), heart(ArrivedHeart), since(ArrivedSince) }
     private(set) var log: [Item] = []
     private(set) var photos: [String: ArrivedPhoto] = [:]
     var exists = true
@@ -38,6 +38,8 @@ actor PretendSpace {
             case .person(let side, let person): changes.people[side] = person
             case .photo(let photo): if photos[photo.id] != nil { changes.photos.append(photo) }
             case .removed(let id): changes.removed.append(id)
+            case .heart(let heart): changes.hearts.append(heart)
+            case .since(let since): changes.since = since
             }
         }
         changes.partnerID = side == .host ? (hasGuest ? guestID : nil) : "leo-id"
@@ -63,6 +65,8 @@ struct PretendCloud: Cloud {
         for id in ids { try await space.write(.removed(id)) }
         try await space.delete(ids)
     }
+    func sendHeart(_ photo: String, at date: Date?, in couple: Couple) async throws { try await space.write(.heart(ArrivedHeart(photo: photo, side: couple.side, at: date))) }
+    func saveSince(_ day: String?, in couple: Couple) async throws { try await space.write(.since(ArrivedSince(day: day))) }
     func clear(_ ids: [String], in couple: Couple) async throws { try await space.delete(ids) }
     func changes(in couple: Couple, since bookmark: Data?) async throws -> CloudChanges {
         try await space.read(from: bookmark.flatMap { Int(String(decoding: $0, as: UTF8.self)) } ?? 0, side: couple.side)
@@ -136,6 +140,117 @@ final class TwoPhonesTests: XCTestCase {
         XCTAssertEqual(report.newPhotos, 1)
         XCTAssertTrue(leo.hasFile(answer))
         XCTAssertEqual(leo.store.read().widgetPlan(from: Date())[0].theirs?.words, "miss you")
+    }
+
+    func testAHeartArrivesOnceAndCanBeTakenBack() async throws {
+        let (space, leo, maya) = try await pair()
+        _ = await leo.engine.sync()
+        let id = leo.store.read().photos[0].id
+        try leo.store.update { $0.toggleHeart(id, at: Date()) }
+        XCTAssertNil(leo.store.read().photos[0].heartedAt, "nobody hearts their own photo")
+        // Without a signal it waits, and says so.
+        await space.set(offline: true)
+        try maya.store.update { $0.toggleHeart(id, at: Date()) }
+        _ = await maya.engine.sync()
+        XCTAssertEqual(maya.store.read().heartsToSend.map(\.id), [id])
+        _ = await leo.engine.sync()
+        XCTAssertNil(leo.store.read().newHeart)
+        await space.set(offline: false)
+        _ = await maya.engine.sync()
+        XCTAssertTrue(maya.store.read().heartsToSend.isEmpty)
+        XCTAssertNil(leo.store.read().newHeart, "it hasn’t been fetched yet")
+        _ = await leo.engine.sync()
+        XCTAssertEqual(leo.store.read().newHeart?.id, id)
+        try leo.store.update { $0.heartsWereSeen() }
+        XCTAssertNil(leo.store.read().newHeart)
+        XCTAssertNotNil(leo.store.read().photos[0].heartedAt, "the heart stays on the photo")
+        try maya.store.update { $0.toggleHeart(id, at: Date()) }
+        _ = await maya.engine.sync()
+        _ = await leo.engine.sync()
+        XCTAssertNil(leo.store.read().photos[0].heartedAt)
+        XCTAssertNil(leo.store.read().newHeart)
+    }
+
+    func testHeartsOnANewPhoneAreNotNews() async throws {
+        let (_, leo, maya) = try await pair()
+        try maya.store.update { state in state.toggleHeart(state.photos[0].id, at: Date()) }
+        _ = await maya.engine.sync()
+        _ = await leo.engine.sync()
+        // A second device of Leo's starts empty.
+        try leo.store.update { $0.photos = []; $0.bookmark = nil }
+        _ = await leo.engine.sync()
+        XCTAssertNotNil(leo.store.read().photos[0].heartedAt)
+        XCTAssertNil(leo.store.read().newHeart)
+    }
+
+    func testAWrongHeartIsIgnored() async throws {
+        let (space, leo, maya) = try await pair()
+        let id = leo.store.read().photos[0].id
+        try await space.write(.heart(ArrivedHeart(photo: id, side: .host, at: Date())))
+        try await space.write(.heart(ArrivedHeart(photo: "nobody knows", side: .guest, at: Date())))
+        _ = await leo.engine.sync()
+        _ = await maya.engine.sync()
+        XCTAssertNil(leo.store.read().photos[0].heartedAt)
+        XCTAssertNil(maya.store.read().photos[0].heartedAt)
+        try maya.store.update { $0.photos[0].check = .covered; $0.toggleHeart(id, at: Date()) }
+        XCTAssertNil(maya.store.read().photos[0].heartedAt, "a covered photo has to be seen first")
+    }
+
+    func testEitherPersonCanSetChangeAndRemoveTheDate() async throws {
+        let (space, leo, maya) = try await pair()
+        func since(_ phone: Phone) -> String? { phone.store.read().couple?.since }
+        _ = await leo.engine.sync()
+        try leo.store.update { $0.setSince("2024-02-14") }
+        _ = await leo.engine.sync()
+        _ = await maya.engine.sync()
+        XCTAssertEqual(since(maya), "2024-02-14")
+        try maya.store.update { $0.setSince("2024-02-15") }
+        _ = await maya.engine.sync()
+        _ = await leo.engine.sync()
+        XCTAssertEqual(since(leo), "2024-02-15")
+        // Both change it at once, one of them offline. The last one to reach iCloud counts, on both phones.
+        await space.set(offline: true)
+        try leo.store.update { $0.setSince("2020-01-01") }
+        _ = await leo.engine.sync()
+        await space.set(offline: false)
+        try maya.store.update { $0.setSince("2021-01-01") }
+        _ = await maya.engine.sync()
+        _ = await leo.engine.sync()
+        _ = await maya.engine.sync()
+        XCTAssertEqual(since(leo), "2020-01-01")
+        XCTAssertEqual(since(maya), "2020-01-01")
+        try maya.store.update { $0.setSince(nil) }
+        _ = await maya.engine.sync()
+        _ = await leo.engine.sync()
+        XCTAssertNil(since(leo))
+        // Something that isn't a day is treated as no date.
+        for wrong in ["", "tomorrow", "2024-02-30", "2024-2-3", "-1-01-01"] {
+            try await space.write(.since(ArrivedSince(day: wrong)))
+            _ = await leo.engine.sync()
+            XCTAssertNil(since(leo), wrong)
+        }
+    }
+
+    func testTheDateGoesWithTheCouple() async throws {
+        let (_, leo, _) = try await pair()
+        _ = await leo.engine.sync()
+        try leo.store.update { $0.setSince("2024-02-14"); $0.stopSharing() }
+        XCTAssertNil(leo.store.read().couple)
+        try leo.store.update { $0.setSince("2024-02-14") }
+        XCTAssertNil(leo.store.read().couple, "nobody to share it with")
+    }
+
+    func testAHeartTappedDuringASyncIsSentToo() async throws {
+        let (_, leo, maya) = try await pair()
+        _ = await leo.engine.sync()
+        async let first = maya.engine.sync()
+        await Task.yield()
+        try maya.store.update { state in state.toggleHeart(state.photos[0].id, at: Date()) }
+        async let second = maya.engine.sync()
+        _ = await (first, second)
+        XCTAssertTrue(maya.store.read().heartsToSend.isEmpty)
+        _ = await leo.engine.sync()
+        XCTAssertNotNil(leo.store.read().newHeart)
     }
 
     func testNoSignalThenSendsItselfInOrder() async throws {
@@ -331,6 +446,10 @@ final class TwoPhonesTests: XCTestCase {
                 XCTAssertFalse(state.replay, name)
                 XCTAssertTrue(state.hasSeenOffer, name)
                 XCTAssertEqual(state.myName, "Leo", name)
+                if !name.contains("v0") {
+                    XCTAssertNotNil(state.photos[1].heartedAt, name)
+                    XCTAssertEqual(state.couple?.since, "2024-02-14", name)
+                }
                 try store.update { $0.isBarred = false }
             }
             let isOld = try JSONDecoder().decode(AppState.self, from: before).version != Format.saved
@@ -364,15 +483,17 @@ final class TwoPhonesTests: XCTestCase {
         photos.append(Photo(id: "same", space: "s", fromMe: true, name: "Leo", words: "", sentAt: noon, zone: "Europe/Madrid"))
         photos.append(Photo(id: "covered", space: "s", fromMe: false, name: "Maya", words: "", sentAt: noon, zone: "GMT", check: .covered))
         photos.append(Photo(id: "nofile", space: "s", fromMe: false, name: "Maya", words: "", sentAt: noon, zone: "GMT"))
+        photos[0].heartedAt = noon
         for photo in photos where photo.id != "nofile" { try Data(photo.id.utf8).write(to: store.photoFile(photo.id)) }
-        XCTAssertEqual(try Export.copy(photos, from: store, to: folder), 31, "no Plus, no partner, and still every photo")
+        XCTAssertEqual(try Export.copy(photos, since: "2024-02-14", from: store, to: folder), 31, "no Plus, no partner, and still every photo")
         let names = try FileManager.default.contentsOfDirectory(atPath: folder.path)
         XCTAssertEqual(names.filter { $0.hasSuffix(".jpg") }.count, 31)
         XCTAssertTrue(names.contains("2026-12-24 13.00 Leo.jpg"), "\(names.sorted())")
         XCTAssertTrue(names.contains("2026-12-24 13.00 Leo 2.jpg"))
         XCTAssertTrue(names.contains("2026-12-24 13.00 Ma ya  🚲.jpg"))
         let list = try String(contentsOf: folder.appendingPathComponent("photos.txt"), encoding: .utf8)
-        XCTAssertTrue(list.contains("2026-12-24 13.00 Leo: first\n"))
+        XCTAssertTrue(list.contains("2026-12-24 13.00 Leo: first ♥\n"))
+        XCTAssertTrue(list.hasPrefix("Together since: 2024-02-14\n"))
         XCTAssertTrue(FileManager.default.fileExists(atPath: store.photoFile("p0").path), "the original stays")
     }
 

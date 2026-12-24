@@ -351,6 +351,24 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(words("2026-12-24T10:00:00Z", madrid).stampThere(at("2026-12-24T09:00:00Z"), zone: "Not/AZone"), "10:00 AM")
     }
 
+    func testDaysTogether() {
+        func at(_ text: String) -> Date { ISO8601DateFormatter().date(from: text)! }
+        func days(_ since: String, _ now: String, _ zone: String) -> Int? { Together.days(since: since, now: at(now), in: TimeZone(identifier: zone)!) }
+        XCTAssertEqual(days("2024-02-14", "2024-02-14T12:00:00Z", "GMT"), 0)
+        XCTAssertEqual(days("2024-02-14", "2025-02-14T12:00:00Z", "GMT"), 366, "a leap year")
+        // Midnight counts, not 24 hours, and on each person's own calendar.
+        XCTAssertEqual(days("2024-02-14", "2024-02-15T03:00:00Z", chicago), 0)
+        XCTAssertEqual(days("2024-02-14", "2024-02-15T03:00:00Z", madrid), 1)
+        // Clock changes don't add or lose a day.
+        XCTAssertEqual(days("2026-03-07", "2026-03-09T05:30:00Z", chicago), 2)
+        XCTAssertEqual(days("2024-02-15", "2024-02-14T12:00:00Z", chicago), 0, "already tomorrow for the other person")
+        XCTAssertNil(days("2023-02-29", "2024-02-14T12:00:00Z", "GMT"))
+        for zone in ["Pacific/Kiritimati", "Pacific/Pago_Pago", madrid] {
+            let zone = TimeZone(identifier: zone)!
+            XCTAssertEqual(Together.text(Together.date("2024-02-29", in: zone)!, in: zone), "2024-02-29")
+        }
+    }
+
     func testOtherCalendarsAndClocks() {
         let german = TimeWords(now: now, here: TimeZone(identifier: chicago)!, locale: Locale(identifier: "de_DE"))
         XCTAssertEqual(german.clock(in: madrid), "16:41")

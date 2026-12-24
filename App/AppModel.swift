@@ -13,7 +13,7 @@ final class AppModel {
     }()
 
     enum Sheet: Identifiable, Equatable {
-        case compose, plus, settings, album, widgetGuide
+        case compose, plus, settings, album, widgetGuide, together
         case photo(Photo), pair(HourPair)
 
         var id: String {
@@ -23,6 +23,7 @@ final class AppModel {
             case .settings: "settings"
             case .album: "album"
             case .widgetGuide: "widgetGuide"
+            case .together: "together"
             case .photo(let photo): photo.id
             case .pair(let pair): "pair-" + pair.id
             }
@@ -297,13 +298,31 @@ final class AppModel {
             $0.photos.append(Photo(id: id, space: couple.space, fromMe: true, name: couple.me.name, words: tidy(words, limit: Limits.words),
                                    sentAt: .now, zone: TimeZone.current.identifier, delivered: false, frame: hasPlus ? frame : nil))
         }
+        refreshEvenIfClosed()
+        return true
+    }
+
+    /// Asks iOS for a little extra time, so closing the app right away doesn't stop what was just sent.
+    private func refreshEvenIfClosed() {
         Task {
-            // Asks iOS for a little extra time, so closing the app right away doesn't stop the photo.
             let task = UIApplication.shared.beginBackgroundTask()
             await refresh()
             UIApplication.shared.endBackgroundTask(task)
         }
-        return true
+    }
+
+    func toggleHeart(_ photo: Photo) {
+        change { $0.toggleHeart(photo.id, at: .now) }
+        refreshEvenIfClosed()
+    }
+
+    func heartsWereSeen() {
+        if state.photos.contains(where: { $0.heartIsNew == true }) { change { $0.heartsWereSeen() } }
+    }
+
+    func setSince(_ day: String?) {
+        change { $0.setSince(day) }
+        refreshEvenIfClosed()
     }
 
     func delete(_ photo: Photo) {

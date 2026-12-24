@@ -11,6 +11,8 @@ Needs the Apple developer membership. Do this once, after the name is final.
    | `Photo` | picture, words, frame, sentAt, place, side, version | Send a photo with words and a frame |
    | `Removed` | photo | Delete a photo |
    | `ArrivalForHost`, `ArrivalForGuest` | at | Send from each phone |
+   | `Heart` | photo, side, isOn, at | Send a heart from each phone, then take one back |
+   | `Together` | since | Set the date, then remove it |
    | `Blocked` | people | Block someone |
    | `Report` | picture, words, reason, sender | Report a photo that has words |
    | `Barred` | none | The app never makes this one. Add the type by hand in the console |
@@ -21,7 +23,7 @@ Needs the Apple developer membership. Do this once, after the name is final.
 4. Check both rules with a second Apple account before going on: it must not be able to read a report or add a `Barred` record.
 5. Add one index: on `Report`, make `recordName` queryable. The console needs it to list the reports. The app itself needs none: it only fetches records by name and reads zone changes, and never runs a query (checked in the code December 24, 2026). If a query is ever added, add its index here too, because a missing index in Production can look like an empty result.
 6. Compare the types and fields with the table above, then deploy the schema to Production, with the index and the security roles. This can't be undone, only added to.
-7. Install the TestFlight build on two iPhones with two Apple accounts. TestFlight uses Production, which starts empty. Test again: invite and join, send both ways with words and a frame, the alert, delete, report, block, and stop sharing. Then find that report in the Production console, and repeat step 4 there.
+7. Install the TestFlight build on two iPhones with two Apple accounts. TestFlight uses Production, which starts empty. Test again: invite and join, send both ways with words and a frame, the alert, a heart both ways and taking one back, the together-since date set on one phone and changed on the other, delete, report, block, and stop sharing. Then find that report in the Production console, and repeat step 4 there.
 8. Two partners can be on different versions of the app for weeks. Only ever add types and fields: never rename one, or give an old one a new meaning. Older apps skip what they don't know, and look through iCloud again after they update. `Person.format` says which version the partner writes, so check it before sending something an older app can't show. Test every update with the old version on one phone and the new one on the other.
 9. Do steps 5 to 7 again whenever an update adds a record type, a field or a query.
 

@@ -50,6 +50,9 @@ protocol Cloud: Sendable {
     func remove(_ ids: [String], in couple: Couple) async throws
     /// Clears old copies from iCloud. Both phones keep theirs.
     func clear(_ ids: [String], in couple: Couple) async throws
+    /// Puts a heart on a received photo, or takes it back when the date is nil.
+    func sendHeart(_ photo: String, at date: Date?, in couple: Couple) async throws
+    func saveSince(_ day: String?, in couple: Couple) async throws
     func changes(in couple: Couple, since bookmark: Data?) async throws -> CloudChanges
     func close(_ space: SpaceToClose) async throws
     func subscribe(as side: Side) async throws

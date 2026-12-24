@@ -54,6 +54,12 @@ struct Photo: Codable, Identifiable, Equatable, Sendable {
     var inCloud = true
     /// A `MonthlySet.frame` name. Kept as text, because a newer version may send one this version doesn't know.
     var frame: String?
+    /// When the person who received this photo put a heart on it. Nil without one.
+    var heartedAt: Date?
+    /// Received photos only: our heart, or taking it back, hasn't reached iCloud yet.
+    var heartIsWaiting: Bool?
+    /// Own photos only: their heart is here and hasn't been looked at.
+    var heartIsNew: Bool?
 }
 
 struct Couple: Codable, Equatable, Sendable {
@@ -75,6 +81,10 @@ struct Couple: Codable, Equatable, Sendable {
     /// iCloud's ID for the partner in this app. Used only for blocking and reports.
     var partnerID: String?
     var inviteURL: URL?
+    /// "Together since", as "2024-02-14". See `Together`.
+    var since: String?
+    /// Set or removed here, and iCloud doesn't have it yet.
+    var sinceIsWaiting: Bool?
 }
 
 struct BlockedPerson: Codable, Equatable, Identifiable, Sendable {

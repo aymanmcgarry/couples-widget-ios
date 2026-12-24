@@ -296,6 +296,65 @@
         }
       }
     },
+    "%@ gets the same date. Either of you can change it or remove it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ recibe la misma fecha. Cualquiera de los dos puede cambiarla o quitarla."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ recebe a mesma data. Qualquer um de vocês pode mudar ou remover."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@にも同じ日付が届きます。どちらからでも変更や削除ができます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ bekommt dasselbe Datum. Ihr könnt es beide ändern oder entfernen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ reçoit la même date. Chacun de vous peut la changer ou la supprimer."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ recibe la misma fecha. Cualquiera de los dos puede cambiarla o quitarla."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ riceve la stessa data. Tutti e due potete cambiarla o rimuoverla."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@님에게도 같은 날짜가 전달돼요. 두 사람 모두 바꾸거나 삭제할 수 있어요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@也會收到同一個日期。你們兩人都可以更改或移除。"
+          }
+        }
+      }
+    },
     "%@ has Plus, and it covers you too. Your older photos are open.": {
       "extractionState": "manual",
       "localizations": {
@@ -528,6 +587,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fotos de %@"
+          }
+        }
+      }
+    },
+    "%@ sent a heart for your photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ mandó un corazón por tu foto"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ mandou um coração pela sua foto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@からあなたの写真にハートが届きました"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Herz von %@ für dein Foto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un cœur de %@ pour ta photo"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ha enviado un corazón por tu foto"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un cuore da %@ per la tua foto"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@님이 내 사진에 하트를 보냈어요"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@為你的照片送了愛心"
           }
         }
       }
@@ -827,6 +945,124 @@
         }
       }
     },
+    "%lld days": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld días"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dias"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld日"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Tage"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld jours"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld días"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld giorni"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld일"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 天"
+          }
+        }
+      }
+    },
+    "%lld days together": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld días juntos"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dias juntos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ふたりで%lld日"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Tage zusammen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld jours ensemble"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld días juntos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld giorni insieme"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "함께한 지 %lld일"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在一起 %lld 天"
+          }
+        }
+      }
+    },
     "%lld ideas: %@": {
       "extractionState": "manual",
       "localizations": {
@@ -1000,6 +1236,124 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld fotos están esperando cobertura. Se envían solas."
+          }
+        }
+      }
+    },
+    "1 day": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 día"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 dia"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1日"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Tag"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 jour"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 día"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 giorno"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1일"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 天"
+          }
+        }
+      }
+    },
+    "1 day together": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 día juntos"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 dia juntos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ふたりで1日"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Tag zusammen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 jour ensemble"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 día juntos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 giorno insieme"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "함께한 지 1일"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在一起 1 天"
           }
         }
       }
@@ -1590,6 +1944,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "Añadir widget"
+          }
+        }
+      }
+    },
+    "Add a date": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agregar fecha"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar data"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日付を追加"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datum hinzufügen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter une date"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir fecha"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi data"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "날짜 추가"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入日期"
           }
         }
       }
@@ -6255,65 +6668,6 @@
         }
       }
     },
-    "New photo notifications": {
-      "extractionState": "manual",
-      "localizations": {
-        "es-MX": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avisos de fotos nuevas"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "新しい写真の通知"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avisos de fotos novas"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mitteilungen bei neuen Fotos"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notifications de nouvelles photos"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notifiche per le nuove foto"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "새 사진 알림"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "新照片通知"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avisos de fotos nuevas"
-          }
-        }
-      }
-    },
     "Newest": {
       "extractionState": "manual",
       "localizations": {
@@ -7199,6 +7553,65 @@
         }
       }
     },
+    "Notifications": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avisos"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avisos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilungen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avisos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifiche"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알림"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知"
+          }
+        }
+      }
+    },
     "Now invite\nyour person": {
       "extractionState": "manual",
       "localizations": {
@@ -7671,61 +8084,61 @@
         }
       }
     },
-    "One when a new photo arrives, nothing else. It also helps your widget change faster.": {
+    "One when a photo or a heart arrives, nothing else. It also helps your widget change faster.": {
       "extractionState": "manual",
       "localizations": {
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un aviso cuando llegue una foto nueva, nada más. También ayuda a que tu widget cambie más rápido."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "新しい写真が届いたときだけお知らせします。ウィジェットの更新も早まりやすくなります。"
+            "value": "Un aviso cuando llegue una foto o un corazón, nada más. También ayuda a que tu widget cambie más rápido."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Um aviso quando chegar uma foto nova, nada mais. Também ajuda seu widget a mudar mais rápido."
+            "value": "Um aviso quando chegar uma foto ou um coração, nada mais. Também ajuda seu widget a mudar mais rápido."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真かハートが届いたときだけお知らせします。ウィジェットの更新も早まりやすくなります。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eine Mitteilung, wenn ein neues Foto ankommt, sonst nichts. So aktualisiert sich auch dein Widget eher."
+            "value": "Eine Mitteilung, wenn ein Foto oder ein Herz ankommt, sonst nichts. So aktualisiert sich auch dein Widget eher."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Une notification quand une nouvelle photo arrive, rien d’autre. Ça aide aussi ton widget à changer plus vite."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Una notifica quando arriva una nuova foto, nient’altro. Aiuta anche il tuo widget a cambiare più in fretta."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "새 사진이 도착하면 알림 하나만 보내요. 다른 알림은 없어요. 위젯이 더 빨리 바뀌는 데도 도움이 돼요."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "只有新照片送達時才會通知你，沒有其他通知。這也能讓小工具更快更新。"
+            "value": "Une notification quand une photo ou un cœur arrive, rien d’autre. Ça aide aussi ton widget à changer plus vite."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un aviso cuando llegue una foto nueva y nada más. También ayuda a que tu widget cambie antes."
+            "value": "Un aviso cuando llegue una foto o un corazón y nada más. También ayuda a que tu widget cambie antes."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una notifica quando arriva una foto o un cuore, nient’altro. Aiuta anche il tuo widget a cambiare più in fretta."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진이나 하트가 도착하면 알림 하나만 보내요. 다른 알림은 없어요. 위젯이 더 빨리 바뀌는 데도 도움이 돼요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只有照片或愛心送達時才會通知你，沒有其他通知。這也能讓小工具更快更新。"
           }
         }
       }
@@ -9205,6 +9618,65 @@
         }
       }
     },
+    "Remove the date": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar la fecha"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remover a data"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日付を削除"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datum entfernen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer la date"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar la fecha"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi la data"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "날짜 삭제"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除日期"
+          }
+        }
+      }
+    },
     "Replay old photos": {
       "extractionState": "manual",
       "localizations": {
@@ -9913,61 +10385,61 @@
         }
       }
     },
-    "Save a copy of every photo, yours and theirs, with the words and times. It’s one file you can keep in Files or send anywhere. Free, always.": {
+    "Save a copy of every photo, yours and theirs, with the words, hearts and times. It’s one file you can keep in Files or send anywhere. Free, always.": {
       "extractionState": "manual",
       "localizations": {
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guarda una copia de cada foto, las tuyas y las suyas, con las palabras y las horas. Es un solo archivo que puedes guardar en Archivos o enviar a donde quieras. Siempre gratis."
+            "value": "Guarda una copia de cada foto, las tuyas y las suyas, con las palabras, los corazones y las horas. Es un solo archivo que puedes guardar en Archivos o enviar a donde quieras. Siempre gratis."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salve uma cópia de cada foto, as suas e as do seu amor, com as palavras e os horários. É um só arquivo, que você pode guardar no app Arquivos ou enviar para onde quiser. Sempre grátis."
+            "value": "Salve uma cópia de cada foto, as suas e as do seu amor, com as palavras, os corações e os horários. É um só arquivo, que você pode guardar no app Arquivos ou enviar para onde quiser. Sempre grátis."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "自分と相手のすべての写真を、ことばと時刻つきでコピーします。1つのファイルになり、「ファイル」に保存したり、どこへでも送ったりできます。ずっと無料です。"
+            "value": "自分と相手のすべての写真を、ことば、ハート、時刻つきでコピーします。1つのファイルになり、「ファイル」に保存したり、どこへでも送ったりできます。ずっと無料です。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sichere eine Kopie aller Fotos, von euch beiden, mit Worten und Uhrzeiten. Es ist eine einzige Datei, die du in „Dateien“ ablegen oder überallhin schicken kannst. Immer kostenlos."
+            "value": "Sichere eine Kopie aller Fotos, von euch beiden, mit Worten, Herzen und Uhrzeiten. Es ist eine einzige Datei, die du in „Dateien“ ablegen oder überallhin schicken kannst. Immer kostenlos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enregistre une copie de chaque photo, les tiennes et les siennes, avec les mots et les heures. C’est un seul fichier, à garder dans Fichiers ou à envoyer où tu veux. Toujours gratuit."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salva una copia di ogni foto, le tue e le sue, con le parole e gli orari. È un solo file, da tenere in File o mandare dove vuoi. Sempre gratis."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "내 사진과 연인의 사진을 모두, 한마디와 시각까지 함께 사본으로 저장하세요. 파일 하나로 만들어지며 ‘파일’ 앱에 보관하거나 어디로든 보낼 수 있어요. 언제나 무료예요."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "儲存每一張照片的備份，包括你的和另一半的，連同文字和時間。這是一個檔案，你可以存到「檔案」或傳到任何地方。永遠免費。"
+            "value": "Enregistre une copie de chaque photo, les tiennes et les siennes, avec les mots, les cœurs et les heures. C’est un seul fichier, à garder dans Fichiers ou à envoyer où tu veux. Toujours gratuit."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guarda una copia de cada foto, las tuyas y las suyas, con las palabras y las horas. Es un solo archivo que puedes guardar en Archivos o enviar a donde quieras. Siempre gratis."
+            "value": "Guarda una copia de cada foto, las tuyas y las suyas, con las palabras, los corazones y las horas. Es un solo archivo que puedes guardar en Archivos o enviar a donde quieras. Siempre gratis."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva una copia di ogni foto, le tue e le sue, con le parole, i cuori e gli orari. È un solo file, da tenere in File o mandare dove vuoi. Sempre gratis."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 사진과 연인의 사진을 모두, 한마디, 하트, 시각까지 함께 사본으로 저장하세요. 파일 하나로 만들어지며 ‘파일’ 앱에 보관하거나 어디로든 보낼 수 있어요. 언제나 무료예요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存每一張照片的備份，包括你的和另一半的，連同文字、愛心和時間。這是一個檔案，你可以存到「檔案」或傳到任何地方。永遠免費。"
           }
         }
       }
@@ -10558,6 +11030,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enviar"
+          }
+        }
+      }
+    },
+    "Send a heart": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar un corazón"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar um coração"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ハートを送る"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herz senden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer un cœur"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar un corazón"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia un cuore"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하트 보내기"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "送出愛心"
           }
         }
       }
@@ -11860,6 +12391,65 @@
         }
       }
     },
+    "Since today": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde hoy"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde hoje"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日から"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seit heute"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depuis aujourd’hui"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde hoy"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Da oggi"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘부터"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從今天開始"
+          }
+        }
+      }
+    },
     "Someone you blocked used your invite, so it was turned off. Nothing was shared.": {
       "extractionState": "manual",
       "localizations": {
@@ -12564,6 +13154,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hacer la primera foto"
+          }
+        }
+      }
+    },
+    "Take the heart back": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar el corazón"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tirar o coração"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ハートを取り消す"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herz zurücknehmen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer le cœur"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar el corazón"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Togli il cuore"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하트 취소하기"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收回愛心"
           }
         }
       }
@@ -15164,6 +15813,65 @@
         }
       }
     },
+    "Together since": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juntos desde"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juntos desde"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "付き合い始めた日"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusammen seit"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ensemble depuis"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juntos desde"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insieme dal"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사귀기 시작한 날"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在一起的日子"
+          }
+        }
+      }
+    },
     "Try again": {
       "extractionState": "manual",
       "localizations": {
@@ -16285,6 +16993,65 @@
         }
       }
     },
+    "With a heart": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con un corazón"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com um coração"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ハートつき"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Herz"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec un cœur"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con un corazón"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con un cuore"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하트가 있어요"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有愛心"
+          }
+        }
+      }
+    },
     "Woman": {
       "extractionState": "manual",
       "localizations": {
@@ -16875,61 +17642,120 @@
         }
       }
     },
-    "Your first name, the photos and words you send, the time you sent them, and your time zone. Never your exact location. Location and camera details are removed from every photo before it is sent.": {
+    "Your first name, the photos, words and hearts you send, the time you sent them, the date you’ve been together since, and your time zone. Never your exact location. Location and camera details are removed from every photo before it is sent.": {
       "extractionState": "manual",
       "localizations": {
         "es-MX": {
           "stringUnit": {
-            "state": "needs_review",
-            "value": "Tu nombre, las fotos y palabras que envías, la hora en que las enviaste y tu zona horaria. Nunca tu ubicación exacta. Los datos de ubicación y de la cámara se quitan de cada foto antes de enviarla."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "名前、送った写真と言葉、送った時刻、タイムゾーンです。正確な位置情報は見えません。位置情報とカメラの情報は、送信前にすべての写真から取り除かれます。"
+            "state": "translated",
+            "value": "Tu nombre, las fotos, palabras y corazones que envías, la hora en que los enviaste, la fecha desde la que están juntos y tu zona horaria. Nunca tu ubicación exacta. Los datos de ubicación y de la cámara se quitan de cada foto antes de enviarla."
           }
         },
         "pt-BR": {
           "stringUnit": {
-            "state": "needs_review",
-            "value": "Seu primeiro nome, as fotos e palavras que você envia, a hora em que enviou e seu fuso horário. Nunca sua localização exata. Os dados de localização e da câmera são removidos de cada foto antes do envio."
+            "state": "translated",
+            "value": "Seu primeiro nome, as fotos, palavras e corações que você envia, a hora em que enviou, a data desde quando estão juntos e seu fuso horário. Nunca sua localização exata. Os dados de localização e da câmera são removidos de cada foto antes do envio."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前、送った写真と言葉とハート、送った時刻、付き合い始めた日、タイムゾーンです。正確な位置情報は見えません。位置情報とカメラの情報は、送信前にすべての写真から取り除かれます。"
           }
         },
         "de": {
           "stringUnit": {
-            "state": "needs_review",
-            "value": "Deinen Vornamen, die Fotos und Worte, die du sendest, wann du sie gesendet hast, und deine Zeitzone. Nie deinen genauen Standort. Standort- und Kameradaten werden vor dem Senden aus jedem Foto entfernt."
+            "state": "translated",
+            "value": "Deinen Vornamen, die Fotos, Worte und Herzen, die du sendest, wann du sie gesendet hast, das Datum, seit dem ihr zusammen seid, und deine Zeitzone. Nie deinen genauen Standort. Standort- und Kameradaten werden vor dem Senden aus jedem Foto entfernt."
           }
         },
         "fr": {
           "stringUnit": {
-            "state": "needs_review",
-            "value": "Ton prénom, les photos et les mots que tu envoies, l’heure d’envoi et ton fuseau horaire. Jamais ta position exacte. Les données de position et d’appareil photo sont retirées de chaque photo avant l’envoi."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Il tuo nome, le foto e le parole che invii, quando le hai inviate e il tuo fuso orario. Mai la tua posizione esatta. I dati su posizione e fotocamera vengono tolti da ogni foto prima dell’invio."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "이름, 보내는 사진과 한마디, 보낸 시각, 시간대가 보여요. 정확한 위치는 절대 보이지 않아요. 위치와 카메라 정보는 보내기 전에 모든 사진에서 지워져요."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "你的名字、你傳的照片和文字、傳送的時間，以及你的時區。絕不會有你的確切位置。每張照片傳送前，都會移除位置和相機資料。"
+            "state": "translated",
+            "value": "Ton prénom, les photos, les mots et les cœurs que tu envoies, l’heure d’envoi, la date depuis laquelle vous êtes ensemble et ton fuseau horaire. Jamais ta position exacte. Les données de position et d’appareil photo sont retirées de chaque photo avant l’envoi."
           }
         },
         "es": {
           "stringUnit": {
-            "state": "needs_review",
-            "value": "Tu nombre, las fotos y palabras que envías, cuándo las enviaste y tu zona horaria. Nunca tu ubicación exacta. Los datos de ubicación y de la cámara se quitan de cada foto antes de enviarla."
+            "state": "translated",
+            "value": "Tu nombre, las fotos, palabras y corazones que envías, cuándo los enviaste, la fecha desde la que estáis juntos y tu zona horaria. Nunca tu ubicación exacta. Los datos de ubicación y de la cámara se quitan de cada foto antes de enviarla."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo nome, le foto, le parole e i cuori che invii, quando li hai inviati, la data da cui state insieme e il tuo fuso orario. Mai la tua posizione esatta. I dati su posizione e fotocamera vengono tolti da ogni foto prima dell’invio."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이름, 보내는 사진과 한마디와 하트, 보낸 시각, 사귀기 시작한 날, 시간대가 보여요. 정확한 위치는 절대 보이지 않아요. 위치와 카메라 정보는 보내기 전에 모든 사진에서 지워져요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的名字、你傳的照片、文字和愛心、傳送的時間、在一起的日子，以及你的時區。絕不會有你的確切位置。每張照片傳送前，都會移除位置和相機資料。"
+          }
+        }
+      }
+    },
+    "Your heart is waiting for a signal. It sends itself.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu corazón está esperando señal. Se envía solo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu coração está esperando sinal. Ele é enviado sozinho."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ハートは電波を待っています。つながると自動で送られます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Herz wartet auf Empfang. Es wird von selbst gesendet."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton cœur attend du réseau. Il partira tout seul."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu corazón está esperando cobertura. Se envía solo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo cuore aspetta il segnale. Parte da solo."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하트가 신호를 기다리고 있어요. 연결되면 저절로 보내져요."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的愛心正在等待訊號，連線後會自動送出。"
           }
         }
       }

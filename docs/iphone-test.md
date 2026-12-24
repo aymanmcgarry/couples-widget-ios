@@ -20,6 +20,7 @@ Stop and rethink if the widget usually takes longer than an hour, or if anything
 - Airplane mode while sending. Full iCloud storage. Signed out of iCloud.
 - Camera, photo and notification permission refused, one at a time.
 - Selfies are not mirrored wrongly. Photos taken sideways are upright, also on an iPad held sideways.
+- Send a heart from each phone, with the other one locked: one alert each. Take one back: no alert, and it is gone on both. Set the together-since date on one phone, change it and remove it on the other.
 - Delete a photo on one phone. Stop sharing from each side. Block, then try a new link.
 - Sensitive Content Warning on: a flagged photo stays covered and off the widget.
 - Plus bought on one phone turns on the other. Restore on a second device. Cancel, and wait for the end date.

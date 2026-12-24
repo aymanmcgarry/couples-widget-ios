@@ -49,6 +49,7 @@ private struct SheetView: View {
         case .settings: SettingsView()
         case .album: AlbumView()
         case .widgetGuide: WidgetGuideView()
+        case .together: TogetherView()
         case .photo(let photo): PhotoView(photo: photo)
         case .pair(let pair): HourPairView(pair: pair)
         }

@@ -150,6 +150,10 @@ final class WalkthroughTests: XCTestCase {
         tap("Back")
         app.buttons.matching(NSPredicate(format: "label CONTAINS 'miss you'")).firstMatch.tap()
         see("From Maya", "20 One photo")
+        tap("Send a heart")
+        see("Take the heart back", "20c With a heart")
+        tap("Take the heart back")
+        XCTAssertTrue(app.buttons["Send a heart"].waitForExistence(timeout: 5))
         tap("Delete")
         see("both phones", "20b Delete")
     }
@@ -164,6 +168,36 @@ final class WalkthroughTests: XCTestCase {
         see("Same hour", "19c Same hour in all photos")
         app.buttons.matching(NSPredicate(format: "label CONTAINS '8:05' AND label CONTAINS '8:20'")).firstMatch.tap()
         see("7 hours apart")
+    }
+
+    func testHeartFromYourPerson() {
+        start("many")
+        see("sent a heart for your photo", "18 A heart for your photo")
+        tap("Maya sent a heart")
+        see("From you", "18b Your photo with a heart")
+        XCTAssertFalse(app.buttons["Send a heart"].exists, "nobody hearts their own photo")
+        tap("Close")
+        see("Show Maya your day")
+        XCTAssertFalse(app.buttons["Maya sent a heart for your photo"].exists, "it is news once")
+    }
+
+    func testTogetherSince() {
+        start("together")
+        see("Show Maya your day")
+        XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label CONTAINS 'days together'")).firstMatch.exists)
+        tap("Settings")
+        tap("Together since")
+        see("Since today", "24 Together since")
+        tap("Save")
+        tap("Close")
+        see("Since today", "24b The first day")
+        app.terminate()
+        start("many")
+        tap("412 days together")
+        see("Either of you can change it", "24c Change the date")
+        tap("Remove the date")
+        see("Show Maya your day")
+        XCTAssertFalse(app.buttons["412 days together"].exists)
     }
 
     func testDrawOnAPhoto() {

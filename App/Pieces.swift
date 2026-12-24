@@ -93,7 +93,7 @@ struct ClockTag: View {
     var body: some View {
         TimelineView(.everyMinute) { moment in
             VStack(alignment: isRight ? .trailing : .leading, spacing: 1) {
-                Text(name).font(.sans(20, .title3)).lineLimit(1)
+                Text(name).font(.sans(20, .title3)).lineLimit(1).minimumScaleFactor(0.7)
                 if let zone {
                     Text(TimeWords(now: moment.date, here: .current).clock(in: zone)).font(.sans(17, .body, bold: false))
                 }

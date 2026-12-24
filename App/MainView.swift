@@ -21,9 +21,12 @@ struct MainView: View {
                     .offset(y: -space.safeAreaInsets.top)
                 VStack(spacing: 0) {
                     card(latest, words)
+                        .overlay(alignment: .topTrailing) { if let latest { HeartOnPhoto(photo: latest).padding(18) } }
                         .padding(.top, sky - 34)
                         .padding(.horizontal, 16)
-                    if note == nil, let pair {
+                    if note == nil, let hearted = state.newHeart {
+                        Button("\(state.partnerName) sent a heart for your photo") { model.sheet = .photo(hearted) }.buttonStyle(SmallLink()).padding(.top, 4).padding(.horizontal, 18)
+                    } else if note == nil, let pair {
                         Button("\(words.hour(pair.hour)) for both of you. See them together") { model.sheet = .pair(pair) }.buttonStyle(SmallLink()).padding(.top, 4).padding(.horizontal, 18)
                     }
                     if let note { Text(note).font(.sans(15, .callout, bold: false)).foregroundStyle(Color.inkSoft).multilineTextAlignment(.center).padding(.top, 10).padding(.horizontal, 24) }
@@ -59,7 +62,8 @@ struct MainView: View {
 
     private var note: String? {
         let waiting = model.state.waitingToSend.count
-        guard model.isOffline, waiting > 0 else { return nil }
+        guard model.isOffline else { return nil }
+        if waiting == 0 { return model.state.heartsToSend.contains { $0.heartedAt != nil } ? String(localized: "Your heart is waiting for a signal. It sends itself.") : nil }
         return waiting == 1 ? String(localized: "Your photo is waiting for a signal. It sends itself.") : String(localized: "\(waiting) photos are waiting for a signal. They send themselves.")
     }
 
@@ -67,7 +71,10 @@ struct MainView: View {
         let you = ClockTag(name: String(localized: "You"), zone: words.here.identifier, isRight: model.state.partnerIsLeft)
         let them = ClockTag(name: model.state.partnerName, zone: model.state.couple?.partner?.zone, isRight: !model.state.partnerIsLeft)
         return HStack(alignment: .top) {
-            if model.state.partnerIsLeft { them; Spacer(); you } else { you; Spacer(); them }
+            // The same width on both sides keeps the days in the middle, whatever the names are.
+            Group { if model.state.partnerIsLeft { them } else { you } }.frame(maxWidth: .infinity, alignment: .leading)
+            DaysTogether()
+            Group { if model.state.partnerIsLeft { you } else { them } }.frame(maxWidth: .infinity, alignment: .trailing)
         }
         .padding(.horizontal, 24)
         .frame(maxWidth: 1100)

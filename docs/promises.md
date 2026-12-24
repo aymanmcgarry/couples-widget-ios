@@ -17,6 +17,8 @@ Their person's newest photo is on their own Home Screen, and answering it takes 
 | Same hour: a photo from each of you, taken within 45 minutes of the same clock time and less than a day apart, shown together. Free, among the photos that are open | `testSameHourPairsPhotosOnTheirOwnClocks`, `testSameHourAcrossMidnightAndAtTheLimit`, `testSameHourUsesEachPhotoOnceAndTheClosest`, `testSameHourLeavesOutCoveredClosedAndEarlierPhotos`, `testSameHour` |
 | Draw on a photo, in four colors, with undo. Free | `testDrawingEndsUpInThePicture`, `testDrawOnAPhoto`. The lines become part of the photo, so nothing new is stored |
 | An example partner: anyone can try sending, the answer, Same hour, the other side and reporting alone. Nothing is sent, and nothing stays | `testTheExampleAlwaysHasAPair`, `testTheExampleAnswersAndKeepsToItself`, `testExamplePartner` |
+| A heart: one tap on a photo you got, one more takes it back. Free. It says only that it is waiting for a signal, never that they saw it | `testAHeartArrivesOnceAndCanBeTakenBack`, `testHeartsOnANewPhoneAreNotNews`, `testAWrongHeartIsIgnored`, `testAHeartTappedDuringASyncIsSentToo`, `testHeartFromYourPerson`, `testOnePhoto`. The alert: phone |
+| Together since: a date either person can set, change or remove, with a day count in the app. Free, no widget | `testEitherPersonCanSetChangeAndRemoveTheDate`, `testTheDateGoesWithTheCouple`, `testDaysTogether`, `testTogetherSince` |
 | Words without a photo, on a painted sky. Free | `testWordsWithoutAPhotoAreAPictureLikeAnyOther`, `testWordsWithoutAPhoto` |
 | Times are the sender's local time | `testTimesAreInTheSendersZone`, `testClockChangesMidnightAndTravel` |
 | The invite works once, for one person | iCloud enforces it: phone |
@@ -45,7 +47,7 @@ Their person's newest photo is on their own Home Screen, and answering it takes 
 | Widgets keep their pictures in the Clear and Tinted Home Screen looks | `testTheSkyIsLeftOutWhenIOSPaintsTheWidgetWhite`, `testEveryWidgetPictureKeepsItsColors`. How it looks: phone |
 | Everyone can save a copy of all photos, or delete them all, free, with or without a partner | `testExportHasEverythingAndIsFree`, `testDeletingEverything`, `testCopyingAndDeletingAllPhotos` |
 | An update never loses photos, the couple or settings | `testFilesFromEveryVersionStillOpen`, `testAnUpdateFetchesAgainWithoutDoublesOrLosses` |
-| Traveling never moves a photo to another day | Only the exact moment and its time zone are saved, never a bare date. `testClockChangesMidnightAndTravel` |
+| Traveling never moves a photo to another day | Only the exact moment and its time zone are saved, never a bare date. The together-since date is the opposite on purpose: a plain day, so it is the same day everywhere. `testClockChangesMidnightAndTravel` |
 | Widgets never show a price or an upgrade message | The widget code has no such words. Looks: phone |
 
 ## Payments going wrong
