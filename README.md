@@ -30,6 +30,7 @@ No server, account, ads, tracking or outside packages. Photos go through the two
 - Report, Block, Stop sharing and Contact stay one tap from where they're needed. A report sends only that photo, its words, the reason and iCloud's codes for the two people.
 - Photos flagged by Apple's on-device check stay covered and never reach a widget. Never send off the device whether a photo was flagged.
 - Widgets never show a price, an ad or an upgrade message, and neither do their descriptions.
+- Release builds are made in Apple's Xcode Cloud only (`ci_scripts/`). The signing key never goes to GitHub or anywhere else.
 - To fill in before submitting: the three values in `Shared/AppInfo.swift`. `scripts/preflight.sh` checks them.
 - The name is a working name. Check it before making the iCloud container, which can't be renamed or deleted.
 

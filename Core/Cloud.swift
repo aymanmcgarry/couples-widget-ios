@@ -28,6 +28,7 @@ struct Invitation: Identifiable, Sendable {
     var metadata: (any Sendable)?
 }
 
+/// All a report sends. Whether Apple's check flagged the photo must never be added: that stays on the phone.
 struct PhotoReport: Sendable {
     var photoFile: URL
     var words: String
