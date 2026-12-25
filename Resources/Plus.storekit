@@ -12,14 +12,14 @@
         {
           "adHocOffers": [], "codeOffers": [], "displayPrice": "14.99", "familyShareable": false, "groupNumber": 1,
           "internalID": "21600002", "introductoryOffer": null,
-          "localizations": [{ "description": "Bigger widgets and every photo, for you both", "displayName": "Plus, yearly", "locale": "en_US" }],
+          "localizations": [{ "description": "A year of big widgets and new monthly frames", "displayName": "Plus, yearly", "locale": "en_US" }],
           "productID": "sill.plus.yearly", "recurringSubscriptionPeriod": "P1Y", "referenceName": "Plus yearly",
           "subscriptionGroupID": "21600001", "type": "RecurringSubscription"
         },
         {
           "adHocOffers": [], "codeOffers": [], "displayPrice": "1.99", "familyShareable": false, "groupNumber": 1,
           "internalID": "21600003", "introductoryOffer": null,
-          "localizations": [{ "description": "Bigger widgets and every photo, for you both", "displayName": "Plus, monthly", "locale": "en_US" }],
+          "localizations": [{ "description": "Bigger widgets, all photos, monthly extras", "displayName": "Plus, monthly", "locale": "en_US" }],
           "productID": "sill.plus.monthly", "recurringSubscriptionPeriod": "P1M", "referenceName": "Plus monthly",
           "subscriptionGroupID": "21600001", "type": "RecurringSubscription"
         }
