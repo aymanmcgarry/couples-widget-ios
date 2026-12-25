@@ -1036,7 +1036,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "أصدقاء يستحقون التعارف"
+            "value": "أصدقاء يستحقون أن يعرفهم شريكك"
           }
         }
       }
@@ -1946,7 +1946,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "طابع"
+            "value": "طابع بريد"
           }
         }
       }
@@ -2141,7 +2141,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "آخر الخط"
+            "value": "المحطة الأخيرة"
           }
         }
       }
@@ -3246,7 +3246,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "ما ترتديه الليلة"
+            "value": "ما ترتديه اليوم"
           }
         }
       }
