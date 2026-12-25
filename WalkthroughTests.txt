@@ -1,0 +1,2 @@
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[SillUITests.WalkthroughTests testHeartFromYourPerson]' passed (24.745 seconds).
