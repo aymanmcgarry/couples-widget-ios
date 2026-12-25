@@ -60,7 +60,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "⁨%@⁩ كل شهر حتى الإلغاء من اشتراكات ⁨Apple⁩. دفعة واحدة تشمل الشخصين."
           }
         }
@@ -125,7 +125,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "⁨%@⁩ كل سنة حتى الإلغاء من اشتراكات ⁨Apple⁩. دفعة واحدة تشمل الشخصين."
           }
         }
@@ -450,7 +450,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "اشتراك ⁨Plus⁩ لدى ⁨%@⁩ يشملك أيضًا. صورك الأقدم مفتوحة الآن."
           }
         }
@@ -1735,7 +1735,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "إطار صور جديد و10 أفكار جديدة للصور كل شهر"
           }
         }
@@ -2710,7 +2710,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "يمكن لأي شخص الإبلاغ عن صورة أو حظر الطرف الآخر في أي وقت. نقرأ كل بلاغ ونتخذ إجراءً خلال 24 ساعة. إذا تبيّن وجود إساءة، نغلق حساب ⁨Apple⁩ الخاص بالمرسل في هذا التطبيق، فلا يمكنه الإرسال أو الاستقبال هنا من أي هاتف."
           }
         }
@@ -2775,7 +2775,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "تحدد ⁨Apple⁩ عدد مرات تحديث الأدوات، لذلك قد يتأخر ظهور صورة جديدة هناك. فتح التطبيق يجلبها دائمًا."
           }
         }
@@ -2840,7 +2840,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "تنطبق أيضًا شروط ⁨Apple⁩ القياسية"
           }
         }
@@ -3490,7 +3490,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "بالمتابعة، أنت توافق على الشروط"
           }
         }
@@ -5050,7 +5050,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "كل الصور مفتوحة، وليس آخر %lld فقط"
           }
         }
@@ -6155,7 +6155,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "عند تشغيل \"تحذير المحتوى الحساس\" من ⁨Apple⁩، يفحص هاتفك الصور الجديدة بنفسه ويغطي ما قد يحتوي على عُري. لا تغادر النتيجة هاتفك أبدًا."
           }
         }
@@ -7455,7 +7455,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "إدارة الاشتراك"
           }
         }
@@ -7715,7 +7715,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "لم نجد أي اشتراك ⁨Plus⁩ لحساب ⁨Apple⁩ هذا."
           }
         }
@@ -8495,7 +8495,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "لا شيء، إلا إذا أبلغت عن صورة. يرسل إلينا البلاغ تلك الصورة وكلماتها وسبب البلاغ ورمزًا من ⁨iCloud⁩ لكل منكما. نستخدمها لمعالجة البلاغ فقط، ونحذفها بعد ذلك، إلا إذا ألزمنا القانون بالاحتفاظ بها. إذا أغلقنا حسابًا في هذا التطبيق، نحتفظ برمز مشفّر له ليبقى مغلقًا."
           }
         }
@@ -8756,7 +8756,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "متوقفة"
+            "value": "إيقاف"
           }
         }
       }
@@ -8886,7 +8886,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "مفعّل"
+            "value": "تشغيل"
           }
         }
       }
@@ -9015,7 +9015,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "مفعّل لك.\nمفعّل لـ ⁨%@⁩."
           }
         }
@@ -9080,7 +9080,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "دفعة واحدة تشمل الشخصين."
           }
         }
@@ -10055,7 +10055,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "لا يُلغى اشتراك ⁨Plus⁩ تلقائيًا. يمكنك إلغاؤه من اشتراكات ⁨Apple⁩."
           }
         }
@@ -10120,7 +10120,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "⁨Plus⁩ اشتراك شهري أو سنوي تُخصم قيمته من حساب ⁨Apple⁩ الخاص بك. يتجدد حتى تلغيه قبل نهاية المدة بيوم واحد على الأقل، من اشتراكات ⁨Apple⁩. دفعة واحدة تشمل الشخصين طوال فترة المشاركة. إذا توقفت المشاركة، يبقى الاشتراك مع من دفع."
           }
         }
@@ -10185,7 +10185,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "اشتراك ⁨Plus⁩ مفعّل"
           }
         }
@@ -10250,7 +10250,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "اشتراك ⁨Plus⁩ مفعّل."
           }
         }
@@ -11290,7 +11290,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "استعادة"
           }
         }
@@ -11355,7 +11355,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "استعادة الشراء"
           }
         }
@@ -11420,7 +11420,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "محفوظة على هذا الـ ⁨%@⁩. يفتحها ⁨Plus⁩."
           }
         }
@@ -11485,7 +11485,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "محفوظة على هذا الـ ⁨%@⁩. يفتحها ⁨Plus⁩."
           }
         }
@@ -13370,7 +13370,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "تتوقف المشاركة فورًا في الاتجاهين. لن يتمكن الطرف الآخر من الانضمام إليك مجددًا، حتى برابط جديد. لا نخبره بأنك حظرته.\n\nيمكنك التراجع عن ذلك من الإعدادات."
           }
         }
@@ -14410,7 +14410,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "الاشتراك مقابل ⁨%@⁩ في الشهر"
           }
         }
@@ -14475,7 +14475,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "الاشتراك مقابل ⁨%@⁩ في السنة"
           }
         }
@@ -14930,7 +14930,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "الشروط"
           }
         }
@@ -15970,7 +15970,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "لم تكتمل عملية الشراء. لم يُخصم منك أي مبلغ."
           }
         }
@@ -17335,7 +17335,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "عملية الشراء هذه في انتظار الموافقة. سيُفعّل ⁨Plus⁩ فور الموافقة عليها."
           }
         }
@@ -18151,7 +18151,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "وصلنا بلاغ عن صور أُرسلت من حساب ⁨Apple⁩ هذا، وأغلقناه في التطبيق كما توضح شروطنا. إذا كنت ترى أن هذا خطأ، فاتصل بنا."
           }
         }
@@ -18216,7 +18216,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "ستصل إلينا هذه الصورة وكلماتها وسبب البلاغ ورمز من ⁨iCloud⁩ لكل منكما. لا تصل إلينا أسماؤكما أو عناوين بريدكما أبدًا."
           }
         }
@@ -19321,7 +19321,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "يمكنك حفظ نسخة من كل صورك أو حذفها كلها من الإعدادات أو من \"كل الصور\". كلاهما مجاني، مع شريك أو من دونه. حذف صورة يزيلها من الهاتفين، إلا إذا حفظها أحدكما في الصور. إيقاف المشاركة يزيل كل شيء من المساحة المشتركة في ⁨iCloud⁩. حذف التطبيق يزيل الصور من هذا الجهاز."
           }
         }
@@ -19451,7 +19451,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "يجب أن يسمح لك القانون بمشاركة ما ترسله. لا يُسمح بالعُري أو التهديد أو التنمّر أو الكراهية أو أي شيء غير قانوني. لا تسامح مع الإساءة، ولا مع أي محتوى جنسي يتعلق بمن هم دون 18 عامًا، ونبلغ السلطات عنه."
           }
         }
@@ -20101,7 +20101,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "صورك الأقدم مفتوحة الآن. سيتم التفعيل على هاتف ⁨%@⁩ تلقائيًا."
           }
         }
@@ -20621,7 +20621,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "تمر صورك عبر ⁨iCloud⁩ من ⁨Apple⁩، في مساحة خاصة مشتركة بينكما فقط. لا نشغّل أي خادم ولا يمكننا رؤيتها. يحتفظ كل هاتف بنسخته. تُمسح النسخ الأقدم من ⁨iCloud⁩ بعد وصولها إلى الهاتفين."
           }
         }
@@ -21011,7 +21011,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "في الشهر، للشخصين"
           }
         }
@@ -21076,7 +21076,7 @@
         },
         "ar": {
           "stringUnit": {
-            "state": "translated",
+            "state": "needs_review",
             "value": "في السنة، للشخصين"
           }
         }
