@@ -1,0 +1,7 @@
+** TEST EXECUTE FAILED **
+/Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/WalkthroughTests.swift:287: error: -[SillUITests.WalkthroughTests testLargestText] : XCTAssertTrue failed - Didn’t see “side by side”
+Test Case '-[SillUITests.WalkthroughTests testLargestText]' failed (80.746 seconds).
+Test Case '-[SillUITests.WalkthroughTests testProblems]' passed (109.768 seconds).
+Test Case '-[SillUITests.WalkthroughTests testSendAnother]' passed (31.362 seconds).
+Test Case '-[SillUITests.WalkthroughTests testSettingsStopAndBlock]' passed (69.407 seconds).
+Test Case '-[SillUITests.WalkthroughTests testWordsWithoutAPhoto]' passed (26.635 seconds).

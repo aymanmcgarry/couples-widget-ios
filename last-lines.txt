@@ -1,0 +1,1079 @@
+==> results/compile.log <==
+-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/SillUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/SillUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/SillUITests-project-headers.hmap -Xcc -I/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/Objects-normal/arm64/SillUITests-Swift.h -working-directory /Users/runner/work/couples-widget-ios/couples-widget-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling WidgetLookTests.swift (in target 'SillAppTests' from project 'Sill')
+
+Copy /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillWidget.appex /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillWidget.appex (in target 'Sill' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks -remove-static-executable /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillWidget.appex /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns
+
+ProcessInfoPlistFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/Info.plist /Users/runner/work/couples-widget-ios/couples-widget-ios/Generated/App-Info.plist (in target 'Sill' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-infoPlistUtility /Users/runner/work/couples-widget-ios/couples-widget-ios/Generated/App-Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/Sill.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillWidget.appex -o /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/Info.plist
+
+ValidateEmbeddedBinary /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillWidget.appex (in target 'Sill' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillWidget.appex -info-plist-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/Info.plist
+
+ExtractAppIntentsMetadata (in target 'Sill' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.WnOQSQ/Metal.xctoolchain --module-name Sill --sdk-root /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 26.0 --bundle-identifier app.sill.couple --output /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app --target-triple arm64-apple-ios26.0-simulator --binary-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/Sill --dependency-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/Sill.build/Objects-normal/arm64/Sill_dependency_info.dat --stringsdata-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/Sill.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/Sill.build/Objects-normal/arm64/Sill.SwiftFileList --metadata-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/Sill.build/Sill.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/Sill.build/Sill.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/Sill.build/Objects-normal/arm64/Sill.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-25 20:03:11.777 appintentsmetadataprocessor[2536:11440] Starting App Intents metadata extraction
+2026-12-25 20:03:11.911 appintentsmetadataprocessor[2536:11440] Extracted no relevant App Intents symbols, skipping writing output
+
+SwiftDriverJobDiscovery normal arm64 Compiling PictureTests.swift (in target 'SillAppTests' from project 'Sill')
+
+CopySwiftLibs /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app (in target 'Sill' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/Sill.debug.dylib --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/Frameworks --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/SystemExtensions --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.WnOQSQ/Metal.xctoolchain --toolchain /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/Sill.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+SwiftDriverJobDiscovery normal arm64 Compiling PlusStoreTests.swift (in target 'SillAppTests' from project 'Sill')
+
+SwiftDriver\ Compilation SillAppTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SillAppTests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-Swift-Compilation -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SillAppTests -Onone @/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -emit-localized-strings -emit-localized-strings-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/couples-widget-ios/couples-widget-ios/build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/SillAppTests-generated-files.hmap -Xcc -I/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/SillAppTests-own-target-headers.hmap -Xcc -I/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/SillAppTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/SillAppTests-project-headers.hmap -Xcc -I/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests-Swift.h -working-directory /Users/runner/work/couples-widget-ios/couples-widget-ios -experimental-emit-module-separately -disable-cmo
+
+AppIntentsSSUTraining (in target 'Sill' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/Info.plist --temp-dir-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/Sill.build/ssu --bundle-id app.sill.couple --product-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app --extracted-metadata-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/Metadata.appintents --metadata-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/Sill.build/Sill.DependencyMetadataFileList --source-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/Info.plist --archive-ssu-assets
+2026-12-25 20:03:11.956 appintentsnltrainingprocessor[2538:11448] Parsing options for appintentsnltrainingprocessor
+2026-12-25 20:03:11.957 appintentsnltrainingprocessor[2538:11448] Starting AppIntents SSU YAML Generation
+2026-12-25 20:03:11.958 appintentsnltrainingprocessor[2538:11448] No AppShortcuts found - Skipping.
+
+ProcessInfoPlistFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/Info.plist /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/empty-SillAppTests.plist (in target 'SillAppTests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-infoPlistUtility /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/empty-SillAppTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/Info.plist
+
+Ld /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/SillAppTests normal (in target 'SillAppTests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0-simulator -bundle -isysroot /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests.LinkFileList -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -bundle_loader /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/Sill -Xlinker -object_path_lto -Xlinker /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/Sill.debug.dylib -o /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/SillAppTests
+
+CpResource /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/Plus.storekit /Users/runner/work/couples-widget-ios/couples-widget-ios/Resources/Plus.storekit (in target 'SillAppTests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/couples-widget-ios/couples-widget-ios/Resources/Plus.storekit /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest
+
+ExtractAppIntentsMetadata (in target 'SillAppTests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.WnOQSQ/Metal.xctoolchain --module-name SillAppTests --sdk-root /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 26.0 --bundle-identifier app.sill.couple.apptests --output /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest --target-triple arm64-apple-ios26.0-simulator --binary-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/SillAppTests --dependency-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests_dependency_info.dat --stringsdata-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests.SwiftFileList --metadata-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/SillAppTests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/SillAppTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-25 20:03:12.787 appintentsmetadataprocessor[2644:11664] Starting App Intents metadata extraction
+2026-12-25 20:03:12.950 appintentsmetadataprocessor[2644:11664] Extracted no relevant App Intents symbols, skipping writing output
+
+CopySwiftLibs /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest (in target 'SillAppTests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/SillAppTests --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/Frameworks --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/PlugIns --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/SystemExtensions --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.WnOQSQ/Metal.xctoolchain --toolchain /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'SillAppTests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/Info.plist --temp-dir-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/ssu --bundle-id app.sill.couple.apptests --product-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest --extracted-metadata-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/SillAppTests.DependencyMetadataFileList --source-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/Info.plist --archive-ssu-assets
+2026-12-25 20:03:12.989 appintentsnltrainingprocessor[2678:11738] Parsing options for appintentsnltrainingprocessor
+2026-12-25 20:03:12.990 appintentsnltrainingprocessor[2678:11738] Starting AppIntents SSU YAML Generation
+2026-12-25 20:03:12.990 appintentsnltrainingprocessor[2678:11738] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest (in target 'SillAppTests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest
+
+Touch /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest (in target 'SillAppTests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /usr/bin/touch -c /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest
+
+RegisterExecutionPolicyException /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app (in target 'Sill' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app
+
+Validate /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app (in target 'Sill' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-validationUtility /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app (in target 'Sill' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /usr/bin/touch -c /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app
+
+ProcessInfoPlistFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Info.plist /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/empty-SillUITests.plist (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-infoPlistUtility /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/empty-SillUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Info.plist
+
+Ld /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/SillUITests normal (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0-simulator -bundle -isysroot /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/Objects-normal/arm64/SillUITests.LinkFileList -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/Objects-normal/arm64/SillUITests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/Objects-normal/arm64/SillUITests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/Objects-normal/arm64/SillUITests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -o /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/SillUITests
+
+CpResource /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Plus.storekit /Users/runner/work/couples-widget-ios/couples-widget-ios/Resources/Plus.storekit (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/couples-widget-ios/couples-widget-ios/Resources/Plus.storekit /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest
+
+CompileXCStrings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ /Users/runner/work/couples-widget-ios/couples-widget-ios/Translations/Localizable.xcstrings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcstringstool compile --output-directory /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build /Users/runner/work/couples-widget-ios/couples-widget-ios/Translations/Localizable.xcstrings
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/pt-BR.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/pt-BR.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/pt-BR.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/pt-BR.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/pt-BR.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/zh-Hant.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/zh-Hant.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/zh-Hant.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/zh-Hant.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/zh-Hant.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ko.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ko.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ko.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ko.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ko.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ja.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ja.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ja.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ja.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ja.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/it.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/it.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/it.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/it.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/it.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/fr.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/fr.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/fr.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/fr.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/fr.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/es.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/es.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/es.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/es.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/es.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/es-MX.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/es-MX.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/es-MX.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/es-MX.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/es-MX.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/en.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/en.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/en.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/en.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/en.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/de.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/de.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/de.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/de.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/de.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ar.lproj/Localizable.stringsdict /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ar.lproj/Localizable.stringsdict (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.stringsdict --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ar.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ar.lproj/Localizable.stringsdict
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ar.lproj/Localizable.stringsdict:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ar.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ar.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ar.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ar.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ar.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+ExtractAppIntentsMetadata (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.WnOQSQ/Metal.xctoolchain --module-name SillUITests --sdk-root /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 26.0 --bundle-identifier app.sill.couple.uitests --output /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest --target-triple arm64-apple-ios26.0-simulator --binary-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/SillUITests --dependency-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/Objects-normal/arm64/SillUITests_dependency_info.dat --stringsdata-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/Objects-normal/arm64/SillUITests.SwiftFileList --metadata-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/SillUITests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/SillUITests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/Objects-normal/arm64/SillUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-25 20:03:14.425 appintentsmetadataprocessor[2696:11800] Starting App Intents metadata extraction
+2026-12-25 20:03:14.428 appintentsmetadataprocessor[2696:11800] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CopySwiftLibs /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/SillUITests --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Frameworks --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/PlugIns --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.WnOQSQ/Metal.xctoolchain --toolchain /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Info.plist --temp-dir-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ssu --bundle-id app.sill.couple.uitests --product-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest --extracted-metadata-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/SillUITests.DependencyMetadataFileList --source-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Info.plist --archive-ssu-assets
+2026-12-25 20:03:14.458 appintentsnltrainingprocessor[2697:11802] Parsing options for appintentsnltrainingprocessor
+2026-12-25 20:03:14.459 appintentsnltrainingprocessor[2697:11802] Starting AppIntents SSU YAML Generation
+2026-12-25 20:03:14.459 appintentsnltrainingprocessor[2697:11802] No AppShortcuts found - Skipping.
+
+MkDir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /bin/mkdir -p /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app
+
+CopyPlistFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Info.plist /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME SillUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER app.sill.couple.uitests.xctrunner --macro-expansion TESTPRODUCTNAME SillUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER app.sill.couple.uitests --copy-value UIDeviceFamily /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Info.plist --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app -- /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+CopyAndPreserveArchs /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/SillUITests-Runner (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/SillUITests-Runner -extract arm64
+
+Copy /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PkgInfo /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app
+
+RegisterExecutionPolicyException /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest
+
+Touch /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /usr/bin/touch -c /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest
+
+PruneExplicitPrecompiledModules /Users/runner/work/couples-widget-ios/couples-widget-ios/build/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+** TEST BUILD SUCCEEDED **
+
+
+==> results/SillAppTests.log <==
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild -project Sill.xcodeproj -scheme Sill -derivedDataPath build CODE_SIGNING_ALLOWED=NO -destination "platform=iOS Simulator,name=iPhone Duo,OS=27.2" "-only-testing:SillAppTests/PlusStoreTests" -test-timeouts-enabled YES -default-test-execution-time-allowance 180 -maximum-test-execution-time-allowance 600 -resultBundlePath results/SillAppTests.xcresult test-without-building
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Writing result bundle at path:
+	/Users/runner/work/couples-widget-ios/couples-widget-ios/results/SillAppTests.xcresult
+
+2026-12-25 20:04:38.243 xcodebuild[2722:11904] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:06:47.797 xcodebuild[2722:14938]  iOSSimulator: 📱<DVTiPhoneSimulator (0x759e17ee00), iPhone Duo, unknown class, 27.2 (24B91016s), 76F23A9A-4125-41F1-BB30-303F85A79E46> unable to connect to "com.apple.instruments.deviceservice.lockdown" (Error Domain=DVTiPhoneSimulatorErrorDomain Code=-1 "DTServiceHubClient failed to bless service hub for simulator iPhone Duo (76F23A9A-4125-41F1-BB30-303F85A79E46)" UserInfo={NSLocalizedDescription=DTServiceHubClient failed to bless service hub for simulator iPhone Duo (76F23A9A-4125-41F1-BB30-303F85A79E46), NSUnderlyingError=0x759e5a9f20 {Error Domain=DTServiceHubClient Code=2 "Connection to Simulator service hub (3433) interrupted. Simulator service hub IS still alive." UserInfo={NSLocalizedDescription=Connection to Simulator service hub (3433) interrupted. Simulator service hub IS still alive.}}})
+2026-12-25 20:07:50.789563+0000 Sill[3419:16078] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+Test Suite 'Selected tests' started at 2026-12-25 20:07:55.987.
+Test Suite 'SillAppTests.xctest' started at 2026-12-25 20:07:55.989.
+Test Suite 'PlusStoreTests' started at 2026-12-25 20:07:55.989.
+Test Case '-[SillAppTests.PlusStoreTests testAskToBuyApproved]' started.
+/Users/runner/work/couples-widget-ios/couples-widget-ios/AppTests/PlusStoreTests.swift:34: error: -[SillAppTests.PlusStoreTests testAskToBuyApproved] : XCTAssertTrue failed - Waited 10 seconds for prices
+/Users/runner/work/couples-widget-ios/couples-widget-ios/AppTests/PlusStoreTests.swift:71: error: -[SillAppTests.PlusStoreTests testAskToBuyApproved] : XCTAssertEqual failed: ("failed") is not equal to ("waiting")
+/Users/runner/work/couples-widget-ios/couples-widget-ios/AppTests/PlusStoreTests.swift:34: error: -[SillAppTests.PlusStoreTests testAskToBuyApproved] : XCTAssertTrue failed - Waited 10 seconds for the request
+2026-12-25 20:08:27.645 xcodebuild[2722:11904] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:08:27.979 xcodebuild[2722:11904] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:08:30.048 xcodebuild[2722:11904] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+freed pointer was not the last allocation2026-12-25 20:09:59.134 xcodebuild[2722:11904] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:10:13.854219+0000 Sill[5181:22866] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-25 20:10:14.503.
+Test Suite 'SillAppTests.xctest' started at 2026-12-25 20:10:14.506.
+Test Suite 'PlusStoreTests' started at 2026-12-25 20:10:14.507.
+Test Case '-[SillAppTests.PlusStoreTests testAskToBuyDeclined]' started.
+Test Case '-[SillAppTests.PlusStoreTests testAskToBuyDeclined]' passed (1.874 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testBuyingEitherPlan]' started.
+Test Case '-[SillAppTests.PlusStoreTests testBuyingEitherPlan]' passed (0.351 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testCancelling]' started.
+Test Case '-[SillAppTests.PlusStoreTests testCancelling]' passed (0.168 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testExpiryLocksAgain]' started.
+Test Case '-[SillAppTests.PlusStoreTests testExpiryLocksAgain]' passed (1.290 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testFailedCardKeepsPlusDuringApplesGracePeriod]' started.
+Test Case '-[SillAppTests.PlusStoreTests testFailedCardKeepsPlusDuringApplesGracePeriod]' passed (1.330 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testFailedPayment]' started.
+2026-12-25 20:10:19.732999+0000 Sill[5181:23168] [Default] Purchase did not return a transaction: Error Domain=ASDErrorDomain Code=512 "(null)" UserInfo={storefront-country-code=USA, client-environment-type=Xcode}
+Test Case '-[SillAppTests.PlusStoreTests testFailedPayment]' passed (0.209 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testInterruptedPurchaseFinishesOnce]' started.
+Test Case '-[SillAppTests.PlusStoreTests testInterruptedPurchaseFinishesOnce]' passed (0.260 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testPricesComeFromApple]' started.
+2026-12-25 20:10:20.088829+0000 Sill[5181:23169] [Default] [4a01fd01_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-25 20:10:20.109282+0000 Sill[5181:23639] [Default] [d2b591a4_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-25 20:10:20.115832+0000 Sill[5181:23169] [Default] [120206b0_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-25 20:10:20.135846+0000 Sill[5181:23639] [Default] [b6137120_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+Test Case '-[SillAppTests.PlusStoreTests testPricesComeFromApple]' passed (0.136 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testRefundLocksAgain]' started.
+2026-12-25 20:10:20.196945+0000 Sill[5181:23168] [Default] [0bdc3dfa_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-25 20:10:20.221117+0000 Sill[5181:23168] [Default] [e1ccebd8_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-25 20:10:20.253991+0000 Sill[5181:23168] [Default] [081d45ab_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+Test Case '-[SillAppTests.PlusStoreTests testRefundLocksAgain]' passed (0.377 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testRenewalMovesTheEndDate]' started.
+Test Case '-[SillAppTests.PlusStoreTests testRenewalMovesTheEndDate]' passed (0.371 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testRestoreFindsAPurchaseAndSaysWhenThereIsNone]' started.
+Test Case '-[SillAppTests.PlusStoreTests testRestoreFindsAPurchaseAndSaysWhenThereIsNone]' passed (0.340 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testStoreOutOfReach]' started.
+2026-12-25 20:10:21.455545+0000 Sill[5181:23175] [Default] Error in products service call: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+Test Case '-[SillAppTests.PlusStoreTests testStoreOutOfReach]' passed (0.323 seconds).
+Test Suite 'PlusStoreTests' passed at 2026-12-25 20:10:21.554.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 7.031 (7.048) seconds
+Test Suite 'SillAppTests.xctest' passed at 2026-12-25 20:10:21.558.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 7.031 (7.052) seconds
+Test Suite 'Selected tests' passed at 2026-12-25 20:10:21.558.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 7.031 (7.055) seconds
+2026-12-25 20:10:21.643 xcodebuild[2722:11904] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:10:21.644 xcodebuild[2722:11904] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:10:21.706 xcodebuild[2722:11904] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:11:28.316 xcodebuild[2722:11904] [MT] IDETestOperationsObserverDebug: 489.077 elapsed -- Testing started completed.
+2026-12-25 20:11:28.316 xcodebuild[2722:11904] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 20:11:28.316 xcodebuild[2722:11904] [MT] IDETestOperationsObserverDebug: 489.077 sec, +489.077 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/couples-widget-ios/couples-widget-ios/results/SillAppTests.xcresult
+
+Failing tests:
+	PlusStoreTests.testAskToBuyApproved()
+	PlusStoreTests.testAskToBuyApproved()
+	PlusStoreTests.testAskToBuyApproved()
+	PlusStoreTests.testAskToBuyApproved()
+
+** TEST EXECUTE FAILED **
+
+Testing started
+
+==> results/WalkthroughTests.log <==
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild -project Sill.xcodeproj -scheme Sill -derivedDataPath build CODE_SIGNING_ALLOWED=NO -destination "platform=iOS Simulator,name=iPhone Duo,OS=27.2" "-only-testing:SillUITests/WalkthroughTests/testProblems" "-only-testing:SillUITests/WalkthroughTests/testSettingsStopAndBlock" "-only-testing:SillUITests/WalkthroughTests/testSendAnother" "-only-testing:SillUITests/WalkthroughTests/testWordsWithoutAPhoto" "-only-testing:SillUITests/WalkthroughTests/testLargestText" -test-timeouts-enabled YES -default-test-execution-time-allowance 180 -maximum-test-execution-time-allowance 600 -resultBundlePath results/WalkthroughTests.xcresult test-without-building
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Writing result bundle at path:
+	/Users/runner/work/couples-widget-ios/couples-widget-ios/results/WalkthroughTests.xcresult
+
+2026-12-25 20:12:59.866 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:15:00.865457+0000 SillUITests-Runner[9261:35838] [Default] Running tests...
+objc[9261]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.91016.19.ieAMrd/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109338310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.91016.19.ieAMrd/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1093c4398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-25 20:15:29.786.
+Test Suite 'SillUITests.xctest' started at 2026-12-25 20:15:29.787.
+Test Suite 'WalkthroughTests' started at 2026-12-25 20:15:29.788.
+Test Case '-[SillUITests.WalkthroughTests testLargestText]' started.
+    t =     0.01s Start Test at 2026-12-25 20:15:29.794
+    t =     1.12s Set Up
+    t =     1.13s Open app.sill.couple
+    t =     1.13s     Launch app.sill.couple
+2026-12-25 20:15:32.403 xcodebuild[7810:30270] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 20:15:32.406 xcodebuild[7810:30270] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-25 20:15:32.699 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+    t =    19.88s         Setting up automation session
+    t =    20.29s         Wait for app.sill.couple to idle
+    t =    21.32s Waiting 10.0s for Any (First Match) to exist
+    t =    22.36s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    22.36s         Checking existence of `Any (First Match)`
+    t =    23.68s Find the Target Application 'app.sill.couple'
+    t =    24.08s Added attachment named 'L1 First open, largest text'
+    t =    24.08s Terminate app.sill.couple:9553
+2026-12-25 20:15:53.932 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:15:53.932 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:15:53.944 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+    t =    28.11s Open app.sill.couple
+    t =    28.11s     Launch app.sill.couple
+2026-12-25 20:15:57.908 xcodebuild[7810:30270] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 20:15:57.908 xcodebuild[7810:30270] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-25 20:15:57.954 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+    t =    38.73s         Setting up automation session
+    t =    39.07s         Wait for app.sill.couple to idle
+    t =    40.09s Waiting 10.0s for Any (First Match) to exist
+    t =    41.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    41.16s         Checking existence of `Any (First Match)`
+    t =    41.99s Find the Target Application 'app.sill.couple'
+    t =    42.30s Added attachment named 'L2 Main, largest text'
+    t =    42.31s Waiting 10.0s for Button (First Match) to exist
+    t =    43.38s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    43.38s         Checking existence of `Button (First Match)`
+    t =    44.84s Find the Button (First Match)
+    t =    48.59s Find the "gearshape" Button
+    t =    50.48s Find the "gearshape" Button
+    t =    50.69s Find the "gearshape" Button
+    t =    50.87s Tap "gearshape" Button
+    t =    50.87s     Wait for app.sill.couple to idle
+    t =    50.88s     Find the "gearshape" Button
+    t =    50.92s     Check for interrupting elements affecting "gearshape" Button
+    t =    51.09s         Wait for com.apple.springboard to idle
+    t =    51.49s     Synthesize event
+    t =    52.07s     Wait for app.sill.couple to idle
+    t =    52.62s Waiting 10.0s for Any (First Match) to exist
+    t =    53.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    53.67s         Checking existence of `Any (First Match)`
+    t =    54.61s Find the Target Application 'app.sill.couple'
+    t =    55.14s Added attachment named 'L3 Settings, largest text'
+    t =    55.14s Waiting 10.0s for Button (First Match) to exist
+    t =    56.21s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    56.21s         Checking existence of `Button (First Match)`
+    t =    56.45s Find the Button (First Match)
+    t =    56.62s Find the "Plus, Both of you" Button
+    t =    57.10s Find the "Plus, Both of you" Button
+    t =    57.31s Find the "Plus, Both of you" Button
+    t =    57.51s Tap "Plus, Both of you" Button
+    t =    57.51s     Wait for app.sill.couple to idle
+    t =    57.51s     Find the "Plus, Both of you" Button
+    t =    57.65s     Check for interrupting elements affecting "Plus, Both of you" Button
+    t =    57.72s         Wait for com.apple.springboard to idle
+    t =    57.81s     Synthesize event
+    t =    58.20s     Wait for app.sill.couple to idle
+    t =    58.66s Waiting 10.0s for Any (First Match) to exist
+    t =    59.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    59.74s         Checking existence of `Any (First Match)`
+    t =    60.06s         Capturing element debug description
+    t =    60.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    60.67s         Checking existence of `Any (First Match)`
+    t =    66.09s         Capturing element debug description
+    t =    66.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    66.69s         Checking existence of `Any (First Match)`
+    t =    66.97s         Capturing element debug description
+    t =    67.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    67.67s         Checking existence of `Any (First Match)`
+    t =    68.03s         Capturing element debug description
+    t =    68.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    68.67s         Checking existence of `Any (First Match)`
+    t =    68.96s         Capturing element debug description
+    t =    68.96s     Checking existence of `Any (First Match)`
+    t =    69.38s Collecting debug information to assist test failure triage
+    t =    69.38s     Requesting snapshot of accessibility hierarchy for app with pid 9631
+/Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/WalkthroughTests.swift:287: error: -[SillUITests.WalkthroughTests testLargestText] : XCTAssertTrue failed - Didn’t see “side by side”
+    t =    70.26s Tear Down
+Test Case '-[SillUITests.WalkthroughTests testLargestText]' failed (80.746 seconds).
+Test Case '-[SillUITests.WalkthroughTests testProblems]' started.
+    t =     0.00s Start Test at 2026-12-25 20:16:50.541
+    t =     0.05s Set Up
+    t =     0.05s Open app.sill.couple
+    t =     0.05s     Launch app.sill.couple
+    t =     0.05s         Terminate app.sill.couple:9631
+2026-12-25 20:16:50.874 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:16:50.876 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:16:50.878 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:16:52.602 xcodebuild[7810:30270] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 20:16:52.602 xcodebuild[7810:30270] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-25 20:16:52.638 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+    t =     3.66s         Setting up automation session
+    t =     9.14s         Wait for app.sill.couple to idle
+    t =    10.80s Waiting 10.0s for Any (First Match) to exist
+    t =    11.80s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    11.81s         Checking existence of `Any (First Match)`
+    t =    13.24s Find the Target Application 'app.sill.couple'
+    t =    13.87s Added attachment named '33 No signal'
+    t =    13.87s Terminate app.sill.couple:9867
+2026-12-25 20:17:04.842 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:17:04.843 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:17:04.844 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+    t =    14.91s Open app.sill.couple
+    t =    14.91s     Launch app.sill.couple
+2026-12-25 20:17:05.450 xcodebuild[7810:30270] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 20:17:05.450 xcodebuild[7810:30270] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-25 20:17:05.463 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+    t =    16.35s         Setting up automation session
+    t =    21.33s         Wait for app.sill.couple to idle
+    t =    23.20s Waiting 10.0s for Any (First Match) to exist
+    t =    24.26s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    24.26s         Checking existence of `Any (First Match)`
+    t =    25.08s Find the Target Application 'app.sill.couple'
+    t =    25.31s Added attachment named '35 They stopped sharing'
+    t =    25.31s Terminate app.sill.couple:9882
+2026-12-25 20:17:15.871 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:17:15.871 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:17:15.872 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+    t =    26.32s Open app.sill.couple
+    t =    26.32s     Launch app.sill.couple
+2026-12-25 20:17:16.866 xcodebuild[7810:30270] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 20:17:16.866 xcodebuild[7810:30270] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-25 20:17:16.879 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+    t =    27.45s         Setting up automation session
+    t =    32.77s         Wait for app.sill.couple to idle
+    t =    34.63s Waiting 10.0s for Button (First Match) to exist
+    t =    35.66s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    35.66s         Checking existence of `Button (First Match)`
+    t =    35.72s Find the Button (First Match)
+    t =    35.79s Find the "Take the first photo" Button
+    t =    35.85s Find the "Take the first photo" Button
+    t =    35.91s Find the "Take the first photo" Button
+    t =    35.96s Tap "Take the first photo" Button
+    t =    35.96s     Wait for app.sill.couple to idle
+    t =    35.97s     Find the "Take the first photo" Button
+    t =    36.03s     Check for interrupting elements affecting "Take the first photo" Button
+    t =    36.07s         Wait for com.apple.springboard to idle
+    t =    36.14s     Synthesize event
+    t =    36.46s     Wait for app.sill.couple to idle
+    t =    36.98s Waiting 10.0s for Any (First Match) to exist
+    t =    37.99s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    37.99s         Checking existence of `Any (First Match)`
+    t =    38.77s Find the Target Application 'app.sill.couple'
+    t =    38.95s Added attachment named '32 Not signed in'
+    t =    38.95s Terminate app.sill.couple:9897
+2026-12-25 20:17:29.510 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:17:29.510 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:17:29.512 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+    t =    39.99s Open app.sill.couple
+    t =    39.99s     Launch app.sill.couple
+2026-12-25 20:17:30.534 xcodebuild[7810:30270] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 20:17:30.534 xcodebuild[7810:30270] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-25 20:17:30.541 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+    t =    41.42s         Setting up automation session
+    t =    46.37s         Wait for app.sill.couple to idle
+    t =    48.17s Waiting 10.0s for Button (First Match) to exist
+    t =    49.20s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    49.21s         Checking existence of `Button (First Match)`
+    t =    49.34s Find the Button (First Match)
+    t =    49.42s Find the "Take the first photo" Button
+    t =    49.48s Find the "Take the first photo" Button
+    t =    49.54s Find the "Take the first photo" Button
+    t =    49.60s Tap "Take the first photo" Button
+    t =    49.60s     Wait for app.sill.couple to idle
+    t =    49.61s     Find the "Take the first photo" Button
+    t =    49.66s     Check for interrupting elements affecting "Take the first photo" Button
+    t =    49.73s         Wait for com.apple.springboard to idle
+    t =    49.80s     Synthesize event
+    t =    50.11s     Wait for app.sill.couple to idle
+    t =    50.35s Waiting 10.0s for Any (First Match) to exist
+    t =    51.41s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    51.41s         Checking existence of `Any (First Match)`
+    t =    52.20s Find the Target Application 'app.sill.couple'
+    t =    52.42s Added attachment named '31 Camera is off'
+    t =    52.42s Terminate app.sill.couple:10098
+2026-12-25 20:17:42.987 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:17:42.987 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:17:42.988 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+    t =    53.49s Open app.sill.couple
+    t =    53.49s     Launch app.sill.couple
+2026-12-25 20:17:44.034 xcodebuild[7810:30270] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 20:17:44.035 xcodebuild[7810:30270] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-25 20:17:44.056 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+    t =    54.58s         Setting up automation session
+    t =    60.23s         Wait for app.sill.couple to idle
+    t =    62.15s Waiting 10.0s for Button (First Match) to exist
+    t =    63.21s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    63.21s         Checking existence of `Button (First Match)`
+    t =    63.48s Find the Button (First Match)
+    t =    63.61s Find the "Take the first photo" Button
+    t =    63.68s Find the "Take the first photo" Button
+    t =    63.75s Find the "Take the first photo" Button
+    t =    63.82s Tap "Take the first photo" Button
+    t =    63.82s     Wait for app.sill.couple to idle
+    t =    63.82s     Find the "Take the first photo" Button
+    t =    63.89s     Check for interrupting elements affecting "Take the first photo" Button
+    t =    63.93s         Wait for com.apple.springboard to idle
+    t =    64.02s     Synthesize event
+    t =    64.36s     Wait for app.sill.couple to idle
+    t =    64.62s Waiting 10.0s for Any (First Match) to exist
+    t =    65.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    65.68s         Checking existence of `Any (First Match)`
+    t =    66.62s Find the Target Application 'app.sill.couple'
+    t =    66.87s Added attachment named '31b Before the camera question'
+    t =    66.88s Waiting 10.0s for Button (First Match) to exist
+    t =    67.92s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    67.92s         Checking existence of `Button (First Match)`
+    t =    67.95s Find the Button (First Match)
+    t =    68.01s Find the "Continue" Button
+    t =    68.08s Find the "Continue" Button
+    t =    68.14s Find the "Continue" Button
+    t =    68.20s Tap "Continue" Button
+    t =    68.20s     Wait for app.sill.couple to idle
+    t =    68.20s     Find the "Continue" Button
+    t =    68.24s     Check for interrupting elements affecting "Continue" Button
+    t =    68.30s         Wait for com.apple.springboard to idle
+    t =    68.39s     Synthesize event
+    t =    68.73s     Wait for app.sill.couple to idle
+    t =    68.74s Waiting 10.0s for Any (First Match) to exist
+    t =    69.79s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    69.79s         Checking existence of `Any (First Match)`
+    t =    69.82s Terminate app.sill.couple:10336
+2026-12-25 20:18:00.386 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:18:00.387 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:18:00.388 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+    t =    70.86s Open app.sill.couple
+    t =    70.86s     Launch app.sill.couple
+2026-12-25 20:18:01.404 xcodebuild[7810:30270] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 20:18:01.404 xcodebuild[7810:30270] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-25 20:18:01.425 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+    t =    71.47s         Setting up automation session
+    t =    78.69s         Wait for app.sill.couple to idle
+    t =    83.51s Waiting 10.0s for "Your first name" TextField to exist
+    t =    84.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Your first name" TextField`
+    t =    84.60s         Checking existence of `"Your first name" TextField`
+    t =    85.01s Tap "Your first name" TextField
+    t =    85.01s     Wait for app.sill.couple to idle
+    t =    85.03s     Find the "Your first name" TextField
+    t =    85.30s     Check for interrupting elements affecting "Your first name" TextField
+    t =    85.44s         Wait for com.apple.springboard to idle
+    t =    85.54s     Synthesize event
+    t =    85.93s     Wait for app.sill.couple to idle
+    t =    85.93s Type 'Maya' into "Your first name" TextField
+    t =    85.93s     Wait for app.sill.couple to idle
+    t =    85.94s     Find the "Your first name" TextField
+    t =    86.06s     Check for interrupting elements affecting "Your first name" TextField
+    t =    86.46s         Wait for com.apple.springboard to idle
+    t =    86.57s     Synthesize event
+    t =    86.89s     Wait for app.sill.couple to idle
+    t =    87.16s Waiting 10.0s for Button (First Match) to exist
+    t =    88.21s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    88.21s         Checking existence of `Button (First Match)`
+    t =    89.57s Find the Button (First Match)
+    t =    90.77s Find the "Join Leo" Button
+    t =    91.44s Find the "Join Leo" Button
+    t =    96.33s Find the "Join Leo" Button
+    t =   100.56s Tap "Join Leo" Button
+    t =   100.56s     Wait for app.sill.couple to idle
+    t =   100.56s     Find the "Join Leo" Button
+    t =   101.12s     Check for interrupting elements affecting "Join Leo" Button
+    t =   101.24s         Wait for com.apple.springboard to idle
+    t =   101.37s     Synthesize event
+    t =   101.84s     Wait for app.sill.couple to idle
+    t =   102.13s Waiting 10.0s for Any (First Match) to exist
+    t =   103.21s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   103.21s         Checking existence of `Any (First Match)`
+    t =   105.48s Find the Target Application 'app.sill.couple'
+    t =   105.85s Added attachment named '34 Used link'
+    t =   105.86s Tear Down
+Test Case '-[SillUITests.WalkthroughTests testProblems]' passed (109.768 seconds).
+Test Case '-[SillUITests.WalkthroughTests testSendAnother]' started.
+    t =     0.00s Start Test at 2026-12-25 20:18:40.310
+    t =     0.04s Set Up
+    t =     0.05s Open app.sill.couple
+    t =     0.05s     Launch app.sill.couple
+    t =     0.05s         Terminate app.sill.couple:10502
+2026-12-25 20:18:40.514 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:18:40.514 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:18:40.516 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:18:42.383 xcodebuild[7810:30270] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 20:18:42.383 xcodebuild[7810:30270] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-25 20:18:42.435 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+    t =     7.26s         Setting up automation session
+    t =    10.43s         Wait for app.sill.couple to idle
+    t =    12.55s Waiting 10.0s for Button (First Match) to exist
+    t =    13.57s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    13.57s         Checking existence of `Button (First Match)`
+    t =    13.82s Find the Button (First Match)
+    t =    14.16s Find the "Show Maya your day" Button
+    t =    14.32s Find the "Show Maya your day" Button
+    t =    14.47s Find the "Show Maya your day" Button
+    t =    14.53s Tap "Show Maya your day" Button
+    t =    14.53s     Wait for app.sill.couple to idle
+    t =    14.54s     Find the "Show Maya your day" Button
+    t =    14.65s     Check for interrupting elements affecting "Show Maya your day" Button
+    t =    14.71s         Wait for com.apple.springboard to idle
+    t =    14.80s     Synthesize event
+    t =    15.16s     Wait for app.sill.couple to idle
+    t =    15.35s Waiting 10.0s for Button (First Match) to exist
+    t =    16.38s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    16.38s         Checking existence of `Button (First Match)`
+    t =    16.43s Find the Button (First Match)
+    t =    16.53s Find the "Take photo" Button
+    t =    16.63s Find the "Take photo" Button
+    t =    16.74s Find the "Take photo" Button
+    t =    16.82s Tap "Take photo" Button
+    t =    16.82s     Wait for app.sill.couple to idle
+    t =    16.83s     Find the "Take photo" Button
+    t =    16.96s     Check for interrupting elements affecting "Take photo" Button
+    t =    16.99s         Wait for com.apple.springboard to idle
+    t =    17.05s     Synthesize event
+    t =    17.39s     Wait for app.sill.couple to idle
+    t =    18.53s Waiting 10.0s for "Up to 30 letters" TextField to exist
+    t =    19.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Up to 30 letters" TextField`
+    t =    19.55s         Checking existence of `"Up to 30 letters" TextField`
+    t =    19.66s Tap "Up to 30 letters" TextField
+    t =    19.66s     Wait for app.sill.couple to idle
+    t =    19.67s     Find the "Up to 30 letters" TextField
+    t =    19.84s     Check for interrupting elements affecting "Up to 30 letters" TextField
+    t =    19.94s         Wait for com.apple.springboard to idle
+    t =    20.03s     Synthesize event
+    t =    20.35s     Wait for app.sill.couple to idle
+    t =    20.36s Type 'on my way home' into "Up to 30 letters" TextField
+    t =    20.36s     Wait for app.sill.couple to idle
+    t =    20.37s     Find the "Up to 30 letters" TextField
+    t =    20.61s     Check for interrupting elements affecting "Up to 30 letters" TextField
+    t =    20.73s         Wait for com.apple.springboard to idle
+    t =    20.84s     Synthesize event
+    t =    21.31s     Wait for app.sill.couple to idle
+    t =    21.40s Waiting 10.0s for Any (First Match) to exist
+    t =    22.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    22.44s         Checking existence of `Any (First Match)`
+    t =    23.27s Find the Target Application 'app.sill.couple'
+    t =    23.56s Added attachment named '17b Send another'
+    t =    23.56s Waiting 10.0s for Button (First Match) to exist
+    t =    24.62s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    24.62s         Checking existence of `Button (First Match)`
+    t =    24.69s Find the Button (First Match)
+    t =    24.81s Find the "Send to Maya" Button
+    t =    24.95s Find the "Send to Maya" Button
+    t =    25.07s Find the "Send to Maya" Button
+    t =    25.18s Tap "Send to Maya" Button
+    t =    25.18s     Wait for app.sill.couple to idle
+    t =    25.20s     Find the "Send to Maya" Button
+    t =    25.29s     Check for interrupting elements affecting "Send to Maya" Button
+    t =    25.38s         Wait for com.apple.springboard to idle
+    t =    25.46s     Synthesize event
+    t =    25.85s     Wait for app.sill.couple to idle
+    t =    26.30s Waiting 10.0s for Any (First Match) to exist
+    t =    27.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    27.31s         Checking existence of `Any (First Match)`
+    t =    27.36s Waiting 10.0s for Button (First Match) to exist
+    t =    28.42s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    28.42s         Checking existence of `Button (First Match)`
+    t =    28.46s Find the Button (First Match)
+    t =    28.54s Find the "square.grid.2x2" Button
+    t =    28.62s Find the "square.grid.2x2" Button
+    t =    28.73s Find the "square.grid.2x2" Button
+    t =    28.83s Tap "square.grid.2x2" Button
+    t =    28.83s     Wait for app.sill.couple to idle
+    t =    28.83s     Find the "square.grid.2x2" Button
+    t =    28.91s     Check for interrupting elements affecting "square.grid.2x2" Button
+    t =    28.95s         Wait for com.apple.springboard to idle
+    t =    29.04s     Synthesize event
+    t =    29.36s     Wait for app.sill.couple to idle
+    t =    29.81s Waiting 5.0s for Button (First Match) to exist
+    t =    30.82s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    30.82s         Checking existence of `Button (First Match)`
+    t =    31.00s Tear Down
+Test Case '-[SillUITests.WalkthroughTests testSendAnother]' passed (31.362 seconds).
+Test Case '-[SillUITests.WalkthroughTests testSettingsStopAndBlock]' started.
+    t =     0.00s Start Test at 2026-12-25 20:19:11.675
+    t =     0.17s Set Up
+    t =     0.17s Open app.sill.couple
+    t =     0.17s     Launch app.sill.couple
+    t =     0.17s         Terminate app.sill.couple:10600
+2026-12-25 20:19:12.064 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:19:12.065 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:19:12.067 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:19:12.902 xcodebuild[7810:30270] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 20:19:12.902 xcodebuild[7810:30270] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-25 20:19:12.945 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+    t =     2.16s         Setting up automation session
+    t =     9.73s         Wait for app.sill.couple to idle
+    t =    11.94s Waiting 10.0s for Button (First Match) to exist
+    t =    12.99s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    13.00s         Checking existence of `Button (First Match)`
+    t =    13.26s Find the Button (First Match)
+    t =    13.48s Find the "gearshape" Button
+    t =    13.57s Find the "gearshape" Button
+    t =    13.65s Find the "gearshape" Button
+    t =    13.83s Tap "gearshape" Button
+    t =    13.83s     Wait for app.sill.couple to idle
+    t =    13.83s     Find the "gearshape" Button
+    t =    13.92s     Check for interrupting elements affecting "gearshape" Button
+    t =    13.99s         Wait for com.apple.springboard to idle
+    t =    14.09s     Synthesize event
+    t =    14.42s     Wait for app.sill.couple to idle
+    t =    14.74s Waiting 10.0s for Any (First Match) to exist
+    t =    15.79s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    15.79s         Checking existence of `Any (First Match)`
+    t =    16.62s Find the Target Application 'app.sill.couple'
+    t =    16.95s Added attachment named '25 Settings'
+    t =    16.96s Waiting 10.0s for Button (First Match) to exist
+    t =    17.97s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    17.97s         Checking existence of `Button (First Match)`
+    t =    18.18s Find the Button (First Match)
+    t =    18.37s Swipe up Target Application 'app.sill.couple'
+    t =    18.37s     Wait for app.sill.couple to idle
+    t =    18.37s     Find the Target Application 'app.sill.couple'
+    t =    18.48s     Check for interrupting elements affecting "Sill" Application
+    t =    18.57s         Wait for com.apple.springboard to idle
+    t =    18.67s     Synthesize event
+    t =    19.13s     Wait for app.sill.couple to idle
+    t =    19.89s Find the "Contact us" Button
+    t =    20.12s Find the "Contact us" Button
+    t =    20.32s Find the "Contact us" Button
+    t =    20.50s Tap "Contact us" Button
+    t =    20.50s     Wait for app.sill.couple to idle
+    t =    20.51s     Find the "Contact us" Button
+    t =    20.68s     Check for interrupting elements affecting "Contact us" Button
+    t =    20.75s         Wait for com.apple.springboard to idle
+    t =    20.82s     Synthesize event
+    t =    21.18s     Wait for app.sill.couple to idle
+    t =    21.77s Waiting 10.0s for Any (First Match) to exist
+    t =    22.79s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    22.79s         Checking existence of `Any (First Match)`
+    t =    23.77s Find the Target Application 'app.sill.couple'
+    t =    24.03s Added attachment named '30 Contact us'
+    t =    24.03s Waiting 10.0s for Button (First Match) to exist
+    t =    25.08s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    25.08s         Checking existence of `Button (First Match)`
+    t =    25.14s Find the Button (First Match)
+    t =    25.23s Swipe up Target Application 'app.sill.couple'
+    t =    25.23s     Wait for app.sill.couple to idle
+    t =    25.24s     Find the Target Application 'app.sill.couple'
+    t =    25.29s     Check for interrupting elements affecting "Sill" Application
+    t =    25.38s         Wait for com.apple.springboard to idle
+    t =    25.47s     Synthesize event
+    t =    25.93s     Wait for app.sill.couple to idle
+    t =    26.44s Find the "xmark" Button
+    t =    26.52s Swipe up Target Application 'app.sill.couple'
+    t =    26.52s     Wait for app.sill.couple to idle
+    t =    26.52s     Find the Target Application 'app.sill.couple'
+    t =    26.64s     Check for interrupting elements affecting "Sill" Application
+    t =    26.74s         Wait for com.apple.springboard to idle
+    t =    26.84s     Synthesize event
+    t =    27.29s     Wait for app.sill.couple to idle
+    t =    27.80s Find the "xmark" Button
+    t =    27.90s Swipe up Target Application 'app.sill.couple'
+    t =    27.90s     Wait for app.sill.couple to idle
+    t =    27.91s     Find the Target Application 'app.sill.couple'
+    t =    28.00s     Check for interrupting elements affecting "Sill" Application
+    t =    28.08s         Wait for com.apple.springboard to idle
+    t =    28.19s     Synthesize event
+    t =    28.63s     Wait for app.sill.couple to idle
+    t =    29.14s Find the "xmark" Button
+    t =    29.25s Swipe up Target Application 'app.sill.couple'
+    t =    29.25s     Wait for app.sill.couple to idle
+    t =    29.26s     Find the Target Application 'app.sill.couple'
+    t =    29.34s     Check for interrupting elements affecting "Sill" Application
+    t =    29.42s         Wait for com.apple.springboard to idle
+    t =    29.49s     Synthesize event
+    t =    29.95s     Wait for app.sill.couple to idle
+    t =    30.46s Tap "xmark" Button
+    t =    30.46s     Wait for app.sill.couple to idle
+    t =    30.47s     Find the "xmark" Button
+    t =    30.56s     Check for interrupting elements affecting "xmark" Button
+    t =    30.67s         Wait for com.apple.springboard to idle
+    t =    30.74s     Synthesize event
+    t =    30.77s         Scroll element to visible
+    t =    30.79s         Find the "xmark" Button
+    t =    30.86s         Computed hit point {-1, -1} after scrolling to visible
+    t =    31.17s     Wait for app.sill.couple to idle
+    t =    31.56s Waiting 10.0s for Button (First Match) to exist
+    t =    32.62s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    32.62s         Checking existence of `Button (First Match)`
+    t =    32.87s Find the Button (First Match)
+    t =    33.01s Swipe up Target Application 'app.sill.couple'
+    t =    33.01s     Wait for app.sill.couple to idle
+    t =    33.02s     Find the Target Application 'app.sill.couple'
+    t =    33.07s     Check for interrupting elements affecting "Sill" Application
+    t =    33.21s         Wait for com.apple.springboard to idle
+    t =    33.35s     Synthesize event
+    t =    33.86s     Wait for app.sill.couple to idle
+    t =    34.36s Find the "Your two faces" Button
+    t =    34.52s Swipe up Target Application 'app.sill.couple'
+    t =    34.52s     Wait for app.sill.couple to idle
+    t =    34.54s     Find the Target Application 'app.sill.couple'
+    t =    34.60s     Check for interrupting elements affecting "Sill" Application
+    t =    34.66s         Wait for com.apple.springboard to idle
+    t =    34.74s     Synthesize event
+    t =    35.21s     Wait for app.sill.couple to idle
+    t =    35.72s Find the "Your two faces" Button
+    t =    35.85s Swipe up Target Application 'app.sill.couple'
+    t =    35.86s     Wait for app.sill.couple to idle
+    t =    35.86s     Find the Target Application 'app.sill.couple'
+    t =    35.91s     Check for interrupting elements affecting "Sill" Application
+    t =    36.00s         Wait for com.apple.springboard to idle
+    t =    36.09s     Synthesize event
+    t =    36.57s     Wait for app.sill.couple to idle
+    t =    37.08s Find the "Your two faces" Button
+    t =    37.23s Swipe up Target Application 'app.sill.couple'
+    t =    37.23s     Wait for app.sill.couple to idle
+    t =    37.23s     Find the Target Application 'app.sill.couple'
+    t =    37.32s     Check for interrupting elements affecting "Sill" Application
+    t =    37.38s         Wait for com.apple.springboard to idle
+    t =    37.45s     Synthesize event
+    t =    37.90s     Wait for app.sill.couple to idle
+    t =    38.45s Tap "Your two faces" Button
+    t =    38.45s     Wait for app.sill.couple to idle
+    t =    38.47s     Find the "Your two faces" Button
+    t =    38.56s     Check for interrupting elements affecting "Your two faces" Button
+    t =    38.61s         Wait for com.apple.springboard to idle
+    t =    38.68s     Synthesize event
+    t =    38.71s         Scroll element to visible
+    t =    38.71s         Find the "Your two faces" Button
+    t =    38.85s         Computed hit point {191, 133.5} after scrolling to visible
+    t =    39.17s     Wait for app.sill.couple to idle
+    t =    39.24s Waiting 10.0s for Any (First Match) to exist
+    t =    40.29s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    40.29s         Checking existence of `Any (First Match)`
+    t =    41.41s Find the Target Application 'app.sill.couple'
+    t =    41.75s Added attachment named '25b Faces'
+    t =    41.75s Tap Button (First Match)
+    t =    41.75s     Wait for app.sill.couple to idle
+    t =    41.76s     Find the Button (First Match)
+    t =    41.84s     Check for interrupting elements affecting "xmark" Button
+    t =    41.96s         Wait for com.apple.springboard to idle
+    t =    42.05s     Synthesize event
+    t =    42.09s         Scroll element to visible
+    t =    42.10s         Find the "xmark" Button
+    t =    42.19s         Computed hit point {-1, -1} after scrolling to visible
+    t =    42.51s     Wait for app.sill.couple to idle
+    t =    42.88s Waiting 10.0s for Button (First Match) to exist
+    t =    43.92s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    43.92s         Checking existence of `Button (First Match)`
+    t =    44.04s Find the Button (First Match)
+    t =    44.19s Find the "Privacy and terms" Button
+    t =    44.33s Find the "Privacy and terms" Button
+    t =    44.46s Find the "Privacy and terms" Button
+    t =    44.55s Tap "Privacy and terms" Button
+    t =    44.55s     Wait for app.sill.couple to idle
+    t =    44.56s     Find the "Privacy and terms" Button
+    t =    44.66s     Check for interrupting elements affecting "Privacy and terms" Button
+    t =    44.74s         Wait for com.apple.springboard to idle
+    t =    44.83s     Synthesize event
+    t =    45.18s     Wait for app.sill.couple to idle
+    t =    45.70s Waiting 10.0s for Any (First Match) to exist
+    t =    46.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    46.74s         Checking existence of `Any (First Match)`
+    t =    47.90s Find the Target Application 'app.sill.couple'
+    t =    48.19s Added attachment named '25c Privacy and terms'
+    t =    48.19s Tap Button (First Match)
+    t =    48.19s     Wait for app.sill.couple to idle
+    t =    48.19s     Find the Button (First Match)
+    t =    48.25s     Check for interrupting elements affecting "xmark" Button
+    t =    48.43s         Wait for com.apple.springboard to idle
+    t =    48.55s     Synthesize event
+    t =    48.60s         Scroll element to visible
+    t =    48.61s         Find the "xmark" Button
+    t =    48.69s         Computed hit point {-1, -1} after scrolling to visible
+    t =    48.99s     Wait for app.sill.couple to idle
+    t =    49.36s Waiting 10.0s for Button (First Match) to exist
+    t =    50.39s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    50.39s         Checking existence of `Button (First Match)`
+    t =    50.52s Find the Button (First Match)
+    t =    50.65s Swipe up Target Application 'app.sill.couple'
+    t =    50.65s     Wait for app.sill.couple to idle
+    t =    50.66s     Find the Target Application 'app.sill.couple'
+    t =    50.70s     Check for interrupting elements affecting "Sill" Application
+    t =    50.77s         Wait for com.apple.springboard to idle
+    t =    50.84s     Synthesize event
+    t =    51.28s     Wait for app.sill.couple to idle
+    t =    51.78s Find the "Block Maya" Button
+    t =    51.94s Find the "Block Maya" Button
+    t =    52.07s Find the "Block Maya" Button
+    t =    52.21s Tap "Block Maya" Button
+    t =    52.21s     Wait for app.sill.couple to idle
+    t =    52.22s     Find the "Block Maya" Button
+    t =    52.34s     Check for interrupting elements affecting "Block Maya" Button
+    t =    52.40s         Wait for com.apple.springboard to idle
+    t =    52.49s     Synthesize event
+    t =    52.83s     Wait for app.sill.couple to idle
+    t =    53.23s Waiting 10.0s for Any (First Match) to exist
+    t =    54.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    54.28s         Checking existence of `Any (First Match)`
+    t =    55.55s Find the Target Application 'app.sill.couple'
+    t =    55.93s Added attachment named '29 Block'
+    t =    55.94s Waiting 10.0s for Button (First Match) to exist
+    t =    57.02s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    57.02s         Checking existence of `Button (First Match)`
+    t =    57.74s Find the Button (First Match)
+    t =    58.13s Find the "Cancel" Button
+    t =    58.47s Find the "Cancel" Button
+    t =    58.68s Find the "Cancel" Button
+    t =    59.10s Tap "Cancel" Button
+    t =    59.10s     Wait for app.sill.couple to idle
+    t =    59.11s     Find the "Cancel" Button
+    t =    59.40s     Check for interrupting elements affecting "Cancel" Button
+    t =    59.50s         Wait for com.apple.springboard to idle
+    t =    59.61s     Synthesize event
+    t =    59.94s     Wait for app.sill.couple to idle
+    t =    60.35s Waiting 10.0s for Button (First Match) to exist
+    t =    61.39s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    61.39s         Checking existence of `Button (First Match)`
+    t =    61.50s Find the Button (First Match)
+    t =    61.64s Find the "Stop sharing" Button
+    t =    61.77s Find the "Stop sharing" Button
+    t =    61.96s Find the "Stop sharing" Button
+    t =    62.13s Tap "Stop sharing" Button
+    t =    62.13s     Wait for app.sill.couple to idle
+    t =    62.13s     Find the "Stop sharing" Button
+    t =    62.26s     Check for interrupting elements affecting "Stop sharing" Button
+    t =    62.33s         Wait for com.apple.springboard to idle
+    t =    62.39s     Synthesize event
+    t =    62.73s     Wait for app.sill.couple to idle
+    t =    63.12s Waiting 10.0s for Any (First Match) to exist
+    t =    64.12s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    64.13s         Checking existence of `Any (First Match)`
+    t =    65.45s Find the Target Application 'app.sill.couple'
+    t =    65.75s Added attachment named '28 Stop sharing'
+    t =    65.75s Get all elements bound by index for: Elements matching predicate 'label == "Stop sharing"'
+    t =    65.83s Tap Button (Element at index 1)
+    t =    65.83s     Wait for app.sill.couple to idle
+    t =    65.83s     Find the Button (Element at index 1)
+    t =    65.96s     Check for interrupting elements affecting "Stop sharing" Button
+    t =    66.06s         Wait for com.apple.springboard to idle
+    t =    66.16s     Synthesize event
+    t =    66.53s     Wait for app.sill.couple to idle
+    t =    67.01s Waiting 10.0s for Any (First Match) to exist
+    t =    68.02s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    68.03s         Checking existence of `Any (First Match)`
+    t =    68.79s Find the Target Application 'app.sill.couple'
+    t =    69.06s Added attachment named '28b After stopping'
+    t =    69.07s Tear Down
+Test Case '-[SillUITests.WalkthroughTests testSettingsStopAndBlock]' passed (69.407 seconds).
+Test Case '-[SillUITests.WalkthroughTests testWordsWithoutAPhoto]' started.
+    t =     0.00s Start Test at 2026-12-25 20:20:21.084
+    t =     0.05s Set Up
+    t =     0.05s Open app.sill.couple
+    t =     0.05s     Launch app.sill.couple
+    t =     0.05s         Terminate app.sill.couple:10948
+2026-12-25 20:20:21.967 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:20:21.968 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:20:21.976 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:20:22.144 xcodebuild[7810:30270] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 20:20:22.144 xcodebuild[7810:30270] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-25 20:20:22.177 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+    t =     1.74s         Setting up automation session
+    t =     8.73s         Wait for app.sill.couple to idle
+    t =    10.88s Waiting 10.0s for Button (First Match) to exist
+    t =    11.93s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    11.93s         Checking existence of `Button (First Match)`
+    t =    12.24s Find the Button (First Match)
+    t =    12.35s Find the "Show Maya your day" Button
+    t =    12.47s Find the "Show Maya your day" Button
+    t =    12.54s Find the "Show Maya your day" Button
+    t =    12.72s Tap "Show Maya your day" Button
+    t =    12.72s     Wait for app.sill.couple to idle
+    t =    12.73s     Find the "Show Maya your day" Button
+    t =    12.77s     Check for interrupting elements affecting "Show Maya your day" Button
+    t =    12.86s         Wait for com.apple.springboard to idle
+    t =    12.95s     Synthesize event
+    t =    13.29s     Wait for app.sill.couple to idle
+    t =    13.44s Waiting 10.0s for Button (First Match) to exist
+    t =    14.45s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    14.45s         Checking existence of `Button (First Match)`
+    t =    14.49s Find the Button (First Match)
+    t =    14.59s Find the "textformat" Button
+    t =    14.72s Find the "textformat" Button
+    t =    14.77s Find the "textformat" Button
+    t =    14.84s Tap "textformat" Button
+    t =    14.84s     Wait for app.sill.couple to idle
+    t =    14.85s     Find the "textformat" Button
+    t =    14.88s     Check for interrupting elements affecting "textformat" Button
+    t =    14.92s         Wait for com.apple.springboard to idle
+    t =    14.99s     Synthesize event
+    t =    15.35s     Wait for app.sill.couple to idle
+    t =    18.28s Waiting 10.0s for "Up to 30 letters" TextField to exist
+    t =    19.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Up to 30 letters" TextField`
+    t =    19.31s         Checking existence of `"Up to 30 letters" TextField`
+    t =    19.40s Tap "Up to 30 letters" TextField
+    t =    19.40s     Wait for app.sill.couple to idle
+    t =    19.41s     Find the "Up to 30 letters" TextField
+    t =    19.45s     Check for interrupting elements affecting "Up to 30 letters" TextField
+    t =    19.55s         Wait for com.apple.springboard to idle
+    t =    19.64s     Synthesize event
+    t =    19.95s     Wait for app.sill.couple to idle
+    t =    19.96s Type 'can’t wait for Fri...' into "Up to 30 letters" TextField
+    t =    19.96s     Wait for app.sill.couple to idle
+    t =    20.05s     Find the "Up to 30 letters" TextField
+    t =    20.20s     Check for interrupting elements affecting "Up to 30 letters" TextField
+    t =    20.34s         Wait for com.apple.springboard to idle
+    t =    20.46s     Synthesize event
+    t =    21.04s     Wait for app.sill.couple to idle
+    t =    21.04s Waiting 10.0s for Any (First Match) to exist
+    t =    22.05s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    22.05s         Checking existence of `Any (First Match)`
+    t =    22.79s Find the Target Application 'app.sill.couple'
+    t =    23.08s Added attachment named '17c Words without a photo'
+    t =    23.08s Waiting 10.0s for Button (First Match) to exist
+    t =    24.09s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    24.09s         Checking existence of `Button (First Match)`
+    t =    24.17s Find the Button (First Match)
+    t =    24.27s Find the "Send to Maya" Button
+    t =    24.43s Find the "Send to Maya" Button
+    t =    24.56s Find the "Send to Maya" Button
+    t =    24.66s Tap "Send to Maya" Button
+    t =    24.66s     Wait for app.sill.couple to idle
+    t =    24.66s     Find the "Send to Maya" Button
+    t =    24.74s     Check for interrupting elements affecting "Send to Maya" Button
+    t =    24.80s         Wait for com.apple.springboard to idle
+    t =    24.90s     Synthesize event
+    t =    25.24s     Wait for app.sill.couple to idle
+    t =    25.30s Waiting 10.0s for Any (First Match) to exist
+    t =    26.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    26.31s         Checking existence of `Any (First Match)`
+    t =    26.36s Tear Down
+Test Case '-[SillUITests.WalkthroughTests testWordsWithoutAPhoto]' passed (26.635 seconds).
+Test Suite 'WalkthroughTests' failed at 2026-12-25 20:20:47.719.
+	 Executed 5 tests, with 1 failure (0 unexpected) in 317.918 (317.931) seconds
+Test Suite 'SillUITests.xctest' failed at 2026-12-25 20:20:47.719.
+	 Executed 5 tests, with 1 failure (0 unexpected) in 317.918 (317.932) seconds
+Test Suite 'Selected tests' failed at 2026-12-25 20:20:47.720.
+	 Executed 5 tests, with 1 failure (0 unexpected) in 317.918 (317.934) seconds
+2026-12-25 20:20:47.990 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:20:47.991 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:20:47.997 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:20:48.534 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:20:48.535 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:20:48.551 xcodebuild[7810:30270] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 20:25:31.478 xcodebuild[7810:30270] [MT] IDETestOperationsObserverDebug: 827.919 elapsed -- Testing started completed.
+2026-12-25 20:25:31.479 xcodebuild[7810:30270] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 20:25:31.479 xcodebuild[7810:30270] [MT] IDETestOperationsObserverDebug: 827.920 sec, +827.920 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/couples-widget-ios/couples-widget-ios/results/WalkthroughTests.xcresult
+
+Failing tests:
+	WalkthroughTests.testLargestText()
+
+** TEST EXECUTE FAILED **
+
+Testing started
