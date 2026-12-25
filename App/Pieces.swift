@@ -87,7 +87,18 @@ struct Say: View {
 extension View {
     /// On iPad an app can sit in a small window, and then Apple's three window buttons cover its top corner.
     /// Moves a row of buttons or a title beside them. Changes nothing in full screen and on iPhone.
-    func besideWindowButtons() -> some View { containerCornerOffset(.leading, sizeToFit: true) }
+    func besideWindowButtons() -> some View { modifier(BesideWindowButtons()) }
+}
+
+/// Padding instead of Apple's own containerCornerOffset, which keeps the old height when a title needs a second line.
+private struct BesideWindowButtons: ViewModifier {
+    @State private var covered: CGFloat = 0
+
+    func body(content: Content) -> some View {
+        content
+            .padding(.leading, covered)
+            .onGeometryChange(for: CGFloat.self) { $0.containerCornerInsets.topLeading.width } action: { covered = $0 }
+    }
 }
 
 /// A name and that person's clock, on the sky.

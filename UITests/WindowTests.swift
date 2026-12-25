@@ -1,3 +1,4 @@
+import StoreKitTest
 import UIKit
 import XCTest
 
@@ -17,6 +18,8 @@ final class WindowTests: ScreenTests {
     }
 
     func testSmallWindow() {
+        // Forgets a purchase from an earlier test, so the price page shows. There is no test store on iOS 27.
+        if #unavailable(iOS 27), let shop = try? pretendStore() { shop.resetToDefaultState(); shop.clearTransactions() }
         start("together")
         see("Show Maya your day")
         let full = app.windows.firstMatch.frame
