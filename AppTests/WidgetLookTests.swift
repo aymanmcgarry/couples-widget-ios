@@ -47,6 +47,10 @@ final class WidgetLookTests: XCTestCase {
         try keep("small", 170, 170, PhotoWidgetView(moment: moment(theirs, plus: false), drawnAs: .systemSmall))
         try keep("medium, both", 364, 170, PhotoWidgetView(moment: moment(theirs, plus: true), drawnAs: .systemMedium))
         try keep("large", 364, 382, PhotoWidgetView(moment: moment(theirs, plus: true), drawnAs: .systemLarge))
+        var framed = theirs
+        framed.frame = Monthly.sets[0].frame
+        try keep("small, framed", 170, 170, PhotoWidgetView(moment: moment(framed, plus: false), drawnAs: .systemSmall))
+        try keep("large, framed", 364, 382, PhotoWidgetView(moment: moment(framed, plus: true), drawnAs: .systemLarge))
         try keep("small, waiting", 170, 170, PhotoWidgetView(moment: moment(nil, plus: false), drawnAs: .systemSmall))
         try keep("small, not started", 170, 170, PhotoWidgetView(moment: moment(nil, plus: false, together: false), drawnAs: .systemSmall))
         try keep("lock screen, words", 172, 76, WordsWidgetView(moment: moment(theirs, plus: true)).background(Color.ink).foregroundStyle(.white))

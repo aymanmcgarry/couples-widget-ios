@@ -44,7 +44,9 @@ struct PhotoWidgetView: View {
     }
 
     private func picture(_ photo: Photo, words: String, detail: String, isRight: Bool = false, size: CGFloat = 15) -> some View {
-        Color.clear
+        // Keeps the words clear of the photo's frame.
+        let room: CGFloat = FrameView(photo.frame) == nil ? 0 : size * 0.5
+        return Color.clear
             .overlay {
                 if let image = UIImage(contentsOfFile: Store.shared.smallFile(photo.id).path(percentEncoded: false)) {
                     Image(uiImage: image).resizable().widgetAccentedRenderingMode(.fullColor).scaledToFill()
@@ -57,8 +59,8 @@ struct PhotoWidgetView: View {
                 }
                 .multilineTextAlignment(isRight ? .trailing : .leading)
                 .foregroundStyle(.white)
-                .padding(.horizontal, 14)
-                .padding(.bottom, 12)
+                .padding(.horizontal, 14 + room)
+                .padding(.bottom, 12 + room)
                 .padding(.top, 26)
                 .frame(maxWidth: .infinity, alignment: isRight ? .trailing : .leading)
                 .background { Image(uiImage: .shade).resizable().widgetAccentedRenderingMode(.fullColor) }

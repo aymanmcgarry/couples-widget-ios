@@ -64,7 +64,7 @@ struct ComposeView: View {
                 }
                 .overlay { if let picture { DoodleLayer(picture: picture.size, color: ink, isDrawing: isDrawing, strokes: $strokes, finished: keepDrawing) } }
                 .overlay(alignment: .bottom) {
-                    PhotoWords(words: words, detail: TimeWords(now: .now, here: .current).clock(in: TimeZone.current.identifier), size: 21).allowsHitTesting(false)
+                    PhotoWords(words: words, detail: TimeWords(now: .now, here: .current).clock(in: TimeZone.current.identifier), size: 21, frame: frame).allowsHitTesting(false)
                 }
                 .overlay { FrameView(frame).allowsHitTesting(false) }
                 .clipShape(RoundedRectangle(cornerRadius: 40))

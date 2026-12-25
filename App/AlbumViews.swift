@@ -51,7 +51,7 @@ struct AlbumView: View {
         Group {
             if photo.check == .covered || photo.check == .waiting { CoveredPhoto(id: photo.id, compact: true) } else {
                 PhotoImage(id: photo.id, small: true)
-                    .overlay(alignment: .bottom) { PhotoWords(words: photo.fromMe ? String(localized: "You") : photo.name, detail: words.stamp(photo.sentAt, zone: photo.zone), size: 16) }
+                    .overlay(alignment: .bottom) { PhotoWords(words: photo.fromMe ? String(localized: "You") : photo.name, detail: words.stamp(photo.sentAt, zone: photo.zone), size: 16, frame: photo.frame) }
                     .overlay { FrameView(photo.frame) }
                     .overlay(alignment: .topTrailing) { if photo.heartedAt != nil { HeartBadge().padding(12) } }
             }

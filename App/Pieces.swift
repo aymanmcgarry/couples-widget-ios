@@ -240,15 +240,18 @@ struct PhotoWords: View {
     var words: String
     var detail: String
     var size: CGFloat = 26
+    /// The photo's frame, which would otherwise cover the first letter.
+    var frame: String?
 
     var body: some View {
+        let room = FrameView(frame) == nil ? 0 : size * 0.6
         VStack(alignment: .leading, spacing: 3) {
             if !words.isEmpty { Text(words).font(.sans(size, .title2)).fixedSize(horizontal: false, vertical: true) }
             Text(detail).font(.sans(max(size * 0.6, 13), .callout, bold: false))
         }
         .foregroundStyle(.white)
-        .padding(.horizontal, size * 0.85)
-        .padding(.bottom, size * 0.75)
+        .padding(.horizontal, size * 0.85 + room)
+        .padding(.bottom, size * 0.75 + room)
         .padding(.top, size * 2)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(LinearGradient.shade)

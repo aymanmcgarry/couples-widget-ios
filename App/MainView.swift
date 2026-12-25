@@ -90,7 +90,7 @@ struct MainView: View {
                         CoveredPhoto(id: photo.id)
                     } else {
                         PhotoImage(id: photo.id)
-                            .overlay(alignment: .bottom) { PhotoWords(words: photo.words, detail: String(localized: "Sent \(words.stampThere(photo.sentAt, zone: photo.zone))")) }
+                            .overlay(alignment: .bottom) { PhotoWords(words: photo.words, detail: String(localized: "Sent \(words.stampThere(photo.sentAt, zone: photo.zone))"), frame: photo.frame) }
                             .overlay { FrameView(photo.frame) }
                     }
                 }

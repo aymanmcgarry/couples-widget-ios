@@ -13,7 +13,7 @@ struct HourPairPicture: View {
                 PhotoImage(id: photo.id, small: size < 20)
                     .overlay(alignment: .bottom) {
                         PhotoWords(words: photo.fromMe ? String(localized: "You") : photo.name,
-                                   detail: TimeWords(now: photo.sentAt, here: .current).clock(in: photo.zone), size: size)
+                                   detail: TimeWords(now: photo.sentAt, here: .current).clock(in: photo.zone), size: size, frame: photo.frame)
                             .readsNormally()
                     }
                     .overlay { FrameView(photo.frame) }
