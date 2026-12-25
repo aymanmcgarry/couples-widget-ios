@@ -112,7 +112,8 @@ final class AppModel {
     /// Returns true if something new came in.
     @discardableResult
     func refresh() async -> Bool {
-        await readAlertSetting()
+        // On its own, because iOS can be slow to answer this and photos must never wait for it.
+        Task { await readAlertSetting() }
         if state.couple == nil, state.photos.isEmpty { await findExistingCouple() }
 
         let zone = TimeZone.current.identifier

@@ -97,7 +97,11 @@ private struct BesideWindowButtons: ViewModifier {
     func body(content: Content) -> some View {
         content
             .padding(.leading, covered)
-            .onGeometryChange(for: CGFloat.self) { $0.containerCornerInsets.topLeading.width } action: { covered = $0 }
+            .onGeometryChange(for: CGFloat.self) { space in
+                // The round corner of a sheet counts as well, but it is small and covers nothing.
+                let width = space.containerCornerInsets.topLeading.width
+                return width > 40 ? width : 0
+            } action: { covered = $0 }
     }
 }
 
