@@ -8702,7 +8702,7 @@
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desactivado"
+            "value": "No"
           }
         },
         "ja": {
@@ -8714,7 +8714,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desativado"
+            "value": "Não"
           }
         },
         "de": {
@@ -8726,13 +8726,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Désactivé"
+            "value": "Non"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disattivato"
+            "value": "No"
           }
         },
         "ko": {
@@ -8750,7 +8750,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desactivado"
+            "value": "No"
           }
         },
         "ar": {
@@ -8832,7 +8832,7 @@
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activado"
+            "value": "Sí"
           }
         },
         "ja": {
@@ -8844,7 +8844,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ativado"
+            "value": "Sim"
           }
         },
         "de": {
@@ -8856,13 +8856,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activé"
+            "value": "Oui"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Attivato"
+            "value": "Sì"
           }
         },
         "ko": {
@@ -8880,7 +8880,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activado"
+            "value": "Sí"
           }
         },
         "ar": {
@@ -20970,7 +20970,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "por mês, para os dois"
+            "value": "por mês, para dois"
           }
         },
         "de": {
@@ -20982,7 +20982,7 @@
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "par mois, pour vous deux"
+            "value": "par mois, à deux"
           }
         },
         "it": {
@@ -21035,7 +21035,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "por ano, para os dois"
+            "value": "por ano, para dois"
           }
         },
         "de": {
@@ -21047,7 +21047,7 @@
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "par an, pour vous deux"
+            "value": "par an, à deux"
           }
         },
         "it": {
