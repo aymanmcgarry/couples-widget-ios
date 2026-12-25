@@ -50,7 +50,8 @@ struct ComposeView: View {
                 Spacer()
                 Text(isDrawing ? "Draw on it" : "A few words?").accessibilityAddTraits(.isHeader)
                 Spacer()
-                Button(isFirst ? "Next" : "Send", action: next).frame(minWidth: 44, minHeight: 44)
+                // Later photos have one Send button, under the words.
+                if isFirst { Button("Next", action: next).frame(minWidth: 44, minHeight: 44) } else { Color.clear.frame(width: 44, height: 44) }
             }
             .font(.sans(19, .headline))
             .foregroundStyle(.white)
@@ -98,7 +99,7 @@ struct ComposeView: View {
         }
         .background { HStack(spacing: 0) { LinearGradient.day; LinearGradient.night }.ignoresSafeArea() }
         .preferredColorScheme(.dark)
-        .fullScreenCover(isPresented: $isSeeingPlus) { PlusView() }
+        .fullScreenCover(isPresented: $isSeeingPlus) { PlusView(isAboutFrames: true) }
     }
 
     /// Everyone sees the frames. Picking one without Plus opens the offer.

@@ -71,7 +71,7 @@ class WalkthroughTests: ScreenTests {
         tap("Continue")
         let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Allow"]
         if allow.waitForExistence(timeout: 5) { allow.tap() }
-        see("Three taps", "13 Add the widget")
+        see("Put it on your", "13 Add the widget")
         tap("Got it")
         see("Show Leo your day", "15 Answer")
     }
@@ -401,7 +401,7 @@ class WalkthroughTests: ScreenTests {
         tap("Take photo")
         tap("Photo frame")
         tap("First light")
-        see("side by side", "P7 Offer from a frame")
+        see("New each month", "P7 Offer from a frame")
         tap("Close")
         see("A few words?")
     }

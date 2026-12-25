@@ -3,6 +3,8 @@ import SwiftUI
 
 /// The offer. Opens when someone taps a Plus feature or finds it in Settings, and once by itself (`AppModel.showOfferOnce`).
 struct PlusView: View {
+    /// Opened by picking a frame, so frames come first.
+    var isAboutFrames = false
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var plan = PlusStore.Plan.yearly
@@ -30,12 +32,13 @@ struct PlusView: View {
                 right: SkyHalf(face: model.state.partnerIsLeft ? model.state.faces.me : model.state.faces.partner, isDay: false), fill: 0.76) {
             closeButton
         } content: {
-            Title("See both of you,\nside by side", size: 32)
+            Title(isAboutFrames ? "New each month" : "See both of you,\nside by side", size: 32)
             VStack(alignment: .leading, spacing: 10) {
+                if isAboutFrames { benefit("1 new photo frame and 10 new photo ideas every month") }
                 benefit("Side by side, large and Lock Screen widgets")
                 benefit("Every photo open, not just the last \(Limits.freePhotos)")
                 benefit("Old favorites come back on quiet days")
-                benefit("1 new photo frame and 10 new photo ideas every month")
+                if !isAboutFrames { benefit("1 new photo frame and 10 new photo ideas every month") }
             }
             .padding(.top, 12)
             Button("See the newest frame and ideas") { isSeeingNew = true }

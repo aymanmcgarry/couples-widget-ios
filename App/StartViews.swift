@@ -260,7 +260,7 @@ struct WidgetGuideView: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Title("Three taps to\nyour Home Screen")
+                    Title("Put it on your\nHome Screen")
                     step("1. Press and hold an empty spot", text: .ink) { LinearGradient.day } art: {
                         LazyVGrid(columns: Array(repeating: GridItem(.fixed(22), spacing: 8), count: 4), spacing: 8) {
                             ForEach(0..<8) { spot in

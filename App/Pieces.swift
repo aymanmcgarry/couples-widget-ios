@@ -117,11 +117,13 @@ struct SkyPage<Tags: View, Content: View>: View {
     @ViewBuilder var tags: Tags
     @ViewBuilder var content: Content
     @State private var wordsHeight: CGFloat = 330
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         GeometryReader { space in
             VStack(spacing: 0) {
-                FaceToFace(left: left, right: right, fill: fill)
+                // Smaller faces under very large text, so the clocks above them stay readable.
+                FaceToFace(left: left, right: right, fill: textSize.isAccessibilitySize ? min(fill, 0.54) : fill)
                     .overlay(alignment: .top) {
                         tags
                             .padding(.horizontal, 24)
