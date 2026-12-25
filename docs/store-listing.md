@@ -69,6 +69,7 @@ Apple allows 30 characters for a name and 45 for a description. All fit. A fluen
 | Italian | Plus annuale | Plus mensile | Un anno di widget e nuove cornici ogni mese | Più widget, tutte le foto, novità ogni mese |
 | Korean | Plus 연간 | Plus 월간 | 1년 동안 더 많은 위젯과 매달 새 프레임 | 더 많은 위젯, 모든 사진, 매달 새 프레임 |
 | Chinese (Traditional) | Plus 年繳 | Plus 月繳 | 一整年更多小工具，每月新相框 | 更多小工具、所有照片、每月新相框 |
+| Arabic | Plus السنوي | Plus الشهري | سنة من الأدوات الكبيرة وإطار جديد كل شهر | أدوات أكبر، كل الصور، والجديد كل شهر |
 
 ## Before submitting
 
@@ -76,7 +77,7 @@ Apple allows 30 characters for a name and 45 for a description. All fit. A fluen
 - The name, subtitle and search words are a draft for the US. Every word was checked against what the app does. Repeat the searches when gate 3 passes. The UK, Australia and Canada pages are below.
 - Countries: leave the EU out of version 1 until the EU privacy check is done.
 - The first picture shows Same hour, with the caption above. Store pictures never show the sample people, only things and drawings.
-- Nine more languages are written but left out of the first release. Their pages are in `store-listing-translations.md`.
+- Ten more languages are written but left out of the first release. Their pages are in `store-listing-translations.md`.
 - The app asks for a rating with Apple's own prompt right after the 10th and 100th photo someone sends, never on first open.
 - iCloud: every step of `icloud-setup.md` is done, including the second test on the TestFlight build.
 - Both plans, yearly and monthly, have all details filled in and a review screenshot of the Plus screen, and both are ticked on this version's submission page.

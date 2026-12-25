@@ -2,7 +2,7 @@
 
 Not in the first release (owner's decisions, December 24, 2026):
 - First update after 4 weeks of English results, if the English page is getting downloads: Spanish (Mexico), Portuguese (Brazil), Japanese, German.
-- The update after that: French (France and Canada), Spanish (Spain), Italian, Korean, Chinese (Traditional).
+- The update after that: French (France and Canada), Spanish (Spain), Italian, Korean, Chinese (Traditional), Arabic.
 - Germany, France, Spain and Italy are in the EU: finish the EU privacy check first.
 
 Each page goes live together with the app in that language.
@@ -318,6 +318,44 @@ Plus，付一次，兩個人都能用：
 Plus 是按年或按月的訂閱。購買前，App 會顯示價格。除非你在期間結束至少一天前到 Apple 訂閱項目中取消，否則會自動續訂。你們分享期間，兩個人都能使用。小工具多久更新一次由 Apple 決定，所以新照片可能要等一下才會出現在小工具上。打開 App 一定能收到。
 
 兩個人都需要 iOS 26 的 iPhone 或 iPad，以及 iCloud。
+
+## Arabic
+
+One page (`ar-SA`). Apple shows it in 16 Arab countries and also in the US store. Not in version 1. No fluent reader has checked it yet.
+
+- **Name:** `ويدجت صور لشخصين: Sill`
+- **Subtitle:** `صور بينكما، وعداد الأيام معًا`
+- **Search words:** `ودجت,الايام,ارسال,مشاركة,الشاشة,الرئيسية,القفل,المسافة,بعيد,رسم,قلب,ذكرى,ذكريات,زوجي,زوجتي,لحظات`
+- **Aim for:** عداد الايام (suggested by the store in Saudi Arabia and the UAE; 8 of 10 and 9 of 10 small; the free day count does this). Harder: ويدجت (suggested in both), ويدجت صور (not suggested; 3 of 10 small in Saudi Arabia, 5 of 10 in the UAE)
+- **Never use:** تطبيق للمتزوجين and العاب للزوجين. Adult games rank for both. No word that sounds like dating or meeting people. حبيبي is out too: it leads to voice chat and games
+- **Captions:** الثامنة صباحًا عندك، بجانب الثامنة صباحًا هناك / أرسل صورة، فتظهر هناك / جنبًا إلى جنب، كلٌّ بتوقيته / أنتما فقط / إطار جديد كل شهر، مع Plus
+- **Pictures:** things and drawings only, as on every page
+
+التقط صورة، فتظهر على الشاشة الرئيسية لدى شريكك، وتظهر صورته على شاشتك.
+
+ما يميّز Sill هو "في الساعة نفسها". عندما يلتقط كل منكما صورة في الوقت نفسه تقريبًا من يومه، يجد Sill الصورتين حسب ساعة كل منكما ويضعهما جنبًا إلى جنب: الثامنة صباحًا عندك مع الثامنة صباحًا هناك، حتى لو كان بينكما محيط.
+
+- ادعُ شخصًا واحدًا برابط واحد. يعمل مرة واحدة، ولذلك الشخص فقط.
+- تعرض كل صورة التوقيت المحلي لمن أرسلها.
+- أضف بضع كلمات، حتى 30 حرفًا، أو ارسم على الصورة بإصبعك.
+- لا صورة اليوم؟ أرسل كلمات فقط.
+- ردّ على الصورة بقلب، بضغطة واحدة.
+- حدّد اليوم الذي بدأتما فيه معًا، وشاهد عدد الأيام منذ ذلك الحين.
+- بلا حساب، بلا منشورات، بلا إعلانات.
+- تنتقل الصور عبر iCloud من Apple، في مساحة خاصة مشتركة بينكما فقط. لا يمكننا رؤيتها.
+- يمكنك إيقاف المشاركة أو الحظر في أي وقت.
+
+مجانًا: صور بلا حد في الاتجاهين، "في الساعة نفسها"، والرسم، والقلوب، وعداد الأيام، والأداة الصغيرة، وأحدث 20 صورة لديك.
+
+اشتراك Plus، للشخصين بدفعة واحدة:
+- أدوات جنبًا إلى جنب وكبيرة ولشاشة القفل
+- كل الصور، وليس أحدث 20 فقط
+- صور قديمة تحبها تعود في الأيام الهادئة
+- إطار صور جديد و10 أفكار جديدة للصور كل شهر، في تحديث للتطبيق
+
+اشتراك Plus شهري أو سنوي. يظهر السعر بعملتك في التطبيق قبل الدفع. يتجدد حتى تلغيه قبل نهاية المدة بيوم واحد على الأقل، من اشتراكات Apple. يشمل الشخصين طوال فترة المشاركة. تحدد Apple عدد مرات تحديث الأدوات، لذلك قد يتأخر ظهور صورة جديدة هناك. فتح التطبيق يجلبها دائمًا.
+
+يحتاج كل منكما إلى iPhone أو iPad بنظام iOS 26، وإلى iCloud.
 
 ## In every language, at the end of the description
 
