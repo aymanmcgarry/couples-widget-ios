@@ -1,0 +1,3 @@
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[SillUITests.WalkthroughTests testClosingTheAppKeepsAnUnfinishedPhoto]' passed (57.534 seconds).
+Test Case '-[SillUITests.WalkthroughTests testLargestText]' passed (33.058 seconds).
