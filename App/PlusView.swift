@@ -42,7 +42,7 @@ struct PlusView: View {
             }
             .padding(.top, 12)
             Button("See the newest frame and ideas") { isSeeingNew = true }
-                .font(.sans(16, .callout)).foregroundStyle(Color.sky).frame(minHeight: 44)
+                .font(.sans(16, .callout)).foregroundStyle(Color.sky).multilineTextAlignment(.leading).frame(minHeight: 44)
             if model.plus.products.isEmpty {
                 if model.plus.couldNotLoad {
                     Say("Prices couldn’t load. Check your connection.").padding(.top, 18)

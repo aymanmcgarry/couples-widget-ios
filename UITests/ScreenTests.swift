@@ -22,6 +22,16 @@ class ScreenTests: XCTestCase {
         if checksAccess { executionTimeAllowance = 600 }
     }
 
+    /// What the screen looked like when something went wrong.
+    override func record(_ issue: XCTIssue) {
+        var issue = issue
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = "failed " + name.filter(\.isLetter)
+        shot.lifetime = .keepAlways
+        issue.add(shot)
+        super.record(issue)
+    }
+
     override func tearDown() {
         guard !problems.isEmpty else { return }
         let note = XCTAttachment(string: problems.joined(separator: "\n"))
