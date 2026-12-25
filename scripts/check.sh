@@ -66,6 +66,13 @@ print(next((d["udid"] for k, v in json.load(sys.stdin)["devices"].items() if k.e
   if [[ "$ONLY" == *ArabicTests* ]]; then
     # The widgets in Arabic, and Apple's own Arabic words for the buttons our texts name.
     run ArabicWidgets 5 "${FLAGS[@]}" -testLanguage ar -testRegion SA -only-testing:SillAppTests/WidgetLookTests -resultBundlePath results/ArabicWidgets.xcresult test-without-building || failed=1
+    # The notification as it arrives. The walkthroughs have allowed them, and Apple sends the app's own words.
+    app=build/Build/Products/Debug-iphonesimulator/Sill.app
+    words=$(plutil -extract "Something new from your person" raw "$app/ar.lproj/Localizable.strings")
+    xcrun simctl terminate "$phone" app.sill.couple 2>/dev/null
+    echo "{\"aps\":{\"alert\":{\"body\":\"$words\"},\"sound\":\"default\"}}" | xcrun simctl push "$phone" app.sill.couple - || failed=1
+    sleep 2
+    xcrun simctl io "$phone" screenshot "results/ar notification.png"
     python3 scripts/apple-words.py "$phone" > results/apple-words.txt || true
   fi
   exit $failed

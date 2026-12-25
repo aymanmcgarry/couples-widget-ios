@@ -2,7 +2,7 @@
 # Puts the short logs and the screen pictures on a branch named after the device.
 BRANCH=check-$(echo "${DEVICE:-iphone}-$OS" | tr 'A-Z .' 'a-z--' | tr -cd 'a-z0-9-')
 mkdir -p out
-cp results/*.txt out/ 2>/dev/null
+cp results/*.txt results/*.png out/ 2>/dev/null
 tail -c 60000 results/*.log > out/last-lines.txt 2>/dev/null
 for bundle in results/*.xcresult; do
   [ -d "$bundle" ] || continue

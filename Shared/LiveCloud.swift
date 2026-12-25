@@ -295,16 +295,20 @@ struct LiveCloud: Cloud {
 
     // MARK: Alerts
 
+    static var alert: CKSubscription.NotificationInfo {
+        let info = CKSubscription.NotificationInfo()
+        // Apple sends this text itself, so it can't carry a name.
+        info.alertBody = String(localized: "Something new from your person")
+        info.soundName = "default"
+        info.shouldSendContentAvailable = true
+        return info
+    }
+
     func subscribe(as side: Side) async throws {
         try await translate {
             let subscription = CKDatabaseSubscription(subscriptionID: "arrivals-" + side.rawValue)
             subscription.recordType = Kind.arrival(for: side)
-            let info = CKSubscription.NotificationInfo()
-            // Apple sends this text itself, so it can't carry a name.
-            info.alertBody = String(localized: "Something new from your person")
-            info.soundName = "default"
-            info.shouldSendContentAvailable = true
-            subscription.notificationInfo = info
+            subscription.notificationInfo = Self.alert
             let (saved, _) = try await database(side).modifySubscriptions(saving: [subscription], deleting: [])
             for (_, result) in saved { _ = try result.get() }
         }

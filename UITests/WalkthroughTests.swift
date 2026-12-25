@@ -111,7 +111,8 @@ class WalkthroughTests: ScreenTests {
         see("sent a heart for your photo", "18 A heart for your photo")
         tap("Maya sent a heart")
         see("From you", "18b Your photo with a heart")
-        XCTAssertFalse(app.buttons[words("Send a heart")].exists, "nobody hearts their own photo")
+        // The main screen behind this one has the same button for her photo, so look only for one that can be tapped.
+        XCTAssertFalse(app.buttons.matching(begins("Send a heart")).allElementsBoundByIndex.contains { $0.isHittable }, "nobody hearts their own photo")
         tap("Close")
         see("Show Maya your day")
         XCTAssertFalse(app.buttons[words("Maya sent a heart for your photo")].exists, "it is news once")

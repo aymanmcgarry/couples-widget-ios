@@ -52,4 +52,10 @@ final class WidgetLookTests: XCTestCase {
         try keep("lock screen, words", 172, 76, WordsWidgetView(moment: moment(theirs, plus: true)).background(Color.ink).foregroundStyle(.white))
         try keep("lock screen, clock", 172, 76, WordsWidgetView(moment: moment(theirs, plus: false)).background(Color.ink).foregroundStyle(.white))
     }
+
+    /// Apple sends the notification with the words this phone gave it, so they must be in the app's language.
+    func testTheNotificationSpeaksTheAppsLanguage() {
+        let isArabic = Bundle.main.preferredLocalizations.first == "ar"
+        XCTAssertEqual(LiveCloud.alert.alertBody, isArabic ? "شيء جديد من شريكك" : "Something new from your person")
+    }
 }

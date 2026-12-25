@@ -159,4 +159,24 @@ final class ArabicTests: WalkthroughTests {
             app.terminate()
         }
     }
+
+    /// Both kinds of digits stay the way they were typed, and both count toward the 30 letters.
+    func testTypingArabicDigits() {
+        start("together")
+        tap("Show Maya your day")
+        tap("Take photo")
+        type("نلتقي الساعة ٣ أو 4", into: "Up to 30 letters")
+        let field = app.textFields[words("Up to 30 letters")].firstMatch
+        XCTAssertEqual(field.value as? String, "نلتقي الساعة ٣ أو 4")
+        see("Send to Maya", "T1 Both kinds of digits")
+        tap("Send to Maya")
+        see("Show Maya your day")
+        tap("All photos")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "نلتقي الساعة ٣ أو 4")).firstMatch.waitForExistence(timeout: 5), "the words changed on the way")
+        tap("Back")
+        tap("Show Maya your day")
+        tap("Take photo")
+        type(String(repeating: "٥", count: 34), into: "Up to 30 letters")
+        XCTAssertEqual(app.textFields[words("Up to 30 letters")].firstMatch.value as? String, String(repeating: "٥", count: 30))
+    }
 }
