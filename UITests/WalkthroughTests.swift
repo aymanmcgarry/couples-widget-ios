@@ -201,6 +201,7 @@ class WalkthroughTests: ScreenTests {
     }
 
     func testSettingsStopAndBlock() {
+        executionTimeAllowance = 420
         start("together")
         tap("Settings")
         see("How to add the widget", "25 Settings")

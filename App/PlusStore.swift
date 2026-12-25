@@ -23,7 +23,7 @@ final class PlusStore {
             for await update in Transaction.updates {
                 guard case .verified(let transaction) = update else { continue }
                 await transaction.finish()
-                await self?.check(justArrived: transaction)
+                await self?.check(justArrived: await Self.wasRefused(transaction) ? nil : transaction)
             }
         }
         // A purchase approved or finished later can show up here before it does above.
@@ -75,6 +75,12 @@ final class PlusStore {
         return await check() != nil
     }
 
+    /// On iOS 27 a purchase that a parent refused stays in Apple's list as if it were paid. Only its status, 0, gives it away:
+    /// Apple's real ones are 1 to 5. No status at all, such as without internet, never locks out someone who paid.
+    private static func wasRefused(_ transaction: Transaction) async -> Bool {
+        await transaction.subscriptionStatus?.state.rawValue == 0
+    }
+
     /// Apple's list can lag a moment behind a renewal that was just announced, so that one is counted as well.
     @discardableResult
     private func check(justArrived: Transaction? = nil) async -> Date? {
@@ -83,7 +89,8 @@ final class PlusStore {
            let end = justArrived.expirationDate, end > .now { until = end }
         for await entitlement in Transaction.currentEntitlements {
             guard case .verified(let transaction) = entitlement, Plan(rawValue: transaction.productID) != nil,
-                  transaction.revocationDate == nil, let end = transaction.expirationDate else { continue }
+                  transaction.revocationDate == nil, let end = transaction.expirationDate,
+                  await !Self.wasRefused(transaction) else { continue }
             // Apple still lists the plan while it retries a failed payment, so keep Plus on for a day at a time.
             until = max(until ?? .distantPast, end > .now ? end : .now.addingTimeInterval(24 * 3600))
         }

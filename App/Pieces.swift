@@ -98,6 +98,10 @@ extension View {
     }
 }
 
+private extension EdgeInsets {
+    var withoutBottom: EdgeInsets { EdgeInsets(top: top, leading: leading, bottom: 0, trailing: trailing) }
+}
+
 /// Padding instead of Apple's own containerCornerOffset, which keeps the old height when a title needs a second line.
 private struct BesideWindowButtons: ViewModifier {
     @State private var covered: CGFloat = 0
@@ -194,15 +198,15 @@ struct TroublePage<Buttons: View>: View {
         GeometryReader { space in
             VStack(spacing: 0) {
                 HStack(spacing: 0) { LinearGradient.day; LinearGradient.night }
-                    .reachingSides(space)
                     .overlay {
                         HStack(spacing: 0) { Color.sun; Color.moon }
                             .frame(width: 210, height: 210)
                             .clipShape(Circle())
                             .overlay { Image(systemName: icon).font(.system(size: 80, weight: .medium)).foregroundStyle(Color.ink) }
-                            .padding(.top, space.safeAreaInsets.top)
+                            .padding(space.safeAreaInsets.withoutBottom)
                     }
                     .clipped()
+                    .reachingSides(space)
                     .accessibilityHidden(true)
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {

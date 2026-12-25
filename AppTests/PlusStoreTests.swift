@@ -82,6 +82,10 @@ final class PlusStoreTests: XCTestCase {
         try shop.declineAskToBuyTransaction(identifier: shop.allTransactions()[0].identifier)
         try await Task.sleep(for: .seconds(1))
         XCTAssertFalse(hasPlus)
+        // iOS 27 keeps the refused purchase in its list, so opening the app again must not unlock Plus either.
+        let found = await plus.restore()
+        XCTAssertFalse(found)
+        XCTAssertFalse(hasPlus)
     }
 
     func testInterruptedPurchaseFinishesOnce() async throws {

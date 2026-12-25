@@ -73,8 +73,8 @@ struct ComposeView: View {
                     .allowsHitTesting(false)
                 }
                 .overlay { FrameView(frame).allowsHitTesting(false) }
-                .clipShape(RoundedRectangle(cornerRadius: 40))
-                .overlay { RoundedRectangle(cornerRadius: 40).strokeBorder(.white, lineWidth: 6) }
+                .clipShape(PhotoShape())
+                .overlay { PhotoShape().strokeBorder(.white, lineWidth: 6) }
                 .aspectRatio(0.83, contentMode: .fit)
                 .padding(14)
                 // Takes the room the keyboard leaves free while drawing.
@@ -318,4 +318,15 @@ private struct CameraView: View {
         }
         .preferredColorScheme(.dark)
     }
+}
+
+/// Rounder on a large photo than on the small one above the keyboard, where round corners would cut the words.
+private struct PhotoShape: InsettableShape {
+    var inset: CGFloat = 0
+
+    func path(in rect: CGRect) -> Path {
+        RoundedRectangle(cornerRadius: min(40, rect.width * 0.2)).inset(by: inset).path(in: rect)
+    }
+
+    func inset(by amount: CGFloat) -> PhotoShape { PhotoShape(inset: inset + amount) }
 }
