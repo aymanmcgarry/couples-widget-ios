@@ -16,8 +16,12 @@ struct Moment: TimelineEntry {
 
 struct PhotoWidgetView: View {
     var moment: Moment
-    @Environment(\.widgetFamily) private var family
+    /// Only the tests set this, to draw a size without a Home Screen.
+    var drawnAs: WidgetFamily?
+    @Environment(\.widgetFamily) private var placedAs
     @Environment(\.widgetRenderingMode) private var look
+
+    private var family: WidgetFamily { drawnAs ?? placedAs }
 
     var body: some View {
         let times = TimeWords(now: moment.date, here: .current)
@@ -28,6 +32,7 @@ struct PhotoWidgetView: View {
                         picture(mine, words: String(localized: "You"), detail: times.stamp(mine.sentAt, zone: mine.zone))
                         picture(photo, words: moment.partner, detail: times.stamp(photo.sentAt, zone: photo.zone), isRight: true)
                     }
+                    .keepsSides()
                 } else {
                     picture(photo, words: photo.words, detail: times.stampThere(photo.sentAt, zone: photo.zone), size: family == .systemLarge ? 24 : 15)
                 }
@@ -47,8 +52,8 @@ struct PhotoWidgetView: View {
             }
             .overlay(alignment: .bottom) {
                 VStack(alignment: isRight ? .trailing : .leading, spacing: 1) {
-                    if !words.isEmpty { Text(words).font(.sans(size, .callout)).lineLimit(2) }
-                    Text(detail).font(.sans(max(size * 0.7, 12), .caption, bold: false)).lineLimit(1)
+                    if !words.isEmpty { Text(words).font(.sans(size, .callout)).lineLimit(2).readsNormally() }
+                    Text(detail).font(.sans(max(size * 0.7, 12), .caption, bold: false)).lineLimit(1).readsNormally()
                 }
                 .multilineTextAlignment(isRight ? .trailing : .leading)
                 .foregroundStyle(.white)

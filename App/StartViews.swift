@@ -11,6 +11,7 @@ struct IntroView: View {
                 Spacer()
                 ClockTag(name: String(localized: "Them"), isRight: true)
             }
+            .keepsSides()
         } content: {
             Title("Far apart,\nstill in sight", size: 38)
             Say("Send a photo. It shows up right on their Home Screen, and theirs shows up on yours.").padding(.top, 12)
@@ -140,6 +141,7 @@ struct WaitingView: View {
                     .buttonStyle(GlassButton())
                     .accessibilityLabel("Settings")
             }
+            .keepsSides()
         } content: {
             Title("Saving them\na spot")
             HStack(spacing: 16) {

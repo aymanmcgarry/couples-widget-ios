@@ -57,6 +57,12 @@
             "state": "needs_review",
             "value": "%@ cada mes hasta que canceles en tus suscripciones de Apple. Un solo pago cubre a los dos."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%@⁩ كل شهر حتى الإلغاء من اشتراكات ⁨Apple⁩. دفعة واحدة تشمل الشخصين."
+          }
         }
       }
     },
@@ -115,6 +121,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "%@ cada año hasta que canceles en tus suscripciones de Apple. Un solo pago cubre a los dos."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%@⁩ كل سنة حتى الإلغاء من اشتراكات ⁨Apple⁩. دفعة واحدة تشمل الشخصين."
           }
         }
       }
@@ -175,6 +187,12 @@
             "state": "translated",
             "value": "你們倆都是%@"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%@⁩ عند كليكما"
+          }
         }
       }
     },
@@ -233,6 +251,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "你們倆都是%@。一起看兩張照片"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%@⁩ عند كليكما. شاهدا الصورتين معًا"
           }
         }
       }
@@ -293,6 +317,12 @@
             "state": "translated",
             "value": "Marco «%@»"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إطار ⁨%@⁩"
+          }
         }
       }
     },
@@ -351,6 +381,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@也會收到同一個日期。你們兩人都可以更改或移除。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يصل التاريخ نفسه إلى ⁨%@⁩. يمكن لأي منكما تغييره أو إزالته."
           }
         }
       }
@@ -411,6 +447,12 @@
             "state": "needs_review",
             "value": "%@ tiene Plus y también te cubre a ti. Tus fotos anteriores están desbloqueadas."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اشتراك ⁨Plus⁩ لدى ⁨%@⁩ يشملك أيضًا. صورك الأقدم مفتوحة الآن."
+          }
         }
       }
     },
@@ -469,6 +511,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ es para dos personas. Para unirte a otra persona, deja antes de compartir con %2$@ en Ajustes."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%1$@⁩ لشخصين فقط. للانضمام إلى شخص آخر، يجب أولًا إيقاف المشاركة مع ⁨%2$@⁩ من الإعدادات."
           }
         }
       }
@@ -529,6 +577,12 @@
             "state": "translated",
             "value": "%@ necesita permiso para añadir fotos a tu fototeca."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحتاج ⁨%@⁩ إلى إذن لإضافة الصور إلى مكتبتك."
+          }
         }
       }
     },
@@ -587,6 +641,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fotos de %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صور ⁨%@⁩"
           }
         }
       }
@@ -647,6 +707,12 @@
             "state": "translated",
             "value": "%@為你的照片送了愛心"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قلب من ⁨%@⁩ على صورتك"
+          }
         }
       }
     },
@@ -705,6 +771,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ te ha enviado una foto"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وصلتك صورة من ⁨%@⁩"
           }
         }
       }
@@ -765,6 +837,12 @@
             "state": "translated",
             "value": "%@ allí"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨%@⁩ هناك"
+          }
         }
       }
     },
@@ -823,6 +901,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aquí aparecerá la primera foto de %@."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستظهر هنا أول صورة من ⁨%@⁩."
           }
         }
       }
@@ -883,6 +967,12 @@
             "state": "translated",
             "value": "El almacenamiento de iCloud de %@ está lleno, así que no se pueden enviar fotos. Esperan en este móvil y se enviarán solas cuando haya espacio."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مساحة ⁨iCloud⁩ لدى ⁨%@⁩ ممتلئة، لذلك لا يمكن إرسال الصور. ستبقى على هذا الهاتف وتُرسل تلقائيًا عند توفر مساحة."
+          }
         }
       }
     },
@@ -941,6 +1031,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "El almacenamiento de iCloud de %@ está lleno, así que todavía no puedes unirte. El enlace seguirá funcionando cuando haya espacio."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مساحة ⁨iCloud⁩ لدى ⁨%@⁩ ممتلئة، لذلك لا يمكن الانضمام الآن. سيظل الرابط صالحًا عند توفر مساحة."
           }
         }
       }
@@ -1001,6 +1097,48 @@
             "state": "translated",
             "value": "%lld 天"
           }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يوم"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يوم واحد"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يومان"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld أيام"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يومًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يوم"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1059,6 +1197,48 @@
           "stringUnit": {
             "state": "translated",
             "value": "在一起 %lld 天"
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يوم معًا"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يوم واحد معًا"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يومان معًا"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld أيام معًا"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يومًا معًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يوم معًا"
+                }
+              }
+            }
           }
         }
       }
@@ -1119,6 +1299,48 @@
             "state": "translated",
             "value": "%1$lld ideas: %2$@"
           }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld فكرة: ⁨%2$@⁩"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "فكرة واحدة: ⁨%2$@⁩"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "فكرتان: ⁨%2$@⁩"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld أفكار: ⁨%2$@⁩"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld فكرة: ⁨%2$@⁩"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld فكرة: ⁨%2$@⁩"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1177,6 +1399,48 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld fotos anteriores"
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld صورة أقدم"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "صورة أقدم واحدة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "صورتان أقدم"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld صور أقدم"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld صورة أقدم"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld صورة أقدم"
+                }
+              }
+            }
           }
         }
       }
@@ -1237,6 +1501,48 @@
             "state": "translated",
             "value": "%lld fotos están esperando cobertura. Se envían solas."
           }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld صورة في انتظار الشبكة. ستُرسل تلقائيًا."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "صورة واحدة في انتظار الشبكة. ستُرسل تلقائيًا."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "صورتان في انتظار الشبكة. ستُرسلان تلقائيًا."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld صور في انتظار الشبكة. ستُرسل تلقائيًا."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld صورة في انتظار الشبكة. ستُرسل تلقائيًا."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld صورة في انتظار الشبكة. ستُرسل تلقائيًا."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1295,6 +1601,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 天"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يوم واحد"
           }
         }
       }
@@ -1355,6 +1667,12 @@
             "state": "translated",
             "value": "在一起 1 天"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يوم واحد معًا"
+          }
         }
       }
     },
@@ -1413,6 +1731,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "1 marco nuevo y 10 ideas nuevas para fotos cada mes"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إطار صور جديد و10 أفكار جديدة للصور كل شهر"
           }
         }
       }
@@ -1473,6 +1797,12 @@
             "state": "translated",
             "value": "1 foto anterior"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صورة أقدم واحدة"
+          }
         }
       }
     },
@@ -1531,6 +1861,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "1. Descarga %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. تنزيل ⁨%@⁩"
           }
         }
       }
@@ -1591,6 +1927,12 @@
             "state": "translated",
             "value": "1. Mantén pulsado un espacio vacío"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. المس مطولًا مكانًا فارغًا"
+          }
         }
       }
     },
@@ -1649,6 +1991,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "2. Toca Editar y luego Añadir widget"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. اضغط على \"تعديل\"، ثم \"إضافة أداة\""
           }
         }
       }
@@ -1709,6 +2057,12 @@
             "state": "translated",
             "value": "2. Toca este"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. الضغط على هذا الرابط"
+          }
         }
       }
     },
@@ -1767,6 +2121,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "3. Busca %@, tócalo y toca Añadir widget"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3. ابحث عن ⁨%@⁩، ثم اضغط عليه، ثم \"إضافة أداة\""
           }
         }
       }
@@ -1827,6 +2187,12 @@
             "state": "translated",
             "value": "¿Unas palabras?"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بضع كلمات؟"
+          }
         }
       }
     },
@@ -1885,6 +2251,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Una foto nueva"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صورة جديدة"
           }
         }
       }
@@ -1945,6 +2317,12 @@
             "state": "translated",
             "value": "Añadir widget"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة أداة"
+          }
         }
       }
     },
@@ -2003,6 +2381,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "加入日期"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة تاريخ"
           }
         }
       }
@@ -2063,6 +2447,12 @@
             "state": "translated",
             "value": "Añadir el widget ancho"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة الأداة العريضة"
+          }
         }
       }
     },
@@ -2121,6 +2511,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Todas las fotos"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل الصور"
           }
         }
       }
@@ -2181,6 +2577,12 @@
             "state": "translated",
             "value": "Bloquear también a %@"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حظر ⁨%@⁩ أيضًا"
+          }
         }
       }
     },
@@ -2239,6 +2641,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Respuestas a preguntas frecuentes"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إجابات عن الأسئلة الشائعة"
           }
         }
       }
@@ -2299,6 +2707,12 @@
             "state": "needs_review",
             "value": "Cualquiera puede denunciar una foto o bloquear a la otra persona en cualquier momento. Leemos cada denuncia y actuamos en menos de 24 horas. Si muestra un abuso, cerramos el acceso a esta app de la cuenta de Apple que la envió. Desde entonces no puede enviar ni recibir aquí en ningún móvil."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكن لأي شخص الإبلاغ عن صورة أو حظر الطرف الآخر في أي وقت. نقرأ كل بلاغ ونتخذ إجراءً خلال 24 ساعة. إذا تبيّن وجود إساءة، نغلق حساب ⁨Apple⁩ الخاص بالمرسل في هذا التطبيق، فلا يمكنه الإرسال أو الاستقبال هنا من أي هاتف."
+          }
         }
       }
     },
@@ -2357,6 +2771,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Apple decide cada cuánto cambian los widgets, así que una foto nueva puede tardar un rato en aparecer ahí. Al abrir la app siempre la recibes."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحدد ⁨Apple⁩ عدد مرات تحديث الأدوات، لذلك قد يتأخر ظهور صورة جديدة هناك. فتح التطبيق يجلبها دائمًا."
           }
         }
       }
@@ -2417,6 +2837,12 @@
             "state": "needs_review",
             "value": "También se aplican las condiciones estándar de Apple"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنطبق أيضًا شروط ⁨Apple⁩ القياسية"
+          }
         }
       }
     },
@@ -2475,6 +2901,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pedir un enlace nuevo"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طلب رابط جديد"
           }
         }
       }
@@ -2535,6 +2967,12 @@
             "state": "translated",
             "value": "Atrás"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رجوع"
+          }
         }
       }
     },
@@ -2593,6 +3031,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trata bien a la otra persona"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاحترام واجب"
           }
         }
       }
@@ -2653,6 +3097,12 @@
             "state": "translated",
             "value": "Bloquear"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حظر"
+          }
         }
       }
     },
@@ -2711,6 +3161,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bloquear a %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حظر ⁨%@⁩"
           }
         }
       }
@@ -2771,6 +3227,12 @@
             "state": "translated",
             "value": "¿Bloquear a %@?"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد حظر ⁨%@⁩؟"
+          }
         }
       }
     },
@@ -2829,6 +3291,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Personas bloqueadas"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأشخاص المحظورون"
           }
         }
       }
@@ -2889,6 +3357,12 @@
             "state": "translated",
             "value": "藍色"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أزرق"
+          }
         }
       }
     },
@@ -2947,6 +3421,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Los dos"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لكليكما"
           }
         }
       }
@@ -3007,6 +3487,12 @@
             "state": "needs_review",
             "value": "Al continuar, aceptas las condiciones"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بالمتابعة، أنت توافق على الشروط"
+          }
         }
       }
     },
@@ -3065,6 +3551,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancelar"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلغاء"
           }
         }
       }
@@ -3125,6 +3617,12 @@
             "state": "translated",
             "value": "¿Cancelar\nla invitación?"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد\nإلغاء الدعوة؟"
+          }
         }
       }
     },
@@ -3183,6 +3681,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancelar la invitación"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلغاء الدعوة"
           }
         }
       }
@@ -3243,6 +3747,12 @@
             "state": "translated",
             "value": "Cerrar"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إغلاق"
+          }
         }
       }
     },
@@ -3301,6 +3811,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Contáctanos"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتصل بنا"
           }
         }
       }
@@ -3361,6 +3877,12 @@
             "state": "translated",
             "value": "Continuar"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متابعة"
+          }
         }
       }
     },
@@ -3419,6 +3941,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copiar o eliminar todas las fotos"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخ كل الصور أو حذفها"
           }
         }
       }
@@ -3479,6 +4007,12 @@
             "state": "translated",
             "value": "Cómo copiar y eliminar tus datos"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخ بياناتك وحذفها"
+          }
         }
       }
     },
@@ -3537,6 +4071,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copiando…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ النسخ…"
           }
         }
       }
@@ -3597,6 +4137,12 @@
             "state": "translated",
             "value": "Foto tapada. Puede ser sensible."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صورة مغطاة. قد تكون حساسة."
+          }
         }
       }
     },
@@ -3655,6 +4201,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Las fotos tapadas no se incluyen hasta que decidas verlas."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تُنسخ الصور المغطاة حتى تختار إظهارها."
           }
         }
       }
@@ -3715,6 +4267,12 @@
             "state": "translated",
             "value": "Eliminar"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف"
+          }
         }
       }
     },
@@ -3773,6 +4331,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eliminar todas las fotos"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف كل الصور"
           }
         }
       }
@@ -3833,6 +4397,12 @@
             "state": "translated",
             "value": "¿Eliminar todas las fotos?"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد حذف كل الصور؟"
+          }
         }
       }
     },
@@ -3891,6 +4461,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "¿Eliminar esta foto?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد حذف هذه الصورة؟"
           }
         }
       }
@@ -3951,6 +4527,12 @@
             "state": "translated",
             "value": "OK"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم"
+          }
         }
       }
     },
@@ -4009,6 +4591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "畫上幾筆"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرسم على الصورة"
           }
         }
       }
@@ -4069,6 +4657,12 @@
             "state": "translated",
             "value": "在照片上畫畫"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرسم على الصورة"
+          }
         }
       }
     },
@@ -4127,6 +4721,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "繪圖區"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "منطقة الرسم"
           }
         }
       }
@@ -4187,6 +4787,12 @@
             "state": "translated",
             "value": "Cada invitación funciona una sola vez, para una sola persona. Pide una nueva y funcionará al momento."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل دعوة تصلح لشخص واحد، ولمرة واحدة. اطلب دعوة جديدة وستعمل على الفور."
+          }
         }
       }
     },
@@ -4245,6 +4851,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anteriores"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سابقًا"
           }
         }
       }
@@ -4305,6 +4917,12 @@
             "state": "translated",
             "value": "Escríbenos"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مراسلتنا بالبريد"
+          }
         }
       }
     },
@@ -4363,6 +4981,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "每個月的 App 更新都會為 Plus 加入 1 個相框和 10 個拍照點子。只要有 Plus 就能使用。已經傳送的照片會保留相框。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل شهر، يضيف تحديث للتطبيق إلى ⁨Plus⁩ إطار صور واحدًا و10 أفكار للصور. يمكنك استخدامها طوال مدة اشتراكك في ⁨Plus⁩. الصور التي أرسلتها تحتفظ بإطاراتها."
           }
         }
       }
@@ -4423,6 +5047,12 @@
             "state": "needs_review",
             "value": "Todas las fotos desbloqueadas, no solo las últimas %lld"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل الصور مفتوحة، وليس آخر %lld فقط"
+          }
         }
       }
     },
@@ -4481,6 +5111,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lejos,\npero a la vista"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رغم المسافة،\nأنتما معًا"
           }
         }
       }
@@ -4541,6 +5177,12 @@
             "state": "translated",
             "value": "Primera luz"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أول الضوء"
+          }
         }
       }
     },
@@ -4599,6 +5241,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nombre"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاسم الأول"
           }
         }
       }
@@ -4659,6 +5307,12 @@
             "state": "translated",
             "value": "Primera foto"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أول صورة"
+          }
         }
       }
     },
@@ -4717,6 +5371,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Flash apagado"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفلاش متوقف"
           }
         }
       }
@@ -4777,6 +5437,12 @@
             "state": "translated",
             "value": "Flash encendido"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفلاش يعمل"
+          }
         }
       }
     },
@@ -4835,6 +5501,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "De %1$@, %2$@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من ⁨%1$@⁩، ⁨%2$@⁩"
           }
         }
       }
@@ -4895,6 +5567,12 @@
             "state": "translated",
             "value": "De ti, %@"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "منك، ⁨%@⁩"
+          }
         }
       }
     },
@@ -4953,6 +5631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Condiciones completas en nuestra web"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشروط الكاملة على موقعنا"
           }
         }
       }
@@ -5013,6 +5697,12 @@
             "state": "translated",
             "value": "Vuelve al mensaje que has recibido y toca el segundo enlace. Te trae directamente aquí."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ارجع إلى الرسالة التي وصلتك واضغط على الرابط الثاني. سينقلك إلى هنا مباشرة."
+          }
         }
       }
     },
@@ -5071,6 +5761,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Entendido"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فهمت"
           }
         }
       }
@@ -5131,6 +5827,12 @@
             "state": "translated",
             "value": "Página de ayuda"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صفحة المساعدة"
+          }
         }
       }
     },
@@ -5189,6 +5891,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ocultar las ideas"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إخفاء الأفكار"
           }
         }
       }
@@ -5249,6 +5957,12 @@
             "state": "translated",
             "value": "Cómo añadir el widget"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طريقة إضافة الأداة"
+          }
         }
       }
     },
@@ -5307,6 +6021,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tengo una invitación"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وصلتني دعوة"
           }
         }
       }
@@ -5367,6 +6087,12 @@
             "state": "translated",
             "value": "Te he puesto una foto en el móvil. Primero descarga %1$@ y luego toca el segundo enlace.\n\n1. Descarga %2$@: %3$@\n2. Abre mi foto: %4$@"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وضعت لك صورة على هاتفك. نزّل %1$@ أولًا، ثم اضغط على الرابط الثاني.\n\n1. تنزيل %2$@:\n%3$@\n2. فتح صورتي:\n%4$@"
+          }
         }
       }
     },
@@ -5425,6 +6151,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Si has activado el “Aviso de contenido sensible” de Apple, tu móvil revisa solo las fotos nuevas y tapa las que puedan contener desnudos. El resultado nunca sale de tu móvil."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عند تشغيل \"تحذير المحتوى الحساس\" من ⁨Apple⁩، يفحص هاتفك الصور الجديدة بنفسه ويغطي ما قد يحتوي على عُري. لا تغادر النتيجة هاتفك أبدًا."
           }
         }
       }
@@ -5485,6 +6217,12 @@
             "state": "translated",
             "value": "Invitar a alguien"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دعوة شخص"
+          }
         }
       }
     },
@@ -5543,6 +6281,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Se borra de los dos móviles, a menos que uno de vosotros ya la haya guardado en Fotos."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستُحذف من الهاتفين، إلا إذا حفظها أحدكما في الصور من قبل."
           }
         }
       }
@@ -5603,6 +6347,12 @@
             "state": "translated",
             "value": "Se borra de este %@, a menos que ya la hayas guardado en Fotos."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستُحذف من هذا الـ ⁨%@⁩، إلا إذا حفظتها في الصور من قبل."
+          }
         }
       }
     },
@@ -5661,6 +6411,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se ha podido guardar"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر الحفظ"
           }
         }
       }
@@ -5721,6 +6477,12 @@
             "state": "translated",
             "value": "También cubre a tu pareja en cuanto se una."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يشمل شريكك أيضًا بمجرد الانضمام."
+          }
         }
       }
     },
@@ -5779,6 +6541,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Es acoso o una amenaza"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنمّر أو تهديد"
           }
         }
       }
@@ -5839,6 +6607,12 @@
             "state": "translated",
             "value": "Es ilegal"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "محتوى غير قانوني"
+          }
         }
       }
     },
@@ -5897,6 +6671,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Es sexual o violenta"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "محتوى جنسي أو عنيف"
           }
         }
       }
@@ -5957,6 +6737,12 @@
             "state": "translated",
             "value": "Unirme"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انضمام"
+          }
         }
       }
     },
@@ -6015,6 +6801,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unirme a %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الانضمام إلى ⁨%@⁩"
           }
         }
       }
@@ -6075,6 +6867,12 @@
             "state": "translated",
             "value": "Únete para que cada uno ponga fotos en la pantalla de inicio del otro. Solo vosotros dos podéis verlas."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بالانضمام، تظهر صور كل منكما على الشاشة الرئيسية للآخر. لا يراها أحد غيركما."
+          }
         }
       }
     },
@@ -6133,6 +6931,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conservarla"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إبقاء الدعوة"
           }
         }
       }
@@ -6193,6 +6997,12 @@
             "state": "translated",
             "value": "Dejarla tapada"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إبقاؤها مغطاة"
+          }
         }
       }
     },
@@ -6251,6 +7061,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Entérate en cuanto\nllegue una foto"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اعرف لحظة\nوصول صورة"
           }
         }
       }
@@ -6311,6 +7127,12 @@
             "state": "translated",
             "value": "Más tarde"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لاحقًا"
+          }
         }
       }
     },
@@ -6369,6 +7191,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "離開範例"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخروج من المثال"
           }
         }
       }
@@ -6429,6 +7257,12 @@
             "state": "translated",
             "value": "Crear un enlace nuevo"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنشاء رابط جديد"
+          }
         }
       }
     },
@@ -6487,6 +7321,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "¿Crear un enlace nuevo?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد إنشاء رابط جديد؟"
           }
         }
       }
@@ -6547,6 +7387,12 @@
             "state": "translated",
             "value": "Hombre"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رجل"
+          }
         }
       }
     },
@@ -6605,6 +7451,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Gestionar suscripción"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إدارة الاشتراك"
           }
         }
       }
@@ -6665,6 +7517,12 @@
             "state": "translated",
             "value": "Novedades de cada mes"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجديد كل شهر"
+          }
         }
       }
     },
@@ -6723,6 +7581,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "最新"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأحدث"
           }
         }
       }
@@ -6783,6 +7647,12 @@
             "state": "translated",
             "value": "Siguiente"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التالي"
+          }
         }
       }
     },
@@ -6841,6 +7711,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "No se ha encontrado ninguna compra de Plus en esta cuenta de Apple."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم نجد أي اشتراك ⁨Plus⁩ لحساب ⁨Apple⁩ هذا."
           }
         }
       }
@@ -6901,6 +7777,12 @@
             "state": "translated",
             "value": "Sin anuncios, sin rastreo, sin venta de datos, sin cuenta."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا إعلانات، لا تتبّع، لا بيع للبيانات، ولا حساب."
+          }
         }
       }
     },
@@ -6959,6 +7841,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aquí no hay cámara. Elige una foto."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد كاميرا هنا. يمكنك اختيار صورة بدلًا من ذلك."
           }
         }
       }
@@ -7019,6 +7907,12 @@
             "state": "translated",
             "value": "Sin marco"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بلا إطار"
+          }
         }
       }
     },
@@ -7077,6 +7971,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ya no se podrán enviar fotos en ninguna dirección. Tus fotos desaparecerán de su widget la próxima vez que se actualice. Cada uno conserva las fotos que ya están en su móvil."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لن يمكن إرسال صور جديدة في الاتجاهين. ستختفي صورك من الأداة لدى الطرف الآخر عند تحديثها التالي. يحتفظ كل منكما بالصور الموجودة على هاتفه."
           }
         }
       }
@@ -7137,6 +8037,12 @@
             "state": "translated",
             "value": "Ya no llegarán fotos nuevas de %1$@. Las que tienes siguen en este %2$@."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لن تصل صور جديدة من ⁨%1$@⁩. الصور التي لديك ما زالت على هذا الـ ⁨%2$@⁩."
+          }
         }
       }
     },
@@ -7195,6 +8101,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nadie más sabe que se ha tapado."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يعرف أحد غيرك أنها كانت مغطاة."
           }
         }
       }
@@ -7255,6 +8167,12 @@
             "state": "translated",
             "value": "No has bloqueado a nadie."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد أي شخص محظور."
+          }
         }
       }
     },
@@ -7313,6 +8231,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ninguno"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بلا"
           }
         }
       }
@@ -7373,6 +8297,12 @@
             "state": "translated",
             "value": "Ahora no"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليس الآن"
+          }
         }
       }
     },
@@ -7431,6 +8361,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Todavía no"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليس بعد"
           }
         }
       }
@@ -7491,6 +8427,12 @@
             "state": "translated",
             "value": "Todavía no hay nada"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا شيء هنا بعد"
+          }
         }
       }
     },
@@ -7549,6 +8491,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Nada, a menos que denuncies una foto. Una denuncia nos envía esa foto con sus palabras, tu motivo y un código de iCloud de cada uno de vosotros. Solo lo usamos para atender la denuncia y después lo eliminamos, a menos que la ley nos obligue a conservarlo. Si cerramos una cuenta en esta app, guardamos un código irreversible de ella para que siga cerrada."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا شيء، إلا إذا أبلغت عن صورة. يرسل إلينا البلاغ تلك الصورة وكلماتها وسبب البلاغ ورمزًا من ⁨iCloud⁩ لكل منكما. نستخدمها لمعالجة البلاغ فقط، ونحذفها بعد ذلك، إلا إذا ألزمنا القانون بالاحتفاظ بها. إذا أغلقنا حسابًا في هذا التطبيق، نحتفظ برمز مشفّر له ليبقى مغلقًا."
           }
         }
       }
@@ -7609,6 +8557,12 @@
             "state": "translated",
             "value": "通知"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإشعارات"
+          }
         }
       }
     },
@@ -7667,6 +8621,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ahora invita\na tu pareja"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "والآن\nأرسل الدعوة"
           }
         }
       }
@@ -7727,6 +8687,12 @@
             "state": "translated",
             "value": "OK"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موافق"
+          }
         }
       }
     },
@@ -7785,6 +8751,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Desactivado"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوقفة"
           }
         }
       }
@@ -7845,6 +8817,12 @@
             "state": "translated",
             "value": "Tus favoritas de antes vuelven los días tranquilos"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صور قديمة تحبها تعود في الأيام الهادئة"
+          }
         }
       }
     },
@@ -7903,6 +8881,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Activado"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مفعّل"
           }
         }
       }
@@ -7963,6 +8947,12 @@
             "state": "translated",
             "value": "%@的主畫面"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "على شاشة ⁨%@⁩ الرئيسية"
+          }
         }
       }
     },
@@ -8021,6 +9011,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Activo para ti.\nActivo para %@."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مفعّل لك.\nمفعّل لـ ⁨%@⁩."
           }
         }
       }
@@ -8081,6 +9077,12 @@
             "state": "needs_review",
             "value": "Un solo pago cubre a los dos."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دفعة واحدة تشمل الشخصين."
+          }
         }
       }
     },
@@ -8139,6 +9141,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "只有照片或愛心送達時才會通知你，沒有其他通知。這也能讓小工具更快更新。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إشعار عند وصول صورة أو قلب، ولا شيء غير ذلك. يساعد هذا أيضًا على تحديث الأداة بسرعة أكبر."
           }
         }
       }
@@ -8199,6 +9207,12 @@
             "state": "translated",
             "value": "Solo cambia el dibujo en este %@."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يغيّر الرسم على هذا الـ ⁨%@⁩ فقط."
+          }
         }
       }
     },
@@ -8257,6 +9271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abrir Mensajes"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح الرسائل"
           }
         }
       }
@@ -8317,6 +9337,12 @@
             "state": "translated",
             "value": "Abrir Ajustes"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح الإعدادات"
+          }
         }
       }
     },
@@ -8375,6 +9401,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abre la foto y toca Denunciar esta foto"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح الصورة، ثم اضغط على \"الإبلاغ عن هذه الصورة\""
           }
         }
       }
@@ -8435,6 +9467,12 @@
             "state": "translated",
             "value": "Abre la foto"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفتح الصورة"
+          }
         }
       }
     },
@@ -8493,6 +9531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Días normales"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أيام عادية"
           }
         }
       }
@@ -8553,6 +9597,12 @@
             "state": "translated",
             "value": "Foto"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صورة"
+          }
         }
       }
     },
@@ -8611,6 +9661,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Marco"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إطار الصورة"
           }
         }
       }
@@ -8671,6 +9727,12 @@
             "state": "translated",
             "value": "Foto de %1$@. %2$@ %3$@"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صورة من ⁨%1$@⁩. ⁨%2$@⁩ ⁨%3$@⁩"
+          }
         }
       }
     },
@@ -8729,6 +9791,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Idea para tu foto: %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فكرة صورة: ⁨%@⁩"
           }
         }
       }
@@ -8789,6 +9857,12 @@
             "state": "translated",
             "value": "Aquí aparecen las fotos que envías y recibes."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصور التي ترسلها وتستقبلها تظهر هنا."
+          }
         }
       }
     },
@@ -8848,6 +9922,12 @@
             "state": "translated",
             "value": "Elegir una foto"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختيار صورة"
+          }
         }
       }
     },
@@ -8903,6 +9983,12 @@
           }
         },
         "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus"
+          }
+        },
+        "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "Plus"
@@ -8966,6 +10052,12 @@
             "state": "needs_review",
             "value": "Plus no se cancela solo. Puedes hacerlo en tus suscripciones de Apple."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يُلغى اشتراك ⁨Plus⁩ تلقائيًا. يمكنك إلغاؤه من اشتراكات ⁨Apple⁩."
+          }
         }
       }
     },
@@ -9024,6 +10116,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Plus es una suscripción mensual o anual que se cobra en tu cuenta de Apple. Se renueva hasta que la canceles, al menos un día antes de que termine el periodo, en tus suscripciones de Apple. Un solo pago cubre a los dos mientras compartáis. Si dejáis de compartir, Plus se queda con quien pagó."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⁨Plus⁩ اشتراك شهري أو سنوي تُخصم قيمته من حساب ⁨Apple⁩ الخاص بك. يتجدد حتى تلغيه قبل نهاية المدة بيوم واحد على الأقل، من اشتراكات ⁨Apple⁩. دفعة واحدة تشمل الشخصين طوال فترة المشاركة. إذا توقفت المشاركة، يبقى الاشتراك مع من دفع."
           }
         }
       }
@@ -9084,6 +10182,12 @@
             "state": "needs_review",
             "value": "Plus está activo"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اشتراك ⁨Plus⁩ مفعّل"
+          }
         }
       }
     },
@@ -9142,6 +10246,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Plus está activo."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اشتراك ⁨Plus⁩ مفعّل."
           }
         }
       }
@@ -9202,6 +10312,12 @@
             "state": "translated",
             "value": "No se han podido cargar los precios. Comprueba tu conexión."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر تحميل الأسعار. تحقق من الاتصال."
+          }
         }
       }
     },
@@ -9260,6 +10376,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Privacidad"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخصوصية"
           }
         }
       }
@@ -9320,6 +10442,12 @@
             "state": "translated",
             "value": "Privacidad y condiciones"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخصوصية والشروط"
+          }
         }
       }
     },
@@ -9378,6 +10506,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Página de privacidad"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صفحة الخصوصية"
           }
         }
       }
@@ -9438,6 +10572,12 @@
             "state": "translated",
             "value": "Ponerla en mi pantalla de inicio"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافتها إلى شاشتي الرئيسية"
+          }
         }
       }
     },
@@ -9496,6 +10636,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Preguntas, problemas o algo que te haya preocupado. Una persona lee cada mensaje."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أسئلة أو مشكلات أو أي شيء أقلقك. يقرأ شخص حقيقي كل رسالة."
           }
         }
       }
@@ -9556,6 +10702,12 @@
             "state": "translated",
             "value": "Lista para enviar"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جاهزة للإرسال"
+          }
         }
       }
     },
@@ -9614,6 +10766,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "紅色"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أحمر"
           }
         }
       }
@@ -9674,6 +10832,12 @@
             "state": "translated",
             "value": "移除日期"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إزالة التاريخ"
+          }
         }
       }
     },
@@ -9732,6 +10896,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Volver a mostrar fotos antiguas"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعادة عرض الصور القديمة"
           }
         }
       }
@@ -9792,6 +10962,12 @@
             "state": "translated",
             "value": "Denunciar una foto"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإبلاغ عن صورة"
+          }
         }
       }
     },
@@ -9850,6 +11026,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Denuncia enviada"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم إرسال البلاغ"
           }
         }
       }
@@ -9910,6 +11092,12 @@
             "state": "translated",
             "value": "Denunciar esta foto"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإبلاغ عن هذه الصورة"
+          }
         }
       }
     },
@@ -9968,6 +11156,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Denuncias y cuentas cerradas"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البلاغات والحسابات المغلقة"
           }
         }
       }
@@ -10028,6 +11222,12 @@
             "state": "needs_review",
             "value": "Restaurar"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استعادة"
+          }
         }
       }
     },
@@ -10086,6 +11286,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Restaurar compra"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استعادة الشراء"
           }
         }
       }
@@ -10146,6 +11352,12 @@
             "state": "needs_review",
             "value": "Está a salvo en este %@. Con Plus se abre."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "محفوظة على هذا الـ ⁨%@⁩. يفتحها ⁨Plus⁩."
+          }
         }
       }
     },
@@ -10204,6 +11416,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Están a salvo en este %@. Con Plus se abren."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "محفوظة على هذا الـ ⁨%@⁩. يفتحها ⁨Plus⁩."
           }
         }
       }
@@ -10264,6 +11482,12 @@
             "state": "translated",
             "value": "同一時刻"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في الساعة نفسها"
+          }
         }
       }
     },
@@ -10322,6 +11546,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Guardar"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ"
           }
         }
       }
@@ -10382,6 +11612,12 @@
             "state": "translated",
             "value": "Guardar una copia de todas las fotos"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ نسخة من كل الصور"
+          }
         }
       }
     },
@@ -10440,6 +11676,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "儲存每一張照片的備份，包括你的和另一半的，連同文字、愛心和時間。這是一個檔案，你可以存到「檔案」或傳到任何地方。永遠免費。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احفظ نسخة من كل الصور، صورك وصور الطرف الآخر، مع الكلمات والقلوب والأوقات. ملف واحد يمكنك الاحتفاظ به في \"الملفات\" أو إرساله إلى أي مكان. مجانًا، دائمًا."
           }
         }
       }
@@ -10500,6 +11742,12 @@
             "state": "translated",
             "value": "Guardar en Fotos"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ في الصور"
+          }
         }
       }
     },
@@ -10558,6 +11806,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Guardada"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الحفظ"
           }
         }
       }
@@ -10618,6 +11872,12 @@
             "state": "translated",
             "value": "Guardando el sitio\nde tu pareja"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مكان محجوز\nفي الانتظار"
+          }
         }
       }
     },
@@ -10676,6 +11936,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "看看%@的畫面"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض شاشة ⁨%@⁩"
           }
         }
       }
@@ -10736,6 +12002,12 @@
             "state": "translated",
             "value": "Ver Plus"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض ⁨Plus⁩"
+          }
         }
       }
     },
@@ -10794,6 +12066,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Los dos juntos,\nlado a lado"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنتما معًا،\nجنبًا إلى جنب"
           }
         }
       }
@@ -10854,6 +12132,12 @@
             "state": "translated",
             "value": "Ver nuestras fotos"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض صورنا"
+          }
         }
       }
     },
@@ -10912,6 +12196,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ver las ideas"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض الأفكار"
           }
         }
       }
@@ -10972,6 +12262,12 @@
             "state": "translated",
             "value": "查看最新的相框和點子"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض أحدث إطار وأفكار"
+          }
         }
       }
     },
@@ -11030,6 +12326,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enviar"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال"
           }
         }
       }
@@ -11090,6 +12392,12 @@
             "state": "translated",
             "value": "送出愛心"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال قلب"
+          }
         }
       }
     },
@@ -11148,6 +12456,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Envía una foto. Aparece en su pantalla de inicio, y la suya aparece en la tuya."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرسل صورة، فتظهر على الشاشة الرئيسية لدى الطرف الآخر، وتظهر صورته على شاشتك."
           }
         }
       }
@@ -11208,6 +12522,12 @@
             "state": "translated",
             "value": "Enviar comentarios"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال ملاحظات"
+          }
         }
       }
     },
@@ -11266,6 +12586,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Envíaselo a tu pareja. Abre tu foto en su móvil."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرسله إلى شريكك. سيفتح صورتك على هاتفه."
           }
         }
       }
@@ -11326,6 +12652,12 @@
             "state": "translated",
             "value": "Enviar denuncia"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال البلاغ"
+          }
         }
       }
     },
@@ -11384,6 +12716,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enviar la invitación"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال الدعوة"
           }
         }
       }
@@ -11444,6 +12782,12 @@
             "state": "translated",
             "value": "Volver a enviar el enlace"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال الرابط مرة أخرى"
+          }
         }
       }
     },
@@ -11502,6 +12846,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enviar a %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال إلى ⁨%@⁩"
           }
         }
       }
@@ -11562,6 +12912,12 @@
             "state": "translated",
             "value": "不用照片，只傳文字"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال كلمات بلا صورة"
+          }
         }
       }
     },
@@ -11620,6 +12976,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enviando…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ الإرسال…"
           }
         }
       }
@@ -11680,6 +13042,12 @@
             "state": "translated",
             "value": "Fotos sensibles"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصور الحساسة"
+          }
         }
       }
     },
@@ -11738,6 +13106,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enviada: %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُرسلت ⁨%@⁩"
           }
         }
       }
@@ -11798,6 +13172,12 @@
             "state": "translated",
             "value": "傳送時間相差%@，卻是你們各自一天中的同一時刻。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بين الصورتين ⁨%@⁩، وكلتاهما في الساعة نفسها من يوم كل منكما."
+          }
         }
       }
     },
@@ -11856,6 +13236,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajustes"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإعدادات"
           }
         }
       }
@@ -11916,6 +13302,12 @@
             "state": "translated",
             "value": "Ya no estáis\ncompartiendo"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توقفت\nالمشاركة"
+          }
         }
       }
     },
@@ -11974,6 +13366,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Se deja de compartir al momento, en ambas direcciones. Esa persona no podrá volver a unirse a ti, ni con un enlace nuevo. No le decimos que la has bloqueado.\n\nPuedes deshacerlo en Ajustes."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تتوقف المشاركة فورًا في الاتجاهين. لن يتمكن الطرف الآخر من الانضمام إليك مجددًا، حتى برابط جديد. لا نخبره بأنك حظرته.\n\nيمكنك التراجع عن ذلك من الإعدادات."
           }
         }
       }
@@ -12034,6 +13432,12 @@
             "state": "translated",
             "value": "Se ha dejado de compartir"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم إيقاف المشاركة"
+          }
         }
       }
     },
@@ -12092,6 +13496,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enséñale tu día a %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشاركة يومك مع ⁨%@⁩"
           }
         }
       }
@@ -12152,6 +13562,12 @@
             "state": "translated",
             "value": "Mostrarla"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهارها"
+          }
         }
       }
     },
@@ -12210,6 +13626,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "讓對方看見\n你看見的"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شاركه\nما تراه الآن"
           }
         }
       }
@@ -12270,6 +13692,12 @@
             "state": "translated",
             "value": "Muestra otra idea"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعرض فكرة أخرى"
+          }
         }
       }
     },
@@ -12328,6 +13756,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Widgets uno al lado del otro, grandes y para la pantalla de bloqueo"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدوات جنبًا إلى جنب وكبيرة ولشاشة القفل"
           }
         }
       }
@@ -12388,6 +13822,12 @@
             "state": "translated",
             "value": "Primero inicia\nsesión en iCloud"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب أولًا تسجيل\nالدخول إلى ⁨iCloud⁩"
+          }
         }
       }
     },
@@ -12446,6 +13886,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "從今天開始"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "منذ اليوم"
           }
         }
       }
@@ -12506,6 +13952,12 @@
             "state": "translated",
             "value": "Alguien a quien bloqueaste ha usado tu invitación, así que se ha desactivado. No se ha compartido nada."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدم شخص حظرته دعوتك، لذلك تم إيقافها. لم تتم مشاركة أي شيء."
+          }
         }
       }
     },
@@ -12564,6 +14016,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Otra cosa"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سبب آخر"
           }
         }
       }
@@ -12624,6 +14082,12 @@
             "state": "translated",
             "value": "Algo nuevo de tu pareja"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شيء جديد من شريكك"
+          }
         }
       }
     },
@@ -12682,6 +14146,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Algo junto a lo que pasas cada día"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شيء تمر به كل يوم"
           }
         }
       }
@@ -12742,6 +14212,12 @@
             "state": "translated",
             "value": "Prefiero empezar yo"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدء مشاركة جديدة بدلًا من ذلك"
+          }
         }
       }
     },
@@ -12800,6 +14276,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dejar de compartir"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيقاف المشاركة"
           }
         }
       }
@@ -12860,6 +14342,12 @@
             "state": "translated",
             "value": "¿Dejar de compartir\ncon %@?"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد إيقاف\nالمشاركة مع ⁨%@⁩؟"
+          }
         }
       }
     },
@@ -12918,6 +14406,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "以每月 %@ 訂閱"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاشتراك مقابل ⁨%@⁩ في الشهر"
           }
         }
       }
@@ -12978,6 +14472,12 @@
             "state": "needs_review",
             "value": "以每年 %@ 訂閱"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاشتراك مقابل ⁨%@⁩ في السنة"
+          }
         }
       }
     },
@@ -13036,6 +14536,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cambiar de cámara"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبديل الكاميرا"
           }
         }
       }
@@ -13096,6 +14602,12 @@
             "state": "translated",
             "value": "Hacer foto"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التقاط صورة"
+          }
         }
       }
     },
@@ -13154,6 +14666,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hacer la primera foto"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التقاط أول صورة"
           }
         }
       }
@@ -13214,6 +14732,12 @@
             "state": "translated",
             "value": "收回愛心"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التراجع عن القلب"
+          }
         }
       }
     },
@@ -13272,6 +14796,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toca para empezar"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط للبدء"
           }
         }
       }
@@ -13332,6 +14862,12 @@
             "state": "translated",
             "value": "Avisarme cuando se una"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إشعاري عند الانضمام"
+          }
         }
       }
     },
@@ -13390,6 +14926,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Condiciones"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشروط"
           }
         }
       }
@@ -13450,6 +14992,12 @@
             "state": "translated",
             "value": "Gracias. Leemos cada denuncia y actuamos en menos de 24 horas. Si alguien está en peligro ahora mismo, llama al número de emergencias de tu zona."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شكرًا لك. نقرأ كل بلاغ ونتخذ إجراءً خلال 24 ساعة. إذا كان هناك من يتعرض للخطر الآن، فاتصل برقم الطوارئ المحلي."
+          }
         }
       }
     },
@@ -13508,6 +15056,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No ha funcionado"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم ينجح ذلك"
           }
         }
       }
@@ -13568,6 +15122,12 @@
             "state": "translated",
             "value": "Ese enlace ya se ha usado. ¿Me mandas uno nuevo?"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سبق استخدام ذلك الرابط. هل يمكنك إرسال رابط جديد إليّ؟"
+          }
         }
       }
     },
@@ -13626,6 +15186,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se ha podido abrir esa foto. Prueba con otra."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر فتح تلك الصورة. يُرجى تجربة صورة أخرى."
           }
         }
       }
@@ -13686,6 +15252,12 @@
             "state": "translated",
             "value": "No se ha podido leer esa foto. Prueba con otra."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّرت قراءة تلك الصورة. يُرجى تجربة صورة أخرى."
+          }
         }
       }
     },
@@ -13744,6 +15316,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "流程就是這樣"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هكذا يعمل الإبلاغ"
           }
         }
       }
@@ -13804,6 +15382,12 @@
             "state": "translated",
             "value": "La cámara\nestá desactivada"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكاميرا\nمتوقفة"
+          }
         }
       }
     },
@@ -13862,6 +15446,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "El café que le darías"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فنجان قهوة تودّ لو تقدّمه بيدك"
           }
         }
       }
@@ -13922,6 +15512,12 @@
             "state": "translated",
             "value": "No se ha podido hacer la copia"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر إنشاء النسخة"
+          }
         }
       }
     },
@@ -13980,6 +15576,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "範例照片出自 Flickr 上的 2benny、Noam, Jemima & Lila、Petra Bensted 和 Hugo A. Quintero G.，經裁切或修圖，依 CC BY 2.0 授權使用。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صور الشريك التجريبي من ⁨2benny⁩ و⁨Noam⁩ و⁨Jemima & Lila⁩ و⁨Petra Bensted⁩ و⁨Hugo A. Quintero G⁩. على ⁨Flickr⁩، بعد القص أو التنقيح، ومستخدمة بموجب ترخيص ⁨CC BY 2.0⁩."
           }
         }
       }
@@ -14040,6 +15642,12 @@
             "state": "translated",
             "value": "Lo primero que ves esta mañana"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أول ما تراه هذا الصباح"
+          }
         }
       }
     },
@@ -14098,6 +15706,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lo último que haces hoy"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر ما تفعله اليوم"
           }
         }
       }
@@ -14158,6 +15772,12 @@
             "state": "translated",
             "value": "El enlace dejará de funcionar. La foto se queda en este %@."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيتوقف الرابط عن العمل. تبقى الصورة على هذا الـ ⁨%@⁩."
+          }
         }
       }
     },
@@ -14216,6 +15836,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "El rincón más desordenado de tu casa"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكثر ركن فوضوي في البيت"
           }
         }
       }
@@ -14276,6 +15902,12 @@
             "state": "translated",
             "value": "El enlace anterior dejará de funcionar."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيتوقف الرابط القديم عن العمل."
+          }
         }
       }
     },
@@ -14334,6 +15966,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "La compra no se ha completado. No se te ha cobrado nada."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تكتمل عملية الشراء. لم يُخصم منك أي مبلغ."
           }
         }
       }
@@ -14394,6 +16032,12 @@
             "state": "translated",
             "value": "No se ha podido enviar la denuncia. Comprueba tu conexión e inténtalo de nuevo."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُرسل البلاغ. يُرجى التحقق من الاتصال والمحاولة مرة أخرى."
+          }
         }
       }
     },
@@ -14452,6 +16096,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "La tipografía es Instrument Sans, usada bajo la licencia SIL Open Font License."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخطان ⁨Instrument Sans⁩ و⁨IBM Plex Sans Arabic⁩ مستخدمان بموجب ترخيص ⁨SIL Open Font License⁩."
           }
         }
       }
@@ -14512,6 +16162,12 @@
             "state": "translated",
             "value": "La vista desde tu ventana"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المنظر من نافذتك"
+          }
         }
       }
     },
@@ -14570,6 +16226,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Su foto más reciente, sola o junto a la tuya."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أحدث صورة من شريكك، وحدها أو بجانب صورتك."
           }
         }
       }
@@ -14630,6 +16292,12 @@
             "state": "translated",
             "value": "Su foto"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صورة الشريك"
+          }
         }
       }
     },
@@ -14688,6 +16356,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sus palabras"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كلمات شريكك"
           }
         }
       }
@@ -14748,6 +16422,12 @@
             "state": "translated",
             "value": "Tu pareja"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشريك"
+          }
         }
       }
     },
@@ -14806,6 +16486,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Luego desliza hacia arriba para ir a tu pantalla de inicio"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ثم اسحب لأعلى للانتقال إلى الشاشة الرئيسية"
           }
         }
       }
@@ -14866,6 +16552,12 @@
             "state": "translated",
             "value": "Ahora mismo no hay conexión con iCloud. No se ha perdido nada. Inténtalo de nuevo dentro de un momento."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد اتصال بـ ⁨iCloud⁩ الآن. لم يُفقد شيء. يُرجى المحاولة مرة أخرى بعد لحظات."
+          }
         }
       }
     },
@@ -14924,6 +16616,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu pareja todavía no se ha unido. Así se verá tu foto en su pantalla de inicio."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم ينضم شريكك بعد. ستبدو صورتك هكذا على شاشته الرئيسية."
           }
         }
       }
@@ -14984,6 +16682,12 @@
             "state": "translated",
             "value": "Tu pareja verá este nombre junto a tus fotos."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيظهر هذا الاسم مع صورك لدى الطرف الآخر."
+          }
         }
       }
     },
@@ -15042,6 +16746,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esta cuenta no puede compartir fotos"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن لهذا الحساب مشاركة الصور"
           }
         }
       }
@@ -15102,6 +16812,12 @@
             "state": "translated",
             "value": "Esto no se puede deshacer. Las fotos que compartís ahora se borran de los dos móviles, a menos que uno de vosotros ya las haya guardado."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن التراجع عن هذا. الصور التي تتشاركانها الآن ستُحذف من الهاتفين، إلا إذا حفظها أحدكما من قبل."
+          }
         }
       }
     },
@@ -15160,6 +16876,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esto no se puede deshacer. Se borran de este %@, a menos que ya las hayas guardado."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن التراجع عن هذا. ستُحذف من هذا الـ ⁨%@⁩، إلا إذا حفظتها من قبل."
           }
         }
       }
@@ -15220,6 +16942,12 @@
             "state": "translated",
             "value": "No se ha podido guardar. Puede que tu iPhone no tenga espacio."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر حفظ هذا. قد تكون مساحة ⁨iPhone⁩ ممتلئة."
+          }
         }
       }
     },
@@ -15278,6 +17006,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esta invitación es de %@. Para unirte, desbloquea a esa persona y vuelve a tocar el enlace."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه الدعوة من ⁨%@⁩. للانضمام، ألغِ الحظر أولًا ثم اضغط على الرابط مرة أخرى."
           }
         }
       }
@@ -15338,6 +17072,12 @@
             "state": "translated",
             "value": "這是範例，你在這裡做的一切都不會傳送出去。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا مثال. لا يُرسل أي شيء تفعله هنا."
+          }
         }
       }
     },
@@ -15396,6 +17136,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Este enlace es para tu pareja"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا الرابط لشريكك"
           }
         }
       }
@@ -15456,6 +17202,12 @@
             "state": "translated",
             "value": "Este enlace\nya se ha usado"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سبق استخدام\nهذا الرابط"
+          }
         }
       }
     },
@@ -15514,6 +17266,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Puede ser sensible"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قد تكون هذه الصورة حساسة"
           }
         }
       }
@@ -15574,6 +17332,12 @@
             "state": "needs_review",
             "value": "Esta compra está pendiente de aprobación. Plus se activa en cuanto se apruebe."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عملية الشراء هذه في انتظار الموافقة. سيُفعّل ⁨Plus⁩ فور الموافقة عليها."
+          }
         }
       }
     },
@@ -15632,6 +17396,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "這只是範例，所以沒有送出檢舉。真正的檢舉會連同照片送達，我們會在 24 小時內處理。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كان هذا مثالًا، لذلك لم يُرسل أي بلاغ. يصل إلينا البلاغ الحقيقي مع الصورة، ونتخذ إجراءً بشأنه خلال 24 ساعة."
           }
         }
       }
@@ -15692,6 +17462,12 @@
             "state": "translated",
             "value": "A tres toques de\ntu pantalla de inicio"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ثلاث خطوات إلى\nشاشتك الرئيسية"
+          }
         }
       }
     },
@@ -15750,6 +17526,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Para %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلى ⁨%@⁩"
           }
         }
       }
@@ -15810,6 +17592,12 @@
             "state": "translated",
             "value": "要在這裡拍照，%@需要使用相機。接下來 iOS 會詢問你是否允許。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لالتقاط الصور هنا، يحتاج ⁨%@⁩ إلى الكاميرا. سيسألك ⁨iOS⁩ بعد ذلك."
+          }
         }
       }
     },
@@ -15868,6 +17656,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "在一起的日子"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معًا منذ"
           }
         }
       }
@@ -15928,6 +17722,12 @@
             "state": "translated",
             "value": "Intentar de nuevo"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المحاولة مرة أخرى"
+          }
         }
       }
     },
@@ -15986,6 +17786,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "用範例伴侶試試看"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التجربة مع شريك تجريبي"
           }
         }
       }
@@ -16046,6 +17852,12 @@
             "state": "translated",
             "value": "Desbloquear"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلغاء الحظر"
+          }
         }
       }
     },
@@ -16104,6 +17916,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Desbloquear no hace que volváis a compartir. Uno de los dos tiene que enviar una invitación nueva."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلغاء الحظر لا يعيد المشاركة. يجب أن يرسل أحدكما دعوة جديدة."
           }
         }
       }
@@ -16164,6 +17982,12 @@
             "state": "translated",
             "value": "還原"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تراجع"
+          }
         }
       }
     },
@@ -16222,6 +18046,48 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hasta %lld letras"
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "حتى %lld حرف"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "حتى حرف واحد"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "حتى حرفين"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "حتى %lld أحرف"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "حتى %lld حرفًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "حتى %lld حرف"
+                }
+              }
+            }
           }
         }
       }
@@ -16282,6 +18148,12 @@
             "state": "translated",
             "value": "Esperando una foto"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في انتظار صورة"
+          }
         }
       }
     },
@@ -16340,6 +18212,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Hemos recibido una denuncia sobre fotos enviadas desde esta cuenta de Apple y la hemos cerrado, como explican nuestras condiciones. Si crees que es un error, contacta con nosotros."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وصلنا بلاغ عن صور أُرسلت من حساب ⁨Apple⁩ هذا، وأغلقناه في التطبيق كما توضح شروطنا. إذا كنت ترى أن هذا خطأ، فاتصل بنا."
           }
         }
       }
@@ -16400,6 +18278,12 @@
             "state": "needs_review",
             "value": "Recibiremos esta foto con sus palabras, tu motivo y un código de iCloud de cada uno de vosotros. Nunca recibimos vuestros nombres ni vuestros correos electrónicos."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستصل إلينا هذه الصورة وكلماتها وسبب البلاغ ورمز من ⁨iCloud⁩ لكل منكما. لا تصل إلينا أسماؤكما أو عناوين بريدكما أبدًا."
+          }
         }
       }
     },
@@ -16458,6 +18342,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Qué guarda la app y dónde"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما يحتفظ به التطبيق، وأين"
           }
         }
       }
@@ -16518,6 +18408,12 @@
             "state": "translated",
             "value": "Lo que ve la otra persona"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما يراه الطرف الآخر"
+          }
         }
       }
     },
@@ -16576,6 +18472,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lo que ha escrito tu pareja, o qué hora es donde está."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كلمات شريكك، أو الوقت الآن حيث هو."
           }
         }
       }
@@ -16636,6 +18538,12 @@
             "state": "translated",
             "value": "Lo que no podemos prometer"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما لا يمكننا الوعد به"
+          }
         }
       }
     },
@@ -16694,6 +18602,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lo que no hacemos"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما لا نفعله"
           }
         }
       }
@@ -16754,6 +18668,12 @@
             "state": "translated",
             "value": "Lo que recibimos"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما يصل إلينا"
+          }
         }
       }
     },
@@ -16812,6 +18732,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lo que hay en tu escritorio ahora mismo"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما على مكتبك الآن"
           }
         }
       }
@@ -16872,6 +18798,12 @@
             "state": "translated",
             "value": "Adónde van tus fotos"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أين تذهب صورك"
+          }
         }
       }
     },
@@ -16930,6 +18862,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "白色"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أبيض"
           }
         }
       }
@@ -16990,6 +18928,12 @@
             "state": "translated",
             "value": "¿De parte de quién?"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ممن هذه الصورة؟"
+          }
         }
       }
     },
@@ -17048,6 +18992,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "有愛心"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مع قلب"
           }
         }
       }
@@ -17108,6 +19058,12 @@
             "state": "translated",
             "value": "Mujer"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "امرأة"
+          }
         }
       }
     },
@@ -17166,6 +19122,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "黃色"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أصفر"
           }
         }
       }
@@ -17226,6 +19188,12 @@
             "state": "translated",
             "value": "Tú"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنت"
+          }
         }
       }
     },
@@ -17284,6 +19252,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tú y %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنت و⁨%@⁩"
           }
         }
       }
@@ -17344,6 +19318,12 @@
             "state": "translated",
             "value": "Has bloqueado a esta persona"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لقد حظرت هذا الشخص"
+          }
         }
       }
     },
@@ -17402,6 +19382,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Puedes guardar una copia de todas tus fotos, o eliminarlas todas, en los ajustes de la app o en Todas las fotos. Ambas cosas son gratis, con o sin pareja. Al eliminar una foto, se borra de los dos móviles, a menos que uno de vosotros la haya guardado en Fotos. Al dejar de compartir, se borra todo del espacio compartido en iCloud. Al eliminar la app, se borran las fotos de este dispositivo."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكنك حفظ نسخة من كل صورك أو حذفها كلها من الإعدادات أو من \"كل الصور\". كلاهما مجاني، مع شريك أو من دونه. حذف صورة يزيلها من الهاتفين، إلا إذا حفظها أحدكما في الصور. إيقاف المشاركة يزيل كل شيء من المساحة المشتركة في ⁨iCloud⁩. حذف التطبيق يزيل الصور من هذا الجهاز."
           }
         }
       }
@@ -17462,6 +19448,12 @@
             "state": "translated",
             "value": "Puedes activarla en Ajustes o elegir una foto que ya tengas."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكنك تشغيلها من الإعدادات، أو اختيار صورة لديك."
+          }
         }
       }
     },
@@ -17520,6 +19512,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "La ley debe permitirte compartir lo que envías. No se permiten desnudos, amenazas, acoso, odio ni nada ilegal. No toleramos ningún abuso ni contenido sexual que implique a menores de 18 años. Denunciamos ese contenido a las autoridades."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب أن يسمح لك القانون بمشاركة ما ترسله. لا يُسمح بالعُري أو التهديد أو التنمّر أو الكراهية أو أي شيء غير قانوني. لا تسامح مع الإساءة، ولا مع أي محتوى جنسي يتعلق بمن هم دون 18 عامًا، ونبلغ السلطات عنه."
           }
         }
       }
@@ -17580,6 +19578,12 @@
             "state": "translated",
             "value": "Tu cara, sin arreglarte el pelo"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وجهك كما هو، بلا ترتيب للشعر"
+          }
         }
       }
     },
@@ -17638,6 +19642,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu nombre"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسمك الأول"
           }
         }
       }
@@ -17698,6 +19708,12 @@
             "state": "translated",
             "value": "你的名字、你傳的照片、文字和愛心、傳送的時間、在一起的日子，以及你的時區。絕不會有你的確切位置。每張照片傳送前，都會移除位置和相機資料。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسمك الأول، والصور والكلمات والقلوب التي ترسلها، ووقت إرسالها، والتاريخ الذي بدأتما فيه معًا، ومنطقتك الزمنية. لا يظهر موقعك الدقيق أبدًا. تُزال بيانات الموقع والكاميرا من كل صورة قبل إرسالها."
+          }
         }
       }
     },
@@ -17756,6 +19772,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "你的愛心正在等待訊號，連線後會自動送出。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قلبك في انتظار الشبكة. سيُرسل تلقائيًا."
           }
         }
       }
@@ -17816,6 +19838,12 @@
             "state": "translated",
             "value": "Tu almacenamiento de iCloud está lleno, así que no se pueden enviar fotos. Puedes liberar espacio en Ajustes."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مساحة ⁨iCloud⁩ لديك ممتلئة، لذلك لا يمكن إرسال الصور. يمكنك توفير مساحة من تطبيق الإعدادات."
+          }
         }
       }
     },
@@ -17874,6 +19902,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu almacenamiento de iCloud está lleno. Puedes liberar espacio en Ajustes."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مساحة ⁨iCloud⁩ لديك ممتلئة. يمكنك توفير مساحة من تطبيق الإعدادات."
           }
         }
       }
@@ -17934,6 +19968,12 @@
             "state": "translated",
             "value": "Puede que tu iPhone no tenga espacio. No se ha cambiado nada."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قد تكون مساحة ⁨iPhone⁩ ممتلئة. لم يتغير شيء."
+          }
         }
       }
     },
@@ -17992,6 +20032,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu nombre"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسمك"
           }
         }
       }
@@ -18052,6 +20098,12 @@
             "state": "translated",
             "value": "你最新的照片會連同你的當地時間顯示在那裡，傳送下一張時就會更換。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تظهر هناك أحدث صورة منك مع توقيتك المحلي، وتتغير عند إرسال صورة أخرى."
+          }
         }
       }
     },
@@ -18110,6 +20162,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Tus fotos anteriores ya están desbloqueadas. En el móvil de %@, Plus se activa solo."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صورك الأقدم مفتوحة الآن. سيتم التفعيل على هاتف ⁨%@⁩ تلقائيًا."
           }
         }
       }
@@ -18170,6 +20228,12 @@
             "state": "translated",
             "value": "Tu pareja"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شريكك"
+          }
         }
       }
     },
@@ -18228,6 +20292,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu pareja lo ve junto a tus fotos."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يظهر هذا الاسم مع صورك لدى شريكك."
           }
         }
       }
@@ -18288,6 +20358,12 @@
             "state": "translated",
             "value": "Tu foto está\nen el mensaje"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صورتك\nفي الرسالة"
+          }
         }
       }
     },
@@ -18346,6 +20422,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu foto está esperando cobertura. Se envía sola."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صورتك في انتظار الشبكة. ستُرسل تلقائيًا."
           }
         }
       }
@@ -18406,6 +20488,12 @@
             "state": "translated",
             "value": "Tu foto se abre cuando tu pareja toca el enlace. El enlace funciona una sola vez, para una persona."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُفتح صورتك عند الضغط على رابطك. يعمل الرابط مرة واحدة، ولشخص واحد."
+          }
         }
       }
     },
@@ -18464,6 +20552,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu foto. %1$@ %2$@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صورتك. ⁨%1$@⁩ ⁨%2$@⁩"
           }
         }
       }
@@ -18524,6 +20618,12 @@
             "state": "translated",
             "value": "Tus fotos"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صورك"
+          }
         }
       }
     },
@@ -18582,6 +20682,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Tus fotos pasan por iCloud, de Apple, en un espacio privado que compartís solo vosotros dos. No tenemos servidores y no podemos verlas. Cada móvil guarda su propia copia. Las copias más antiguas se borran de iCloud cuando los dos móviles ya las tienen."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمر صورك عبر ⁨iCloud⁩ من ⁨Apple⁩، في مساحة خاصة مشتركة بينكما فقط. لا نشغّل أي خادم ولا يمكننا رؤيتها. يحتفظ كل هاتف بنسخته. تُمسح النسخ الأقدم من ⁨iCloud⁩ بعد وصولها إلى الهاتفين."
           }
         }
       }
@@ -18642,6 +20748,12 @@
             "state": "translated",
             "value": "Tus fotos viajan por iCloud, de Apple, no por servidores nuestros. Por eso no hay que crear una cuenta."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنتقل صورك عبر ⁨iCloud⁩ من ⁨Apple⁩، وليس عبر خوادمنا. لذلك لا يلزم إنشاء حساب."
+          }
         }
       }
     },
@@ -18700,6 +20812,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tus zapatos, estén donde estén"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذاؤك، أينما كان"
           }
         }
       }
@@ -18760,6 +20878,12 @@
             "state": "translated",
             "value": "Vuestras dos caras"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صورتا وجهيكما"
+          }
         }
       }
     },
@@ -18818,6 +20942,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu camino al trabajo o a clase"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طريقك إلى العمل أو المدرسة"
           }
         }
       }
@@ -18878,6 +21008,12 @@
             "state": "translated",
             "value": "Ya estás compartiendo"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المشاركة قائمة بالفعل"
+          }
         }
       }
     },
@@ -18936,6 +21072,12 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "al mes, para los dos"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في الشهر، للشخصين"
           }
         }
       }
@@ -18996,6 +21138,12 @@
             "state": "needs_review",
             "value": "al año, para los dos"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في السنة، للشخصين"
+          }
         }
       }
     },
@@ -19054,6 +21202,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "我在吃早餐"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفطور هنا"
           }
         }
       }
@@ -19114,6 +21268,12 @@
             "state": "translated",
             "value": "iCloud no ha podido hacerlo ahora mismo. Inténtalo de nuevo."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر على ⁨iCloud⁩ إتمام ذلك الآن. يُرجى المحاولة مرة أخرى."
+          }
         }
       }
     },
@@ -19172,6 +21332,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "iCloud no responde ahora mismo. Inténtalo de nuevo dentro de un momento."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يستجيب ⁨iCloud⁩ الآن. يُرجى المحاولة مرة أخرى بعد لحظات."
           }
         }
       }
@@ -19232,6 +21398,12 @@
             "state": "translated",
             "value": "接下來 iOS 會詢問你是否允許。%@只能加入照片，看不到你原有的照片。"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيسألك ⁨iOS⁩ بعد ذلك. يمكن لـ ⁨%@⁩ إضافة الصور فقط، ولا يمكنه رؤية صورك."
+          }
         }
       }
     },
@@ -19290,6 +21462,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "看我遇見誰"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انظر من قابلت"
           }
         }
       }
@@ -19350,6 +21528,12 @@
             "state": "translated",
             "value": "上班路上"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في طريقي إلى العمل"
+          }
         }
       }
     },
@@ -19409,6 +21593,12 @@
             "state": "translated",
             "value": "好希望你也在"
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليتك هنا"
+          }
         }
       }
     },
@@ -19467,6 +21657,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "tu pareja"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شريكك"
           }
         }
       }

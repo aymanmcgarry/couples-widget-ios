@@ -89,6 +89,7 @@ struct DoodleLayer: View {
                 }
                 .onEnded { _ in isDown = false; finished() }, isEnabled: isDrawing)
         }
+        .keepsSides()
         .allowsHitTesting(isDrawing)
         .accessibilityElement()
         .accessibilityLabel("Drawing area")

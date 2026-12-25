@@ -45,7 +45,7 @@ struct ComposeView: View {
     private var wordsPage: some View {
         VStack(spacing: 0) {
             HStack {
-                Button { isDrawing = false; step = .camera } label: { Image(systemName: "chevron.left").font(.system(size: 20, weight: .bold)).frame(width: 44, height: 44) }
+                Button { isDrawing = false; step = .camera } label: { Image(systemName: "chevron.backward").font(.system(size: 20, weight: .bold)).frame(width: 44, height: 44) }
                     .accessibilityLabel("Back")
                 Spacer()
                 Text(isDrawing ? "Draw on it" : "A few words?").accessibilityAddTraits(.isHeader)
@@ -120,7 +120,7 @@ struct ComposeView: View {
     private var namePage: some View {
         SkyPage(left: SkyHalf(face: .man, isDay: true), right: SkyHalf(face: .woman, isDay: false, isMissing: true), fill: 0.8) {
             HStack {
-                Button { step = .words } label: { Image(systemName: "chevron.left") }.buttonStyle(GlassButton()).accessibilityLabel("Back")
+                Button { step = .words } label: { Image(systemName: "chevron.backward") }.buttonStyle(GlassButton()).accessibilityLabel("Back")
                 Spacer()
             }
         } content: {

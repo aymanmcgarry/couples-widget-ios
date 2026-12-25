@@ -1,0 +1,79 @@
+import XCTest
+
+/// What every screen test needs. The texts are given in English; ArabicTests looks up the Arabic ones.
+class ScreenTests: XCTestCase {
+    var app: XCUIApplication!
+    var problems: [String] = []
+
+    override func setUp() {
+        continueAfterFailure = false
+        app = XCUIApplication()
+        problems = []
+        if checksAccess { executionTimeAllowance = 600 }
+    }
+
+    override func tearDown() {
+        guard !problems.isEmpty else { return }
+        let note = XCTAttachment(string: problems.joined(separator: "\n"))
+        note.name = "problems " + name.filter(\.isLetter)
+        note.lifetime = .keepAlways
+        add(note)
+        XCTFail("Problems on the screens: " + problems.joined(separator: "; "))
+    }
+
+    /// Texts on the screen that contain all of these words.
+    func has(_ parts: String...) -> NSPredicate { NSCompoundPredicate(andPredicateWithSubpredicates: parts.map { NSPredicate(format: "label CONTAINS[c] %@", $0) }) }
+    func begins(_ text: String) -> NSPredicate { NSPredicate(format: "label BEGINSWITH[c] %@", text) }
+    /// The whole text of a button or field.
+    func words(_ text: String) -> String { text }
+
+    func start(_ scene: String, _ more: [String] = []) {
+        app.launchArguments = ["-demo", scene] + more
+        app.launch()
+    }
+
+    /// Apple's own check for weak contrast, tiny buttons, cut-off text and unnamed buttons.
+    func audit(_ page: String) {
+        try? app.performAccessibilityAudit { issue in
+            let element = issue.element
+            // Words over a photo sit on a dark shade that the check can't measure.
+            if issue.auditType == .contrast, element?.label.contains("miss you") == true || element?.label.contains("From ") == true { return true }
+            self.problems.append("\(page): \(issue.compactDescription) [\(element?.label.prefix(60) ?? "no element")]")
+            return true
+        }
+    }
+
+    func see(_ text: String, _ picture: String? = nil, file: StaticString = #filePath, line: UInt = #line) {
+        let element = app.descendants(matching: .any).matching(has(text)).firstMatch
+        XCTAssertTrue(element.waitForExistence(timeout: 10), "Didn’t see “\(text)”", file: file, line: line)
+        guard let picture else { return }
+        Thread.sleep(forTimeInterval: 0.7)
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = picture
+        shot.lifetime = .keepAlways
+        add(shot)
+        look(at: picture)
+    }
+
+    /// Checks a screen that was just photographed.
+    func look(at picture: String) {
+        if checksAccess { audit(picture) }
+    }
+
+    /// Slow, so only when asked for. Off for runs in other languages and text sizes, which are for the pictures.
+    var checksAccess = ProcessInfo.processInfo.environment["AUDIT"] == "1"
+
+    func tap(_ label: String, file: StaticString = #filePath, line: UInt = #line) {
+        let button = app.buttons.matching(begins(label)).firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 10), "No button “\(label)”", file: file, line: line)
+        for _ in 0..<4 where !button.isHittable { app.swipeUp() }
+        button.tap()
+    }
+
+    func type(_ text: String, into label: String) {
+        let field = app.textFields[words(label)].firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        field.tap()
+        field.typeText(text)
+    }
+}

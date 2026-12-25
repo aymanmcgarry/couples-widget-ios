@@ -63,6 +63,12 @@
             "state": "translated",
             "value": "Para hacer fotos para la pantalla de inicio de tu pareja, como la vista desde tu ventana."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لالتقاط صور تظهر على الشاشة الرئيسية لدى شريكك، مثل المنظر من نافذتك."
+          }
         }
       }
     },
@@ -127,6 +133,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Para guardar una foto de Sill en tu fototeca, como una que te ha enviado tu pareja."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لحفظ صورة من ⁨Sill⁩ في مكتبتك، مثل صورة أرسلها إليك شريكك."
           }
         }
       }

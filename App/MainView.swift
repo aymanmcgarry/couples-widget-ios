@@ -76,6 +76,7 @@ struct MainView: View {
             DaysTogether()
             Group { if model.state.partnerIsLeft { you } else { them } }.frame(maxWidth: .infinity, alignment: .trailing)
         }
+        .keepsSides()
         .padding(.horizontal, 24)
         .frame(maxWidth: 1100)
     }

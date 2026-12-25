@@ -81,7 +81,8 @@ final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
             state.photos[1].zone = "America/Chicago"
         }
         if ["pair", "many"].contains(scene) {
-            state.couple?.since = Together.text(now.addingTimeInterval(-412 * 86400), in: .current)
+            let days = UserDefaults.standard.object(forKey: "demoDays") == nil ? 412 : UserDefaults.standard.integer(forKey: "demoDays")
+            state.couple?.since = Together.text(now.addingTimeInterval(-Double(days) * 86400), in: .current)
             // Maya's heart on his newest photo.
             state.photos[1].heartedAt = now
             state.photos[1].heartIsNew = scene == "many"

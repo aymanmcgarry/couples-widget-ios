@@ -63,7 +63,8 @@ struct Title: View {
     var body: some View {
         Text(text)
             .font(.sans(size, .largeTitle))
-            .tracking(-size * 0.03)
+            // Arabic letters join up, so they can't be moved closer.
+            .tracking(Writing.isArabic ? 0 : -size * 0.03)
             .foregroundStyle(Color.ink)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityAddTraits(.isHeader)
@@ -93,9 +94,9 @@ struct ClockTag: View {
     var body: some View {
         TimelineView(.everyMinute) { moment in
             VStack(alignment: isRight ? .trailing : .leading, spacing: 1) {
-                Text(name).font(.sans(20, .title3)).lineLimit(1).minimumScaleFactor(0.7)
+                Text(name).font(.sans(20, .title3)).lineLimit(1).minimumScaleFactor(0.7).readsNormally()
                 if let zone {
-                    Text(TimeWords(now: moment.date, here: .current).clock(in: zone)).font(.sans(17, .body, bold: false))
+                    Text(TimeWords(now: moment.date, here: .current).clock(in: zone)).font(.sans(17, .body, bold: false)).readsNormally()
                 }
             }
             .foregroundStyle(.white)

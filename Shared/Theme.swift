@@ -23,10 +23,25 @@ extension LinearGradient {
     static let shade = LinearGradient(colors: [.clear, Color(hex: 0x1B0B5E).opacity(0.85)], startPoint: .top, endPoint: .bottom)
 }
 
+/// The language the app is showing, which can differ from the direction of a view that was turned on purpose.
+enum Writing {
+    static let isArabic = Bundle.main.preferredLocalizations.first?.hasPrefix("ar") == true
+    static let direction: LayoutDirection = isArabic ? .rightToLeft : .leftToRight
+}
+
+extension View {
+    /// Keeps left and right where they are in every language: faces look at each other, photos and drawings don't flip.
+    func keepsSides() -> some View { environment(\.layoutDirection, .leftToRight) }
+
+    /// For words inside something that keeps its sides.
+    func readsNormally() -> some View { environment(\.layoutDirection, Writing.direction) }
+}
+
 extension Font {
-    /// Instrument Sans, growing with the person's text size.
+    /// Instrument Sans, growing with the person's text size. It has no Arabic letters, so Arabic has a font of its own.
     static func sans(_ size: CGFloat, _ style: Font.TextStyle = .body, bold: Bool = true) -> Font {
-        .custom(bold ? "InstrumentSans-SemiBold" : "InstrumentSans-Medium", size: size, relativeTo: style)
+        let name = if Writing.isArabic { bold ? "IBMPlexSansArabic-SemiBold" : "IBMPlexSansArabic-Medium" } else { bold ? "InstrumentSans-SemiBold" : "InstrumentSans-Medium" }
+        return .custom(name, size: size, relativeTo: style)
     }
 }
 
@@ -80,6 +95,7 @@ struct FaceToFace: View {
             .frame(width: space.size.width, height: space.size.height, alignment: .bottom)
             .clipped()
         }
+        .keepsSides()
         .accessibilityHidden(true)
     }
 

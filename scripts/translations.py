@@ -13,13 +13,17 @@ import glob, json, re, sys
 
 APP = ("Translations/Localizable.xcstrings", ["App", "Core", "Core/Months", "Shared", "Shared/Frames", "Widget"])
 LATER = ("Later/Localizable.xcstrings", ["Later/Core"])
-LANGUAGES = ["es-MX", "pt-BR", "ja", "de", "fr", "es", "it", "ko", "zh-Hant"]
+LANGUAGES = ["es-MX", "pt-BR", "ja", "de", "fr", "es", "it", "ko", "zh-Hant", "ar"]
+# Arabic has six forms for counted things.
+PLURALS = ["zero", "one", "two", "few", "many", "other"]
 # What the next update brings. The rest follow in the one after it: add them here then.
 NEXT_UPDATE = ["es-MX", "pt-BR", "ja", "de"]
+# The number in these never changes, so one form is enough.
+FIXED = {"Every photo open, not just the last %lld"}
 # Not shown to people, or the same in every language.
 SKIP = {"America/Chicago", "Europe/Copenhagen", "Maya", "LLLL", "LLLL y", "MMMd", "yMMMd", "yyyy-MM-dd HH.mm", "EEE", "No link", "No image", "%@", "%@, %@", "%lld", "%@ %@", "Sill",
         # iCloud record names and fonts.
-        "ArrivalForGuest", "Heart", "Together", "ArrivalForHost", "Barred", "Blocked", "Person", "Removed", "Report", "InstrumentSans-Medium", "InstrumentSans-SemiBold"}
+        "ArrivalForGuest", "Heart", "Together", "ArrivalForHost", "Barred", "Blocked", "Person", "Removed", "Report", "InstrumentSans-Medium", "InstrumentSans-SemiBold", "IBMPlexSansArabic-Medium", "IBMPlexSansArabic-SemiBold"}
 
 
 def literals(code):
@@ -112,9 +116,13 @@ def problems(path, folders, release):
         yield f"no longer in the app: {key!r}"
     for key in sorted(wanted & catalog.keys()):
         for language in LANGUAGES:
-            unit = catalog[key].get("localizations", {}).get(language, {}).get("stringUnit")
+            entry = catalog[key].get("localizations", {}).get(language, {})
+            forms = entry.get("variations", {}).get("plural", {})
+            unit = entry.get("stringUnit") or forms.get("other", {}).get("stringUnit")
             if not unit or not unit["value"].strip():
                 yield f"{language} is missing: {key!r}"
+            elif language == "ar" and ("%lld" in key) != (sorted(forms) == sorted(PLURALS)) and key not in FIXED:
+                yield f"{language} needs all six plural forms: {key!r}"
             elif blanks(unit["value"]) != blanks(key) or len(blanks(key)) > 1 and "%@" in unit["value"]:
                 yield f"{language} has the wrong blanks: {key!r}"
             elif release and language in NEXT_UPDATE and unit["state"] != "translated":

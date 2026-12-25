@@ -14,11 +14,13 @@ struct HourPairPicture: View {
                     .overlay(alignment: .bottom) {
                         PhotoWords(words: photo.fromMe ? String(localized: "You") : photo.name,
                                    detail: TimeWords(now: photo.sentAt, here: .current).clock(in: photo.zone), size: size)
+                            .readsNormally()
                     }
                     .overlay { FrameView(photo.frame) }
                     .clipped()
             }
         }
+        .keepsSides()
         .background(.white)
         .clipShape(RoundedRectangle(cornerRadius: size < 20 ? 30 : 40))
         .accessibilityElement(children: .combine)

@@ -14,6 +14,7 @@ struct FrameView: View {
 
     var body: some View {
         Canvas { context, size in draw(FrameBrush(context: context, size: size)) }
+            .keepsSides()
             .allowsHitTesting(false)
             .accessibilityHidden(true)
     }

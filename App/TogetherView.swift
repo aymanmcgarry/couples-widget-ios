@@ -10,6 +10,7 @@ struct DaysTogether: View {
                 Button { model.sheet = .together } label: {
                     Text(count == 0 ? "Since today" : count == 1 ? "1 day" : "\(count) days")
                         .font(.sans(17, .body))
+                        .readsNormally()
                         .foregroundStyle(.white)
                         .padding(.horizontal, 14)
                         .frame(minHeight: 34)

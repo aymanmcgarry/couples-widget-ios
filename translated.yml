@@ -5,6 +5,11 @@
 include: [project.yml]
 targets:
   Sill:
-    sources: [Translations/Localizable.xcstrings, Translations/InfoPlist.xcstrings]
+    sources: [Translations/Localizable.xcstrings, Translations/InfoPlist.xcstrings, &arabic { path: Translations/Fonts, excludes: ["OFL.txt"] }]
+    info: { properties: { UIAppFonts: &fonts [IBMPlexSansArabic-Medium.ttf, IBMPlexSansArabic-SemiBold.ttf] } }
   SillWidget:
+    sources: [Translations/Localizable.xcstrings, *arabic]
+    info: { properties: { UIAppFonts: *fonts } }
+  # The Arabic tests look the words up here.
+  SillUITests:
     sources: [Translations/Localizable.xcstrings]
