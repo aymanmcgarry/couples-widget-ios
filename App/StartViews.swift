@@ -239,6 +239,7 @@ struct FirstPhotoView: View {
 struct AlertsView: View {
     var done: () -> Void
     @Environment(AppModel.self) private var model
+    @State private var isAsking = false
 
     var body: some View {
         let halves = model.state.halves(at: TimeWords(now: .now, here: .current))
@@ -246,8 +247,27 @@ struct AlertsView: View {
             Title("Know the moment\none arrives")
             Say("One when a photo or a heart arrives, nothing else. It also helps your widget change faster.").padding(.top, 12)
             // Apple asks for a neutral button here: the choice belongs to its own question.
-            Button("Continue") { Task { await model.askForAlerts(); done() } }.buttonStyle(BigButton()).padding(.top, 22)
+            Button("Continue", action: ask).buttonStyle(BigButton()).disabled(isAsking).padding(.top, 22)
         }
+    }
+
+    private func ask() {
+        isAsking = true
+        Task {
+            await model.askForAlerts()
+            moveOn()
+        }
+        Task {
+            // Apple's question makes the app inactive. If it still hasn't come up, iOS isn't answering, and nobody should be stuck here.
+            try? await Task.sleep(for: .seconds(4))
+            if UIApplication.shared.applicationState == .active { moveOn() }
+        }
+    }
+
+    private func moveOn() {
+        guard isAsking else { return }
+        isAsking = false
+        done()
     }
 }
 
