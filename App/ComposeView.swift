@@ -64,8 +64,13 @@ struct ComposeView: View {
                     }
                 }
                 .overlay { if let picture { DoodleLayer(picture: picture.size, color: ink, isDrawing: isDrawing, strokes: $strokes, finished: keepDrawing) } }
-                .overlay(alignment: .bottom) {
-                    PhotoWords(words: words, detail: TimeWords(now: .now, here: .current).clock(in: TimeZone.current.identifier), size: 21, frame: frame).allowsHitTesting(false)
+                .overlay {
+                    GeometryReader { photo in
+                        // Smaller words on the small photo above the keyboard, so they all fit.
+                        PhotoWords(words: words, detail: TimeWords(now: .now, here: .current).clock(in: TimeZone.current.identifier), size: min(21, photo.size.width * 0.11), frame: frame)
+                            .frame(maxHeight: .infinity, alignment: .bottom)
+                    }
+                    .allowsHitTesting(false)
                 }
                 .overlay { FrameView(frame).allowsHitTesting(false) }
                 .clipShape(RoundedRectangle(cornerRadius: 40))

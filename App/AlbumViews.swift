@@ -104,12 +104,14 @@ struct PhotoPage<Buttons: View>: View {
                             .overlay { WholePhoto(id: photo.id, top: space.safeAreaInsets.top) }
                             .overlay(alignment: .top) { LinearGradient(colors: [.ink.opacity(0.45), .clear], startPoint: .top, endPoint: .bottom).frame(height: space.safeAreaInsets.top * 1.6) }
                             .overlay(alignment: .bottom) {
-                                PhotoWords(words: photo.words, detail: from(photo, words.stampThere(photo.sentAt, zone: photo.zone)), size: 32)
+                                PhotoWords(words: photo.words, detail: from(photo, words.stampThere(photo.sentAt, zone: photo.zone)), size: 32,
+                                           sides: space.safeAreaInsets)
                             }
                             .clipped()
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .reachingSides(space)
                 .overlay(alignment: .topLeading) {
                     if let close {
                         Button(action: close) { Image(systemName: "xmark") }.buttonStyle(GlassButton()).accessibilityLabel("Close")

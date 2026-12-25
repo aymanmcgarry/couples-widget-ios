@@ -16,6 +16,7 @@ struct MainView: View {
             ZStack(alignment: .top) {
                 Color.white.ignoresSafeArea()
                 FaceToFace(left: halves.left, right: halves.right, fill: 0.68)
+                    .reachingSides(space)
                     .frame(height: sky + space.safeAreaInsets.top)
                     .overlay(alignment: .top) { tags(words).padding(.top, space.safeAreaInsets.top + 4) }
                     .offset(y: -space.safeAreaInsets.top)

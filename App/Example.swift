@@ -149,7 +149,7 @@ private struct SideOfSky<Art: View, Content: View>: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            LinearGradient.night.overlay { art }.clipped().ignoresSafeArea(edges: .top)
+            LinearGradient.night.overlay { art }.clipped().ignoresSafeArea(edges: [.top, .horizontal])
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) { content }.padding(24).frame(maxWidth: 560, alignment: .leading).frame(maxWidth: .infinity)
             }

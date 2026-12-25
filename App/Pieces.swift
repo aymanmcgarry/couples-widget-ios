@@ -90,6 +90,14 @@ extension View {
     func besideWindowButtons() -> some View { modifier(BesideWindowButtons()) }
 }
 
+extension View {
+    /// iPhone Duo keeps its clock in a strip beside the app. Skies and photos go under it, words and buttons stay out.
+    /// Anything laid over the view after this keeps to the middle.
+    func reachingSides(_ space: GeometryProxy) -> some View {
+        padding(.leading, -space.safeAreaInsets.leading).padding(.trailing, -space.safeAreaInsets.trailing)
+    }
+}
+
 /// Padding instead of Apple's own containerCornerOffset, which keeps the old height when a title needs a second line.
 private struct BesideWindowButtons: ViewModifier {
     @State private var covered: CGFloat = 0
@@ -145,6 +153,7 @@ struct SkyPage<Tags: View, Content: View>: View {
             VStack(spacing: 0) {
                 // Smaller faces under very large text, so the clocks above them stay readable.
                 FaceToFace(left: left, right: right, fill: textSize.isAccessibilitySize ? min(fill, 0.54) : fill)
+                    .reachingSides(space)
                     .overlay(alignment: .top) {
                         tags
                             .padding(.horizontal, 24)
@@ -185,6 +194,7 @@ struct TroublePage<Buttons: View>: View {
         GeometryReader { space in
             VStack(spacing: 0) {
                 HStack(spacing: 0) { LinearGradient.day; LinearGradient.night }
+                    .reachingSides(space)
                     .overlay {
                         HStack(spacing: 0) { Color.sun; Color.moon }
                             .frame(width: 210, height: 210)
@@ -264,6 +274,8 @@ struct PhotoWords: View {
     var size: CGFloat = 26
     /// The photo's frame, which would otherwise cover the first letter.
     var frame: String?
+    /// Extra room at the sides, for a photo that goes under the clock of an iPhone Duo.
+    var sides = EdgeInsets()
 
     var body: some View {
         if FrameView(frame) == nil { text(room: 0) } else {
@@ -281,6 +293,8 @@ struct PhotoWords: View {
         }
         .foregroundStyle(.white)
         .padding(.horizontal, size * 0.85 + room)
+        .padding(.leading, sides.leading)
+        .padding(.trailing, sides.trailing)
         .padding(.bottom, size * 0.75 + room)
         .padding(.top, size * 2)
         .frame(maxWidth: .infinity, alignment: .leading)

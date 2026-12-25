@@ -87,6 +87,7 @@ struct InviteView: View {
         GeometryReader { space in
             VStack(spacing: 0) {
                 HStack(spacing: 0) { LinearGradient.day; LinearGradient.night }
+                    .reachingSides(space)
                     .overlay {
                         if let photo = model.state.latestFromMe {
                             PhotoImage(id: photo.id)

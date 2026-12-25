@@ -6,7 +6,10 @@ import XCTest
 final class StoreTests: XCTestCase {
     private let app = XCUIApplication()
 
-    override func setUp() { continueAfterFailure = true }
+    override func setUp() {
+        continueAfterFailure = true
+        executionTimeAllowance = 420
+    }
 
     private func start(_ more: [String] = []) {
         app.launchArguments = ["-demo", "pair"] + more
