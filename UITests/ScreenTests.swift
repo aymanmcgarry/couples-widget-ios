@@ -1,4 +1,14 @@
+import StoreKitTest
 import XCTest
+
+/// Apple's test store. On iPad it sometimes can't find its file right after another test used it, so it gets a few tries.
+func pretendStore() throws -> SKTestSession {
+    for _ in 0..<5 {
+        if let store = try? SKTestSession(configurationFileNamed: "Plus") { return store }
+        Thread.sleep(forTimeInterval: 2)
+    }
+    return try SKTestSession(configurationFileNamed: "Plus")
+}
 
 /// What every screen test needs. The texts are given in English; ArabicTests looks up the Arabic ones.
 class ScreenTests: XCTestCase {

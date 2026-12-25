@@ -250,7 +250,7 @@ class WalkthroughTests: ScreenTests {
     }
 
     func testPlusUnlocksEverything() throws {
-        let shop = try SKTestSession(configurationFileNamed: "Plus")
+        let shop = try pretendStore()
         shop.resetToDefaultState()
         shop.clearTransactions()
         shop.disableDialogs = true
@@ -410,7 +410,7 @@ class WalkthroughTests: ScreenTests {
     /// The offer opens by itself once ever: after the first photo sent back, never before and never again.
     func testOfferOpensOnceByItself() throws {
         executionTimeAllowance = 360
-        let shop = try SKTestSession(configurationFileNamed: "Plus")
+        let shop = try pretendStore()
         shop.resetToDefaultState()
         shop.clearTransactions()
         let offer = app.buttons.matching(begins("Subscribe for")).firstMatch
@@ -441,7 +441,7 @@ class WalkthroughTests: ScreenTests {
     }
 
     func testCancelledPurchaseIsCalm() async throws {
-        let shop = try SKTestSession(configurationFileNamed: "Plus")
+        let shop = try pretendStore()
         shop.resetToDefaultState()
         shop.clearTransactions()
         try await shop.setSimulatedError(.generic(.userCancelled), forAPI: .purchase)

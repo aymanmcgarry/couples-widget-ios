@@ -56,6 +56,7 @@ struct ComposeView: View {
             .font(.sans(19, .headline))
             .foregroundStyle(.white)
             .padding(.horizontal, 16)
+            .besideWindowButtons()
             Color.clear
                 .overlay {
                     if let picture {
@@ -276,6 +277,7 @@ private struct CameraView: View {
                         .accessibilityLabel(camera.flash ? "Flash on" : "Flash off")
                 }
                 .buttonStyle(GlassButton())
+                .besideWindowButtons()
                 Spacer()
                 if model.hasPlus, !isFirst { ideaButton }
                 HStack {

@@ -65,6 +65,7 @@ struct HourPairView: View {
             }
             .padding(.horizontal, 20)
             .padding(.top, 6)
+            .besideWindowButtons()
             HourPairPicture(pair: pair, size: 24)
                 .padding(6)
                 .background(.white, in: RoundedRectangle(cornerRadius: 46))

@@ -27,6 +27,7 @@ struct AlbumView: View {
             }
             .padding(.horizontal, 12)
             .padding(.bottom, 8)
+            .besideWindowButtons()
             ScrollView {
                 if !pairs.isEmpty { HourPairRow(pairs: pairs) { openedPair = $0 } }
                 if open.isEmpty { Say("Photos you send and receive show up here.").padding(24) }
@@ -113,6 +114,7 @@ struct PhotoPage<Buttons: View>: View {
                     if let close {
                         Button(action: close) { Image(systemName: "xmark") }.buttonStyle(GlassButton()).accessibilityLabel("Close")
                             .padding(.leading, 20).padding(.top, space.safeAreaInsets.top + 6)
+                            .containerCornerOffset(.leading)
                     }
                 }
                 .overlay(alignment: .topTrailing) {

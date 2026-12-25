@@ -12,6 +12,9 @@ struct FrameView: View {
         }
     }
 
+    /// How far words have to stay from the edge of a photo this big, to be clear of the frame and its round corners.
+    static func room(in photo: CGSize) -> CGFloat { min(photo.width, photo.height) * 0.08 }
+
     var body: some View {
         Canvas { context, size in draw(FrameBrush(context: context, size: size)) }
             .keepsSides()

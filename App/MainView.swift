@@ -79,6 +79,7 @@ struct MainView: View {
         .keepsSides()
         .padding(.horizontal, 24)
         .frame(maxWidth: 1100)
+        .besideWindowButtons()
     }
 
     @ViewBuilder private func card(_ photo: Photo?, _ words: TimeWords) -> some View {

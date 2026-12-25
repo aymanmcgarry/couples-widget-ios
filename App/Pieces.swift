@@ -84,6 +84,12 @@ struct Say: View {
     }
 }
 
+extension View {
+    /// On iPad an app can sit in a small window, and then Apple's three window buttons cover its top corner.
+    /// Moves a row of buttons or a title beside them. Changes nothing in full screen and on iPhone.
+    func besideWindowButtons() -> some View { containerCornerOffset(.leading, sizeToFit: true) }
+}
+
 /// A name and that person's clock, on the sky.
 struct ClockTag: View {
     var name: String
@@ -129,6 +135,7 @@ struct SkyPage<Tags: View, Content: View>: View {
                             .padding(.horizontal, 24)
                             .padding(.top, space.safeAreaInsets.top + 6)
                             .frame(maxWidth: 1100)
+                            .besideWindowButtons()
                     }
                 ScrollView { words.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { wordsHeight = $0 } }
                     .scrollBounceBehavior(.basedOnSize)
@@ -244,7 +251,15 @@ struct PhotoWords: View {
     var frame: String?
 
     var body: some View {
-        let room = FrameView(frame) == nil ? 0 : size * 0.6
+        if FrameView(frame) == nil { text(room: 0) } else {
+            // The frame grows with the photo, so the room for it does too.
+            GeometryReader { photo in
+                text(room: FrameView.room(in: photo.size)).frame(maxHeight: .infinity, alignment: .bottom)
+            }
+        }
+    }
+
+    private func text(room: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             if !words.isEmpty { Text(words).font(.sans(size, .title2)).fixedSize(horizontal: false, vertical: true) }
             Text(detail).font(.sans(max(size * 0.6, 13), .callout, bold: false))

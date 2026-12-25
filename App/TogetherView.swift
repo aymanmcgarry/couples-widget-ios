@@ -80,6 +80,8 @@ struct TogetherView: View {
             }
         }
         .background(.white)
+        // Tall enough on iPad for the calendar and both buttons.
+        .presentationSizing(.page)
         .preferredColorScheme(.light)
         .onAppear { if let date = since.flatMap({ Together.date($0, in: .current) }) { day = min(date, .now) } }
     }

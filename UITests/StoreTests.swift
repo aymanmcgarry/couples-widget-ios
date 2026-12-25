@@ -79,7 +79,7 @@ final class StoreTests: XCTestCase {
 
     /// The two pictures Apple asks for with the plans, and the page that says both people have it. Needs iOS 26.2.
     func testPlanPictures() throws {
-        let shop = try SKTestSession(configurationFileNamed: "Plus")
+        let shop = try pretendStore()
         shop.resetToDefaultState()
         shop.clearTransactions()
         shop.disableDialogs = true

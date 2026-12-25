@@ -52,10 +52,11 @@ print(next((d["udid"] for k, v in json.load(sys.stdin)["devices"].items() if k.e
   # Payments and store pictures first, each in its own part: a part that runs out of time loses all its pictures.
   failed=0
   # ArabicTests walks every screen again, so it only runs when asked for by name.
-  for part in SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/LanguageTests SillUITests/ArabicTests; do
+  for part in SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/LanguageTests SillUITests/WindowTests SillUITests/ArabicTests; do
     name=${part#*/}
     only=("${words[@]}")
     if [ -z "$ONLY" ] && [ "$name" = ArabicTests ]; then continue; fi
+    if [ "$name" = WindowTests ] && [[ "$DEVICE" != iPad* ]]; then continue; fi
     if [ -z "$ONLY" ]; then only+=(-only-testing:"$part"); elif [[ "$ONLY" != *$part* ]]; then continue
     else only=(); for test in $ONLY; do [[ "$test" == $part* ]] && only+=(-only-testing:"$test"); done
       for test in $SKIP; do only+=(-skip-testing:"$test"); done; fi

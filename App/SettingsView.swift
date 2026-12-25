@@ -144,6 +144,7 @@ struct PageTop: View {
         .padding(.trailing, 14)
         .padding(.vertical, 12)
         .frame(maxWidth: 640)
+        .besideWindowButtons()
     }
 }
 

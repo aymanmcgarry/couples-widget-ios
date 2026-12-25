@@ -37,7 +37,7 @@ struct FindMessageView: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
-                    Title("Your photo is\nin the message", size: 38)
+                    Title("Your photo is\nin the message", size: 38).besideWindowButtons()
                     Say("Go back to the text you were sent and tap the second link. It brings you straight here.")
                     VStack(spacing: 12) {
                         HStack(spacing: 14) {
@@ -260,7 +260,7 @@ struct WidgetGuideView: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Title("Put it on your\nHome Screen")
+                    Title("Put it on your\nHome Screen").besideWindowButtons()
                     step("1. Press and hold an empty spot", text: .ink) { LinearGradient.day } art: {
                         LazyVGrid(columns: Array(repeating: GridItem(.fixed(22), spacing: 8), count: 4), spacing: 8) {
                             ForEach(0..<8) { spot in
