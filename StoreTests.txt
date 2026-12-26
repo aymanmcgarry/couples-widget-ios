@@ -1,0 +1,3 @@
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[SillUITests.StoreTests testPlanPictures]' passed (46.109 seconds).
+Test Case '-[SillUITests.StoreTests testStorePictures]' passed (144.699 seconds).

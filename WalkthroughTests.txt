@@ -1,0 +1,28 @@
+** TEST EXECUTE FAILED **
+/Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/WalkthroughTests.swift:403: error: -[SillUITests.WalkthroughTests testFramesAndIdeas] : XCTAssertTrue failed - No button “Take photo”
+Test Case '-[SillUITests.WalkthroughTests testCancelledPurchaseIsCalm]' passed (32.032 seconds).
+Test Case '-[SillUITests.WalkthroughTests testClosingTheAppKeepsAnUnfinishedPhoto]' passed (44.341 seconds).
+Test Case '-[SillUITests.WalkthroughTests testCopyingAndDeletingAllPhotos]' passed (56.857 seconds).
+Test Case '-[SillUITests.WalkthroughTests testCoveredPhoto]' passed (16.049 seconds).
+Test Case '-[SillUITests.WalkthroughTests testDrawOnAPhoto]' passed (32.520 seconds).
+Test Case '-[SillUITests.WalkthroughTests testExamplePartner]' passed (62.142 seconds).
+Test Case '-[SillUITests.WalkthroughTests testFindTheMessage]' passed (16.529 seconds).
+Test Case '-[SillUITests.WalkthroughTests testFramesAndIdeas]' failed (75.679 seconds).
+Test Case '-[SillUITests.WalkthroughTests testHeartFromYourPerson]' passed (23.905 seconds).
+Test Case '-[SillUITests.WalkthroughTests testJoin]' passed (43.919 seconds).
+Test Case '-[SillUITests.WalkthroughTests testLargestText]' passed (42.879 seconds).
+Test Case '-[SillUITests.WalkthroughTests testLongAndUnusualNames]' passed (50.792 seconds).
+Test Case '-[SillUITests.WalkthroughTests testMainAndPhotos]' passed (43.304 seconds).
+Test Case '-[SillUITests.WalkthroughTests testOfferOpensOnceByItself]' passed (98.787 seconds).
+Test Case '-[SillUITests.WalkthroughTests testPlusCoversThePartnerWithoutBuying]' passed (30.615 seconds).
+Test Case '-[SillUITests.WalkthroughTests testPlusUnlocksEverything]' passed (60.896 seconds).
+Test Case '-[SillUITests.WalkthroughTests testProblems]' passed (95.019 seconds).
+Test Case '-[SillUITests.WalkthroughTests testRandomTapping]' passed (214.751 seconds).
+Test Case '-[SillUITests.WalkthroughTests testReportAndBlock]' passed (23.294 seconds).
+Test Case '-[SillUITests.WalkthroughTests testSameHour]' passed (27.019 seconds).
+Test Case '-[SillUITests.WalkthroughTests testSendAnother]' passed (28.921 seconds).
+Test Case '-[SillUITests.WalkthroughTests testSettingsStopAndBlock]' passed (57.417 seconds).
+Test Case '-[SillUITests.WalkthroughTests testStartAndInvite]' passed (40.854 seconds).
+Test Case '-[SillUITests.WalkthroughTests testTappingSendTwiceSendsOnce]' passed (19.496 seconds).
+Test Case '-[SillUITests.WalkthroughTests testTogetherSince]' passed (41.319 seconds).
+Test Case '-[SillUITests.WalkthroughTests testWordsWithoutAPhoto]' passed (22.506 seconds).
