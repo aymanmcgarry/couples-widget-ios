@@ -94,6 +94,13 @@ class ScreenTests: XCTestCase {
         button.tap()
     }
 
+    /// A button in the question on top of everything else.
+    func answer(_ label: String, file: StaticString = #filePath, line: UInt = #line) {
+        let button = app.alerts.buttons[words(label)].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 10), "No answer “\(label)”", file: file, line: line)
+        button.tap()
+    }
+
     func type(_ text: String, into label: String) {
         let field = app.textFields[words(label)].firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 10))

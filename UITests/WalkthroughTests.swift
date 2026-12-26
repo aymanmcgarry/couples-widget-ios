@@ -21,6 +21,10 @@ class WalkthroughTests: ScreenTests {
         see("Now invite", "06 Invite your person")
         tap("Not yet")
         see("Saving them", "07 Waiting for them")
+        tap("Make a new link")
+        see("stop working", "07b Make a new link")
+        answer("Cancel")
+        see("Saving them")
     }
 
     /// Everything a person with one phone and no partner can try, reviewers included.
@@ -92,6 +96,11 @@ class WalkthroughTests: ScreenTests {
         XCTAssertTrue(app.buttons[words("Send a heart")].waitForExistence(timeout: 5))
         tap("Delete")
         see("both phones", "20b Delete")
+        answer("Cancel")
+        see("From Maya")
+        tap("Delete")
+        answer("Delete")
+        see("Show Maya your day")
     }
 
     func testSameHour() {
@@ -271,6 +280,35 @@ class WalkthroughTests: ScreenTests {
         XCTAssertFalse(app.buttons[words("See Plus")].exists)
     }
 
+    /// Someone who subscribes while trying the example has Plus when they start for real, without reopening the app.
+    func testPlusBoughtInTheExampleStaysOn() throws {
+        executionTimeAllowance = 300
+        let shop = try pretendStore()
+        shop.resetToDefaultState()
+        shop.clearTransactions()
+        shop.disableDialogs = true
+        start("new")
+        tap("Try it with an example partner")
+        tap("Settings")
+        tap("Plus")
+        tap("Subscribe for")
+        see("On for you")
+        tap("Done")
+        see("Both of you")
+        app.buttons.matching(NSPredicate(format: "label == %@", words("Close"))).firstMatch.tap()
+        tap("Leave the example")
+        tap("Take the first photo")
+        tap("Take photo")
+        type("hi from here", into: "Up to 30 letters")
+        tap("Next")
+        type("Leo", into: "Your first name")
+        tap("Next")
+        tap("Not yet")
+        tap("Settings")
+        tap("Plus")
+        see("Plus is on", "22b Plus from the example")
+    }
+
     // MARK: Odd situations
 
     func testLargestText() {
@@ -318,7 +356,7 @@ class WalkthroughTests: ScreenTests {
         tap("Copy or delete all photos")
         tap("Delete all photos")
         see("can’t be undone", "37 Delete everything")
-        app.buttons.matching(NSPredicate(format: "label == %@", words("Delete all photos"))).allElementsBoundByIndex.last?.tap()
+        answer("Delete all photos")
         see("Send feedback")
         app.buttons.matching(NSPredicate(format: "label == %@", words("Close"))).firstMatch.tap()
         see("Nothing here yet")

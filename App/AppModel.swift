@@ -6,6 +6,8 @@ import WidgetKit
 @MainActor @Observable
 final class AppModel {
     static let shared: AppModel = {
+        // Left behind if the app was closed without leaving the example.
+        Store.deleteExample()
         #if DEBUG
         if let demo = DemoCloud.fromLaunchArguments() { return AppModel(store: demo.store, cloud: demo, checker: demo) }
         #endif
@@ -44,9 +46,17 @@ final class AppModel {
     func startExample() {
         let cloud = ExampleCloud()
         example = AppModel(store: cloud.store, cloud: cloud, checker: cloud)
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
-    func endExample() { example = nil }
+    func endExample() {
+        guard example != nil else { return }
+        example = nil
+        Store.deleteExample()
+        WidgetCenter.shared.reloadAllTimelines()
+        // Plus bought in there counts out here as well.
+        Task { await plus.check() }
+    }
 
     private(set) var state: AppState
     let store: Store
