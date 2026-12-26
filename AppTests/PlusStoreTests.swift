@@ -121,6 +121,28 @@ final class PlusStoreTests: XCTestCase {
         XCTAssertFalse(hasPlus)
     }
 
+    /// The plan ends by itself here. On iOS 27 one ended by the test store's own command behaves differently.
+    func testSubscribingAgainAfterEitherPlanEnded() async throws {
+        shop.timeRate = .oneRenewalEveryThirtySeconds
+        for plan in PlusStore.Plan.allCases {
+            shop.clearTransactions()
+            var outcome = await plus.buy(plan)
+            XCTAssertEqual(outcome, .bought)
+            let first = try XCTUnwrap(shop.allTransactions().last)
+            try shop.disableAutoRenewForTransaction(identifier: first.identifier)
+            var stillOn = true
+            for _ in 0..<60 where stillOn {
+                try await Task.sleep(for: .seconds(1))
+                stillOn = await plus.restore()
+            }
+            XCTAssertFalse(stillOn, "\(plan) didn’t end")
+            outcome = await plus.buy(plan)
+            XCTAssertEqual(outcome, .bought)
+            XCTAssertTrue(hasPlus, "\(plan) was bought again and stayed off")
+            XCTAssertTrue(shop.allTransactions().contains { $0.identifier != first.identifier }, "nothing new was sold")
+        }
+    }
+
     func testRenewalMovesTheEndDate() async throws {
         _ = await plus.buy(.monthly)
         let first = try XCTUnwrap(until)

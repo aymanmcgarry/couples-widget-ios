@@ -54,16 +54,21 @@ final class PlusStore {
         isBuying = true
         defer { isBuying = false }
         do {
-            switch try await product.purchase() {
-            case .success(.verified(let transaction)):
-                await transaction.finish()
-                await check()
-                return .bought
-            case .success(.unverified): return .failed
-            case .pending: return .waiting
-            case .userCancelled: return .cancelled
-            @unknown default: return .failed
+            for isSecondTry in [false, true] {
+                switch try await product.purchase() {
+                case .success(.verified(let transaction)):
+                    await transaction.finish()
+                    // To someone whose plan ended, iOS 27 can hand back the old one instead of selling a new one. Nothing was paid, so ask once more.
+                    if !isSecondTry, let end = transaction.expirationDate, end <= .now { continue }
+                    let until = await check(justArrived: await Self.isUnpaid(transaction) ? nil : transaction)
+                    return until == nil ? .failed : .bought
+                case .success(.unverified): return .failed
+                case .pending: return .waiting
+                case .userCancelled: return .cancelled
+                @unknown default: return .failed
+                }
             }
+            return .failed
         } catch {
             return .failed
         }
