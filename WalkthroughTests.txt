@@ -1,0 +1,3 @@
+** TEST EXECUTE FAILED **
+*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/work/couples-widget-ios/couples-widget-ios/results/WalkthroughTests.xcresult
+Test Case '-[SillUITests.WalkthroughTests testPlusUnlocksEverything]' passed (106.444 seconds).

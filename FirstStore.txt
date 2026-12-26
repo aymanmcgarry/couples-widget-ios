@@ -1,0 +1,5 @@
+** TEST EXECUTE FAILED **
+/Users/runner/work/couples-widget-ios/couples-widget-ios/AppTests/PlusStoreTests.swift:39: error: -[SillAppTests.PlusStoreTests testPricesComeFromApple] : XCTAssertTrue failed - Waited 10 seconds for prices
+/Users/runner/work/couples-widget-ios/couples-widget-ios/AppTests/PlusStoreTests.swift:45: error: -[SillAppTests.PlusStoreTests testPricesComeFromApple] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("$14.99")")
+/Users/runner/work/couples-widget-ios/couples-widget-ios/AppTests/PlusStoreTests.swift:46: error: -[SillAppTests.PlusStoreTests testPricesComeFromApple] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("$1.99")")
+Test Case '-[SillAppTests.PlusStoreTests testPricesComeFromApple]' failed (12.516 seconds).
