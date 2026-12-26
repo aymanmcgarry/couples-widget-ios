@@ -403,6 +403,8 @@ class WalkthroughTests: ScreenTests {
         tap("Take photo")
         tap("Photo frame")
         tap("First light")
+        see("New each month")
+        Thread.sleep(forTimeInterval: 1.5) // The keyboard has to be gone, and the page has to fill its place.
         see("New each month", "P7 Offer from a frame")
         tap("Close")
         see("A few words?")

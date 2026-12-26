@@ -105,7 +105,7 @@ struct ComposeView: View {
         }
         .background { HStack(spacing: 0) { LinearGradient.day; LinearGradient.night }.ignoresSafeArea() }
         .preferredColorScheme(.dark)
-        .fullScreenCover(isPresented: $isSeeingPlus) { PlusView(isAboutFrames: true) }
+        .fullScreenCover(isPresented: $isSeeingPlus) { PlusView(isAboutFrames: true).ignoresSafeArea(.keyboard) }
     }
 
     /// Everyone sees the frames. Picking one without Plus opens the offer.
@@ -113,7 +113,7 @@ struct ComposeView: View {
         Menu {
             Button("No frame") { frame = "" }
             ForEach(Monthly.sets) { set in
-                Button(set.title) { if model.hasPlus { frame = set.frame } else { isSeeingPlus = true } }
+                Button(set.title) { if model.hasPlus { frame = set.frame } else { seePlus() } }
             }
         } label: {
             Image(systemName: "photo.artframe")
@@ -122,6 +122,12 @@ struct ComposeView: View {
         .buttonStyle(GlassButton())
         .accessibilityLabel("Photo frame")
         .accessibilityValue(Monthly.set(named: frame)?.title ?? "None")
+    }
+
+    /// Closes the keyboard first. On iPad with iOS 27 the offer otherwise keeps a black band where the keyboard was.
+    private func seePlus() {
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        isSeeingPlus = true
     }
 
     private var namePage: some View {
