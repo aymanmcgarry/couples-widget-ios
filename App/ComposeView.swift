@@ -51,7 +51,7 @@ struct ComposeView: View {
                 Text(isDrawing ? "Draw on it" : "A few words?").accessibilityAddTraits(.isHeader)
                 Spacer()
                 // Later photos have one Send button, under the words.
-                if isFirst { Button("Next", action: next).frame(minWidth: 44, minHeight: 44) } else { Color.clear.frame(width: 44, height: 44) }
+                if isFirst { Button(action: next) { Text("Next").fingerSized() } } else { Color.clear.frame(width: 44, height: 44) }
             }
             .font(.sans(19, .headline))
             .foregroundStyle(.white)

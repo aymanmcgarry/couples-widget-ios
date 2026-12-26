@@ -270,7 +270,7 @@ struct LegalView: View {
                         }
                     }
                     Link(destination: AppInfo.termsPage) { Text("Full terms on our website").fingerSized() }.font(.sans(16, .callout)).foregroundStyle(Color.ink)
-                    Link("Apple’s standard terms also apply", destination: AppInfo.appleTerms).font(.sans(16, .callout)).foregroundStyle(Color.ink).frame(minHeight: 44)
+                    Link(destination: AppInfo.appleTerms) { Text("Apple’s standard terms also apply").fingerSized() }.font(.sans(16, .callout)).foregroundStyle(Color.ink)
                     Text("The example partner’s photos are by 2benny, Noam, Jemima & Lila, Petra Bensted and Hugo A. Quintero G. on Flickr, cropped or retouched, used under CC BY 2.0.").font(.sans(14, .footnote, bold: false)).foregroundStyle(Color.inkSoft)
                     Text("The typeface is Instrument Sans, used under the SIL Open Font License.").font(.sans(14, .footnote, bold: false)).foregroundStyle(Color.inkSoft)
                 }
