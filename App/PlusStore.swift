@@ -23,7 +23,7 @@ final class PlusStore {
             for await update in Transaction.updates {
                 guard case .verified(let transaction) = update else { continue }
                 await transaction.finish()
-                await self?.check(justArrived: await Self.wasRefused(transaction) ? nil : transaction)
+                await self?.check(justArrived: await Self.isUnpaid(transaction) ? nil : transaction)
             }
         }
         // A purchase approved or finished later can show up here before it does above.
@@ -75,10 +75,12 @@ final class PlusStore {
         return await check() != nil
     }
 
-    /// On iOS 27 a purchase that a parent refused stays in Apple's list as if it were paid. Only its status, 0, gives it away:
-    /// Apple's real ones are 1 to 5. No status at all, such as without internet, never locks out someone who paid.
-    private static func wasRefused(_ transaction: Transaction) async -> Bool {
-        await transaction.subscriptionStatus?.state.rawValue == 0
+    /// On iOS 27 Apple's list also holds plans nobody is paying for, with an end date still to come. Only their status gives them away:
+    /// 0, which has no name, for one a parent refused, and billing retry for one whose card failed after any days of grace.
+    /// No status at all, such as without internet, never locks out someone who paid.
+    private static func isUnpaid(_ transaction: Transaction) async -> Bool {
+        guard let state = await transaction.subscriptionStatus?.state else { return false }
+        return state.rawValue == 0 || state == .inBillingRetryPeriod
     }
 
     /// Apple's list can lag a moment behind a renewal that was just announced, so that one is counted as well.
@@ -90,8 +92,8 @@ final class PlusStore {
         for await entitlement in Transaction.currentEntitlements {
             guard case .verified(let transaction) = entitlement, Plan(rawValue: transaction.productID) != nil,
                   transaction.revocationDate == nil, let end = transaction.expirationDate,
-                  await !Self.wasRefused(transaction) else { continue }
-            // Apple still lists the plan while it retries a failed payment, so keep Plus on for a day at a time.
+                  await !Self.isUnpaid(transaction) else { continue }
+            // Apple still lists the plan during its days of grace after a failed payment, so keep Plus on for a day at a time.
             until = max(until ?? .distantPast, end > .now ? end : .now.addingTimeInterval(24 * 3600))
         }
         onChange(until)

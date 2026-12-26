@@ -138,6 +138,17 @@ final class PlusStoreTests: XCTestCase {
         XCTAssertTrue(found, "Apple is still trying the card")
     }
 
+    func testFailedCardEndsPlusWithoutAGracePeriod() async throws {
+        shop.billingGracePeriodIsEnabled = false
+        shop.shouldEnterBillingRetryOnRenewal = true
+        _ = await plus.buy(.monthly)
+        try shop.forceRenewalOfSubscription(productIdentifier: PlusStore.Plan.monthly.rawValue)
+        try await Task.sleep(for: .seconds(1))
+        let found = await plus.restore()
+        XCTAssertFalse(found, "Nobody paid for this month")
+        XCTAssertFalse(hasPlus)
+    }
+
     func testRestoreFindsAPurchaseAndSaysWhenThereIsNone() async throws {
         var found = await plus.restore()
         XCTAssertFalse(found)
