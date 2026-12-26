@@ -4,8 +4,8 @@ Not submitted. The name still needs an App Store and trademark check.
 
 - **Name:** Couples Photo Widget: Sill (26 of 30 letters). Under the icon: Sill
 - **Subtitle:** Your day next to theirs (23 of 30)
-- **Search words:** `long,distance,relationship,love,partner,boyfriend,girlfriend,ldr,home,screen,send,pics,doodle` (93 of 100)
-- **Searches to aim for:** none is both suggested by the App Store and full of small apps yet. Closest: widget for couples and long distance widget (4 of the top 10 apps are small in each). Harder: couples widget (3 of 10), couple widget (2 of 9). Checked December 24, 2026
+- **Search words:** `long,distance,relationship,love,partner,boyfriend,girlfriend,ldr,drawing,days,together,doodle,send` (98 of 100)
+- **Searches to aim for:** drawing widgets for couples (the App Store suggests it, and 5 of the top 10 apps are small). Next: widget for couples and long distance widget (suggested, 4 of 10 small). Harder: couples widget (3 of 10), long distance couple apps (1 of 10). Checked December 26, 2026, when "drawing", "days" and "together" replaced "home", "screen" and "pics", which the App Store suggests in no search about couples. "Counter" and "countdown" stay out: people who type them want a day counter on a widget, and ours is only in the app
 - **First picture says:** Your 8 AM, next to theirs. Smaller line under it: Matched by each person's own clock. Never present photos side by side as the new part, another app has that
 - **Category:** Lifestyle
 - **Price:** free, with Plus at $14.99 a year or $1.99 a month
@@ -47,9 +47,9 @@ Same name and description, with "favourites" spelled the local way. The price is
 
 | Store | Subtitle | Search words | Aim for |
 | --- | --- | --- | --- |
-| UK | Your day next to theirs | `long,distance,relationship,love,partner,boyfriend,girlfriend,ldr,home,screen,send,pics,doodle` | couples widget, couple widget, long distance relationship app (all suggested by the store; how many small apps rank is not counted yet) |
-| Australia | Your day next to theirs | same as the UK | couples widget, couple widget, long distance relationship app (all suggested by the store; how many small apps rank is not counted yet) |
-| Canada | Your day next to theirs | same as the UK | couples widget, couple widget, long distance relationship app (all suggested by the store; how many small apps rank is not counted yet) |
+| UK | Your day next to theirs | `long,distance,relationship,love,partner,boyfriend,girlfriend,ldr,drawing,days,together,doodle,send` | couples widget (6 of 10 small), long distance relationship apps (5 of 10), widget for couples (5 of 10). All suggested by the store |
+| Australia | Your day next to theirs | same as the UK | couples widget (6 of 10 small), long distance relationship apps (8 of 10). All suggested by the store |
+| Canada | Your day next to theirs | same as the UK | couples widget (6 of 10 small), long distance relationship apps (6 of 10). All suggested by the store |
 
 Canada also gets the French page, in the update that brings French.
 
