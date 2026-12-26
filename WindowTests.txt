@@ -1,0 +1,2 @@
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[SillUITests.WindowTests testSmallWindow]' passed (120.827 seconds).

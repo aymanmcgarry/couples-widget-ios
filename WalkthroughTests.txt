@@ -1,0 +1,2 @@
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[SillUITests.WalkthroughTests testFramesAndIdeas]' passed (140.514 seconds).
