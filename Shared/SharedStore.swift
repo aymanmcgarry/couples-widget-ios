@@ -10,7 +10,7 @@ extension Store {
     }()
 
     /// The example partner's album. It exists only while the example is open.
-    static let exampleFolder = shared.folder.deletingLastPathComponent().appending(path: "SillExample", directoryHint: .isDirectory)
+    static let exampleFolder = shared.folder.deletingLastPathComponent().appending(path: "example", directoryHint: .isDirectory)
 
     /// What widgets show: the real photos. Someone who isn't sharing with anyone yet and has the example open sees the example,
     /// so every widget can be tried alone. If the app was closed without leaving the example, that ends after an hour.

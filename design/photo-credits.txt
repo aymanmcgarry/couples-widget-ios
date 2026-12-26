@@ -1,4 +1,4 @@
-Sample photos used in the mockups only. All CC BY 2.0, from Flickr via Open Images. The shipped app contains no photos of people. The four in Resources/Example (harbor, cakes, sea, pup) are in the app and credited under Privacy and terms; their license was read on Flickr on December 24, 2026.
+Sample photos, all CC BY 2.0, from Flickr via Open Images. Where they are used: harbor and cakes in the app's example partner AND in the App Store pictures (credited in the app under Privacy and terms, and at the end of the store description); sea and pup in the example partner (credited in the app). All others only in mockups and tests, never in the shipped app or on the store page. The shipped app contains no photos of people.
 maya: "Amore!" by Francesco Zaia, CC BY 2.0, https://www.flickr.com/photos/rohypnol/2138511593
 two: "#oneplus us One See with a singer of the PB Underground at Lambert Country's Show 2015" by See Li, CC BY 2.0, https://www.flickr.com/photos/phototoday2008/19853042842
 sil: "Riviera Nayarit" by Steven Leonti, CC BY 2.0, https://www.flickr.com/photos/stevenleonti/5883915318
@@ -7,9 +7,9 @@ coffee: "Did somebody say FRI-YAY? ☕️☕️ #lifeatlinkhumans #coffee" by Li
 pup: "Puppy face" by Hugo A. Quintero G., CC BY 2.0, https://www.flickr.com/photos/haquintero/6717756085
 street: "2005-04-03 19:50:50" by CGP Grey, CC BY 2.0, https://www.flickr.com/photos/cgpgrey/4887789380
 sea: "untitled-911" by Petra Bensted, CC BY 2.0, https://www.flickr.com/photos/chillmimi/15733584880
-cakes: "DSC_2491" by Noam, Jemima &amp; Lila, CC BY 2.0, https://www.flickr.com/photos/littlelila/15217366736 (in the app: cropped, background blurred so no brand can be read, brightened)
+cakes: "DSC_2491" by Noam, Jemima &amp; Lila, CC BY 2.0, https://www.flickr.com/photos/littlelila/15217366736 (in the app and on the store page: cropped, background blurred so no brand can be read, brightened)
 night: "Night shoot 1 BKK" by Michael Rehfeldt, CC BY 2.0, https://www.flickr.com/photos/ipjmike/116132690
-harbor: "Copenhagen, Denmark" by 2benny, CC BY 2.0, https://www.flickr.com/photos/benedettobuono/8637548987
+harbor: "Copenhagen, Denmark" by 2benny, CC BY 2.0, https://www.flickr.com/photos/benedettobuono/8637548987 (in the app and on the store page: cropped, two shop signs painted over)
 kiss: "Augusto Guimarães" by misleneramoos, CC BY 2.0, https://www.flickr.com/photos/60525248@N02/5521072155
 peak: "brian with mt. olympus, olympic national park" by ((brian)), CC BY 2.0, https://www.flickr.com/photos/brian-m/168663801/
 sunset2: "Untitled" by daspunkt, CC BY 2.0, https://www.flickr.com/photos/daspunkt/9634140293

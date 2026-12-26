@@ -41,6 +41,8 @@ Both people need an iPhone or iPad with iOS 26 and iCloud.
 Terms: https://jobcatcherapp.com/terms
 Privacy: https://jobcatcherapp.com/privacy/sill
 
+Two photos in the pictures, both changed: "Copenhagen, Denmark" by 2benny and "DSC_2491" by Noam, Jemima & Lila, from flickr.com, CC BY 2.0 (creativecommons.org/licenses/by/2.0).
+
 ## The other English pages
 
 Same name and description, with "favourites" spelled the local way. The price is different: leave the numbers out ("Plus renews every year or every month. The price is shown in the app before you buy."), because these stores use their own money. No search words are the same as in the name or subtitle.

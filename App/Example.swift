@@ -120,18 +120,23 @@ struct TheirSideView: View {
     var body: some View {
         let words = TimeWords(now: .now, here: TimeZone(identifier: ExampleCloud.there) ?? .current)
         SideOfSky {
-            VStack(spacing: 22) {
-                Text(words.clock(in: ExampleCloud.there)).font(.sans(54, .largeTitle)).foregroundStyle(.white)
-                if let photo = model.state.latestFromMe {
-                    PhotoImage(id: photo.id, small: true)
-                        .overlay(alignment: .bottom) { PhotoWords(words: photo.words, detail: words.stampThere(photo.sentAt, zone: photo.zone), size: 19) }
-                        .frame(width: 210, height: 210)
-                        .clipShape(RoundedRectangle(cornerRadius: 42))
+            GeometryReader { space in
+                VStack(spacing: 22) {
+                    Text(words.clock(in: ExampleCloud.there)).font(.sans(54, .largeTitle)).foregroundStyle(.white)
+                    if let photo = model.state.latestFromMe {
+                        PhotoImage(id: photo.id)
+                            .overlay(alignment: .bottom) { PhotoWords(words: photo.words, detail: words.stampThere(photo.sentAt, zone: photo.zone), size: 19) }
+                            .frame(width: 210, height: 210)
+                            .clipShape(RoundedRectangle(cornerRadius: 42))
+                    }
+                    LazyVGrid(columns: Array(repeating: GridItem(.fixed(54), spacing: 22), count: 4), spacing: 22) {
+                        ForEach(0..<4) { _ in RoundedRectangle(cornerRadius: 14).fill(.white.opacity(0.35)).frame(width: 54, height: 54) }
+                    }
+                    .accessibilityHidden(true)
                 }
-                LazyVGrid(columns: Array(repeating: GridItem(.fixed(54), spacing: 22), count: 4), spacing: 22) {
-                    ForEach(0..<4) { _ in RoundedRectangle(cornerRadius: 14).fill(.white.opacity(0.35)).frame(width: 54, height: 54) }
-                }
-                .accessibilityHidden(true)
+                // Drawn for an iPhone, so it grows on an iPad.
+                .scaleEffect(min(2, max(1, min(space.size.width / 430, space.size.height / 520))))
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         } content: {
             Title("On \(model.state.partnerInline)’s Home Screen", size: 30)

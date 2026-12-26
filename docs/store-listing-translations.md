@@ -361,3 +361,5 @@ One page (`ar-SA`). Apple shows it in 16 Arab countries and also in the US store
 
 Terms: https://jobcatcherapp.com/terms
 Privacy: https://jobcatcherapp.com/privacy/sill
+
+Two photos in the pictures, both changed: "Copenhagen, Denmark" by 2benny and "DSC_2491" by Noam, Jemima & Lila, from flickr.com, CC BY 2.0 (creativecommons.org/licenses/by/2.0).
