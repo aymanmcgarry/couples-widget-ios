@@ -27,7 +27,7 @@ struct PhotoWidgetView: View {
         let times = TimeWords(now: moment.date, here: .current)
         Group {
             if let photo = moment.plan.theirs {
-                if family == .systemMedium, moment.plan.hasPlus, let mine = moment.plan.mine {
+                if family == .systemMedium, let mine = moment.plan.mine {
                     HStack(spacing: 0) {
                         picture(mine, words: String(localized: "You"), detail: times.stamp(mine.sentAt, zone: mine.zone))
                         picture(photo, words: moment.partner, detail: times.stamp(photo.sentAt, zone: photo.zone), isRight: true)
@@ -95,7 +95,7 @@ struct WordsWidgetView: View {
                 Text("\(moment.partner), \(photo.sentAt, format: .relative(presentation: .numeric, unitsStyle: .abbreviated))").font(.sans(13, .caption, bold: false)).lineLimit(1)
             } else if moment.isTogether, let zone = moment.partnerZone.flatMap(TimeZone.init(identifier:)) {
                 Text(moment.partner).font(.sans(16, .headline)).lineLimit(1)
-                Text(moment.date, style: .time).environment(\.timeZone, zone).font(.sans(15, .callout, bold: false))
+                Text(moment.date, style: .time).environment(\.timeZone, zone == .current ? zone : .current).font(.sans(15, .callout, bold: false))
             } else {
                 Text(AppInfo.name).font(.sans(16, .headline))
                 Text("Tap to start").font(.sans(13, .caption, bold: false))

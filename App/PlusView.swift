@@ -119,7 +119,7 @@ struct PlusView: View {
     }
 
     private var renewal: String {
-        guard let product = model.plus.products[plan] else { return String(localized: "One payment covers both people.") }
+        guard let product = model.plus.products[.yearly] else { return String(localized: "One payment covers both people.") }
         return plan == .yearly
             ? String(localized: "\(product.displayPrice) every year until you cancel in your Apple subscriptions. One payment covers both people.")
             : String(localized: "\(product.displayPrice) every month until you cancel in your Apple subscriptions. One payment covers both people.")

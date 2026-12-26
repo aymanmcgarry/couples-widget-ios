@@ -392,7 +392,7 @@ final class AppModel {
     func rename(_ name: String) {
         let name = tidy(name, limit: Limits.name)
         guard !name.isEmpty, name != state.couple?.me.name else { return }
-        change { $0.couple?.me.name = name; $0.myName = name; $0.personNeedsSaving = true }
+        change { $0.couple?.me.name = name; $0.myName = name }
         Task { await refresh() }
     }
 
