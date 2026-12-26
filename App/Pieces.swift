@@ -91,6 +91,11 @@ extension View {
 }
 
 extension View {
+    /// Makes small words as easy to tap as Apple asks for. Goes on the label, inside the button.
+    func fingerSized() -> some View { frame(minWidth: 44, minHeight: 44).contentShape(Rectangle()) }
+}
+
+extension View {
     /// iPhone Duo keeps its clock in a strip beside the app. Skies and photos go under it, words and buttons stay out.
     /// Anything laid over the view after this keeps to the middle.
     func reachingSides(_ space: GeometryProxy) -> some View {
@@ -243,7 +248,8 @@ struct PhotoImage: View {
     var body: some View {
         Color.mist
             .overlay {
-                if let image { Image(uiImage: image).resizable().scaledToFill() }
+                // Whatever shows this photo says what it is.
+                if let image { Image(uiImage: image).resizable().scaledToFill().accessibilityHidden(true) }
             }
             .clipped()
             .task(id: id) {
@@ -270,6 +276,7 @@ struct CoveredPhoto: View {
                     .font(.system(size: compact ? 24 : 34, weight: .semibold))
                     .foregroundStyle(.white)
             }
+            .accessibilityElement(children: .ignore)
             .accessibilityLabel("Covered photo. It may be sensitive.")
     }
 }
@@ -374,10 +381,12 @@ struct NavigationLinkToTerms: View {
     @State private var isOpen = false
 
     var body: some View {
-        Button("By continuing you agree to the terms") { isOpen = true }
+        Button { isOpen = true } label: { Text("By continuing you agree to the terms").fingerSized() }
             .font(.sans(13, .footnote, bold: false))
             .foregroundStyle(Color.inkSoft)
-            .frame(maxWidth: .infinity, minHeight: 36)
+            .frame(maxWidth: .infinity)
+            // Full size for a finger, without taking more room from the keyboard page.
+            .padding(.vertical, -4)
             .sheet(isPresented: $isOpen) { LegalView() }
     }
 }

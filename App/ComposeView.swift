@@ -60,7 +60,7 @@ struct ComposeView: View {
             Color.clear
                 .overlay {
                     if let picture {
-                        Image(uiImage: picture).resizable().scaledToFill()
+                        Image(uiImage: picture).resizable().scaledToFill().accessibilityLabel("Photo")
                     }
                 }
                 .overlay { if let picture { DoodleLayer(picture: picture.size, color: ink, isDrawing: isDrawing, strokes: $strokes, finished: keepDrawing) } }
@@ -244,7 +244,7 @@ private struct CameraView: View {
     @ViewBuilder private var missing: some View {
         #if DEBUG
         if DemoCloud.isOn, let data = DemoCloud.picture(DemoCloud.scene == "pair" ? "cakes" : "himp"), let image = UIImage(data: data) {
-            Color.clear.overlay { Image(uiImage: image).resizable().scaledToFill() }.clipped().ignoresSafeArea()
+            Color.clear.overlay { Image(uiImage: image).resizable().scaledToFill().accessibilityHidden(true) }.clipped().ignoresSafeArea()
         }
         #endif
         if canTake == false {

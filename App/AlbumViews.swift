@@ -166,10 +166,10 @@ private struct WholePhoto: View {
                     .padding(.top, fills ? 0 : top)
                     .frame(width: space.size.width, height: space.size.height)
                     .clipped()
+                    .accessibilityLabel("Photo")
             }
         }
-            .task(id: id) { image = UIImage(contentsOfFile: model.store.photoFile(id).path(percentEncoded: false)) }
-            .accessibilityLabel("Photo")
+        .task(id: id) { image = UIImage(contentsOfFile: model.store.photoFile(id).path(percentEncoded: false)) }
     }
 }
 

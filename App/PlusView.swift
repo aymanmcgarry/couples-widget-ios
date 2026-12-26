@@ -41,8 +41,8 @@ struct PlusView: View {
                 if !isAboutFrames { benefit("1 new photo frame and 10 new photo ideas every month") }
             }
             .padding(.top, 12)
-            Button("See the newest frame and ideas") { isSeeingNew = true }
-                .font(.sans(16, .callout)).foregroundStyle(Color.sky).multilineTextAlignment(.leading).frame(minHeight: 44)
+            Button { isSeeingNew = true } label: { Text("See the newest frame and ideas").fingerSized() }
+                .font(.sans(16, .callout)).foregroundStyle(Color.sky).multilineTextAlignment(.leading)
             if model.plus.products.isEmpty {
                 if model.plus.couldNotLoad {
                     Say("Prices couldn’t load. Check your connection.").padding(.top, 18)
@@ -74,7 +74,7 @@ struct PlusView: View {
                 .padding(.top, 10)
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 22) { smallPrint }
-                VStack(spacing: 14) { smallPrint }
+                VStack(spacing: 0) { smallPrint }
             }
             .font(.sans(15, .callout))
             .foregroundStyle(Color.ink)
@@ -86,9 +86,9 @@ struct PlusView: View {
     }
 
     @ViewBuilder private var smallPrint: some View {
-        Button("Restore") { Task { if await !model.plus.restore() { note = String(localized: "No Plus purchase was found for this Apple account.") } } }
-        Link("Terms", destination: AppInfo.appleTerms)
-        Button("Privacy") { isReadingTerms = true }
+        Button { Task { if await !model.plus.restore() { note = String(localized: "No Plus purchase was found for this Apple account.") } } } label: { Text("Restore").fingerSized() }
+        Link(destination: AppInfo.appleTerms) { Text("Terms").fingerSized() }
+        Button { isReadingTerms = true } label: { Text("Privacy").fingerSized() }
     }
 
     @ViewBuilder private var plans: some View {

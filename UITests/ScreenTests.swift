@@ -58,7 +58,7 @@ class ScreenTests: XCTestCase {
             let element = issue.element
             // Words over a photo sit on a dark shade that the check can't measure.
             if issue.auditType == .contrast, element?.label.contains("miss you") == true || element?.label.contains("From ") == true { return true }
-            self.problems.append("\(page): \(issue.compactDescription) [\(element?.label.prefix(60) ?? "no element")]")
+            self.problems.append("\(page): \(issue.compactDescription) [\(element.map { $0.label.isEmpty ? "unnamed, type \($0.elementType.rawValue), \($0.frame.integral)" : String($0.label.prefix(60)) } ?? "no element")]")
             return true
         }
     }
