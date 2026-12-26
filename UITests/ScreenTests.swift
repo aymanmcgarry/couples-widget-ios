@@ -87,8 +87,10 @@ class ScreenTests: XCTestCase {
         let button = app.buttons.matching(begins(label)).firstMatch
         XCTAssertTrue(button.waitForExistence(timeout: 10), "No button “\(label)”", file: file, line: line)
         // A screen that is still opening needs a moment. Swiping there can press whatever is under the finger.
-        for _ in 0..<15 where !button.isHittable { Thread.sleep(forTimeInterval: 0.2) }
-        for _ in 0..<4 where !button.isHittable { app.swipeUp() }
+        let ready = Date(timeIntervalSinceNow: 3)
+        while !button.isHittable, Date() < ready { Thread.sleep(forTimeInterval: 0.2) }
+        var swipes = 0
+        while swipes < 4, !button.isHittable { app.swipeUp(); swipes += 1 }
         button.tap()
     }
 

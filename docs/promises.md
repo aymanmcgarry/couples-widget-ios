@@ -52,7 +52,7 @@ Their person's newest photo is on their own Home Screen, and answering it takes 
 
 ## Payments going wrong
 
-Cancel `testCancelling`, `testCancelledPurchaseIsCalm`. Failed `testFailedPayment`. Parent approval `testAskToBuyApproved`, `testAskToBuyDeclined`. Interrupted `testInterruptedPurchaseFinishesOnce`. Refund `testRefundLocksAgain`. Failed card `testFailedCardKeepsPlusDuringApplesGracePeriod`. Store out of reach `testStoreOutOfReach`.
+Cancel `testCancelling`, `testCancelledPurchaseIsCalm`. Failed `testFailedPayment`. Parent approval `testAskToBuyApproved`, `testAskToBuyDeclined`. Interrupted `testInterruptedPurchaseFinishesOnce`. Refund `testRefundLocksAgain`. Failed card `testFailedCardKeepsPlusDuringApplesGracePeriod`, `testFailedCardEndsPlusWithoutAGracePeriod`. Store out of reach `testStoreOutOfReach`.
 
 ## Limits
 
