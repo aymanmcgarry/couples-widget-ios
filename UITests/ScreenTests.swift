@@ -86,6 +86,8 @@ class ScreenTests: XCTestCase {
     func tap(_ label: String, file: StaticString = #filePath, line: UInt = #line) {
         let button = app.buttons.matching(begins(label)).firstMatch
         XCTAssertTrue(button.waitForExistence(timeout: 10), "No button “\(label)”", file: file, line: line)
+        // A screen that is still opening needs a moment. Swiping there can press whatever is under the finger.
+        for _ in 0..<15 where !button.isHittable { Thread.sleep(forTimeInterval: 0.2) }
         for _ in 0..<4 where !button.isHittable { app.swipeUp() }
         button.tap()
     }
