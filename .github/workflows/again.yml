@@ -14,6 +14,7 @@ jobs:
       RUN: "${{ github.event.workflow_run.id }}"
     steps:
       - run: |
+          sleep 60 # GitHub writes down why it dropped a job a little after the run ends.
           for job in $(gh api "$REPO/actions/runs/$RUN/jobs" -q '.jobs[] | select(.conclusion != "success" and (.steps | length) == 0) | .id'); do
             if gh api "$REPO/check-runs/$job/annotations" -q '.[].message' | grep -q "not acquired by Runner"; then
               gh api -X POST "$REPO/actions/jobs/$job/rerun"; echo "Asked again for $job"; exit 0
