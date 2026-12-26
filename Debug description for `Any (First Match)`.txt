@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'app.sill.couple'
+  ↪︎Find: Descendants matching type Any
+    ↪︎Find: Elements matching predicate 'label CONTAINS[c] "On for you"'
+      ↪︎Find: First Match

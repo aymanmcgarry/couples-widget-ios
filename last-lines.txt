@@ -1,0 +1,1026 @@
+==> results/compile.log <==
+ort
+2026-12-26 13:53:28.136 appintentsmetadataprocessor[2841:12029] Extracted no relevant App Intents symbols, skipping writing output
+
+CopySwiftLibs /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app (in target 'Sill' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/Sill.debug.dylib --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/Frameworks --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/SystemExtensions --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.ePihT4/Metal.xctoolchain --toolchain /Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/Sill.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ValidateEmbeddedBinary /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillWidget.appex (in target 'Sill' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillWidget.appex -info-plist-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/Info.plist
+
+SwiftDriverJobDiscovery normal arm64 Compiling PlusStoreTests.swift (in target 'SillAppTests' from project 'Sill')
+
+SwiftDriver\ Compilation SillAppTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SillAppTests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-Swift-Compilation -- /Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SillAppTests -Onone -enforce-exclusivity\=checked @/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios26.0-simulator -g -module-cache-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks -emit-localized-strings -emit-localized-strings-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/couples-widget-ios/couples-widget-ios/build/SDKStatCaches.noindex/iphonesimulator26.2-23C53-dc75598d0054f22ec865fa860f139d72f226656cc7df320ded6b3fc53332c9cf.sdkstatcache -output-file-map /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/SillAppTests-generated-files.hmap -Xcc -I/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/SillAppTests-own-target-headers.hmap -Xcc -I/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/SillAppTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/SillAppTests-project-headers.hmap -Xcc -I/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests-Swift.h -working-directory /Users/runner/work/couples-widget-ios/couples-widget-ios -experimental-emit-module-separately -disable-cmo
+
+AppIntentsSSUTraining (in target 'Sill' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/Info.plist --temp-dir-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/Sill.build/ssu --bundle-id app.sill.couple --product-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app --extracted-metadata-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/Metadata.appintents --metadata-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/Sill.build/Sill.DependencyMetadataFileList --archive-ssu-assets
+2026-12-26 13:53:28.173 appintentsnltrainingprocessor[2845:12042] Parsing options for appintentsnltrainingprocessor
+2026-12-26 13:53:28.174 appintentsnltrainingprocessor[2845:12042] No AppShortcuts found - Skipping.
+
+ProcessInfoPlistFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/Info.plist /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/empty-SillAppTests.plist (in target 'SillAppTests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-infoPlistUtility /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/empty-SillAppTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/Info.plist
+
+CpResource /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/Plus.storekit /Users/runner/work/couples-widget-ios/couples-widget-ios/Resources/Plus.storekit (in target 'SillAppTests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/couples-widget-ios/couples-widget-ios/Resources/Plus.storekit /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest
+
+Ld /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/SillAppTests normal (in target 'SillAppTests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0-simulator -bundle -isysroot /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests.LinkFileList -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -bundle_loader /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/Sill -Xlinker -object_path_lto -Xlinker /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests.swiftmodule @/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests-linker-args.resp -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/Sill.debug.dylib -o /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/SillAppTests
+
+ExtractAppIntentsMetadata (in target 'SillAppTests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.ePihT4/Metal.xctoolchain --module-name SillAppTests --sdk-root /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk --xcode-version 17C52 --platform-family iOS --deployment-target 26.0 --bundle-identifier app.sill.couple.apptests --output /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest --target-triple arm64-apple-ios26.0-simulator --binary-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/SillAppTests --dependency-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests_dependency_info.dat --stringsdata-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests.SwiftFileList --metadata-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/SillAppTests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/SillAppTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/Objects-normal/arm64/SillAppTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-26 13:53:28.829 appintentsmetadataprocessor[2850:12076] Starting appintentsmetadataprocessor export
+2026-12-26 13:53:29.029 appintentsmetadataprocessor[2850:12076] Extracted no relevant App Intents symbols, skipping writing output
+
+CopySwiftLibs /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest (in target 'SillAppTests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/SillAppTests --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/Frameworks --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/PlugIns --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/SystemExtensions --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.ePihT4/Metal.xctoolchain --toolchain /Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'SillAppTests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/Info.plist --temp-dir-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/ssu --bundle-id app.sill.couple.apptests --product-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest --extracted-metadata-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillAppTests.build/SillAppTests.DependencyMetadataFileList --archive-ssu-assets
+2026-12-26 13:53:29.063 appintentsnltrainingprocessor[2851:12088] Parsing options for appintentsnltrainingprocessor
+2026-12-26 13:53:29.064 appintentsnltrainingprocessor[2851:12088] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest (in target 'SillAppTests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest
+
+Touch /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest (in target 'SillAppTests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /usr/bin/touch -c /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app/PlugIns/SillAppTests.xctest
+
+RegisterExecutionPolicyException /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app (in target 'Sill' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app
+
+Validate /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app (in target 'Sill' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-validationUtility /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app (in target 'Sill' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /usr/bin/touch -c /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/Sill.app
+
+ProcessInfoPlistFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Info.plist /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/empty-SillUITests.plist (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-infoPlistUtility /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/empty-SillUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Info.plist
+
+CpResource /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Plus.storekit /Users/runner/work/couples-widget-ios/couples-widget-ios/Resources/Plus.storekit (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/couples-widget-ios/couples-widget-ios/Resources/Plus.storekit /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest
+
+CompileXCStrings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ /Users/runner/work/couples-widget-ios/couples-widget-ios/Translations/Localizable.xcstrings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcstringstool compile --output-directory /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build /Users/runner/work/couples-widget-ios/couples-widget-ios/Translations/Localizable.xcstrings
+
+Ld /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/SillUITests normal (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0-simulator -bundle -isysroot /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/Objects-normal/arm64/SillUITests.LinkFileList -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/Objects-normal/arm64/SillUITests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/Objects-normal/arm64/SillUITests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/Objects-normal/arm64/SillUITests.swiftmodule @/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/Objects-normal/arm64/SillUITests-linker-args.resp -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -o /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/SillUITests
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/zh-Hant.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/zh-Hant.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/zh-Hant.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/zh-Hant.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/zh-Hant.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/pt-BR.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/pt-BR.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/pt-BR.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/pt-BR.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/pt-BR.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ko.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ko.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ko.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ko.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ko.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ja.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ja.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ja.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ja.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ja.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/it.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/it.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/it.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/it.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/it.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/fr.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/fr.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/fr.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/fr.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/fr.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/es.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/es.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/es.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/es.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/es.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/es-MX.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/es-MX.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/es-MX.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/es-MX.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/es-MX.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/en.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/en.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/en.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/en.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/en.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/de.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/de.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/de.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/de.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/de.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ar.lproj/Localizable.stringsdict /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ar.lproj/Localizable.stringsdict (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.stringsdict --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ar.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ar.lproj/Localizable.stringsdict
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ar.lproj/Localizable.stringsdict:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ar.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ar.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ar.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ar.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ar.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+ExtractAppIntentsMetadata (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.ePihT4/Metal.xctoolchain --module-name SillUITests --sdk-root /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk --xcode-version 17C52 --platform-family iOS --deployment-target 26.0 --bundle-identifier app.sill.couple.uitests --output /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest --target-triple arm64-apple-ios26.0-simulator --binary-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/SillUITests --dependency-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/Objects-normal/arm64/SillUITests_dependency_info.dat --stringsdata-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/Objects-normal/arm64/SillUITests.SwiftFileList --metadata-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/SillUITests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/SillUITests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/Objects-normal/arm64/SillUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-26 13:53:31.321 appintentsmetadataprocessor[2861:12162] Starting appintentsmetadataprocessor export
+2026-12-26 13:53:31.323 appintentsmetadataprocessor[2861:12162] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/SillUITests --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Frameworks --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/PlugIns --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.ePihT4/Metal.xctoolchain --toolchain /Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Info.plist --temp-dir-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ssu --bundle-id app.sill.couple.uitests --product-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest --extracted-metadata-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/SillUITests.DependencyMetadataFileList --archive-ssu-assets
+2026-12-26 13:53:31.349 appintentsnltrainingprocessor[2862:12164] Parsing options for appintentsnltrainingprocessor
+2026-12-26 13:53:31.351 appintentsnltrainingprocessor[2862:12164] No AppShortcuts found - Skipping.
+
+MkDir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /bin/mkdir -p /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app
+
+CopyAndPreserveArchs /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/SillUITests-Runner (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/SillUITests-Runner -extract arm64
+
+CopyPlistFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Info.plist /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME SillUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER app.sill.couple.uitests.xctrunner --macro-expansion TESTPRODUCTNAME SillUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER app.sill.couple.uitests --copy-value UIDeviceFamily /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Info.plist --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app -- /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+Copy /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PkgInfo /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app
+
+Copy /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks
+
+RegisterExecutionPolicyException /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest
+
+Touch /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /usr/bin/touch -c /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest
+
+** TEST BUILD SUCCEEDED **
+
+
+==> results/SillAppTests.log <==
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild -project Sill.xcodeproj -scheme Sill -derivedDataPath build CODE_SIGNING_ALLOWED=NO -destination "platform=iOS Simulator,name=iPhone 17,OS=26.2" "-only-testing:SillAppTests/PlusStoreTests" -test-timeouts-enabled YES -default-test-execution-time-allowance 180 -maximum-test-execution-time-allowance 600 -resultBundlePath results/SillAppTests.xcresult test-without-building
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Writing result bundle at path:
+	/Users/runner/work/couples-widget-ios/couples-widget-ios/results/SillAppTests.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:FC67E6B0-AA11-4A98-B330-1A05649FBB2D, OS:26.2, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:FC67E6B0-AA11-4A98-B330-1A05649FBB2D, OS:26.2, name:iPhone 17 }
+2026-12-26 13:58:27.973367+0000 Sill[7394:27877] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-26 13:58:28.232194+0000 Sill[7394:27877] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2026-12-26 13:58:35.486.
+Test Suite 'SillAppTests.xctest' started at 2026-12-26 13:58:35.486.
+Test Suite 'PlusStoreTests' started at 2026-12-26 13:58:35.487.
+Test Case '-[SillAppTests.PlusStoreTests testAskToBuyApproved]' started.
+Test Case '-[SillAppTests.PlusStoreTests testAskToBuyApproved]' passed (1.517 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testAskToBuyDeclined]' started.
+Test Case '-[SillAppTests.PlusStoreTests testAskToBuyDeclined]' passed (1.365 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testBuyingEitherPlan]' started.
+Test Case '-[SillAppTests.PlusStoreTests testBuyingEitherPlan]' passed (1.031 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testCancelling]' started.
+Test Case '-[SillAppTests.PlusStoreTests testCancelling]' passed (0.302 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testExpiryLocksAgain]' started.
+Test Case '-[SillAppTests.PlusStoreTests testExpiryLocksAgain]' passed (1.862 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testFailedCardEndsPlusWithoutAGracePeriod]' started.
+Test Case '-[SillAppTests.PlusStoreTests testFailedCardEndsPlusWithoutAGracePeriod]' passed (1.897 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testFailedCardKeepsPlusDuringApplesGracePeriod]' started.
+Test Case '-[SillAppTests.PlusStoreTests testFailedCardKeepsPlusDuringApplesGracePeriod]' passed (9.271 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testFailedPayment]' started.
+2026-12-26 13:58:59.500762+0000 Sill[7394:28928] [Default] Purchase did not return a transaction: Error Domain=ASDErrorDomain Code=512 "Received failure in response from Xcode" UserInfo={NSDebugDescription=Received failure in response from Xcode, NSUnderlyingError=0x600000d122b0 {Error Domain=AMSErrorDomain Code=305 "Server Error The server encountered an error" UserInfo={AMSURL=http://localhost:50769/WebObjects/MZBuy.woa/wa/inAppBuy, AMSDescription=Server Error, NSDebugDescription=Server Error The server encountered an error, AMSServerErrorCode=512, AMSStatusCode=200, AMSServerPayload={
+    "app-list" =     (
+                {
+            "app-item-id" = 0;
+            bid = "app.sill.couple";
+            environment = Xcode;
+            "offer-name" = "sill.plus.yearly";
+            "original-purchase-date" = "2026-12-26 13:58:53 +0000";
+            "purchase-date" = "2026-12-26 13:58:53 +0000";
+            quantity = 1;
+            "transaction-id" = 0;
+            "transaction-receipt" = "eyJhbGciOiJFUzI1NiIsImtpZCI6IkFwcGxlX1hjb2RlX0tleSIsIng1YyI6WyJNSUlCeXpDQ0FYR2dBd0lCQWdJQkFUQUtCZ2dxaGtqT1BRUURBakJJTVNJd0lBWURWUVFERXhsVGRHOXlaVXRwZENCVVpYTjBhVzVuSUdsdUlGaGpiMlJsTVNJd0lBWURWUVFLRXhsVGRHOXlaVXRwZENCVVpYTjBhVzVuSUdsdUlGaGpiMlJsTUI0WERUSTJNVEl5TmpFek5UZ3pObG9YRFRJM01USXlOakV6TlRnek5sb3dTREVpTUNBR0ExVUVBeE1aVTNSdmNtVkxhWFFnVkdWemRHbHVaeUJwYmlCWVkyOWtaVEVpTUNBR0ExVUVDaE1aVTNSdmNtVkxhWFFnVkdWemRHbHVaeUJwYmlCWVkyOWtaVEJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCTEVyOVRRdXZuT1pcL1hVWFhydHQweFFKUzI3OVVmdkxJWWdlK1oyQWIxT0VSMlZremtMelwvNkxIZ1NoXC9SaTFXT2xoRGQwS21BSWRqK3ByelJhWlJ5cnFqVERCS01CSUdBMVVkRXdFQlwvd1FJTUFZQkFmOENBUUF3SkFZRFZSMFJCQjB3RzRFWlUzUnZjbVZMYVhRZ1ZHVnpkR2x1WnlCcGJpQllZMjlrWlRBT0JnTlZIUThCQWY4RUJBTUNCNEF3Q2dZSUtvWkl6ajBFQXdJRFNBQXdSUUlnYkZNbGtcLzkzcFc0VUthTGVcL2lFR2lNUmtmZW1ITEkxejJBQzRPY3FtMW9FQ0lRQ0dmNVZmcDZTV2FITXRBeEZiT2pZNkVMaFhsT2x3WnBJRnFhNGUzV0x1U3c9PSJdLCJ0eXAiOiJKV1QifQ.eyJwdXJjaGFzZURhdGUiOjE3OTgyOTM1MzMxNTIsImluQXBwT3duZXJzaGlwVHlwZSI6IlBVUkNIQVNFRCIsIm9yaWdpbmFsUHVyY2hhc2VEYXRlIjoxNzk4MjkzNTMzMTUyLCJvcmlnaW5hbFRyYW5zYWN0aW9uSWQiOiIwIiwiYnVuZGxlSWQiOiJhcHAuc2lsbC5jb3VwbGUiLCJ3ZWJPcmRlckxpbmVJdGVtSWQiOiIwIiwiZGV2aWNlVmVyaWZpY2F0aW9uTm9uY2UiOiI4YTYxMDNkYS0zNzAyLTQ3MmQtYWJmYS05MDg5NzY3OGM1ZTAiLCJjdXJyZW5jeSI6IlVTRCIsInF1YW50aXR5IjoxLCJkZXZpY2VWZXJpZmljYXRpb24iOiJqbHphQ2p2TVdoeU12bThpc2d5bWNocVZUNkRkc05XZXJ5VlBVWll6VHNcL2d6NjMwSWRNXC9URXBzVk16aGtiN3MiLCJwcmljZSI6MTQ5OTAsInN0b3JlZnJvbnRJZCI6IjE0MzQ0MSIsInRyYW5zYWN0aW9uUmVhc29uIjoiUFVSQ0hBU0UiLCJpc1VwZ3JhZGVkIjpmYWxzZSwic2lnbmVkRGF0ZSI6MTc5ODI5MzUzMzE1Mywic3RvcmVmcm9udCI6IlVTQSIsInN1YnNjcmlwdGlvbkdyb3VwSWRlbnRpZmllciI6IjIxNjAwMDAxIiwidHlwZSI6IkF1dG8tUmVuZXdhYmxlIFN1YnNjcmlwdGlvbiIsImVudmlyb25tZW50IjoiWGNvZGUiLCJ0cmFuc2FjdGlvbklkIjoiMCIsInByb2R1Y3RJZCI6InNpbGwucGx1cy55ZWFybHkiLCJleHBpcmVzRGF0ZSI6MTgyOTgyOTUzMzE1MiwiYXBwVHJhbnNhY3Rpb25JZCI6IjAifQ.AaVZqh1K1-CczBWsgL05iZsASA678eh-Mz1fteN1IQkIeEjzvHMRHugFYLAPZVkpP2EOepa1jKE-pDPBRCGhlA";
+        }
+    );
+    "cancel-purchase-batch" = 1;
+    "download-queue-item-count" = 1;
+    dsid = 17322632127;
+    failureType = 512;
+    jingleAction = inAppBuy;
+    jingleDocType = inAppSuccess;
+    pings =     (
+    );
+}, AMSFailureReason=The server encountered an error}}}
+Test Case '-[SillAppTests.PlusStoreTests testFailedPayment]' passed (6.799 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testInterruptedPurchaseFinishesOnce]' started.
+Test Case '-[SillAppTests.PlusStoreTests testInterruptedPurchaseFinishesOnce]' passed (7.563 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testPricesComeFromApple]' started.
+Test Case '-[SillAppTests.PlusStoreTests testPricesComeFromApple]' passed (0.152 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testRefundLocksAgain]' started.
+2026-12-26 13:59:07.396970+0000 Sill[7394:28928] [Default] [107e2931_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:07.473736+0000 Sill[7394:30405] [Default] [042ac875_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:07.523609+0000 Sill[7394:28928] [Default] [92913951_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:07.535498+0000 Sill[7394:28928] [Default] [38da0e49_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:07.664155+0000 Sill[7394:30405] [Default] [8ead02a9_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:07.687710+0000 Sill[7394:28925] [Default] [518561b2_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:07.717064+0000 Sill[7394:30405] [Default] [452eb8f5_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:07.726820+0000 Sill[7394:30405] [Default] [91a03aca_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:07.737292+0000 Sill[7394:31460] [Default] [64494af0_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:07.743276+0000 Sill[7394:28928] [Default] [aa3ea636_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+Test Case '-[SillAppTests.PlusStoreTests testRefundLocksAgain]' passed (7.497 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testRenewalMovesTheEndDate]' started.
+Test Case '-[SillAppTests.PlusStoreTests testRenewalMovesTheEndDate]' passed (8.056 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testRestoreFindsAPurchaseAndSaysWhenThereIsNone]' started.
+2026-12-26 13:59:23.119059+0000 Sill[7394:33206] [Default] [7c35b5eb_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:23.144289+0000 Sill[7394:31993] [Default] [03f1e948_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:23.149197+0000 Sill[7394:31993] [Default] [8574dd22_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:23.153696+0000 Sill[7394:30412] [Default] [581f24f5_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:23.163220+0000 Sill[7394:31993] [Default] [1d792a9b_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:23.175555+0000 Sill[7394:31993] [Default] [cea9ad22_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:23.176122+0000 Sill[7394:31941] [Default] [c6f92759_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:23.706971+0000 Sill[7394:30412] [Default] [cff7e8d2_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:23.941889+0000 Sill[7394:33205] [Default] [fc2d6bf0_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:23.952443+0000 Sill[7394:31993] [Default] [e02f7eae_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:23.965124+0000 Sill[7394:30412] [Default] [100d540d_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:24.486981+0000 Sill[7394:33206] [Default] [fd87eeff_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:24.538158+0000 Sill[7394:33206] [Default] [b463b494_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:24.552863+0000 Sill[7394:31941] [Default] [1ee91efd_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:24.575372+0000 Sill[7394:31941] [Default] [f6dbc73b_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:24.576629+0000 Sill[7394:31993] [Default] [be88f475_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:24.595918+0000 Sill[7394:33206] [Default] [f2640144_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:24.605179+0000 Sill[7394:31993] [Default] [086db36c_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+2026-12-26 13:59:24.613604+0000 Sill[7394:31941] [Default] [0882acb7_SK2] Error finishing transaction: Error Domain=storekitd.Request.RequestError Code=1 "(null)"
+Test Case '-[SillAppTests.PlusStoreTests testRestoreFindsAPurchaseAndSaysWhenThereIsNone]' passed (7.430 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testStoreOutOfReach]' started.
+2026-12-26 13:59:36.838722+0000 Sill[7394:30412] [Default] Error in products service call: Error Domain=ASDErrorDomain Code=511 "(null)"
+Test Case '-[SillAppTests.PlusStoreTests testStoreOutOfReach]' passed (6.695 seconds).
+Test Suite 'PlusStoreTests' passed at 2026-12-26 13:59:36.931.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 61.435 (61.445) seconds
+Test Suite 'SillAppTests.xctest' passed at 2026-12-26 13:59:36.932.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 61.435 (61.445) seconds
+Test Suite 'Selected tests' passed at 2026-12-26 13:59:36.932.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 61.435 (61.446) seconds
+2026-12-26 13:59:39.003 xcodebuild[4827:19591] [MT] IDETestOperationsObserverDebug: 110.267 elapsed -- Testing started completed.
+2026-12-26 13:59:39.003 xcodebuild[4827:19591] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 13:59:39.003 xcodebuild[4827:19591] [MT] IDETestOperationsObserverDebug: 110.267 sec, +110.267 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/couples-widget-ios/couples-widget-ios/results/SillAppTests.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
+
+==> results/WalkthroughTests.log <==
+    t =    54.00s         Checking existence of `Any (First Match)`
+    t =    54.97s Find the Target Application 'app.sill.couple'
+    t =    55.16s Added attachment named '29 Block'
+    t =    57.64s Find the Any (Descendant with identity binding to AX element pid: 59925, elementOrHash.elementID: 4393001744.214)
+    t =    57.70s Find the "Block Maya?" StaticText
+    t =    57.75s Find the Any (Descendant with identity binding to AX element pid: 59925, elementOrHash.elementID: 4393126960.216)
+    t =    57.80s Find the "Plus does not cancel itself. You can do that in your Apple subscriptions." StaticText
+    t =    57.84s Find the Any (Descendant with identity binding to AX element pid: 59925, elementOrHash.elementID: 4393177360.215)
+    t =    57.88s Find the "Sharing stops right away, both ways. They can’t join you again, even with a new link. We don’t say that you blocked them.
+
+You can undo this in Settings." StaticText
+    t =    57.94s Waiting 10.0s for Button (First Match) to exist
+    t =    58.95s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    58.95s         Checking existence of `Button (First Match)`
+    t =    59.22s Find the Button (First Match)
+    t =    59.51s Find the "Cancel" Button
+    t =    59.76s Tap "Cancel" Button
+    t =    59.76s     Wait for app.sill.couple to idle
+    t =    59.76s     Find the "Cancel" Button
+    t =    59.99s     Check for interrupting elements affecting "Cancel" Button
+    t =    60.04s     Synthesize event
+    t =    60.36s     Wait for app.sill.couple to idle
+    t =    60.75s Waiting 10.0s for Button (First Match) to exist
+    t =    61.75s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    61.75s         Checking existence of `Button (First Match)`
+    t =    61.94s Find the Button (First Match)
+    t =    62.16s Find the "Stop sharing" Button
+    t =    62.36s Tap "Stop sharing" Button
+    t =    62.36s     Wait for app.sill.couple to idle
+    t =    62.38s     Find the "Stop sharing" Button
+    t =    62.51s     Check for interrupting elements affecting "Stop sharing" Button
+    t =    62.57s     Synthesize event
+    t =    62.88s     Wait for app.sill.couple to idle
+    t =    63.29s Waiting 10.0s for Any (First Match) to exist
+    t =    64.30s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    64.30s         Checking existence of `Any (First Match)`
+    t =    65.34s Find the Target Application 'app.sill.couple'
+    t =    65.54s Added attachment named '28 Stop sharing'
+    t =    67.96s Find the Any (Descendant with identity binding to AX element pid: 59925, elementOrHash.elementID: 4390046128.239)
+    t =    67.99s Find the "Stop sharing
+with Maya?" StaticText
+    t =    68.03s Find the Any (Descendant with identity binding to AX element pid: 59925, elementOrHash.elementID: 4389953712.242)
+    t =    68.09s Find the "Stop sharing" Button
+    t =    68.13s Find the Any (Descendant with identity binding to AX element pid: 59925, elementOrHash.elementID: 4390147168.241)
+    t =    68.18s Find the "Plus does not cancel itself. You can do that in your Apple subscriptions." StaticText
+    t =    68.24s Find the Any (Descendant with identity binding to AX element pid: 59925, elementOrHash.elementID: 4389808080.240)
+    t =    68.29s Find the "No more photos can be sent either way. Your photos come off their widget the next time it updates. You each keep the photos already on your phone." StaticText
+    t =    68.33s Get all elements bound by index for: Elements matching predicate 'label == "Stop sharing"'
+    t =    68.49s Tap Button (Element at index 1)
+    t =    68.49s     Wait for app.sill.couple to idle
+    t =    68.51s     Find the Button (Element at index 1)
+    t =    68.60s     Check for interrupting elements affecting "Stop sharing" Button
+    t =    68.65s     Synthesize event
+    t =    68.98s     Wait for app.sill.couple to idle
+    t =    69.50s Waiting 10.0s for Any (First Match) to exist
+    t =    70.56s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    70.56s         Checking existence of `Any (First Match)`
+    t =    71.29s Find the Target Application 'app.sill.couple'
+    t =    71.44s Added attachment named '28b After stopping'
+    t =    73.47s Find the Any (Descendant with identity binding to AX element pid: 59925, elementOrHash.elementID: 4393971744.257)
+    t =    73.49s Find the "2:21 PM" StaticText
+    t =    73.52s Find the "2:21 PM" StaticText
+    t =    73.54s Find the "2:21 PM" StaticText
+    t =    73.57s Find the Any (Descendant with identity binding to AX element pid: 59925, elementOrHash.elementID: 4393971744.257)
+    t =    73.59s Find the "2:21 PM" StaticText
+    t =    73.61s Find the Any (Descendant with identity binding to AX element pid: 59925, elementOrHash.elementID: 4393935888.254)
+    t =    73.63s Find the "Them" StaticText
+    t =    73.65s Find the Any (Descendant with identity binding to AX element pid: 59925, elementOrHash.elementID: 4393965904.256)
+    t =    73.68s Find the "You" StaticText
+    t =    73.72s Tear Down
+    t =    73.72s     Added attachment named 'problems WalkthroughTeststestSettingsStopAndBlock'
+/Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/ScreenTests.swift:41: error: -[SillUITests.WalkthroughTests testSettingsStopAndBlock] : failed - Problems on the screens: 25 Settings: Dynamic Type font sizes are partially unsupported [Both of you]; 25 Settings: Dynamic Type font sizes are partially unsupported [Notifications]; 25 Settings: Dynamic Type font sizes are partially unsupported [How to add the widget]; 25 Settings: Dynamic Type font sizes are partially unsupported [On]; 25 Settings: Dynamic Type font sizes are partially unsupported [Add a date]; 25 Settings: Dynamic Type font sizes are partially unsupported [Restore purchase]; 25 Settings: Dynamic Type font sizes are partially unsupported [Manage subscription]; 25 Settings: Dynamic Type font sizes are partially unsupported [Together since]; 25 Settings: Dynamic Type font sizes are partially unsupported [New each month]; 25 Settings: Dynamic Type font sizes are partially unsupported [Copy or delete all photos]; 25 Settings: Dynamic Type font sizes are partially unsupported [Plus]; 25 Settings: Text clipped [Together since]; 25 Settings: Text clipped [New each month]; 25 Settings: Text clipped [How to add the widget]; 29 Block: Text clipped [Block Maya?]; 29 Block: Text clipped [Plus does not cancel itself. You can do that in your Apple s]; 29 Block: Text clipped [Sharing stops right away, both ways. They can’t join you aga]; 28 Stop sharing: Text clipped [Stop sharing
+with Maya?]; 28 Stop sharing: Text clipped [Stop sharing]; 28 Stop sharing: Text clipped [Plus does not cancel itself. You can do that in your Apple s]; 28 Stop sharing: Text clipped [No more photos can be sent either way. Your photos come off ]; 28b After stopping: Contrast nearly passed [2:21 PM]; 28b After stopping: Dynamic Type font sizes are partially unsupported [2:21 PM]; 28b After stopping: Dynamic Type font sizes are partially unsupported [Them]; 28b After stopping: Dynamic Type font sizes are partially unsupported [You]
+Test Case '-[SillUITests.WalkthroughTests testSettingsStopAndBlock]' failed (74.257 seconds).
+Test Case '-[SillUITests.WalkthroughTests testStartAndInvite]' started.
+    t =     0.00s Start Test at 2026-12-26 14:21:47.865
+    t =     0.06s Set Up
+    t =     0.06s Open app.sill.couple
+    t =     0.07s     Launch app.sill.couple
+    t =     0.07s         Terminate app.sill.couple:59925
+    t =     2.27s         Setting up automation session
+    t =     3.97s         Wait for app.sill.couple to idle
+    t =     5.66s Waiting 10.0s for Any (First Match) to exist
+    t =     6.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     6.70s         Checking existence of `Any (First Match)`
+    t =     7.48s Find the Target Application 'app.sill.couple'
+    t =     7.66s Added attachment named '01 First open'
+    t =     9.76s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4359448336.15)
+    t =     9.78s Find the "2:21 PM" StaticText
+    t =     9.80s Find the "2:21 PM" StaticText
+    t =     9.83s Find the "2:21 PM" StaticText
+    t =     9.85s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4359449200.12)
+    t =     9.89s Find the "Them" StaticText
+    t =     9.90s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4359448336.15)
+    t =     9.94s Find the "2:21 PM" StaticText
+    t =     9.97s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4359447776.14)
+    t =    10.02s Find the "You" StaticText
+    t =    10.06s Waiting 10.0s for Button (First Match) to exist
+    t =    11.11s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    11.11s         Checking existence of `Button (First Match)`
+    t =    11.20s Find the Button (First Match)
+    t =    11.29s Find the "Take the first photo" Button
+    t =    11.41s Tap "Take the first photo" Button
+    t =    11.41s     Wait for app.sill.couple to idle
+    t =    11.42s     Find the "Take the first photo" Button
+    t =    11.49s     Check for interrupting elements affecting "Take the first photo" Button
+    t =    11.52s     Synthesize event
+    t =    11.83s     Wait for app.sill.couple to idle
+    t =    12.22s Waiting 2.0s for "Allow" Button to exist
+    t =    13.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =    13.26s         Checking existence of `"Allow" Button`
+    t =    13.30s         Capturing element debug description
+    t =    14.23s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =    14.23s         Checking existence of `"Allow" Button`
+    t =    14.28s         Capturing element debug description
+    t =    14.28s     Checking existence of `"Allow" Button`
+    t =    14.32s Collecting debug information to assist test failure triage
+    t =    14.32s     Requesting snapshot of accessibility hierarchy for app with pid 3151
+    t =    14.42s Waiting 10.0s for Any (First Match) to exist
+    t =    15.43s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    15.43s         Checking existence of `Any (First Match)`
+    t =    16.21s Find the Target Application 'app.sill.couple'
+    t =    16.47s Added attachment named '03 Take the first photo'
+    t =    20.01s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4355224816.29)
+    t =    20.04s Find the "First photo" StaticText
+    t =    20.06s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4355223456.27)
+    t =    20.08s Find the Image
+    t =    20.10s Waiting 10.0s for Button (First Match) to exist
+    t =    21.17s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    21.17s         Checking existence of `Button (First Match)`
+    t =    21.22s Find the Button (First Match)
+    t =    21.27s Find the "Take photo" Button
+    t =    21.33s Tap "Take photo" Button
+    t =    21.33s     Wait for app.sill.couple to idle
+    t =    21.34s     Find the "Take photo" Button
+    t =    21.36s     Check for interrupting elements affecting "Take photo" Button
+    t =    21.42s     Synthesize event
+    t =    21.72s     Wait for app.sill.couple to idle
+    t =    22.88s Waiting 10.0s for "Up to 30 letters" TextField to exist
+    t =    23.91s     Checking `Expect predicate `existsNoRetry == 1` for object "Up to 30 letters" TextField`
+    t =    23.91s         Checking existence of `"Up to 30 letters" TextField`
+    t =    24.07s Tap "Up to 30 letters" TextField
+    t =    24.07s     Wait for app.sill.couple to idle
+    t =    24.07s     Find the "Up to 30 letters" TextField
+    t =    24.17s     Check for interrupting elements affecting "Up to 30 letters" TextField
+    t =    24.27s     Synthesize event
+    t =    24.60s     Wait for app.sill.couple to idle
+    t =    24.60s Type 'hi from here' into "Up to 30 letters" TextField
+    t =    24.61s     Wait for app.sill.couple to idle
+    t =    24.68s     Find the "Up to 30 letters" TextField
+    t =    24.88s     Check for interrupting elements affecting "Up to 30 letters" TextField
+    t =    25.05s     Synthesize event
+    t =    25.48s     Wait for app.sill.couple to idle
+    t =    25.81s Waiting 10.0s for Any (First Match) to exist
+    t =    26.85s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    26.85s         Checking existence of `Any (First Match)`
+    t =    27.62s Find the Target Application 'app.sill.couple'
+    t =    27.97s Added attachment named '04 Add a few words'
+    t =    32.35s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4355588816.146)
+    t =    32.51s Find the "hi from here" StaticText
+    t =    32.64s Find the "hi from here" StaticText
+    t =    32.75s Find the "hi from here" StaticText
+    t =    32.83s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4358158896.53)
+    t =    32.94s Find the "2:22 PM" StaticText
+    t =    33.04s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4389106176.35)
+    t =    33.14s Find the "Up to 30 letters" TextField
+    t =    33.24s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4388145152.147)
+    t =    34.36s     Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4388145152.147) (retry 1)
+    t =    35.45s     Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4388145152.147) (retry 2)
+    t =    35.53s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4355588816.146)
+    t =    35.62s Find the "hi from here" StaticText
+    t =    35.70s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4357983616.51)
+    t =    35.80s Find the Image
+    t =    35.90s Waiting 10.0s for Button (First Match) to exist
+    t =    36.91s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    36.92s         Checking existence of `Button (First Match)`
+    t =    37.09s Find the Button (First Match)
+    t =    37.37s Find the "Next" Button
+    t =    37.74s Tap "Next" Button
+    t =    37.74s     Wait for app.sill.couple to idle
+    t =    37.80s     Find the "Next" Button
+    t =    38.05s     Check for interrupting elements affecting "Next" Button
+    t =    38.18s     Synthesize event
+    t =    38.67s     Wait for app.sill.couple to idle
+    t =    39.16s Waiting 10.0s for Any (First Match) to exist
+    t =    40.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    40.16s         Checking existence of `Any (First Match)`
+    t =    40.89s Waiting 10.0s for "Your first name" TextField to exist
+    t =    41.94s     Checking `Expect predicate `existsNoRetry == 1` for object "Your first name" TextField`
+    t =    41.94s         Checking existence of `"Your first name" TextField`
+    t =    43.85s Tap "Your first name" TextField
+    t =    43.85s     Wait for app.sill.couple to idle
+    t =    43.85s     Find the "Your first name" TextField
+    t =    45.21s     Check for interrupting elements affecting "Your first name" TextField
+    t =    45.35s     Synthesize event
+    t =    45.70s     Wait for app.sill.couple to idle
+    t =    45.70s Type 'Leo' into "Your first name" TextField
+    t =    45.70s     Wait for app.sill.couple to idle
+    t =    45.75s     Find the "Your first name" TextField
+    t =    46.87s     Check for interrupting elements affecting "Your first name" TextField
+    t =    47.06s     Synthesize event
+    t =    47.41s     Wait for app.sill.couple to idle
+    t =    47.91s Waiting 10.0s for Any (First Match) to exist
+    t =    48.96s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    48.97s         Checking existence of `Any (First Match)`
+    t =    50.95s Find the Target Application 'app.sill.couple'
+    t =    51.32s Added attachment named '05 Say who it's from'
+    t =    56.72s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4358153936.160)
+    t =    56.83s Find the "By continuing you agree to the terms" Button
+    t =    56.89s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4380455424.188)
+    t =    57.96s     Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4380455424.188) (retry 1)
+    t =    59.00s     Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4380455424.188) (retry 2)
+    t =    59.05s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4379594240.148)
+    t =    59.12s Find the "Your first name" TextField
+    t =    59.18s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4359837280.110)
+    t =    59.27s Find the Other
+    t =    59.32s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4359885120.111)
+    t =    59.41s Find the Other
+    t =    59.47s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4359922944.112)
+    t =    59.52s Find the Other
+    t =    59.57s Waiting 10.0s for Button (First Match) to exist
+    t =    60.58s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    60.58s         Checking existence of `Button (First Match)`
+    t =    60.69s Find the Button (First Match)
+    t =    60.83s Find the "Next" Button
+    t =    60.94s Tap "Next" Button
+    t =    60.94s     Wait for app.sill.couple to idle
+    t =    60.97s     Find the "Next" Button
+    t =    61.09s     Check for interrupting elements affecting "Next" Button
+    t =    61.16s     Synthesize event
+    t =    61.47s     Wait for app.sill.couple to idle
+    t =    62.03s Waiting 10.0s for Any (First Match) to exist
+    t =    63.05s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    63.05s         Checking existence of `Any (First Match)`
+    t =    63.77s Find the Target Application 'app.sill.couple'
+    t =    63.99s Added attachment named '06 Invite your person'
+    t =    67.54s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4355442496.195)
+    t =    67.58s Find the "hi from here" StaticText
+    t =    67.59s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4355196400.196)
+    t =    67.61s Find the "Ready to send" StaticText
+    t =    67.64s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4355196400.196)
+    t =    67.68s Find the "Ready to send" StaticText
+    t =    67.70s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4359958864.189)
+    t =    67.72s Find the Image
+    t =    67.73s Waiting 10.0s for Button (First Match) to exist
+    t =    68.76s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    68.76s         Checking existence of `Button (First Match)`
+    t =    68.79s Find the Button (First Match)
+    t =    68.83s Find the "Not yet" Button
+    t =    68.89s Tap "Not yet" Button
+    t =    68.89s     Wait for app.sill.couple to idle
+    t =    68.89s     Find the "Not yet" Button
+    t =    68.91s     Check for interrupting elements affecting "Not yet" Button
+    t =    68.93s     Synthesize event
+    t =    69.23s     Wait for app.sill.couple to idle
+    t =    69.24s Waiting 10.0s for Any (First Match) to exist
+    t =    70.30s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    70.30s         Checking existence of `Any (First Match)`
+    t =    71.05s Find the Target Application 'app.sill.couple'
+    t =    71.20s Added attachment named '07 Waiting for them'
+    t =    73.28s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4359452944.205)
+    t =    73.29s Find the "2:23 PM" StaticText
+    t =    73.31s Find the "2:23 PM" StaticText
+    t =    73.33s Find the "2:23 PM" StaticText
+    t =    73.34s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4359429200.204)
+    t =    73.36s Find the "You" StaticText
+    t =    73.37s Find the Any (Descendant with identity binding to AX element pid: 63735, elementOrHash.elementID: 4359452944.205)
+    t =    73.38s Find the "2:23 PM" StaticText
+    t =    73.40s Tear Down
+    t =    73.40s     Added attachment named 'problems WalkthroughTeststestStartAndInvite'
+/Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/ScreenTests.swift:41: error: -[SillUITests.WalkthroughTests testStartAndInvite] : failed - Problems on the screens: 01 First open: Contrast nearly passed [2:21 PM]; 01 First open: Dynamic Type font sizes are partially unsupported [Them]; 01 First open: Dynamic Type font sizes are partially unsupported [2:21 PM]; 01 First open: Dynamic Type font sizes are partially unsupported [You]; 03 Take the first photo: Text clipped [First photo]; 03 Take the first photo: Element has no description []; 04 Add a few words: Contrast failed [hi from here]; 04 Add a few words: Dynamic Type font sizes are partially unsupported [2:22 PM]; 04 Add a few words: Dynamic Type font sizes are unsupported [Up to 30 letters]; 04 Add a few words: Dynamic Type font sizes are unsupported [no element]; 04 Add a few words: Dynamic Type font sizes are partially unsupported [hi from here]; 04 Add a few words: Element has no description []; 05 Say who it's from: Hit area is too small [By continuing you agree to the terms]; 05 Say who it's from: Dynamic Type font sizes are unsupported [no element]; 05 Say who it's from: Dynamic Type font sizes are unsupported [Your first name]; 05 Say who it's from: Element has no description []; 05 Say who it's from: Element has no description []; 05 Say who it's from: Element has no description []; 06 Invite your person: Dynamic Type font sizes are partially unsupported [hi from here]; 06 Invite your person: Dynamic Type font sizes are partially unsupported [Ready to send]; 06 Invite your person: Text clipped [Ready to send]; 06 Invite your person: Element has no description []; 07 Waiting for them: Contrast nearly passed [2:23 PM]; 07 Waiting for them: Potentially inaccessible text [no element]; 07 Waiting for them: Dynamic Type font sizes are partially unsupported [You]; 07 Waiting for them: Dynamic Type font sizes are partially unsupported [2:23 PM]
+Test Case '-[SillUITests.WalkthroughTests testStartAndInvite]' failed (73.967 seconds).
+Test Case '-[SillUITests.WalkthroughTests testTappingSendTwiceSendsOnce]' started.
+    t =     0.00s Start Test at 2026-12-26 14:23:01.832
+    t =     0.10s Set Up
+    t =     0.11s Open app.sill.couple
+    t =     0.11s     Launch app.sill.couple
+    t =     0.11s         Terminate app.sill.couple:63735
+    t =     2.30s         Setting up automation session
+    t =     5.56s         Wait for app.sill.couple to idle
+    t =     8.05s Waiting 10.0s for Button (First Match) to exist
+    t =     9.06s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     9.06s         Checking existence of `Button (First Match)`
+    t =     9.22s Find the Button (First Match)
+    t =     9.30s Find the "Show Maya your day" Button
+    t =     9.33s Tap "Show Maya your day" Button
+    t =     9.33s     Wait for app.sill.couple to idle
+    t =     9.33s     Find the "Show Maya your day" Button
+    t =     9.36s     Check for interrupting elements affecting "Show Maya your day" Button
+    t =     9.39s     Synthesize event
+    t =     9.71s     Wait for app.sill.couple to idle
+    t =     9.91s Waiting 10.0s for Button (First Match) to exist
+    t =    10.93s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    10.93s         Checking existence of `Button (First Match)`
+    t =    11.08s Find the Button (First Match)
+    t =    11.18s Find the "Take photo" Button
+    t =    11.25s Tap "Take photo" Button
+    t =    11.25s     Wait for app.sill.couple to idle
+    t =    11.25s     Find the "Take photo" Button
+    t =    11.28s     Check for interrupting elements affecting "Take photo" Button
+    t =    11.31s     Synthesize event
+    t =    11.61s     Wait for app.sill.couple to idle
+    t =    13.02s Waiting 10.0s for Button (First Match) to exist
+    t =    14.06s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    14.06s         Checking existence of `Button (First Match)`
+    t =    14.20s Double tap Button (First Match)
+    t =    14.20s     Wait for app.sill.couple to idle
+    t =    14.21s     Find the Button (First Match)
+    t =    14.25s     Check for interrupting elements affecting "Send to Maya" Button
+    t =    14.37s     Synthesize event
+    t =    14.81s     Wait for app.sill.couple to idle
+    t =    15.35s Waiting 10.0s for Button (First Match) to exist
+    t =    16.39s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    16.40s         Checking existence of `Button (First Match)`
+    t =    16.42s Find the Button (First Match)
+    t =    16.46s Find the "square.grid.2x2" Button
+    t =    16.49s Tap "square.grid.2x2" Button
+    t =    16.49s     Wait for app.sill.couple to idle
+    t =    16.49s     Find the "square.grid.2x2" Button
+    t =    16.51s     Check for interrupting elements affecting "square.grid.2x2" Button
+    t =    16.54s     Synthesize event
+    t =    16.87s     Wait for app.sill.couple to idle
+    t =    17.35s Waiting 10.0s for Any (First Match) to exist
+    t =    18.38s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.38s         Checking existence of `Any (First Match)`
+    t =    18.45s Get number of matches for: Elements matching predicate 'label BEGINSWITH[c] "You,"'
+    t =    18.53s Tear Down
+Test Case '-[SillUITests.WalkthroughTests testTappingSendTwiceSendsOnce]' passed (18.860 seconds).
+Test Case '-[SillUITests.WalkthroughTests testTogetherSince]' started.
+    t =     0.00s Start Test at 2026-12-26 14:23:20.692
+    t =     0.04s Set Up
+    t =     0.04s Open app.sill.couple
+    t =     0.04s     Launch app.sill.couple
+    t =     0.04s         Terminate app.sill.couple:66868
+    t =     2.27s         Setting up automation session
+    t =     3.81s         Wait for app.sill.couple to idle
+    t =     5.58s Waiting 10.0s for Any (First Match) to exist
+    t =     6.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     6.60s         Checking existence of `Any (First Match)`
+    t =     6.65s Checking existence of `Button (First Match)`
+    t =     6.73s Waiting 10.0s for Button (First Match) to exist
+    t =     7.73s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     7.73s         Checking existence of `Button (First Match)`
+    t =     7.75s Find the Button (First Match)
+    t =     7.86s Find the "gearshape" Button
+    t =     7.94s Tap "gearshape" Button
+    t =     7.94s     Wait for app.sill.couple to idle
+    t =     7.94s     Find the "gearshape" Button
+    t =     7.99s     Check for interrupting elements affecting "gearshape" Button
+    t =     8.03s     Synthesize event
+    t =     8.33s     Wait for app.sill.couple to idle
+    t =     8.48s Waiting 10.0s for Button (First Match) to exist
+    t =     9.50s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     9.50s         Checking existence of `Button (First Match)`
+    t =     9.64s Find the Button (First Match)
+    t =     9.89s Find the "Together since, Add a date" Button
+    t =    10.05s Tap "Together since, Add a date" Button
+    t =    10.05s     Wait for app.sill.couple to idle
+    t =    10.06s     Find the "Together since, Add a date" Button
+    t =    10.20s     Check for interrupting elements affecting "Together since, Add a date" Button
+    t =    10.26s     Synthesize event
+    t =    10.57s     Wait for app.sill.couple to idle
+    t =    11.36s Waiting 10.0s for Any (First Match) to exist
+    t =    12.42s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    12.42s         Checking existence of `Any (First Match)`
+    t =    13.35s Find the Target Application 'app.sill.couple'
+    t =    13.77s Added attachment named '24 Together since'
+    t =    19.50s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650541280.263)
+    t =    19.63s Find the "10" StaticText
+    t =    19.75s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650708112.261)
+    t =    19.93s Find the "9" StaticText
+    t =    20.06s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650649840.262)
+    t =    20.22s Find the "24" StaticText
+    t =    20.30s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650484128.235)
+    t =    20.45s Find the "27" StaticText
+    t =    20.56s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650617664.213)
+    t =    20.73s Find the "25" StaticText
+    t =    20.85s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650491728.253)
+    t =    21.02s Find the "8" StaticText
+    t =    21.12s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650674512.243)
+    t =    21.23s Find the "1" StaticText
+    t =    21.34s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650590944.249)
+    t =    21.52s Find the "3" StaticText
+    t =    21.71s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650516352.255)
+    t =    21.87s Find the "14" StaticText
+    t =    22.06s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650455232.227)
+    t =    22.22s Find the "31" StaticText
+    t =    22.34s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650666288.257)
+    t =    22.47s Find the "13" StaticText
+    t =    22.57s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650499936.245)
+    t =    22.71s Find the "19" StaticText
+    t =    22.81s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650724560.259)
+    t =    22.94s Find the "26" StaticText
+    t =    23.05s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650601216.264)
+    t =    23.17s Find the "29" StaticText
+    t =    23.27s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650609440.239)
+    t =    23.43s Find the "17" StaticText
+    t =    23.56s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650533072.231)
+    t =    23.68s Find the "5" StaticText
+    t =    23.77s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650699888.241)
+    t =    23.88s Find the "6" StaticText
+    t =    24.01s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650691664.211)
+    t =    24.11s Find the "20" StaticText
+    t =    24.22s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650558112.229)
+    t =    24.32s Find the "28" StaticText
+    t =    24.46s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650641616.215)
+    t =    24.59s Find the "12" StaticText
+    t =    24.71s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650658064.258)
+    t =    24.82s Find the "4" StaticText
+    t =    24.93s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650739008.265)
+    t =    25.03s Find the "30" StaticText
+    t =    25.12s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650574528.266)
+    t =    25.22s Find the "2" StaticText
+    t =    25.32s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4322217872.225)
+    t =    25.42s Find the "16" StaticText
+    t =    25.53s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650508144.209)
+    t =    25.69s Find the "23" StaticText
+    t =    25.84s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650731200.260)
+    t =    25.95s Find the "7" StaticText
+    t =    26.09s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650566320.251)
+    t =    26.29s Find the "18" StaticText
+    t =    26.43s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650582736.207)
+    t =    26.57s Find the "22" StaticText
+    t =    26.69s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650633696.221)
+    t =    26.83s Find the "21" StaticText
+    t =    26.93s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4325228816.233)
+    t =    27.08s Find the "15" StaticText
+    t =    27.21s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4650625776.247)
+    t =    27.31s Find the "11" StaticText
+    t =    27.46s Waiting 10.0s for Button (First Match) to exist
+    t =    28.50s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    28.50s         Checking existence of `Button (First Match)`
+    t =    28.80s Find the Button (First Match)
+    t =    29.17s Find the "Save" Button
+    t =    29.37s Tap "Save" Button
+    t =    29.37s     Wait for app.sill.couple to idle
+    t =    29.38s     Find the "Save" Button
+    t =    29.58s     Check for interrupting elements affecting "Save" Button
+    t =    29.70s     Synthesize event
+    t =    30.01s     Wait for app.sill.couple to idle
+    t =    30.06s Waiting 10.0s for Button (First Match) to exist
+    t =    31.07s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    31.07s         Checking existence of `Button (First Match)`
+    t =    31.10s Find the Button (First Match)
+    t =    31.19s Find the "xmark" Button
+    t =    31.26s Tap "xmark" Button
+    t =    31.26s     Wait for app.sill.couple to idle
+    t =    31.27s     Find the "xmark" Button
+    t =    31.33s     Check for interrupting elements affecting "xmark" Button
+    t =    31.42s     Synthesize event
+    t =    31.73s     Wait for app.sill.couple to idle
+    t =    32.09s Waiting 10.0s for Any (First Match) to exist
+    t =    33.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    33.15s         Checking existence of `Any (First Match)`
+    t =    33.91s Find the Target Application 'app.sill.couple'
+    t =    34.19s Added attachment named '24b The first day'
+    t =    36.70s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4325802832.19)
+    t =    36.72s Find the "2:23 PM" StaticText
+    t =    36.74s Find the "2:23 PM" StaticText
+    t =    36.77s Find the "2:23 PM" StaticText
+    t =    36.79s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4325804128.21)
+    t =    36.81s Find the "3:23 PM" StaticText
+    t =    36.85s Find the "3:23 PM" StaticText
+    t =    36.87s Find the "3:23 PM" StaticText
+    t =    36.89s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4326022384.293)
+    t =    36.91s Find the "Since today" Button
+    t =    36.93s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4325803696.20)
+    t =    36.97s Find the "Maya" StaticText
+    t =    36.98s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4325802832.19)
+    t =    37.00s Find the "2:23 PM" StaticText
+    t =    37.02s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4325806336.25)
+    t =    37.04s Find the "Sent 3:11 PM there" StaticText
+    t =    37.06s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4325804128.21)
+    t =    37.08s Find the "3:23 PM" StaticText
+    t =    37.11s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4325805664.24)
+    t =    37.15s Find the "miss you" StaticText
+    t =    37.16s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4325811808.16)
+    t =    37.18s Find the "Show Maya your day" Button
+    t =    37.20s Find the Any (Descendant with identity binding to AX element pid: 67708, elementOrHash.elementID: 4325802400.18)
+    t =    37.21s Find the "You" StaticText
+    t =    37.23s Terminate app.sill.couple:67708
+    t =    38.24s Open app.sill.couple
+    t =    38.24s     Launch app.sill.couple
+    t =    38.94s         Setting up automation session
+    t =    41.33s         Wait for app.sill.couple to idle
+    t =    44.61s Waiting 10.0s for Button (First Match) to exist
+    t =    45.62s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    45.62s         Checking existence of `Button (First Match)`
+    t =    45.75s Find the Button (First Match)
+    t =    45.83s Find the "412 days together" Button
+    t =    45.88s Tap "412 days together" Button
+    t =    45.88s     Wait for app.sill.couple to idle
+    t =    45.88s     Find the "412 days together" Button
+    t =    45.95s     Check for interrupting elements affecting "412 days together" Button
+    t =    46.00s     Synthesize event
+    t =    46.30s     Wait for app.sill.couple to idle
+    t =    46.54s Waiting 10.0s for Any (First Match) to exist
+    t =    47.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    47.57s         Checking existence of `Any (First Match)`
+    t =    48.37s Find the Target Application 'app.sill.couple'
+    t =    48.59s Added attachment named '24c Change the date'
+    t =    52.56s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4680497776.204)
+    t =    52.70s Find the "2" StaticText
+    t =    52.81s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4646500384.167)
+    t =    52.92s Find the "11" StaticText
+    t =    53.02s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4646383840.175)
+    t =    53.13s Find the "30" StaticText
+    t =    53.24s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4319972912.205)
+    t =    53.37s Find the "17" StaticText
+    t =    53.48s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4646334496.191)
+    t =    53.65s Find the "24" StaticText
+    t =    53.77s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4646599056.193)
+    t =    53.89s Find the "6" StaticText
+    t =    53.99s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4319850608.206)
+    t =    54.13s Find the "8" StaticText
+    t =    54.26s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4320113664.197)
+    t =    54.36s Find the "7" StaticText
+    t =    54.46s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4646273424.207)
+    t =    54.57s Find the "4" StaticText
+    t =    54.66s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4320131632.161)
+    t =    54.78s Find the "12" StaticText
+    t =    54.89s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4676708896.208)
+    t =    54.99s Find the "26" StaticText
+    t =    55.09s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4646574304.199)
+    t =    55.24s Find the "28" StaticText
+    t =    55.37s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4646298432.151)
+    t =    55.52s Find the "14" StaticText
+    t =    55.66s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4646541824.169)
+    t =    55.80s Find the "20" StaticText
+    t =    55.90s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4680506752.209)
+    t =    56.01s Find the "16" StaticText
+    t =    56.12s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4320073280.210)
+    t =    56.26s Find the "3" StaticText
+    t =    56.40s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4646615600.211)
+    t =    56.54s Find the "22" StaticText
+    t =    56.66s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4646550032.181)
+    t =    56.82s Find the "9" StaticText
+    t =    56.94s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4320039936.183)
+    t =    57.08s Find the "23" StaticText
+    t =    57.20s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4646409008.157)
+    t =    57.34s Find the "13" StaticText
+    t =    57.51s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4319894464.212)
+    t =    57.70s Find the "1" StaticText
+    t =    57.78s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4319859648.213)
+    t =    57.88s Find the "10" StaticText
+    t =    58.11s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4646434272.177)
+    t =    58.20s Find the "29" StaticText
+    t =    58.29s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4319783520.214)
+    t =    58.41s Find the "18" StaticText
+    t =    58.49s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4646318112.149)
+    t =    58.56s Find the "5" StaticText
+    t =    58.64s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4320048272.215)
+    t =    58.71s Find the "27" StaticText
+    t =    58.77s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4646310240.165)
+    t =    58.85s Find the "19" StaticText
+    t =    58.91s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4646450880.189)
+    t =    59.00s Find the "25" StaticText
+    t =    59.09s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4676717424.216)
+    t =    59.26s Find the "15" StaticText
+    t =    59.36s Find the Any (Descendant with identity binding to AX element pid: 69332, elementOrHash.elementID: 4320031600.217)
+    t =    59.45s Find the "21" StaticText
+    t =    59.53s Waiting 10.0s for Button (First Match) to exist
+    t =    60.53s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    60.53s         Checking existence of `Button (First Match)`
+    t =    60.61s Find the Button (First Match)
+    t =    60.74s Find the "Remove the date" Button
+    t =    60.83s Tap "Remove the date" Button
+    t =    60.83s     Wait for app.sill.couple to idle
+    t =    60.84s     Find the "Remove the date" Button
+    t =    60.93s     Check for interrupting elements affecting "Remove the date" Button
+    t =    61.00s     Synthesize event
+    t =    61.36s     Wait for app.sill.couple to idle
+    t =    61.82s Waiting 10.0s for Any (First Match) to exist
+    t =    62.82s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    62.82s         Checking existence of `Any (First Match)`
+    t =    62.85s Checking existence of `"412 days together" Button`
+    t =    62.90s Tear Down
+    t =    62.91s     Added attachment named 'problems WalkthroughTeststestTogetherSince'
+/Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/ScreenTests.swift:41: error: -[SillUITests.WalkthroughTests testTogetherSince] : failed - Problems on the screens: 24 Together since: Dynamic Type font sizes are partially unsupported [10]; 24 Together since: Dynamic Type font sizes are partially unsupported [9]; 24 Together since: Dynamic Type font sizes are partially unsupported [24]; 24 Together since: Dynamic Type font sizes are partially unsupported [27]; 24 Together since: Dynamic Type font sizes are partially unsupported [25]; 24 Together since: Dynamic Type font sizes are partially unsupported [8]; 24 Together since: Dynamic Type font sizes are partially unsupported [1]; 24 Together since: Dynamic Type font sizes are partially unsupported [3]; 24 Together since: Dynamic Type font sizes are partially unsupported [14]; 24 Together since: Dynamic Type font sizes are partially unsupported [31]; 24 Together since: Dynamic Type font sizes are partially unsupported [13]; 24 Together since: Dynamic Type font sizes are partially unsupported [19]; 24 Together since: Dynamic Type font sizes are partially unsupported [26]; 24 Together since: Dynamic Type font sizes are partially unsupported [29]; 24 Together since: Dynamic Type font sizes are partially unsupported [17]; 24 Together since: Dynamic Type font sizes are partially unsupported [5]; 24 Together since: Dynamic Type font sizes are partially unsupported [6]; 24 Together since: Dynamic Type font sizes are partially unsupported [20]; 24 Together since: Dynamic Type font sizes are partially unsupported [28]; 24 Together since: Dynamic Type font sizes are partially unsupported [12]; 24 Together since: Dynamic Type font sizes are partially unsupported [4]; 24 Together since: Dynamic Type font sizes are partially unsupported [30]; 24 Together since: Dynamic Type font sizes are partially unsupported [2]; 24 Together since: Dynamic Type font sizes are partially unsupported [16]; 24 Together since: Dynamic Type font sizes are partially unsupported [23]; 24 Together since: Dynamic Type font sizes are partially unsupported [7]; 24 Together since: Dynamic Type font sizes are partially unsupported [18]; 24 Together since: Dynamic Type font sizes are partially unsupported [22]; 24 Together since: Dynamic Type font sizes are partially unsupported [21]; 24 Together since: Dynamic Type font sizes are partially unsupported [15]; 24 Together since: Dynamic Type font sizes are partially unsupported [11]; 24 Together since: Potentially inaccessible text [no element]; 24 Together since: Potentially inaccessible text [no element]; 24b The first day: Contrast nearly passed [2:23 PM]; 24b The first day: Contrast failed [3:23 PM]; 24b The first day: Dynamic Type font sizes are partially unsupported [Since today]; 24b The first day: Dynamic Type font sizes are partially unsupported [Maya]; 24b The first day: Dynamic Type font sizes are partially unsupported [2:23 PM]; 24b The first day: Dynamic Type font sizes are partially unsupported [Sent 3:11 PM there]; 24b The first day: Dynamic Type font sizes are partially unsupported [3:23 PM]; 24b The first day: Dynamic Type font sizes are partially unsupported [miss you]; 24b The first day: Dynamic Type font sizes are partially unsupported [Show Maya your day]; 24b The first day: Dynamic Type font sizes are partially unsupported [You]; 24c Change the date: Potentially inaccessible text [no element]; 24c Change the date: Potentially inaccessible text [no element]; 24c Change the date: Dynamic Type font sizes are partially unsupported [2]; 24c Change the date: Dynamic Type font sizes are partially unsupported [11]; 24c Change the date: Dynamic Type font sizes are partially unsupported [30]; 24c Change the date: Dynamic Type font sizes are partially unsupported [17]; 24c Change the date: Dynamic Type font sizes are partially unsupported [24]; 24c Change the date: Dynamic Type font sizes are partially unsupported [6]; 24c Change the date: Dynamic Type font sizes are partially unsupported [8]; 24c Change the date: Dynamic Type font sizes are partially unsupported [7]; 24c Change the date: Dynamic Type font sizes are partially unsupported [4]; 24c Change the date: Dynamic Type font sizes are partially unsupported [12]; 24c Change the date: Dynamic Type font sizes are partially unsupported [26]; 24c Change the date: Dynamic Type font sizes are partially unsupported [28]; 24c Change the date: Dynamic Type font sizes are partially unsupported [14]; 24c Change the date: Dynamic Type font sizes are partially unsupported [20]; 24c Change the date: Dynamic Type font sizes are partially unsupported [16]; 24c Change the date: Dynamic Type font sizes are partially unsupported [3]; 24c Change the date: Dynamic Type font sizes are partially unsupported [22]; 24c Change the date: Dynamic Type font sizes are partially unsupported [9]; 24c Change the date: Dynamic Type font sizes are partially unsupported [23]; 24c Change the date: Dynamic Type font sizes are partially unsupported [13]; 24c Change the date: Dynamic Type font sizes are partially unsupported [1]; 24c Change the date: Dynamic Type font sizes are partially unsupported [10]; 24c Change the date: Dynamic Type font sizes are partially unsupported [29]; 24c Change the date: Dynamic Type font sizes are partially unsupported [18]; 24c Change the date: Dynamic Type font sizes are partially unsupported [5]; 24c Change the date: Dynamic Type font sizes are partially unsupported [27]; 24c Change the date: Dynamic Type font sizes are partially unsupported [19]; 24c Change the date: Dynamic Type font sizes are partially unsupported [25]; 24c Change the date: Dynamic Type font sizes are partially unsupported [15]; 24c Change the date: Dynamic Type font sizes are partially unsupported [21]
+Test Case '-[SillUITests.WalkthroughTests testTogetherSince]' failed (63.534 seconds).
+Test Case '-[SillUITests.WalkthroughTests testWordsWithoutAPhoto]' started.
+    t =     0.00s Start Test at 2026-12-26 14:24:24.226
+    t =     0.07s Set Up
+    t =     0.08s Open app.sill.couple
+    t =     0.08s     Launch app.sill.couple
+    t =     0.08s         Terminate app.sill.couple:69332
+    t =     2.12s         Setting up automation session
+    t =     4.15s         Wait for app.sill.couple to idle
+    t =     6.22s Waiting 10.0s for Button (First Match) to exist
+    t =     7.27s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     7.27s         Checking existence of `Button (First Match)`
+    t =     7.51s Find the Button (First Match)
+    t =     7.61s Find the "Show Maya your day" Button
+    t =     7.68s Tap "Show Maya your day" Button
+    t =     7.69s     Wait for app.sill.couple to idle
+    t =     7.69s     Find the "Show Maya your day" Button
+    t =     7.82s     Check for interrupting elements affecting "Show Maya your day" Button
+    t =     7.96s     Synthesize event
+    t =     8.34s     Wait for app.sill.couple to idle
+    t =     8.64s Waiting 10.0s for Button (First Match) to exist
+    t =     9.70s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     9.70s         Checking existence of `Button (First Match)`
+    t =     9.84s Find the Button (First Match)
+    t =    10.11s Find the "textformat" Button
+    t =    10.55s Tap "textformat" Button
+    t =    10.55s     Wait for app.sill.couple to idle
+    t =    10.58s     Find the "textformat" Button
+    t =    10.88s     Check for interrupting elements affecting "textformat" Button
+    t =    11.00s     Synthesize event
+    t =    11.34s     Wait for app.sill.couple to idle
+    t =    14.21s Waiting 10.0s for "Up to 30 letters" TextField to exist
+    t =    15.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Up to 30 letters" TextField`
+    t =    15.27s         Checking existence of `"Up to 30 letters" TextField`
+    t =    15.76s Tap "Up to 30 letters" TextField
+    t =    15.76s     Wait for app.sill.couple to idle
+    t =    15.77s     Find the "Up to 30 letters" TextField
+    t =    16.35s     Check for interrupting elements affecting "Up to 30 letters" TextField
+    t =    16.56s     Synthesize event
+    t =    16.94s     Wait for app.sill.couple to idle
+    t =    16.95s Type 'can’t wait for Fri...' into "Up to 30 letters" TextField
+    t =    16.95s     Wait for app.sill.couple to idle
+    t =    17.10s     Find the "Up to 30 letters" TextField
+    t =    17.65s     Check for interrupting elements affecting "Up to 30 letters" TextField
+    t =    17.73s     Synthesize event
+    t =    18.35s     Wait for app.sill.couple to idle
+    t =    18.48s Waiting 10.0s for Any (First Match) to exist
+    t =    19.49s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    19.49s         Checking existence of `Any (First Match)`
+    t =    20.29s Find the Target Application 'app.sill.couple'
+    t =    20.58s Added attachment named '17c Words without a photo'
+    t =    25.65s Find the Any (Descendant with identity binding to AX element pid: 70714, elementOrHash.elementID: 4354180848.57)
+    t =    25.76s Find the "2:24 PM" StaticText
+    t =    25.83s Find the Any (Descendant with identity binding to AX element pid: 70714, elementOrHash.elementID: 4388353536.40)
+    t =    25.94s Find the "Up to 30 letters" TextField
+    t =    25.99s Find the Any (Descendant with identity binding to AX element pid: 70714, elementOrHash.elementID: 4380562944.150)
+    t =    27.03s     Find the Any (Descendant with identity binding to AX element pid: 70714, elementOrHash.elementID: 4380562944.150) (retry 1)
+    t =    28.09s     Find the Any (Descendant with identity binding to AX element pid: 70714, elementOrHash.elementID: 4380562944.150) (retry 2)
+    t =    28.20s Find the Any (Descendant with identity binding to AX element pid: 70714, elementOrHash.elementID: 4357531584.149)
+    t =    28.27s Find the "can’t wait for Friday" StaticText
+    t =    28.34s Find the Any (Descendant with identity binding to AX element pid: 70714, elementOrHash.elementID: 4354295280.61)
+    t =    28.43s Find the "Send to Maya" Button
+    t =    28.50s Find the Any (Descendant with identity binding to AX element pid: 70714, elementOrHash.elementID: 4354180848.57)
+    t =    28.58s Find the "2:24 PM" StaticText
+    t =    28.64s Find the Any (Descendant with identity binding to AX element pid: 70714, elementOrHash.elementID: 4354177664.55)
+    t =    28.73s Find the Image
+    t =    28.79s Find the Any (Descendant with identity binding to AX element pid: 70714, elementOrHash.elementID: 4354559296.120)
+    t =    28.87s Find the Other
+    t =    28.93s Find the Any (Descendant with identity binding to AX element pid: 70714, elementOrHash.elementID: 4354595440.121)
+    t =    29.01s Find the Other
+    t =    29.11s Waiting 10.0s for Button (First Match) to exist
+    t =    30.15s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    30.15s         Checking existence of `Button (First Match)`
+    t =    30.25s Find the Button (First Match)
+    t =    30.39s Find the "Send to Maya" Button
+    t =    30.61s Tap "Send to Maya" Button
+    t =    30.61s     Wait for app.sill.couple to idle
+    t =    30.61s     Find the "Send to Maya" Button
+    t =    30.75s     Check for interrupting elements affecting "Send to Maya" Button
+    t =    30.84s     Synthesize event
+    t =    31.19s     Wait for app.sill.couple to idle
+    t =    31.51s Waiting 10.0s for Any (First Match) to exist
+    t =    32.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    32.60s         Checking existence of `Any (First Match)`
+    t =    32.68s Tear Down
+    t =    32.68s     Added attachment named 'problems WalkthroughTeststestWordsWithoutAPhoto'
+/Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/ScreenTests.swift:41: error: -[SillUITests.WalkthroughTests testWordsWithoutAPhoto] : failed - Problems on the screens: 17c Words without a photo: Dynamic Type font sizes are partially unsupported [2:24 PM]; 17c Words without a photo: Dynamic Type font sizes are unsupported [Up to 30 letters]; 17c Words without a photo: Dynamic Type font sizes are unsupported [no element]; 17c Words without a photo: Dynamic Type font sizes are partially unsupported [can’t wait for Friday]; 17c Words without a photo: Text clipped [Send to Maya]; 17c Words without a photo: Text clipped [2:24 PM]; 17c Words without a photo: Element has no description []; 17c Words without a photo: Element has no description []; 17c Words without a photo: Element has no description []
+Test Case '-[SillUITests.WalkthroughTests testWordsWithoutAPhoto]' failed (33.403 seconds).
+Test Suite 'WalkthroughTests' failed at 2026-12-26 14:24:57.631.
+	 Executed 26 tests, with 19 failures (0 unexpected) in 1453.816 (1453.845) seconds
+Test Suite 'SillUITests.xctest' failed at 2026-12-26 14:24:57.632.
+	 Executed 26 tests, with 19 failures (0 unexpected) in 1453.816 (1453.846) seconds
+Test Suite 'Selected tests' failed at 2026-12-26 14:24:57.633.
+	 Executed 26 tests, with 19 failures (0 unexpected) in 1453.816 (1453.848) seconds
+2026-12-26 14:25:35.431 xcodebuild[10229:35024] [MT] IDETestOperationsObserverDebug: 1522.706 elapsed -- Testing started completed.
+2026-12-26 14:25:35.433 xcodebuild[10229:35024] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 14:25:35.433 xcodebuild[10229:35024] [MT] IDETestOperationsObserverDebug: 1522.706 sec, +1522.706 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/couples-widget-ios/couples-widget-ios/results/WalkthroughTests.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

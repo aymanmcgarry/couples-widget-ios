@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'app.sill.couple'
+  ↪︎Find: Descendants matching type Button
+    ↪︎Find: Elements matching predicate 'label BEGINSWITH[c] "Subscribe for"'
+      ↪︎Find: First Match

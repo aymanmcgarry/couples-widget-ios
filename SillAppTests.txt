@@ -1,0 +1,15 @@
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[SillAppTests.PlusStoreTests testAskToBuyApproved]' passed (1.517 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testAskToBuyDeclined]' passed (1.365 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testBuyingEitherPlan]' passed (1.031 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testCancelling]' passed (0.302 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testExpiryLocksAgain]' passed (1.862 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testFailedCardEndsPlusWithoutAGracePeriod]' passed (1.897 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testFailedCardKeepsPlusDuringApplesGracePeriod]' passed (9.271 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testFailedPayment]' passed (6.799 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testInterruptedPurchaseFinishesOnce]' passed (7.563 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testPricesComeFromApple]' passed (0.152 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testRefundLocksAgain]' passed (7.497 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testRenewalMovesTheEndDate]' passed (8.056 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testRestoreFindsAPurchaseAndSaysWhenThereIsNone]' passed (7.430 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testStoreOutOfReach]' passed (6.695 seconds).

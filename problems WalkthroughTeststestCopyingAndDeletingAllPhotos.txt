@@ -1,0 +1,4 @@
+36 The copy is ready: Hit area is too small [no element]
+37 Delete everything: Contrast failed [Delete all photos?]
+37 Delete everything: Dynamic Type font sizes are partially unsupported [Delete all photos?]
+37 Delete everything: Dynamic Type font sizes are partially unsupported [This can’t be undone. Photos you two share now come off both]

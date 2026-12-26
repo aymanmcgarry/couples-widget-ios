@@ -1,0 +1,4 @@
+26b After reporting and blocking: Dynamic Type font sizes are partially unsupported [You]
+26b After reporting and blocking: Dynamic Type font sizes are partially unsupported [Them]
+26b After reporting and blocking: Dynamic Type font sizes are partially unsupported [2:19 PM]
+26b After reporting and blocking: Contrast nearly passed [2:19 PM]

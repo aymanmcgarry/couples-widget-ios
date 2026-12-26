@@ -1,0 +1,7 @@
+17b Send another: Dynamic Type font sizes are partially unsupported [on my way home]
+17b Send another: Dynamic Type font sizes are unsupported [no element]
+17b Send another: Dynamic Type font sizes are unsupported [Up to 30 letters]
+17b Send another: Dynamic Type font sizes are partially unsupported [2:20 PM]
+17b Send another: Text clipped [Send to Maya]
+17b Send another: Text clipped [2:20 PM]
+17b Send another: Element has no description []
