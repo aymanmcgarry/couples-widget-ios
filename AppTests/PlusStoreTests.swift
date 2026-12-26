@@ -10,11 +10,15 @@ final class PlusStoreTests: XCTestCase {
     private var plus: PlusStore!
     private var until: Date?
 
-    override func setUp() async throws {
+    private func openShop() throws {
         shop = try SKTestSession(configurationFileNamed: "Plus")
         shop.resetToDefaultState()
         shop.clearTransactions()
         shop.disableDialogs = true
+    }
+
+    override func setUp() async throws {
+        try openShop()
         // Apple's test store takes a moment to forget the previous test's purchase.
         for _ in 0..<100 {
             var left = 0
@@ -26,10 +30,14 @@ final class PlusStoreTests: XCTestCase {
         plus = PlusStore()
         plus.onChange = { [weak self] in self?.until = $0 }
         plus.start()
-        // The first question to a test store that has only just started can fail, so ask again as the app's own button does.
+        // The first question to a test store that has only just started can fail, so open it again and ask again.
         for _ in 0..<5 where plus.products.count < 2 {
             for _ in 0..<50 where plus.products.count < 2 && !plus.couldNotLoad { try await Task.sleep(for: .milliseconds(100)) }
-            if plus.products.count < 2 { await plus.load() }
+            if plus.products.count < 2 {
+                try await Task.sleep(for: .seconds(2))
+                try openShop()
+                await plus.load()
+            }
         }
         XCTAssertEqual(plus.products.count, 2, "no prices")
     }

@@ -113,7 +113,10 @@ private struct BesideWindowButtons: ViewModifier {
                 // The round corner of a sheet counts as well, but it is small and covers nothing.
                 let width = space.containerCornerInsets.topLeading.width
                 return width > 40 ? width : 0
-            } action: { covered = $0 }
+            } action: {
+                // Only iPad has window buttons. On iPhone with iOS 27 this would be the round corner of the screen itself.
+                covered = UIDevice.current.userInterfaceIdiom == .pad ? $0 : 0
+            }
     }
 }
 
