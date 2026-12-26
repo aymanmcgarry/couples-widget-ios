@@ -1,0 +1,26 @@
+** TEST EXECUTE SUCCEEDED **
+2026-12-26 06:19:34.208401+0000 Sill[7151:25846] [Sill] CGImageSourceCreateThumbnailAtIndex:5277: *** ERROR: CGImageSourceCreateThumbnailAtIndex[0] - 'n/a ' - failed to create thumbnail [-50] {alw:1, abs: -1 tra:1 max:100}
+Test Case '-[SillAppTests.PictureTests testDrawingEndsUpInThePicture]' passed (0.065 seconds).
+Test Case '-[SillAppTests.PictureTests testEveryFrameIsDrawn]' passed (0.061 seconds).
+Test Case '-[SillAppTests.PictureTests testLocationIsRemoved]' passed (0.253 seconds).
+Test Case '-[SillAppTests.PictureTests testOddFiles]' passed (0.058 seconds).
+Test Case '-[SillAppTests.PictureTests testSidewaysPhotosEndUpUpright]' passed (0.011 seconds).
+Test Case '-[SillAppTests.PictureTests testTheExampleAlwaysHasAPair]' passed (0.020 seconds).
+Test Case '-[SillAppTests.PictureTests testTheExampleAnswersAndKeepsToItself]' passed (0.163 seconds).
+Test Case '-[SillAppTests.PictureTests testWordsWithoutAPhotoAreAPictureLikeAnyOther]' passed (1.135 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testAskToBuyApproved]' passed (8.194 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testAskToBuyDeclined]' passed (7.827 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testBuyingEitherPlan]' passed (13.503 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testCancelling]' passed (6.684 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testExpiryLocksAgain]' passed (6.697 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testFailedCardKeepsPlusDuringApplesGracePeriod]' passed (1.804 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testFailedPayment]' passed (0.379 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testInterruptedPurchaseFinishesOnce]' passed (1.717 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testPricesComeFromApple]' passed (0.145 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testRefundLocksAgain]' passed (1.876 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testRenewalMovesTheEndDate]' passed (2.313 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testRestoreFindsAPurchaseAndSaysWhenThereIsNone]' passed (1.976 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testStoreOutOfReach]' passed (1.712 seconds).
+Test Case '-[SillAppTests.WidgetLookTests testEverySizeIsDrawn]' passed (1.983 seconds).
+Test Case '-[SillAppTests.WidgetLookTests testTheNotificationSpeaksTheAppsLanguage]' passed (0.002 seconds).
+Test Case '-[SillAppTests.WidgetLookTests testTheSkyIsLeftOutWhenIOSPaintsTheWidgetWhite]' passed (0.036 seconds).

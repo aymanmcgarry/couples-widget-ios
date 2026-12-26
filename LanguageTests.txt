@@ -1,0 +1,12 @@
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[SillUITests.LanguageTests testFrench]' passed (51.117 seconds).
+Test Case '-[SillUITests.LanguageTests testGerman]' passed (47.188 seconds).
+Test Case '-[SillUITests.LanguageTests testItalian]' passed (45.806 seconds).
+Test Case '-[SillUITests.LanguageTests testJapanese]' passed (45.778 seconds).
+Test Case '-[SillUITests.LanguageTests testKorean]' passed (46.088 seconds).
+Test Case '-[SillUITests.LanguageTests testLongerLanguages]' passed (43.609 seconds).
+Test Case '-[SillUITests.LanguageTests testOtherRegions]' passed (15.798 seconds).
+Test Case '-[SillUITests.LanguageTests testPortuguese]' passed (43.054 seconds).
+Test Case '-[SillUITests.LanguageTests testSpanish]' passed (45.211 seconds).
+Test Case '-[SillUITests.LanguageTests testSpanishInSpain]' passed (45.732 seconds).
+Test Case '-[SillUITests.LanguageTests testTraditionalChinese]' passed (46.098 seconds).
