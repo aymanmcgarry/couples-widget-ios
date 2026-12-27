@@ -10,6 +10,15 @@ func pretendStore() throws -> SKTestSession {
     return try SKTestSession(configurationFileNamed: "Plus")
 }
 
+/// The test store as new, with prices and nothing bought. Without it, prices only load when an earlier test left a store behind.
+@discardableResult
+func freshStore() throws -> SKTestSession {
+    let shop = try pretendStore()
+    shop.resetToDefaultState()
+    shop.clearTransactions()
+    return shop
+}
+
 /// What every screen test needs. The texts are given in English; ArabicTests looks up the Arabic ones.
 class ScreenTests: XCTestCase {
     var app: XCUIApplication!
@@ -52,7 +61,8 @@ class ScreenTests: XCTestCase {
     func words(_ text: String) -> String { text }
 
     func start(_ scene: String, _ more: [String] = []) {
-        app.launchArguments = ["-demo", scene] + more
+        // Notifications are on unless a test says otherwise. Whether iOS was already asked depends on the tests that ran before.
+        app.launchArguments = ["-demo", scene] + (more.contains("-demoAlerts") ? [] : ["-demoAlerts", "YES"]) + more
         app.launch()
     }
 

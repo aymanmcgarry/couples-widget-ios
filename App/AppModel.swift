@@ -400,6 +400,14 @@ final class AppModel {
     // MARK: Alerts
 
     private func readAlertSetting() async {
+        #if DEBUG
+        // iOS remembers the answer of whichever test asked first, so the tests say what it was.
+        if UserDefaults.standard.object(forKey: "demoAlerts") != nil {
+            alertsAreOn = UserDefaults.standard.bool(forKey: "demoAlerts")
+            alertsWereAsked = alertsAreOn
+            return
+        }
+        #endif
         let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
         alertsAreOn = status == .authorized || status == .provisional
         alertsWereAsked = status != .notDetermined
