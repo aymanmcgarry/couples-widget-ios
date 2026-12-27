@@ -54,6 +54,8 @@ print(next((d["udid"] for k, v in json.load(sys.stdin)["devices"].items() if k.e
     grep -q "Unable to find a device" results/compile.log && [ $try -lt 3 ] || exit 1
     sleep 30
   done
+  # The keyboard's tip about sliding covers the screen once on a new phone.
+  xcrun simctl spawn "$phone" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
   # A full battery and signal, for the store pictures. The clock stays real, because the app shows the time too.
   xcrun simctl status_bar "$phone" override --dataNetwork wifi --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
   # Payments and store pictures first, each in its own part: a part that runs out of time loses all its pictures.

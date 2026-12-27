@@ -87,7 +87,8 @@ struct SettingsView: View {
             }
         }
         .alert("Your name", isPresented: $isRenaming) {
-            TextField("First name", text: $name)
+            // On iOS 26, what is typed into a question like this can't be seen when the app runs right to left, unless it is centered.
+            TextField("First name", text: $name).multilineTextAlignment(Writing.isArabic ? .center : .leading)
             Button("Save") { model.rename(name) }
             Button("Cancel", role: .cancel) {}
         } message: { Text("Your person sees this with your photos.") }

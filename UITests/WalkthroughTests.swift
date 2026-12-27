@@ -3,6 +3,20 @@ import XCTest
 
 /// Walks every screen with the pretend iCloud and keeps a picture of each. ArabicTests runs all of these again in Arabic.
 class WalkthroughTests: ScreenTests {
+    func testANewName() {
+        start("together")
+        tap("Settings")
+        tap("Your name")
+        let field = app.alerts.textFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 12) + "Sam")
+        see("Your person sees this", "25d Your name")
+        XCTAssertEqual(field.value as? String, "Sam")
+        answer("Save")
+        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@ AND label CONTAINS %@", words("Your name"), "Sam")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 10), "Settings should show the new name")
+    }
+
     func testStartAndInvite() {
         start("new")
         see("Far apart", "01 First open")

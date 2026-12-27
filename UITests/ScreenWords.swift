@@ -31,6 +31,8 @@ extension ScreenTests {
             element.children.forEach(collect)
         }
         collect(screen)
+        // The keyboard's own tip, which comes once on a new phone.
+        if found.contains(where: { $0.contains("Speed up your typing") }) { found.removeAll { $0.contains("Speed up your typing") || $0.contains(" | Continue | ") } }
         seenScreens[picture] = found.sorted()
         guard let wanted = Self.expected[picture] else { return }
         problems += Self.differences(found, wanted).map { "\(picture): \($0)" }
