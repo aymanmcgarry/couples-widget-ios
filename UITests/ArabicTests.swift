@@ -99,7 +99,8 @@ final class ArabicTests: WalkthroughTests {
         if let screen = try? app.snapshot() {
             var labels: [String] = []
             func collect(_ element: any XCUIElementSnapshot) {
-                if [.keyboard, .statusBar].contains(element.elementType) { return }
+                // Apple's share sheet stays partly English in the simulator.
+                if [.keyboard, .statusBar].contains(element.elementType) || element.identifier == "ActivityListView" { return }
                 // Drawn symbols carry Apple’s name for them, which VoiceOver never reads here.
                 if element.elementType != .image { labels.append(element.label) }
                 element.children.forEach(collect)
