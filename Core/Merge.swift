@@ -56,7 +56,6 @@ extension AppState {
 
         if let id = changes.partnerID { couple.partnerID = id }
         if isBlocked(couple.partnerID) {
-            self.couple = couple
             stopSharing()
             result.refused = true
             return result

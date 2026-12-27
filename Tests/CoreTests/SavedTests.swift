@@ -29,6 +29,7 @@ final class SavedTests: XCTestCase {
         let empty = try JSONDecoder().decode(AppState.self, from: Data("{}".utf8))
         XCTAssertEqual(empty.version, 0)
         XCTAssertEqual(empty.migrated(), AppState())
+        XCTAssertEqual(try JSONDecoder().decode(AppState.self, from: Data(#"{"version":1}"#.utf8)), AppState())
         XCTAssertTrue(AppState().replay)
         XCTAssertFalse(AppState().hasSeenWidgetGuide || AppState().hasSeenOffer || AppState().isBarred || AppState().personNeedsSaving)
         XCTAssertEqual(AppState().faces, Faces(me: .man, partner: .woman))
@@ -74,6 +75,12 @@ final class SavedTests: XCTestCase {
         XCTAssertEqual(state.latestFromPartner?.id, "theirs")
         XCTAssertNil(AppState(photos: state.photos).latestFromMe)
         XCTAssertNil(AppState(photos: state.photos).latestFromPartner)
+    }
+
+    func testPhotosOfTheSameMomentKeepTheirOrder() {
+        for ids in [["a", "b"], ["b", "a"]] {
+            XCTAssertEqual(AppState(photos: ids.map { photo($0, mine: true) }).album.map(\.id), ["b", "a"])
+        }
     }
 
     // MARK: Merging

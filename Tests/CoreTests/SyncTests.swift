@@ -21,6 +21,15 @@ final class SyncTests: XCTestCase {
         XCTAssertNotNil(leo.store.read().lastSync)
     }
 
+    func testNoSignalIsNoNews() async throws {
+        let (space, leo, _) = try await joined()
+        await space.set(offline: true)
+        let report = await leo.engine.sync()
+        XCTAssertEqual(report.newPhotos, 0)
+        XCTAssertFalse(report.partnerJoined || report.ended || report.refused)
+        XCTAssertEqual(report.problem, .offline)
+    }
+
     func testTwoRunsAddUp() {
         let news = SyncReport(newPhotos: 1, partnerJoined: true, ended: true, refused: true, problem: .offline)
         for (first, second) in [(news, SyncReport()), (SyncReport(), news)] {

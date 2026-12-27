@@ -34,6 +34,7 @@ final class EditsTests: XCTestCase {
         for size in [WidgetSize.small, .medium, .large] {
             XCTAssertEqual(WidgetMoment(date: now, theirs: theirs, mine: mine, hasPlus: false).pictures(size, partner: "Maya", times: times), alone)
         }
+        XCTAssertFalse(alone[0].isRight, "a photo by itself has its words on the left")
         let plus = WidgetMoment(date: now, theirs: theirs, mine: mine, hasPlus: true)
         XCTAssertEqual(plus.pictures(.small, partner: "Maya", times: times), alone)
         XCTAssertEqual(plus.pictures(.large, partner: "Maya", times: times), alone)
