@@ -113,7 +113,7 @@ struct ComposeView: View {
         Menu {
             Button("No frame") { frame = "" }
             ForEach(Monthly.sets) { set in
-                Button(set.title) { if model.hasPlus { frame = set.frame } else { seePlus() } }
+                Button(set.title) { if true { frame = set.frame } else { seePlus() } }
             }
         } label: {
             Image(systemName: "photo.artframe")
