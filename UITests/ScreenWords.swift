@@ -21,7 +21,8 @@ extension ScreenTests {
         guard isComparable, let screen = try? app.snapshot() else { return }
         var found: [String] = []
         func collect(_ element: any XCUIElementSnapshot) {
-            if [.keyboard, .statusBar, .datePicker].contains(element.elementType) || element.identifier == "ActivityListView" { return }
+            // What Apple draws and changes by itself.
+            if [.keyboard, .statusBar, .datePicker].contains(element.elementType) || element.identifier == "ActivityListView" || element.label.hasPrefix("Vertical scroll bar") || element.label == "Typing Predictions" { return }
             let words = Self.withoutTimes(element.label), value = Self.withoutTimes(element.value as? String ?? "")
             if !(words + value).isEmpty, element.elementType != .image, screen.frame.contains(element.frame) {
                 found.append([String(element.elementType.rawValue), words, value, String(Int(element.frame.height.rounded()))].joined(separator: " | "))
