@@ -38,20 +38,24 @@ else
   words=()
   for test in $ONLY; do words+=(-only-testing:"$test"); done
   for test in $SKIP; do words+=(-skip-testing:"$test"); done
-  FLAGS+=(-destination "platform=iOS Simulator,name=${DEVICE:-iPhone 17},OS=${OS:-26.2}")
-  # Not every Mac has every phone ready to use.
-  runtime=com.apple.CoreSimulator.SimRuntime.iOS-$(echo "${OS:-26.2}" | tr . -)
-  xcrun simctl list devices "$runtime" | grep -qF "    ${DEVICE:-iPhone 17} (" || xcrun simctl create "${DEVICE:-iPhone 17}" "${DEVICE:-iPhone 17}" "$runtime"
-  run compile 15 "${FLAGS[@]}" build-for-testing || exit 1
-  # A full battery and signal, for the store pictures. The clock stays real, because the app shows the time too.
-  phone=$(xcrun simctl list devices available -j | python3 -c '
+  phone() {
+    xcrun simctl list devices available -j | python3 -c '
 import json, sys
 name, system = sys.argv[1], "iOS-" + sys.argv[2].replace(".", "-")
-print(next((d["udid"] for k, v in json.load(sys.stdin)["devices"].items() if k.endswith(system) for d in v if d["name"] == name), ""))' "${DEVICE:-iPhone 17}" "${OS:-26.2}")
-  if [ -n "$phone" ]; then
-    xcrun simctl bootstatus "$phone" -b > /dev/null
-    xcrun simctl status_bar "$phone" override --dataNetwork wifi --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
-  fi
+print(next((d["udid"] for k, v in json.load(sys.stdin)["devices"].items() if k.endswith(system) for d in v if d["name"] == name), ""))' "${DEVICE:-iPhone 17}" "${OS:-26.2}"
+  }
+  # A Mac that just started may not know its phones yet, and not every Mac has every phone.
+  for try in 1 2 3 4 5 6; do phone=$(phone); [ -n "$phone" ] && break; sleep 10; done
+  [ -n "$phone" ] || phone=$(xcrun simctl create "${DEVICE:-iPhone 17}" "${DEVICE:-iPhone 17}" "com.apple.CoreSimulator.SimRuntime.iOS-$(echo "${OS:-26.2}" | tr . -)") || exit 1
+  xcrun simctl bootstatus "$phone" -b > /dev/null
+  FLAGS+=(-destination "platform=iOS Simulator,id=$phone")
+  for try in 1 2 3; do
+    run compile 15 "${FLAGS[@]}" build-for-testing && break
+    grep -q "Unable to find a device" results/compile.log && [ $try -lt 3 ] || exit 1
+    sleep 30
+  done
+  # A full battery and signal, for the store pictures. The clock stays real, because the app shows the time too.
+  xcrun simctl status_bar "$phone" override --dataNetwork wifi --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
   # Payments and store pictures first, each in its own part: a part that runs out of time loses all its pictures.
   failed=0
   # On iOS 27 an app that was already running when the very first test store opened never sees it. The next launch does.
