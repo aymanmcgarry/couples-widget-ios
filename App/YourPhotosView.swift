@@ -50,7 +50,8 @@ struct YourPhotosView: View {
         isCopying = true
         defer { isCopying = false }
         let photos = model.state.photos, since = model.state.couple?.since, store = model.store
-        let name = String(localized: "\(AppInfo.name) photos")
+        // Arabic wraps the name in invisible marks, which don’t belong in a file name.
+        let name = String(localized: "\(AppInfo.name) photos").filter { !"\u{2068}\u{2069}".contains($0) }
         copy = await Task.detached { try? zip(photos, since, store, name: name) }.value
         couldNotCopy = copy == nil
     }
