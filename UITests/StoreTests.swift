@@ -92,9 +92,13 @@ final class StoreTests: XCTestCase {
         tap("Settings")
         tap("Plus")
         XCTAssertTrue(button("Subscribe for $14.99").waitForExistence(timeout: 15))
+        // The price, the period and the word "until" belong together, for each plan.
+        func says(_ words: String) -> Bool { app.staticTexts[words].waitForExistence(timeout: 5) }
+        XCTAssertTrue(says("$14.99 every year until you cancel in your Apple subscriptions. One payment covers both people."))
         keep("plan yearly")
         tap("$1.99")
-        XCTAssertTrue(button("Subscribe for $1.99").waitForExistence(timeout: 5))
+        XCTAssertTrue(button("Subscribe for $1.99 a month").waitForExistence(timeout: 5))
+        XCTAssertTrue(says("$1.99 every month until you cancel in your Apple subscriptions. One payment covers both people."))
         keep("plan monthly")
         tap("Subscribe for")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'On for you'")).firstMatch.waitForExistence(timeout: 15))

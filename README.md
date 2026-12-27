@@ -21,6 +21,8 @@ No server, account, ads, tracking or outside packages. Photos go through the two
 ## Build and test
 
 - Rules: `swift test` (on Linux: `docker run --rm -v $PWD:/w -w /w swift:6.1-noble swift test`).
+- Missing tests: `python3 scripts/break_lines.py` breaks one line of `Core/` at a time and prints each break no test noticed.
+- After changing a screen: `python3 scripts/screens.py results` takes over the list of texts that the walkthrough compares each screen with.
 - App: on a Mac with Xcode 26, `brew install xcodegen && xcodegen`, then open `Sill.xcodeproj`.
 - Every screen in the simulator: start with `-demo together` (see `Demo/DemoCloud.swift` for the others).
 - Mac check: run the "Check" action, or change `ci/mac-run.txt` and push. Results land on a branch named after the device, such as `check-iphone-17`.

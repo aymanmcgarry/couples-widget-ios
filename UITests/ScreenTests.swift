@@ -14,11 +14,14 @@ func pretendStore() throws -> SKTestSession {
 class ScreenTests: XCTestCase {
     var app: XCUIApplication!
     var problems: [String] = []
+    /// What each photographed screen said. See ScreenWords.swift.
+    var seenScreens: [String: [String]] = [:]
 
     override func setUp() {
         continueAfterFailure = false
         app = XCUIApplication()
         problems = []
+        seenScreens = [:]
         if checksAccess { executionTimeAllowance = 600 }
     }
 
@@ -33,6 +36,7 @@ class ScreenTests: XCTestCase {
     }
 
     override func tearDown() {
+        keepSeenScreens()
         guard !problems.isEmpty else { return }
         let note = XCTAttachment(string: problems.joined(separator: "\n"))
         note.name = "problems " + name.filter(\.isLetter)
@@ -73,6 +77,7 @@ class ScreenTests: XCTestCase {
         shot.lifetime = .keepAlways
         add(shot)
         look(at: picture)
+        compare(picture)
     }
 
     /// Checks a screen that was just photographed.

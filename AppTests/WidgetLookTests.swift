@@ -57,6 +57,23 @@ final class WidgetLookTests: XCTestCase {
         try keep("lock screen, clock", 172, 76, WordsWidgetView(moment: moment(theirs, plus: false)).background(Color.ink).foregroundStyle(.white))
     }
 
+    /// What the widgets say is tested in Core. These make sure the drawing really uses it.
+    func testPlusAndTheOtherClockAreDrawn() throws {
+        let now = Date(timeIntervalSince1970: 1_798_126_860)
+        func photo(_ id: String, fromMe: Bool) -> Photo { Photo(id: id, space: "s", fromMe: fromMe, name: "", words: "miss you", sentAt: now, zone: "Europe/Madrid") }
+        func draw(_ view: some View) throws -> Data {
+            try XCTUnwrap(ImageRenderer(content: view.frame(width: 364, height: 170).background(Color.ink).foregroundStyle(.white)).uiImage?.pngData())
+        }
+        func moment(mine: Bool = true, plus: Bool, zone: String = "Europe/Madrid") -> Moment {
+            Moment(date: now, plan: WidgetMoment(date: now, theirs: photo("t", fromMe: false), mine: mine ? photo("m", fromMe: true) : nil, hasPlus: plus), partner: "Maya", partnerZone: zone, isTogether: true)
+        }
+        let alone = try draw(PhotoWidgetView(moment: moment(mine: false, plus: false), drawnAs: .systemMedium))
+        XCTAssertEqual(try draw(PhotoWidgetView(moment: moment(plus: false), drawnAs: .systemMedium)), alone, "side by side is part of Plus")
+        XCTAssertNotEqual(try draw(PhotoWidgetView(moment: moment(plus: true), drawnAs: .systemMedium)), alone)
+        XCTAssertNotEqual(try draw(WordsWidgetView(moment: moment(plus: false))), try draw(WordsWidgetView(moment: moment(plus: false, zone: "Asia/Tokyo"))), "the partner's clock, not ours")
+        XCTAssertNotEqual(try draw(WordsWidgetView(moment: moment(plus: false))), try draw(WordsWidgetView(moment: moment(plus: true))))
+    }
+
     /// Apple sends the notification with the words this phone gave it, so they must be in the app's language.
     func testTheNotificationSpeaksTheAppsLanguage() {
         let isArabic = Bundle.main.preferredLocalizations.first == "ar"

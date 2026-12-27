@@ -49,11 +49,10 @@ struct MainView: View {
         .preferredColorScheme(.dark)
         .onChange(of: model.sheet) { old, new in
             // Apple's own rating question, right after someone sends their 10th photo, and again at the 100th.
-            let sent = model.state.photos.count(where: \.fromMe)
             guard old == .compose, new == nil, model.hasJustSent else { return }
             model.hasJustSent = false
-            if [10, 100].contains(sent), !model.isExample, model.askedForRatingAt != sent {
-                model.askedForRatingAt = sent
+            if !model.isExample, model.state.isRatingDue(askedAt: model.askedForRatingAt) {
+                model.askedForRatingAt = model.state.photos.count(where: \.fromMe)
                 requestReview()
             } else {
                 Task { await model.showOfferOnce() }
@@ -62,10 +61,7 @@ struct MainView: View {
     }
 
     private var note: String? {
-        let waiting = model.state.waitingToSend.count
-        guard model.isOffline else { return nil }
-        if waiting == 0 { return model.state.heartsToSend.contains { $0.heartedAt != nil } ? String(localized: "Your heart is waiting for a signal. It sends itself.") : nil }
-        return waiting == 1 ? String(localized: "Your photo is waiting for a signal. It sends itself.") : String(localized: "\(waiting) photos are waiting for a signal. They send themselves.")
+        model.isOffline ? model.state.waitingNote : nil
     }
 
     private func tags(_ words: TimeWords) -> some View {

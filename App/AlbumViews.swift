@@ -206,7 +206,7 @@ struct PhotoView: View {
     }
 
     private var deleteNote: String {
-        photo.space == model.state.couple?.space && model.state.couple?.stage != .ended
+        model.state.isOnBothPhones(photo)
             ? String(localized: "It comes off both phones, unless one of you already saved it to Photos.")
             : String(localized: "It comes off this \(UIDevice.current.model), unless you already saved it to Photos.")
     }

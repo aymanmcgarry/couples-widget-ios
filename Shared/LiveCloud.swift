@@ -132,27 +132,14 @@ struct LiveCloud: Cloud {
 
     func send(_ photo: Photo, file: URL, in couple: Couple) async throws {
         try await translate {
-            let record = CKRecord(recordType: Kind.photo, recordID: CKRecord.ID(recordName: photo.id, zoneID: zone(couple)))
-            record["picture"] = CKAsset(fileURL: file)
-            record["words"] = photo.words
-            record["frame"] = photo.frame
-            record["sentAt"] = photo.sentAt
-            record["place"] = photo.zone
-            record["side"] = couple.side.rawValue
-            record["version"] = Format.cloud
-            try await write([record, arrival(for: couple.side.other, in: zone(couple))], to: database(couple.side))
+            try await write([record(for: photo, file: file, in: couple), arrival(for: couple.side.other, in: zone(couple))], to: database(couple.side))
         }
     }
 
     func remove(_ ids: [String], in couple: Couple) async throws {
         try await translate {
             for ids in inBatches(ids) {
-                let marks = ids.map { id in
-                    let record = CKRecord(recordType: Kind.removed, recordID: CKRecord.ID(recordName: "removed-" + id, zoneID: zone(couple)))
-                    record["photo"] = id
-                    return record
-                }
-                try await write(marks, to: database(couple.side))
+                try await write(ids.map { removedMark($0, in: couple) }, to: database(couple.side))
                 try await delete(ids + ids.map(heartName), in: couple)
             }
         }
@@ -162,12 +149,7 @@ struct LiveCloud: Cloud {
 
     func sendHeart(_ photo: String, at date: Date?, in couple: Couple) async throws {
         try await translate {
-            let record = CKRecord(recordType: Kind.heart, recordID: CKRecord.ID(recordName: heartName(photo), zoneID: zone(couple)))
-            record["photo"] = photo
-            record["side"] = couple.side.rawValue
-            // iCloud keeps a field that is only left empty, so taking a heart back is written out.
-            record["isOn"] = date == nil ? 0 : 1
-            record["at"] = date ?? .now
+            let record = heart(on: photo, at: date, in: couple)
             // Taking a heart back is quiet.
             try await write(date == nil ? [record] : [record, arrival(for: couple.side.other, in: zone(couple))], to: database(couple.side))
         }
@@ -175,10 +157,7 @@ struct LiveCloud: Cloud {
 
     func saveSince(_ day: String?, in couple: Couple) async throws {
         try await translate {
-            let record = CKRecord(recordType: Kind.together, recordID: CKRecord.ID(recordName: "together", zoneID: zone(couple)))
-            // Empty means removed. A missing field would leave the old date in iCloud.
-            record["since"] = day ?? ""
-            try await write([record], to: database(couple.side))
+            try await write([togetherSince(day, in: couple)], to: database(couple.side))
         }
     }
 
@@ -187,7 +166,7 @@ struct LiveCloud: Cloud {
     }
 
     /// iCloud refuses more than 400 records in one request.
-    private func inBatches(_ ids: [String]) -> [[String]] {
+    func inBatches(_ ids: [String]) -> [[String]] {
         stride(from: 0, to: ids.count, by: 200).map { Array(ids[$0..<min($0 + 200, ids.count)]) }
     }
 
@@ -230,7 +209,7 @@ struct LiveCloud: Cloud {
         }
     }
 
-    private func read(_ record: CKRecord, side: Side, into changes: inout CloudChanges) {
+    func read(_ record: CKRecord, side: Side, into changes: inout CloudChanges) {
         if let share = record as? CKShare {
             if side == .host {
                 let joined = share.participants.filter { $0.role != .owner && $0.acceptanceStatus == .accepted }
@@ -304,12 +283,17 @@ struct LiveCloud: Cloud {
         return info
     }
 
+    /// Listens only for the record the other person rewrites when there is something new for this side.
+    static func subscription(for side: Side) -> CKDatabaseSubscription {
+        let subscription = CKDatabaseSubscription(subscriptionID: "arrivals-" + side.rawValue)
+        subscription.recordType = Kind.arrival(for: side)
+        subscription.notificationInfo = alert
+        return subscription
+    }
+
     func subscribe(as side: Side) async throws {
         try await translate {
-            let subscription = CKDatabaseSubscription(subscriptionID: "arrivals-" + side.rawValue)
-            subscription.recordType = Kind.arrival(for: side)
-            subscription.notificationInfo = Self.alert
-            let (saved, _) = try await database(side).modifySubscriptions(saving: [subscription], deleting: [])
+            let (saved, _) = try await database(side).modifySubscriptions(saving: [Self.subscription(for: side)], deleting: [])
             for (_, result) in saved { _ = try result.get() }
         }
     }
@@ -319,13 +303,17 @@ struct LiveCloud: Cloud {
     /// Reports go to the app's public database. Its rules let anyone signed in add one and let only us read them.
     func report(_ report: PhotoReport) async throws {
         try await translate {
-            let record = CKRecord(recordType: Kind.report)
-            record["picture"] = CKAsset(fileURL: report.photoFile)
-            record["words"] = report.words
-            record["reason"] = report.reason
-            record["sender"] = report.senderID
-            _ = try await container.publicCloudDatabase.save(record)
+            _ = try await container.publicCloudDatabase.save(record(for: report))
         }
+    }
+
+    func record(for report: PhotoReport) -> CKRecord {
+        let record = CKRecord(recordType: Kind.report)
+        record["picture"] = CKAsset(fileURL: report.photoFile)
+        record["words"] = report.words
+        record["reason"] = report.reason
+        record["sender"] = report.senderID
+        return record
     }
 
     func isBarred() async throws -> Bool {
@@ -361,9 +349,44 @@ struct LiveCloud: Cloud {
         }
     }
 
-    // MARK: Helpers
+    // MARK: Records. What one phone writes here, the other reads in `read`. AppTests/RecordTests checks that they agree.
 
-    private func record(for person: Person, side: Side, in zone: CKRecordZone.ID) -> CKRecord {
+    func record(for photo: Photo, file: URL, in couple: Couple) -> CKRecord {
+        let record = CKRecord(recordType: Kind.photo, recordID: CKRecord.ID(recordName: photo.id, zoneID: zone(couple)))
+        record["picture"] = CKAsset(fileURL: file)
+        record["words"] = photo.words
+        record["frame"] = photo.frame
+        record["sentAt"] = photo.sentAt
+        record["place"] = photo.zone
+        record["side"] = couple.side.rawValue
+        record["version"] = Format.cloud
+        return record
+    }
+
+    func removedMark(_ photo: String, in couple: Couple) -> CKRecord {
+        let record = CKRecord(recordType: Kind.removed, recordID: CKRecord.ID(recordName: "removed-" + photo, zoneID: zone(couple)))
+        record["photo"] = photo
+        return record
+    }
+
+    func heart(on photo: String, at date: Date?, in couple: Couple) -> CKRecord {
+        let record = CKRecord(recordType: Kind.heart, recordID: CKRecord.ID(recordName: heartName(photo), zoneID: zone(couple)))
+        record["photo"] = photo
+        record["side"] = couple.side.rawValue
+        // iCloud keeps a field that is only left empty, so taking a heart back is written out.
+        record["isOn"] = date == nil ? 0 : 1
+        record["at"] = date ?? .now
+        return record
+    }
+
+    func togetherSince(_ day: String?, in couple: Couple) -> CKRecord {
+        let record = CKRecord(recordType: Kind.together, recordID: CKRecord.ID(recordName: "together", zoneID: zone(couple)))
+        // Empty means removed. A missing field would leave the old date in iCloud.
+        record["since"] = day ?? ""
+        return record
+    }
+
+    func record(for person: Person, side: Side, in zone: CKRecordZone.ID) -> CKRecord {
         let record = CKRecord(recordType: Kind.person, recordID: CKRecord.ID(recordName: side.rawValue, zoneID: zone))
         record["name"] = person.name
         record["place"] = person.zone
@@ -374,7 +397,7 @@ struct LiveCloud: Cloud {
         return record
     }
 
-    private func arrival(for side: Side, in zone: CKRecordZone.ID) -> CKRecord {
+    func arrival(for side: Side, in zone: CKRecordZone.ID) -> CKRecord {
         let kind = Kind.arrival(for: side)
         let record = CKRecord(recordType: kind, recordID: CKRecord.ID(recordName: kind, zoneID: zone))
         record["at"] = Date.now
@@ -390,8 +413,10 @@ struct LiveCloud: Cloud {
         return try saved.values.map { try $0.get() }
     }
 
+    // MARK: Helpers
+
     /// Turns iCloud's many errors into the few the app can act on.
-    private func translate<T>(_ work: () async throws -> T) async throws -> T {
+    func translate<T>(_ work: () async throws -> T) async throws -> T {
         do {
             return try await work()
         } catch let problem as CloudProblem {
