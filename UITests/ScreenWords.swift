@@ -1,6 +1,6 @@
 import XCTest
 
-/// Every text on every photographed screen, and how tall it is, against the list that was looked at last: Screens/iphone-17.json.
+/// Every text on every photographed screen, how tall it is, and whether a button is off or chosen, against the list that was looked at last: Screens/iphone-17.json.
 /// It notices what a walkthrough walks past: a wrong price, a button that is gone or shouldn't be there, a text cut to two lines.
 ///
 /// After changing a screen on purpose, take the new list from the results ("screens ...json"), read the differences and commit it:
@@ -23,9 +23,10 @@ extension ScreenTests {
         func collect(_ element: any XCUIElementSnapshot) {
             // What Apple draws and changes by itself.
             if [.keyboard, .statusBar, .datePicker].contains(element.elementType) || element.identifier == "ActivityListView" || element.label.hasPrefix("Vertical scroll bar") || element.label == "Typing Predictions" { return }
+            let state = (element.isEnabled ? "" : " off") + (element.isSelected ? " chosen" : "")
             let words = Self.withoutTimes(element.label), value = Self.withoutTimes(element.value as? String ?? "")
             if !(words + value).isEmpty, element.elementType != .image, screen.frame.contains(element.frame) {
-                found.append([String(element.elementType.rawValue), words, value, String(Int(element.frame.height.rounded()))].joined(separator: " | "))
+                found.append([String(element.elementType.rawValue) + state, words, value, String(Int(element.frame.height.rounded()))].joined(separator: " | "))
             }
             element.children.forEach(collect)
         }
