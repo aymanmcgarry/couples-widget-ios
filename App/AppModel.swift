@@ -305,7 +305,6 @@ final class AppModel {
 
     func delete(_ photo: Photo) {
         change { $0.removePhoto(photo.id) }
-        store.deleteFiles([photo.id])
         Task { await refresh() }
     }
 

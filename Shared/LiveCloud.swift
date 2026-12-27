@@ -226,7 +226,7 @@ struct LiveCloud: Cloud {
             changes.people[who] = Person(
                 name: tidy(record["name"] as? String ?? "", limit: Limits.name),
                 zone: record["place"] as? String ?? TimeZone.current.identifier,
-                plusUntil: record["plusUntil"] as? Date,
+                plusUntil: nil,
                 seenThrough: record["seenThrough"] as? Date,
                 hasLeft: (record["hasLeft"] as? Int64 ?? 0) == 1,
                 format: (record["version"] as? Int64).map(Int.init)

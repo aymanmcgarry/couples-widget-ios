@@ -61,7 +61,7 @@ struct MainView: View {
     }
 
     private var note: String? {
-        model.isOffline ? model.state.waitingNote : nil
+        !model.isOffline ? model.state.waitingNote : nil
     }
 
     private func tags(_ words: TimeWords) -> some View {

@@ -80,6 +80,7 @@ struct Say: View {
             .font(.sans(17, .body, bold: false))
             .foregroundStyle(Color.inkSoft)
             .lineSpacing(3)
+            .lineLimit(2)
             .fixedSize(horizontal: false, vertical: true)
     }
 }

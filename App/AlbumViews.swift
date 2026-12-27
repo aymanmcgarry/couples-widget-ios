@@ -18,7 +18,7 @@ struct AlbumView: View {
             HStack(spacing: 4) {
                 Button { dismiss() } label: { Image(systemName: "chevron.backward").font(.system(size: 21, weight: .bold)).foregroundStyle(Color.ink).frame(width: 44, height: 44) }
                     .accessibilityLabel("Back")
-                Title(state.couple?.partner == nil ? "Your photos" : "You and \(state.partnerInline)", size: 30).lineLimit(2)
+                Title(state.couple?.partner == nil ? "Your photos" : "You and \(state.myName)", size: 30).lineLimit(2)
                 Spacer()
                 if !state.photos.isEmpty {
                     Button { isManaging = true } label: { Image(systemName: "ellipsis").font(.system(size: 21, weight: .bold)).foregroundStyle(Color.ink).frame(width: 44, height: 44) }

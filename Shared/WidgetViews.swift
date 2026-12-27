@@ -28,7 +28,7 @@ struct PhotoWidgetView: View {
     private var family: WidgetFamily { drawnAs ?? placedAs }
 
     var body: some View {
-        let size: WidgetSize = family == .systemMedium ? .medium : family == .systemLarge ? .large : .small
+        let size: WidgetSize = family == .systemMedium ? .small : family == .systemLarge ? .large : .small
         let pictures = moment.plan.pictures(size, partner: moment.partner, times: moment.times)
         Group {
             if pictures.isEmpty { empty } else {
@@ -90,7 +90,7 @@ struct WordsWidgetView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 1) {
-            switch moment.plan.lockScreen(partner: moment.partner, zone: moment.partnerZone, isTogether: moment.isTogether, times: moment.times) {
+            switch moment.plan.lockScreen(partner: moment.partner, zone: TimeZone.current.identifier, isTogether: moment.isTogether, times: moment.times) {
             case .photo(let words, let partner, let sentAt):
                 Text(words.isEmpty ? String(localized: "A new photo") : words).font(.sans(16, .headline)).lineLimit(2)
                 Text("\(partner), \(sentAt, format: .relative(presentation: .numeric, unitsStyle: .abbreviated))").font(.sans(13, .caption, bold: false)).lineLimit(1)

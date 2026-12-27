@@ -60,12 +60,12 @@ struct PlusView: View {
                     }
                 }
                 .padding(.top, 6)
-                Button(plan.button(price ?? "")) { Task { await buy() } }
+                Button(PlusPlan.yearly.button(price ?? "")) { Task { await buy() } }
                     .buttonStyle(BigButton())
                     .disabled(model.plus.isBuying)
                     .padding(.top, 12)
             }
-            Text(note ?? price.map(plan.renewal) ?? String(localized: "One payment covers both people."))
+            Text(note ?? price.map(PlusPlan.yearly.renewal) ?? String(localized: "One payment covers both people."))
                 .font(.sans(14, .footnote, bold: false))
                 .foregroundStyle(note == nil ? Color.inkSoft : Color.stop)
                 .multilineTextAlignment(.center)

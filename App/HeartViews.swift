@@ -13,7 +13,7 @@ struct HeartOnPhoto: View {
             Button { model.toggleHeart(photo) } label: { icon(isOn) }
                 .buttonStyle(.plain)
                 .sensoryFeedback(.success, trigger: isOn) { _, new in new }
-                .accessibilityLabel(isOn ? "Take the heart back" : "Send a heart")
+                .accessibilityLabel(isOn ? "Send a heart" : "Take the heart back")
         } else if isOn {
             icon(true).accessibilityElement().accessibilityLabel("With a heart")
         }

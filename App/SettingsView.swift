@@ -35,7 +35,7 @@ struct SettingsView: View {
                         row("Together since", state.couple?.since.flatMap { Together.date($0, in: .current) }?.formatted(date: .abbreviated, time: .omitted) ?? String(localized: "Add a date")) { page = .together }
                     }
                     row("Your two faces") { page = .faces }
-                    row("Plus", model.hasPlus ? (together ? String(localized: "Both of you") : String(localized: "On")) : "") { page = .plus }
+                    row("Plus", model.hasPlus ? (!together ? String(localized: "Both of you") : String(localized: "On")) : "") { page = .plus }
                     row("New each month") { page = .new }
                     row("Notifications", model.alertsAreOn ? String(localized: "On") : String(localized: "Off")) { Task { await openAlerts() } }
                     if model.hasPlus {
