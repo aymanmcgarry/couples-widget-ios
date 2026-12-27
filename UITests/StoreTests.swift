@@ -86,6 +86,8 @@ final class StoreTests: XCTestCase {
         shop.resetToDefaultState()
         shop.clearTransactions()
         shop.disableDialogs = true
+        // Otherwise every test after this one starts with Plus.
+        addTeardownBlock { shop.clearTransactions() }
         start()
         tap("Settings")
         tap("Plus")

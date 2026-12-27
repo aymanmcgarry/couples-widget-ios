@@ -264,6 +264,8 @@ class WalkthroughTests: ScreenTests {
         shop.resetToDefaultState()
         shop.clearTransactions()
         shop.disableDialogs = true
+        // Otherwise every test after this one starts with Plus.
+        addTeardownBlock { shop.clearTransactions() }
         start("many")
         tap("Settings")
         tap("Plus")
@@ -287,6 +289,8 @@ class WalkthroughTests: ScreenTests {
         shop.resetToDefaultState()
         shop.clearTransactions()
         shop.disableDialogs = true
+        // Otherwise every test after this one starts with Plus.
+        addTeardownBlock { shop.clearTransactions() }
         start("new")
         tap("Try it with an example partner")
         tap("Settings")
