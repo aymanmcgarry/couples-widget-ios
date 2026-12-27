@@ -474,22 +474,24 @@ final class TwoPhonesTests: XCTestCase {
     }
 
     func testExportHasEverythingAndIsFree() throws {
-        let store = newStore(), folder = newStore().folder.appendingPathComponent("Sill photos")
+        let store = newStore(), folder = newStore().folder.appendingPathComponent("copy/Sill photos")
         let noon = Date(timeIntervalSince1970: 1_798_113_600)
         var photos = (0..<30).map { number in
             Photo(id: "p\(number)", space: number < 5 ? "someone before" : "s", fromMe: number % 2 == 0, name: number % 2 == 0 ? "Leo" : "Ma/ya: 🚲", words: number == 0 ? "first" : "",
                   sentAt: noon.addingTimeInterval(Double(number / 2) * 60), zone: "Europe/Madrid")
         }
         photos.append(Photo(id: "same", space: "s", fromMe: true, name: "Leo", words: "", sentAt: noon, zone: "Europe/Madrid"))
+        photos.append(Photo(id: "third", space: "s", fromMe: true, name: "Leo", words: "", sentAt: noon, zone: "Europe/Madrid"))
         photos.append(Photo(id: "covered", space: "s", fromMe: false, name: "Maya", words: "", sentAt: noon, zone: "GMT", check: .covered))
         photos.append(Photo(id: "nofile", space: "s", fromMe: false, name: "Maya", words: "", sentAt: noon, zone: "GMT"))
         photos[0].heartedAt = noon
         for photo in photos where photo.id != "nofile" { try Data(photo.id.utf8).write(to: store.photoFile(photo.id)) }
-        XCTAssertEqual(try Export.copy(photos, since: "2024-02-14", from: store, to: folder), 31, "no Plus, no partner, and still every photo")
+        XCTAssertEqual(try Export.copy(photos, since: "2024-02-14", from: store, to: folder), 32, "no Plus, no partner, and still every photo")
         let names = try FileManager.default.contentsOfDirectory(atPath: folder.path)
-        XCTAssertEqual(names.filter { $0.hasSuffix(".jpg") }.count, 31)
+        XCTAssertEqual(names.filter { $0.hasSuffix(".jpg") }.count, 32)
         XCTAssertTrue(names.contains("2026-12-24 13.00 Leo.jpg"), "\(names.sorted())")
         XCTAssertTrue(names.contains("2026-12-24 13.00 Leo 2.jpg"))
+        XCTAssertTrue(names.contains("2026-12-24 13.00 Leo 3.jpg"))
         XCTAssertTrue(names.contains("2026-12-24 13.00 Ma ya  🚲.jpg"))
         let list = try String(contentsOf: folder.appendingPathComponent("photos.txt"), encoding: .utf8)
         XCTAssertTrue(list.contains("2026-12-24 13.00 Leo: first ♥\n"))

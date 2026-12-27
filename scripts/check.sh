@@ -39,6 +39,9 @@ else
   for test in $ONLY; do words+=(-only-testing:"$test"); done
   for test in $SKIP; do words+=(-skip-testing:"$test"); done
   FLAGS+=(-destination "platform=iOS Simulator,name=${DEVICE:-iPhone 17},OS=${OS:-26.2}")
+  # Not every Mac has every phone ready to use.
+  runtime=com.apple.CoreSimulator.SimRuntime.iOS-$(echo "${OS:-26.2}" | tr . -)
+  xcrun simctl list devices "$runtime" | grep -qF "    ${DEVICE:-iPhone 17} (" || xcrun simctl create "${DEVICE:-iPhone 17}" "${DEVICE:-iPhone 17}" "$runtime"
   run compile 15 "${FLAGS[@]}" build-for-testing || exit 1
   # A full battery and signal, for the store pictures. The clock stays real, because the app shows the time too.
   phone=$(xcrun simctl list devices available -j | python3 -c '

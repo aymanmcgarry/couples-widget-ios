@@ -13,7 +13,7 @@ extension ScreenTests {
 
     /// Only in English on an iPhone 17 with iOS 26, the way the list was made.
     private var isComparable: Bool {
-        type(of: self) == WalkthroughTests.self && app.frame.size == CGSize(width: 402, height: 874)
+        self is WalkthroughTests && !(self is ArabicTests) && app.frame.size == CGSize(width: 402, height: 874)
             && ProcessInfo.processInfo.operatingSystemVersion.majorVersion == 26
     }
 
