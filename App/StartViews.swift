@@ -169,13 +169,14 @@ struct WaitingView: View {
             Button("Make a new link") { isAskingToReplace = true }.buttonStyle(SmallLink())
         }
         .sheet(isPresented: $isSharing) { ShareSheet(text: model.inviteMessage) { _ in isSharing = false } }
-        .confirmationDialog("Make a new link?", isPresented: $isAskingToReplace, titleVisibility: .visible) {
+        .alert("Make a new link?", isPresented: $isAskingToReplace) {
             Button("Make a new link") {
                 Task {
                     await model.newInviteLink()
                     if model.trouble == nil { isSharing = true }
                 }
             }
+            Button("Cancel", role: .cancel) {}
         } message: { Text("The old link will stop working.") }
     }
 }

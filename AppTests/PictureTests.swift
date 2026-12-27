@@ -110,6 +110,24 @@ final class PictureTests: XCTestCase {
         XCTAssertTrue(again.photos.isEmpty)
     }
 
+    /// Widgets show the example only while it is open, never next to a real couple, and not for longer than an hour.
+    func testWidgetsShowTheExampleOnlyWhileItIsOpen() throws {
+        let real = Store.shared.folder, before = Store.shared.read()
+        defer { _ = try? Store.shared.update { $0 = before } }
+        try Store.shared.update { $0.couple = nil }
+        Store.deleteExample()
+        XCTAssertEqual(Store.forWidgets().folder, real)
+        let example = ExampleCloud()
+        XCTAssertEqual(Store.forWidgets().folder, example.store.folder)
+        XCTAssertNotNil(Store.forWidgets().read().widgetPlan(from: .now).first?.theirs)
+        XCTAssertEqual(Store.forWidgets(now: .now.addingTimeInterval(3700)).folder, real)
+        try Store.shared.update { $0.couple = example.store.read().couple }
+        XCTAssertEqual(Store.forWidgets().folder, real, "real photos always win")
+        try Store.shared.update { $0.couple = nil }
+        Store.deleteExample()
+        XCTAssertEqual(Store.forWidgets().folder, real)
+    }
+
     func testOddFiles() throws {
         XCTAssertNil(Pictures.shrink(Data("not a photo".utf8), to: 100))
         XCTAssertNotNil(Pictures.shrink(try jpeg(CGSize(width: 1, height: 1)), to: 100))

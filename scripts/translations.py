@@ -21,7 +21,7 @@ NEXT_UPDATE = ["es-MX", "pt-BR", "ja", "de"]
 # The number in these never changes, so one form is enough.
 FIXED = {"Every photo open, not just the last %lld"}
 # Not shown to people, or the same in every language.
-SKIP = {"America/Chicago", "Europe/Copenhagen", "Maya", "LLLL", "LLLL y", "MMMd", "yMMMd", "yyyy-MM-dd HH.mm", "EEE", "No link", "No image", "%@", "%@, %@", "%lld", "%@ %@", "Sill",
+SKIP = {"America/Chicago", "Europe/Copenhagen", "Maya", "LLLL", "LLLL y", "MMMd", "yMMMd", "yyyy-MM-dd HH.mm", "EEE", "No link", "No image", "%@", "%lld", "%@ %@", "Sill",
         # iCloud record names and fonts.
         "ArrivalForGuest", "Heart", "Together", "ArrivalForHost", "Barred", "Blocked", "Person", "Removed", "Report", "InstrumentSans-Medium", "InstrumentSans-SemiBold", "IBMPlexSansArabic-Medium", "IBMPlexSansArabic-SemiBold"}
 
@@ -76,6 +76,8 @@ def keys(folders):
         for text in literals(open(path, encoding="utf-8").read()):
             is_words = " " in text or re.match(r"[A-Z][a-z]", text) or text == "OK"
             if is_words and re.search("[A-Za-z]{2}", re.sub(r"%\w+|%@", "", text)) and text not in SKIP and not text.startswith(("http", "[", "sms:")):
+                texts.add(text)
+            elif text == "%@, %@":
                 texts.add(text)
     return texts
 

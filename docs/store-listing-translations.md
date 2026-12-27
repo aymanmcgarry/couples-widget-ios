@@ -351,7 +351,7 @@ One page (`ar-SA`). Apple shows it in 16 Arab countries and also in the US store
 - أدوات جنبًا إلى جنب وكبيرة ولشاشة القفل
 - كل الصور، وليس أحدث 20 فقط
 - صور قديمة تحبها تعود في الأيام الهادئة
-- إطار صور جديد و10 أفكار جديدة للصور كل شهر، في تحديث للتطبيق
+- إطار صور جديد وعشر أفكار جديدة للصور كل شهر، في تحديث للتطبيق
 
 اشتراك Plus شهري أو سنوي. يظهر السعر بعملتك في التطبيق قبل الدفع. يتجدد حتى تلغيه قبل نهاية المدة بيوم واحد على الأقل، من اشتراكات Apple. يشمل الشخصين طوال فترة المشاركة. Apple هي من يقرر وتيرة تحديث الأدوات، لذلك قد يتأخر ظهور صورة جديدة هناك. فتح التطبيق يجلبها دائمًا.
 
@@ -361,3 +361,5 @@ One page (`ar-SA`). Apple shows it in 16 Arab countries and also in the US store
 
 Terms: https://jobcatcherapp.com/terms
 Privacy: https://jobcatcherapp.com/privacy/sill
+
+Two photos in the pictures, both changed: "Copenhagen, Denmark" by 2benny and "DSC_2491" by Noam, Jemima & Lila, from flickr.com, CC BY 2.0 (creativecommons.org/licenses/by/2.0).

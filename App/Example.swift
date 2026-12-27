@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A pretend partner anyone can try before inviting a real one. It runs the same screens on a separate album
-/// that disappears with it. Nothing is sent anywhere, and real photos and the real couple are never touched.
+/// that disappears with it. Until someone shares for real, their widgets show the example too. Nothing is sent anywhere, and real photos and the real couple are never touched.
 final class ExampleCloud: Cloud, PhotoChecker, @unchecked Sendable {
     static let partner = "Maya"
     static let there = "Europe/Copenhagen"
@@ -12,9 +12,8 @@ final class ExampleCloud: Cloud, PhotoChecker, @unchecked Sendable {
     private var toAnswer: [String] = []
 
     init(now: Date = .now) {
-        let folder = FileManager.default.temporaryDirectory.appending(path: "example")
-        try? FileManager.default.removeItem(at: folder)
-        store = Store(folder: folder)
+        Store.deleteExample()
+        store = Store(folder: Store.exampleFolder)
         let here = TimeZone.current.identifier, start = Self.morning(before: now, here: here)
         _ = try? store.update { state in
             state.couple = Couple(space: "example", spaceOwner: "example", side: .host, stage: .together,
@@ -121,18 +120,23 @@ struct TheirSideView: View {
     var body: some View {
         let words = TimeWords(now: .now, here: TimeZone(identifier: ExampleCloud.there) ?? .current)
         SideOfSky {
-            VStack(spacing: 22) {
-                Text(words.clock(in: ExampleCloud.there)).font(.sans(54, .largeTitle)).foregroundStyle(.white)
-                if let photo = model.state.latestFromMe {
-                    PhotoImage(id: photo.id, small: true)
-                        .overlay(alignment: .bottom) { PhotoWords(words: photo.words, detail: words.stampThere(photo.sentAt, zone: photo.zone), size: 19) }
-                        .frame(width: 210, height: 210)
-                        .clipShape(RoundedRectangle(cornerRadius: 42))
+            GeometryReader { space in
+                VStack(spacing: 22) {
+                    Text(words.clock(in: ExampleCloud.there)).font(.sans(54, .largeTitle)).foregroundStyle(.white)
+                    if let photo = model.state.latestFromMe {
+                        PhotoImage(id: photo.id)
+                            .overlay(alignment: .bottom) { PhotoWords(words: photo.words, detail: words.stampThere(photo.sentAt, zone: photo.zone), size: 19) }
+                            .frame(width: 210, height: 210)
+                            .clipShape(RoundedRectangle(cornerRadius: 42))
+                    }
+                    LazyVGrid(columns: Array(repeating: GridItem(.fixed(54), spacing: 22), count: 4), spacing: 22) {
+                        ForEach(0..<4) { _ in RoundedRectangle(cornerRadius: 14).fill(.white.opacity(0.35)).frame(width: 54, height: 54) }
+                    }
+                    .accessibilityHidden(true)
                 }
-                LazyVGrid(columns: Array(repeating: GridItem(.fixed(54), spacing: 22), count: 4), spacing: 22) {
-                    ForEach(0..<4) { _ in RoundedRectangle(cornerRadius: 14).fill(.white.opacity(0.35)).frame(width: 54, height: 54) }
-                }
-                .accessibilityHidden(true)
+                // Drawn for an iPhone, so it grows on an iPad.
+                .scaleEffect(min(2, max(1, min(space.size.width / 430, space.size.height / 520))))
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         } content: {
             Title("On \(model.state.partnerInline)’s Home Screen", size: 30)

@@ -189,11 +189,12 @@ struct PhotoView: View {
                 Button("Delete") { isDeleting = true }.buttonStyle(BigButton(fill: .mist, text: .ink))
             }
         }
-        .confirmationDialog("Delete this photo?", isPresented: $isDeleting, titleVisibility: .visible) {
+        .alert("Delete this photo?", isPresented: $isDeleting) {
             Button("Delete", role: .destructive) {
                 model.delete(photo)
                 dismiss()
             }
+            Button("Cancel", role: .cancel) {}
         } message: { Text(deleteNote) }
         .alert("Save to Photos", isPresented: $isExplaining) {
             Button("Continue") { Task { await save() } }

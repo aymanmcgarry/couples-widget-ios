@@ -145,6 +145,7 @@ struct ReportView: View {
                         HStack(spacing: 14) {
                             Image(systemName: reason == option ? "largecircle.fill.circle" : "circle").font(.system(size: 23))
                                 .foregroundStyle(reason == option ? Color.ink : Color.inkSoft)
+                                .accessibilityHidden(true)
                             Text(option.words).font(.sans(17)).foregroundStyle(Color.ink)
                             Spacer()
                         }

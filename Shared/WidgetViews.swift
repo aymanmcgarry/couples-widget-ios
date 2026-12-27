@@ -12,6 +12,8 @@ struct Moment: TimelineEntry {
     var partner: String
     var partnerZone: String?
     var isTogether: Bool
+    /// Where the photos are.
+    var store = Store.shared
 }
 
 struct PhotoWidgetView: View {
@@ -46,7 +48,7 @@ struct PhotoWidgetView: View {
     private func picture(_ photo: Photo, words: String, detail: String, isRight: Bool = false, size: CGFloat = 15) -> some View {
         Color.clear
             .overlay {
-                if let image = UIImage(contentsOfFile: Store.shared.smallFile(photo.id).path(percentEncoded: false)) {
+                if let image = UIImage(contentsOfFile: moment.store.smallFile(photo.id).path(percentEncoded: false)) {
                     Image(uiImage: image).resizable().widgetAccentedRenderingMode(.fullColor).scaledToFill()
                 }
             }

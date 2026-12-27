@@ -12,24 +12,22 @@ struct SillWidgets: WidgetBundle {
 struct Plan: TimelineProvider {
     /// For the Lock Screen clock, which needs a fresh entry each minute.
     var showsClock = false
-    private var store: Store { .shared }
-
     func placeholder(in context: Context) -> Moment {
         Moment(date: .now, plan: WidgetMoment(date: .now, theirs: nil, mine: nil, hasPlus: false), partner: "", partnerZone: nil, isTogether: false)
     }
 
     func getSnapshot(in context: Context, completion: @escaping (Moment) -> Void) {
-        completion(moments(store.read())[0])
+        completion(moments(.forWidgets())[0])
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<Moment>) -> Void) {
         Task {
             // The app usually fetches first. If it hasn't for a while, the widget looks by itself.
-            let last = store.read().lastSync ?? .distantPast
-            if store.read().couple != nil, last < .now.addingTimeInterval(-10 * 60) {
-                _ = await Engine(store: store, cloud: LiveCloud(), checker: AppleChecker(), caller: .widget) { Pictures.shrink($0, to: Pictures.smallSize) }.sync()
+            let real = Store.shared, last = real.read().lastSync ?? .distantPast
+            if real.read().couple != nil, last < .now.addingTimeInterval(-10 * 60) {
+                _ = await Engine(store: real, cloud: LiveCloud(), checker: AppleChecker(), caller: .widget) { Pictures.shrink($0, to: Pictures.smallSize) }.sync()
             }
-            let moments = moments(store.read())
+            let moments = moments(.forWidgets())
             if showsClock, let first = moments.first, first.isTogether, !first.plan.hasPlus {
                 let minute = Date(timeIntervalSince1970: (Date.now.timeIntervalSince1970 / 60).rounded(.down) * 60)
                 let clock = (0..<60).map { offset -> Moment in
@@ -44,9 +42,10 @@ struct Plan: TimelineProvider {
         }
     }
 
-    private func moments(_ state: AppState) -> [Moment] {
-        state.widgetPlan(from: .now).map {
-            Moment(date: $0.date, plan: $0, partner: state.partnerName, partnerZone: state.couple?.partner?.zone, isTogether: state.couple?.stage == .together)
+    private func moments(_ store: Store) -> [Moment] {
+        let state = store.read()
+        return state.widgetPlan(from: .now).map {
+            Moment(date: $0.date, plan: $0, partner: state.partnerName, partnerZone: state.couple?.partner?.zone, isTogether: state.couple?.stage == .together, store: store)
         }
     }
 }

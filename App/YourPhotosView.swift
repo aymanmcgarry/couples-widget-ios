@@ -36,8 +36,9 @@ struct YourPhotosView: View {
             if let copy { ShareSheet(file: copy) { _ in forget() } }
         }
         .alert("The copy couldn’t be made", isPresented: $couldNotCopy) { Button("OK") {} } message: { Text("Your iPhone may be out of space. Nothing was changed.") }
-        .confirmationDialog("Delete all photos?", isPresented: $isDeleting, titleVisibility: .visible) {
+        .alert("Delete all photos?", isPresented: $isDeleting) {
             Button("Delete all photos", role: .destructive) { model.deleteAllPhotos(); dismiss() }
+            Button("Cancel", role: .cancel) {}
         } message: {
             Text(state.couple?.stage == .together
                  ? "This can’t be undone. Photos you two share now come off both phones, unless one of you already saved them."
@@ -49,7 +50,8 @@ struct YourPhotosView: View {
         isCopying = true
         defer { isCopying = false }
         let photos = model.state.photos, since = model.state.couple?.since, store = model.store
-        let name = String(localized: "\(AppInfo.name) photos")
+        // Arabic wraps the name in invisible marks, which don’t belong in a file name.
+        let name = String(localized: "\(AppInfo.name) photos").filter { !"\u{2068}\u{2069}".contains($0) }
         copy = await Task.detached { try? zip(photos, since, store, name: name) }.value
         couldNotCopy = copy == nil
     }

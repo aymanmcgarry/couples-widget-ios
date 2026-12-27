@@ -90,7 +90,7 @@ final class PlusStore {
 
     /// Apple's list can lag a moment behind a renewal that was just announced, so that one is counted as well.
     @discardableResult
-    private func check(justArrived: Transaction? = nil) async -> Date? {
+    func check(justArrived: Transaction? = nil) async -> Date? {
         var until: Date?
         if let justArrived, Plan(rawValue: justArrived.productID) != nil, justArrived.revocationDate == nil,
            let end = justArrived.expirationDate, end > .now { until = end }
