@@ -51,15 +51,21 @@ actor PretendSpace {
 
 struct PretendCloud: Cloud {
     let space: PretendSpace
+    /// Something that happens on the phone while iCloud is busy with a photo ("send") or a look ("changes").
+    var meanwhile: @Sendable (String) async throws -> Void = { _ in }
 
     func account() async -> CloudAccount { .ready }
     func createSpace(me: Person) async throws -> NewSpace { NewSpace(space: "s", spaceOwner: "leo", inviteURL: URL(string: "https://x")!) }
     func newLink(for couple: Couple) async throws -> URL { URL(string: "https://y")! }
     func join(_ invitation: Invitation, me: Person) async throws -> SpaceToClose { SpaceToClose(space: "s", spaceOwner: "leo", side: .guest) }
     func existingCouple() async throws -> Couple? { nil }
-    func save(_ person: Person, in couple: Couple, tellPartner: Bool) async throws { try await space.write(.person(couple.side, person)) }
+    func save(_ person: Person, in couple: Couple, tellPartner: Bool) async throws {
+        XCTAssertFalse(tellPartner, "a new name or time zone is no reason for an alert")
+        try await space.write(.person(couple.side, person))
+    }
     func send(_ photo: Photo, file: URL, in couple: Couple) async throws {
         try await space.write(.photo(ArrivedPhoto(id: photo.id, side: couple.side, words: photo.words, sentAt: photo.sentAt, zone: photo.zone, file: file, frame: photo.frame)))
+        try await meanwhile("send")
     }
     func remove(_ ids: [String], in couple: Couple) async throws {
         for id in ids { try await space.write(.removed(id)) }
@@ -69,7 +75,8 @@ struct PretendCloud: Cloud {
     func saveSince(_ day: String?, in couple: Couple) async throws { try await space.write(.since(ArrivedSince(day: day))) }
     func clear(_ ids: [String], in couple: Couple) async throws { try await space.delete(ids) }
     func changes(in couple: Couple, since bookmark: Data?) async throws -> CloudChanges {
-        try await space.read(from: bookmark.flatMap { Int(String(decoding: $0, as: UTF8.self)) } ?? 0, side: couple.side)
+        try await meanwhile("changes")
+        return try await space.read(from: bookmark.flatMap { Int(String(decoding: $0, as: UTF8.self)) } ?? 0, side: couple.side)
     }
     func close(_ old: SpaceToClose) async throws { try await space.close(old.side) }
     func subscribe(as side: Side) async throws {}
@@ -82,7 +89,11 @@ struct PretendCloud: Cloud {
 struct PretendChecker: PhotoChecker {
     var isOn = false
     var flags = false
-    func isSensitive(_ file: URL) async throws -> Bool { flags }
+    var fails = false
+    func isSensitive(_ file: URL) async throws -> Bool {
+        if fails { throw CloudProblem.other("no answer") }
+        return flags
+    }
 }
 
 struct Phone {

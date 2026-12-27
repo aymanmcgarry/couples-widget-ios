@@ -122,4 +122,83 @@ final class SyncTests: XCTestCase {
         XCTAssertFalse(leo.hasFile(id))
         XCTAssertFalse(FileManager.default.fileExists(atPath: leo.store.smallFile(id).path))
     }
+
+    func testAFailedCheckCoversThePhoto() async throws {
+        let (_, leo, maya) = try await joined(checker: PretendChecker(isOn: true, fails: true))
+        try leo.add("hi")
+        _ = await leo.engine.sync()
+        _ = await maya.engine.sync()
+        XCTAssertEqual(maya.store.read().photos[0].check, .covered)
+    }
+
+    func testMyNameIsSentOnce() async throws {
+        let (space, leo, _) = try await joined()
+        func people() async -> Int { await space.log.filter { if case .person = $0 { true } else { false } }.count }
+        let before = await people()
+        try leo.store.update { $0.rename("Leonard") }
+        _ = await leo.engine.sync()
+        XCTAssertFalse(leo.store.read().personNeedsSaving)
+        _ = await leo.engine.sync()
+        let after = await people()
+        XCTAssertEqual(after, before + 1)
+    }
+
+    func testAnUnknownProblemIsReported() async throws {
+        let (space, leo, _) = try await joined()
+        let cloud = PretendCloud(space: space) { _ in throw CocoaError(.fileReadUnknown) }
+        let report = await Engine(store: leo.store, cloud: cloud, checker: PretendChecker()) { _ in nil }.sync()
+        guard case .other = report.problem else { return XCTFail("\(String(describing: report.problem))") }
+    }
+
+    func testAPhotoDeletedWhileItIsSentIsTakenBack() async throws {
+        let (space, leo, _) = try await joined()
+        let id = try leo.add("oops"), store = leo.store
+        let cloud = PretendCloud(space: space) { if $0 == "send" { try store.update { $0.removePhoto(id) } } }
+        let engine = Engine(store: store, cloud: cloud, checker: PretendChecker()) { try? Data(contentsOf: $0) }
+        _ = await engine.sync()
+        XCTAssertEqual(store.read().toRemove, [id])
+        _ = await engine.sync()
+        let left = await space.photos.count
+        XCTAssertEqual(left, 0)
+        XCTAssertTrue(store.read().photos.isEmpty)
+    }
+
+    /// A photo sent while a run is past sending goes with one more run, not at the next opening of the app.
+    func testAskingDuringARunMakesOneMore() async throws {
+        let (space, leo, _) = try await joined()
+        let looks = Looks(), store = leo.store
+        let cloud = PretendCloud(space: space) { step in
+            guard step == "changes", await looks.add() == 1 else { return }
+            await looks.askAgain()
+        }
+        let engine = Engine(store: store, cloud: cloud, checker: PretendChecker()) { try? Data(contentsOf: $0) }
+        await looks.prepare {
+            _ = try? leo.add("one more")
+            for _ in 0..<3 { Task { await engine.sync() } }
+            try? await Task.sleep(nanoseconds: 100_000_000)
+        }
+        _ = await engine.sync()
+        let count = await looks.count
+        XCTAssertEqual(count, 2, "one more run for all three")
+        XCTAssertTrue(store.read().waitingToSend.isEmpty)
+    }
+
+    func testClearedPhotosAreClearedOnce() async throws {
+        let (_, leo, maya) = try await joined()
+        for number in 0..<25 { try leo.add("n\(number)", minutesAgo: Double(40 - number)) }
+        _ = await leo.engine.sync()
+        _ = await maya.engine.sync()
+        _ = await maya.engine.sync()
+        _ = await leo.engine.sync()
+        XCTAssertEqual(leo.store.read().photos.filter { !$0.inCloud }.count, 5)
+        XCTAssertTrue(leo.store.read().photosToClear().isEmpty)
+    }
+}
+
+private actor Looks {
+    private(set) var count = 0
+    private var ask: @Sendable () async -> Void = {}
+    func add() -> Int { count += 1; return count }
+    func prepare(_ ask: @escaping @Sendable () async -> Void) { self.ask = ask }
+    func askAgain() async { await ask() }
 }

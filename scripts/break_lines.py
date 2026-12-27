@@ -47,7 +47,7 @@ work = [(path, *one) for path in files for one in breaks(path)][part - 1::of]
 print(len(work), "breaks", flush=True)
 missed = 0
 for done, (path, number, line, broken) in enumerate(work):
-    if done % 20 == 0: print(f"... {done}", flush=True)
+    if done % 50 == 0: print(f"... {done}", flush=True)
     if f"{path}: {broken.strip()}" in ACCEPTED: continue
     original = open(path, encoding="utf-8").read()
     lines = original.split("\n")

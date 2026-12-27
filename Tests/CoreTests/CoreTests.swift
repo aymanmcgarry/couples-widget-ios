@@ -239,6 +239,31 @@ final class CoreTests: XCTestCase {
         XCTAssertFalse(state.widgetPlan(from: now)[0].isReplay)
     }
 
+    func testTheOrderOfOldPhotos() {
+        func slot(_ hours: Double) -> Date { Date(timeIntervalSince1970: 1_798_113_600 + hours * 3600) } // from noon UTC, three hours and 41 minutes ago
+        var state = AppState(couple: couple(), photos: [photo("new", mine: false, hoursAgo: 30), photo("old1", mine: false, hoursAgo: 90), photo("old2", mine: false, hoursAgo: 99), photo("mine", mine: true, hoursAgo: 40)])
+        state.myPlusUntil = now.addingTimeInterval(90 * 24 * 3600)
+        var plan = state.widgetPlan(from: now)
+        XCTAssertEqual(plan.map(\.theirs?.id), ["new", "old2", "new", "old1"])
+        XCTAssertEqual(plan.map(\.date), [now, slot(6), slot(12), slot(18)])
+        XCTAssertEqual(plan.map(\.isReplay), [false, true, false, true])
+        XCTAssertTrue(plan.allSatisfy { $0.hasPlus && $0.mine?.id == "mine" })
+        // Two photos are enough, and the newest one has its whole day first.
+        state.photos = [photo("new", mine: false, hoursAgo: 20), photo("old1", mine: false, hoursAgo: 90)]
+        plan = state.widgetPlan(from: now)
+        XCTAssertEqual(plan.map(\.theirs?.id), ["new", "new", "old1", "new"])
+        XCTAssertEqual(plan.map(\.date), [now, slot(12), slot(18), slot(24)])
+        // Plus runs out on the way.
+        state.myPlusUntil = slot(19)
+        XCTAssertEqual(state.widgetPlan(from: now).map(\.theirs?.id), ["new", "new", "old1", "new"])
+        XCTAssertEqual(state.widgetPlan(from: now).last, WidgetMoment(date: slot(19), theirs: state.photos[0], mine: nil, hasPlus: false))
+    }
+
+    func testMyPhotoLeavesTheWidgetWithThePartner() {
+        XCTAssertEqual(AppState(couple: couple(), photos: [photo("mine", mine: true, hoursAgo: 1)]).widgetPlan(from: now)[0].mine?.id, "mine")
+        XCTAssertNil(AppState(couple: couple(.ended), photos: [photo("mine", mine: true, hoursAgo: 1)]).widgetPlan(from: now)[0].mine)
+    }
+
     func testPlusEndingChangesTheWidgetOnTime() {
         var state = AppState(couple: couple(), photos: [photo("new", mine: false, hoursAgo: 1)])
         state.myPlusUntil = now.addingTimeInterval(3600)
@@ -260,6 +285,14 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(words.stampThere(now.addingTimeInterval(-720), zone: chicago), "9:29 AM")
         XCTAssertEqual(words.stamp(now.addingTimeInterval(-2 * 86400), zone: madrid), "Tue 4:41 PM")
         XCTAssertEqual(words.stamp(now.addingTimeInterval(-20 * 86400), zone: madrid), "Dec 4")
+        XCTAssertEqual(words.stamp(now.addingTimeInterval(-6 * 86400), zone: madrid), "Fri 4:41 PM")
+        XCTAssertEqual(words.stamp(now.addingTimeInterval(-7 * 86400), zone: madrid), "Dec 17", "a weekday would mean today")
+        XCTAssertEqual(words.stamp(now.addingTimeInterval(-299 * 86400), zone: madrid), "Feb 28")
+        XCTAssertEqual(words.stamp(now.addingTimeInterval(-300 * 86400), zone: madrid), "Feb 27, 2026")
+        for (hour, day) in [(5, false), (6, true), (17, true), (18, false)] {
+            let time = TimeWords(now: Date(timeIntervalSince1970: Double(hour) * 3600), here: words.here)
+            XCTAssertEqual(time.isDay(in: "GMT"), day, "\(hour)")
+        }
         XCTAssertTrue(words.isDay(in: chicago))
         XCTAssertFalse(words.isDay(in: "Asia/Tokyo"))
     }
@@ -301,6 +334,11 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(hour("2026-12-22T08:00:00Z", "2026-12-22T08:45:00Z"), 8)
         XCTAssertNil(hour("2026-12-22T08:00:00Z", "2026-12-22T08:46:00Z"))
         XCTAssertEqual(hour("2026-12-22T22:55:00Z", "2026-12-22T23:20:00Z"), 23)
+        XCTAssertEqual(hour("2026-12-22T23:30:00Z", "2026-12-23T00:15:00Z"), 0)
+        XCTAssertEqual(hour("2026-12-22T08:10:00Z", "2026-12-22T08:55:00Z"), 9, "halfway is 8:32")
+        XCTAssertEqual(hour("2026-12-22T08:29:00Z", "2026-12-22T08:29:00Z"), 8)
+        XCTAssertEqual(hour("2026-12-22T08:30:00Z", "2026-12-22T08:30:00Z"), 9)
+        XCTAssertNil(hour("2026-12-22T08:00:00Z", "2026-12-23T08:00:00Z"), "a whole day apart")
     }
 
     func testSameHourUsesEachPhotoOnceAndTheClosest() {
@@ -367,6 +405,7 @@ final class CoreTests: XCTestCase {
             let zone = TimeZone(identifier: zone)!
             XCTAssertEqual(Together.text(Together.date("2024-02-29", in: zone)!, in: zone), "2024-02-29")
         }
+        XCTAssertEqual(Together.date("2024-02-29", in: TimeZone(identifier: "GMT")!), at("2024-02-29T12:00:00Z"))
     }
 
     func testOtherCalendarsAndClocks() {
