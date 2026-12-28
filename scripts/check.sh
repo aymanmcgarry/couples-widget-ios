@@ -84,7 +84,9 @@ print(next((d["udid"] for k, v in json.load(sys.stdin)["devices"].items() if k.e
     app=build/Build/Products/Debug-iphonesimulator/Sill.app
     words=$(plutil -extract "Something new from your person" raw "$app/ar.lproj/Localizable.strings")
     xcrun simctl terminate "$phone" app.sill.couple 2>/dev/null
-    echo "{\"aps\":{\"alert\":{\"body\":\"$words\"},\"sound\":\"default\"}}" | xcrun simctl push "$phone" app.sill.couple - || failed=1
+    echo "{\"aps\":{\"alert\":{\"body\":\"$words\"},\"sound\":\"default\"}}" | xcrun simctl push "$phone" app.sill.couple - || {
+      # iOS 27 refuses it when nothing in this run has allowed notifications. testJoin does.
+      [[ "$ONLY" == *ArabicTests/* && "$ONLY" != *testJoin* ]] || failed=1; }
     sleep 2
     xcrun simctl io "$phone" screenshot "results/ar notification.png"
     python3 scripts/apple-words.py "$phone" > results/apple-words.txt || true
