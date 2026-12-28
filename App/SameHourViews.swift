@@ -56,7 +56,7 @@ struct HourPairView: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        let hour = TimeWords(now: .now, here: .current).hour(pair.hour)
+        let hour = TimeWords(now: AppClock.now, here: .current).hour(pair.hour)
         let apart = Duration.seconds(max(pair.apart, 60)).formatted(.units(allowed: [.hours, .minutes], width: .wide, maximumUnitCount: 1))
         VStack(spacing: 0) {
             HStack {

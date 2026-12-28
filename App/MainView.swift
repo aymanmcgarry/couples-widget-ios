@@ -7,10 +7,10 @@ struct MainView: View {
 
     var body: some View {
         let state = model.state
-        let words = TimeWords(now: .now, here: .current)
+        let words = TimeWords(now: AppClock.now, here: .current)
         let halves = state.halves(at: words)
         let latest = state.latestFromPartner
-        let pair = state.hourPairs(at: .now).first { $0.theirs.id == latest?.id }
+        let pair = state.hourPairs(at: AppClock.now).first { $0.theirs.id == latest?.id }
         GeometryReader { space in
             let sky = space.size.height * 0.42
             ZStack(alignment: .top) {

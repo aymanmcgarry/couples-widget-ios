@@ -134,7 +134,7 @@ struct PlusView: View {
     }
 
     private var owned: some View {
-        let halves = model.state.halves(at: TimeWords(now: .now, here: .current))
+        let halves = model.state.halves(at: TimeWords(now: AppClock.now, here: .current))
         let mine = model.state.myPlusUntil != nil
         return SkyPage(left: halves.left, right: halves.right, fill: 0.76) { closeButton } content: {
             if model.state.couple?.stage == .together {

@@ -11,9 +11,9 @@ struct AlbumView: View {
 
     var body: some View {
         let state = model.state
-        let words = TimeWords(now: .now, here: .current)
-        let pairs = state.hourPairs(at: .now)
-        let open = state.openPhotos(at: .now), older = state.olderPhotoCount(at: .now)
+        let words = TimeWords(now: AppClock.now, here: .current)
+        let pairs = state.hourPairs(at: AppClock.now)
+        let open = state.openPhotos(at: AppClock.now), older = state.olderPhotoCount(at: AppClock.now)
         VStack(spacing: 0) {
             HStack(spacing: 4) {
                 Button { dismiss() } label: { Image(systemName: "chevron.backward").font(.system(size: 21, weight: .bold)).foregroundStyle(Color.ink).frame(width: 44, height: 44) }
@@ -85,7 +85,7 @@ struct PhotoPage<Buttons: View>: View {
     var body: some View {
         let photo = model.current(photo)
         let isCovered = photo.check == .covered || photo.check == .waiting
-        let words = TimeWords(now: .now, here: .current)
+        let words = TimeWords(now: AppClock.now, here: .current)
         GeometryReader { space in
             VStack(spacing: 0) {
                 Group {

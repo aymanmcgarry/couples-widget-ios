@@ -98,7 +98,7 @@ final class AppModel {
         if store.draft != nil, state.couple == nil || state.couple?.stage != .ended { sheet = .compose }
     }
 
-    var hasPlus: Bool { state.hasPlus(at: .now) }
+    var hasPlus: Bool { state.hasPlus(at: AppClock.now) }
 
     private func change(_ edit: (inout AppState) -> Void) {
         do {
@@ -275,7 +275,7 @@ final class AppModel {
         }
         store.deleteDraft()
         hasJustSent = true
-        change { $0.addMine(id, words: words, frame: frame, at: .now, zone: TimeZone.current.identifier) }
+        change { $0.addMine(id, words: words, frame: frame, at: AppClock.now, zone: TimeZone.current.identifier) }
         refreshEvenIfClosed()
         return true
     }
@@ -290,7 +290,7 @@ final class AppModel {
     }
 
     func toggleHeart(_ photo: Photo) {
-        change { $0.toggleHeart(photo.id, at: .now) }
+        change { $0.toggleHeart(photo.id, at: AppClock.now) }
         refreshEvenIfClosed()
     }
 
@@ -347,7 +347,7 @@ final class AppModel {
 
     func block() {
         if isExample { return Self.shared.endExample() }
-        change { $0.blockPartner(at: .now) }
+        change { $0.blockPartner(at: AppClock.now) }
         sheet = nil
         let list = state.blocked
         Task {
@@ -385,7 +385,7 @@ final class AppModel {
             guard !state.hasSeenOffer, sheet == nil, trouble == nil, invitation == nil, firstPhoto == nil,
                   UIApplication.shared.applicationState == .active else { return }
             // Two seconds to see their own screen again, then as soon as the photo has arrived.
-            guard step >= 4, state.isOfferDue(at: .now), !plus.products.isEmpty, !plus.couldNotLoad else { continue }
+            guard step >= 4, state.isOfferDue(at: AppClock.now), !plus.products.isEmpty, !plus.couldNotLoad else { continue }
             sheet = .plus
             return
         }

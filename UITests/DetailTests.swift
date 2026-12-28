@@ -1,0 +1,488 @@
+import StoreKitTest
+import XCTest
+
+/// The steps beside the usual path: every choice on the camera, offer, photo, main and settings screens has a picture after it.
+/// `ScreenWords.swift` compares them all with the ones that were looked at last.
+final class DetailTests: ScreenTests {
+    /// The one on top, when a screen behind it has the same button.
+    private func tapTop(_ label: String, file: StaticString = #filePath, line: UInt = #line) {
+        let same = app.buttons.matching(NSPredicate(format: "label == %@", label))
+        XCTAssertTrue(same.firstMatch.waitForExistence(timeout: 10), "No button “\(label)”", file: file, line: line)
+        for _ in 0..<15 {
+            if let top = same.allElementsBoundByIndex.last(where: { $0.isHittable }) { return top.tap() }
+            Thread.sleep(forTimeInterval: 0.2)
+        }
+        XCTFail("“\(label)” can’t be tapped", file: file, line: line)
+    }
+
+    private func gone(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
+        let element = app.descendants(matching: .any).matching(has(text)).firstMatch
+        XCTAssertTrue(element.waitForNonExistence(timeout: 5), "“\(text)” is still there", file: file, line: line)
+    }
+
+    private func draw(_ color: String) {
+        tap("Draw on the photo")
+        let area = app.descendants(matching: .any)["Drawing area"].firstMatch
+        XCTAssertTrue(area.waitForExistence(timeout: 5))
+        tap(color)
+        area.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.3)).press(forDuration: 0.05, thenDragTo: area.coordinate(withNormalizedOffset: CGVector(dx: 0.75, dy: 0.45)))
+        tap("Done")
+    }
+
+    // MARK: Taking a photo
+
+    func testTheCameraWithoutPlus() {
+        start("together")
+        tap("Show Maya your day")
+        see("To Maya", "C1 The camera without Plus")
+        tap("Flash off")
+        see("Flash on", "C1b Flash on")
+        tap("Close")
+        see("Show Maya your day")
+    }
+
+    func testADrawingIsSent() {
+        start("together")
+        tap("Show Maya your day")
+        tap("Take photo")
+        draw("Yellow")
+        type("look here", into: "Up to 30 letters")
+        tap("Send to Maya")
+        tap("All photos")
+        see("You and Maya", "C2 The drawing in the album")
+        app.buttons.matching(begins("You, ")).firstMatch.tap()
+        see("From you", "C2b The drawing, large")
+    }
+
+    /// Going back to the camera starts over with the photo, but keeps the words.
+    func testAnotherPhotoStartsClean() {
+        start("plus")
+        tap("Show Maya your day")
+        tap("Take photo")
+        draw("Red")
+        tap("Photo frame")
+        tap("First light")
+        type("the same words", into: "Up to 30 letters")
+        tap("Back")
+        see("To Maya", "C3 Back at the camera")
+        tap("Take photo")
+        see("A few words?", "C3b Another photo")
+    }
+
+    func testAFrameIsSent() {
+        start("plus")
+        tap("Show Maya your day")
+        tap("Take photo")
+        tap("Photo frame")
+        tap("First light")
+        tap("Send to Maya")
+        tap("All photos")
+        see("You and Maya", "C4 The frame in the album")
+        tap("Back")
+        tap("Show Maya your day")
+        tap("Take photo")
+        tap("Photo frame")
+        tap("First light")
+        tap("Photo frame")
+        tap("No frame")
+        see("A few words?", "C4b No frame after all")
+    }
+
+    func testTheNextIdea() {
+        start("plus")
+        tap("Show Maya your day")
+        see("Photo idea", "C5 The first idea")
+        tap("Photo idea")
+        tap("Photo idea")
+        see("Photo idea", "C5b The third idea")
+    }
+
+    /// Closing the app keeps the drawing, the words and the frame.
+    func testAnUnfinishedPhotoComesBackWhole() {
+        start("plus", ["-demoKeep", "YES"])
+        tap("Show Maya your day")
+        tap("Take photo")
+        draw("Blue")
+        tap("Photo frame")
+        tap("First light")
+        type("half written", into: "Up to 30 letters")
+        app.terminate()
+        start("plus", ["-demoKeep", "YES"])
+        see("A few words?", "C6 The unfinished photo is back")
+        tap("Back")
+        tap("Close")
+        see("Show Maya your day")
+        app.terminate()
+        start("plus", ["-demoKeep", "YES"])
+        see("Show Maya your day")
+        XCTAssertFalse(app.textFields["Up to 30 letters"].waitForExistence(timeout: 3), "a photo that was given up came back")
+    }
+
+    func testWordsStopAtThirtyLetters() {
+        start("together")
+        tap("Show Maya your day")
+        tap("Take photo")
+        type("1234567890123456789012345678901234567890", into: "Up to 30 letters")
+        XCTAssertEqual(app.textFields["Up to 30 letters"].value as? String, "123456789012345678901234567890")
+    }
+
+    func testTheFirstPhotoAndTheName() {
+        start("new")
+        see("Far apart")
+        tap("Take the first photo")
+        tap("Take photo")
+        see("A few words?", "C7 The first photo")
+        tap("Next")
+        see("Who’s it from", "C7b No name yet")
+        tap("Back")
+        see("A few words?")
+        app.terminate()
+        // Someone who starts again finds their name filled in.
+        start("ended")
+        tap("Invite someone")
+        see("Far apart", "C8 Starting again")
+        tap("See our photos")
+        see("Your photos", "C8b Photos without a partner")
+    }
+
+    func testWithoutACamera() {
+        start("cameraOff")
+        tap("Take the first photo")
+        tap("Send words without a photo")
+        see("A few words?", "C9 Words with the camera off")
+        tap("Back")
+        see("The camera")
+        tap("Close")
+        see("Far apart")
+    }
+
+    /// From Apple's own picker, which shows the simulator's sample photos.
+    func testPickingAPhoto() {
+        start("together")
+        tap("Show Maya your day")
+        tap("Pick a photo")
+        let photos = app.images.matching(NSPredicate(format: "label BEGINSWITH 'Photo, '"))
+        XCTAssertTrue(photos.firstMatch.waitForExistence(timeout: 30), "Apple’s picker shows no photos")
+        photos.element(boundBy: photos.count - 1).tap()
+        XCTAssertTrue(app.buttons["Send to Maya"].waitForExistence(timeout: 20), "the picked photo didn’t arrive")
+        tap("Send to Maya")
+        see("Show Maya your day")
+    }
+
+    // MARK: Buying
+
+    private func openOffer(_ scene: String = "together") {
+        start(scene)
+        tap("Settings")
+        tap("Plus")
+        XCTAssertTrue(app.buttons.matching(begins("Subscribe for")).firstMatch.waitForExistence(timeout: 15))
+    }
+
+    func testThePlanThatWasPickedIsBought() throws {
+        executionTimeAllowance = 420
+        for (price, product, period) in [("$1.99", "sill.plus.monthly", "a month"), ("$14.99", "sill.plus.yearly", "a year")] {
+            let shop = try freshStore()
+            shop.disableDialogs = true
+            addTeardownBlock { shop.clearTransactions() }
+            openOffer()
+            tap("$1.99")
+            see("Subscribe for $1.99", period == "a month" ? "B1 The monthly plan" : nil)
+            if period == "a year" { tap("$14.99") }
+            tap("Subscribe for \(price) \(period)")
+            see("On for you")
+            XCTAssertEqual(shop.allTransactions().map(\.productIdentifier), [product])
+            app.terminate()
+        }
+    }
+
+    func testAPurchaseThatFailsOrWaits() async throws {
+        let shop = try freshStore()
+        try await shop.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .purchase)
+        await MainActor.run {
+            openOffer()
+            tap("Subscribe for")
+            see("The purchase didn’t go through", "B2 It didn’t go through")
+            app.terminate()
+        }
+        try await shop.setSimulatedError(nil, forAPI: .purchase)
+        shop.askToBuyEnabled = true
+        shop.disableDialogs = true
+        await MainActor.run {
+            openOffer()
+            tap("Subscribe for")
+            see("waiting for approval", "B2b Waiting for a parent")
+        }
+        shop.askToBuyEnabled = false
+        shop.clearTransactions()
+    }
+
+    func testNoPrices() async throws {
+        let shop = try freshStore()
+        try await shop.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .loadProducts)
+        await MainActor.run {
+            start("together")
+            tap("Settings")
+            tap("Plus")
+            see("Prices couldn’t load", "B3 No prices")
+        }
+        try await shop.setSimulatedError(nil, forAPI: .loadProducts)
+        await MainActor.run {
+            tap("Try again")
+            see("Subscribe for $14.99")
+        }
+    }
+
+    func testRestoringWithoutAPurchase() throws {
+        _ = try freshStore()
+        openOffer()
+        tap("Restore")
+        see("No Plus purchase was found", "B4 Nothing to restore")
+        tap("Privacy")
+        see("Where your photos go")
+        tapTop("Close")
+        tap("See the newest frame and ideas")
+        see("Newest", "B4b What is new, from the offer")
+        tapTop("Close")
+        tapTop("Close")
+        tap("Restore purchase")
+        see("No Plus purchase was found")
+        answer("OK")
+        tap("New each month")
+        see("Newest", "B5 What is new, from Settings")
+        tap("See Plus")
+        see("side by side")
+    }
+
+    /// Bought here: the plan can be managed here. Covered by the partner: it can't.
+    func testPlusPages() throws {
+        executionTimeAllowance = 300
+        let shop = try freshStore()
+        shop.disableDialogs = true
+        addTeardownBlock { shop.clearTransactions() }
+        openOffer()
+        tap("Subscribe for")
+        see("On for you")
+        tap("Add the wide widget")
+        see("Put it on your", "B6 How to add the wide widget")
+        tap("Got it")
+        tap("Done")
+        see("Both of you", "B6b Settings after buying")
+        tap("Restore purchase")
+        see("Plus is on")
+        answer("OK")
+        tap("Stop sharing")
+        see("Plus does not cancel itself", "B6c Stopping with a plan")
+        tap("Cancel")
+        app.terminate()
+        shop.clearTransactions()
+        start("plus")
+        tap("Settings")
+        see("Both of you", "B7 Settings with their Plus")
+        let replay = app.switches["Replay old photos"].firstMatch
+        let before = replay.value as? String
+        replay.switches.firstMatch.tap()
+        XCTAssertNotEqual(replay.value as? String, before)
+        tap("Plus")
+        see("it covers you too", "B7b Their Plus")
+        tap("Done")
+        tapTop("Close")
+        tap("Settings")
+        XCTAssertNotEqual(app.switches["Replay old photos"].firstMatch.value as? String, before, "the switch wasn’t remembered")
+    }
+
+    // MARK: Photos
+
+    func testOneOlderPhoto() {
+        start("together", ["-demoCount", "21"])
+        tap("All photos")
+        for _ in 0..<12 where !app.buttons["See Plus"].isHittable { app.swipeUp() }
+        see("1 older photo", "P8 One older photo")
+        tap("See Plus")
+        see("side by side")
+        tapTop("Close")
+        see("1 older photo")
+        app.terminate()
+        // Exactly as many as are free.
+        start("together", ["-demoCount", "20"])
+        tap("All photos")
+        for _ in 0..<8 { app.swipeUp(velocity: .fast) }
+        XCTAssertFalse(app.buttons["See Plus"].exists)
+    }
+
+    func testPhotosInTheAlbum() {
+        start("many")
+        tap("All photos")
+        // A wide photo is shown whole.
+        app.buttons.matching(has("Maya")).element(boundBy: 1).tap()
+        see("From Maya", "P9 A second photo")
+        tapTop("Close")
+        app.buttons.matching(begins("You, ")).firstMatch.tap()
+        see("From you", "P9b One of ours")
+        tapTop("Close")
+        tap("Copy or delete all photos")
+        see("Free, always")
+        tapTop("Close")
+        tap("Back")
+        see("Show Maya your day")
+    }
+
+    func testCoveredPhotos() {
+        start("covered")
+        see("Show Maya your day", "P10 A covered photo on the main screen")
+        tap("All photos")
+        see("You and Maya", "P10b A covered photo in the album")
+        app.buttons.matching(has("Covered photo")).firstMatch.tap()
+        see("This may be sensitive")
+        tap("Keep it covered")
+        gone("This may be sensitive")
+        tap("Copy or delete all photos")
+        see("Covered photos are left out")
+    }
+
+    func testNoPhotosLeft() {
+        start("many")
+        tap("Settings")
+        tap("Copy or delete all photos")
+        tap("Delete all photos")
+        answer("Delete all photos")
+        see("Send feedback", "P11 Settings without photos")
+        tapTop("Close")
+        see("Nothing here yet", "P11b Main without photos")
+        tap("All photos")
+        see("Photos you send and receive show up here", "P11c An empty album")
+    }
+
+    func testDeletingAfterItEnded() {
+        start("ended")
+        tap("See our photos")
+        app.buttons.matching(has("Maya,")).firstMatch.tap()
+        see("From Maya")
+        tap("Delete")
+        see("It comes off this iPhone")
+        answer("Delete")
+        see("You and Maya", "P12 One photo less")
+    }
+
+    func testSavingToPhotos() {
+        app.resetAuthorizationStatus(for: .photos)
+        start("together")
+        app.buttons.matching(has("miss you")).firstMatch.tap()
+        tap("Save to Photos")
+        see("iOS asks you next")
+        answer("Continue")
+        let system = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons
+        let no = system.matching(NSPredicate(format: "label BEGINSWITH 'Don'")).firstMatch
+        XCTAssertTrue(no.waitForExistence(timeout: 10), "iOS didn’t ask")
+        no.tap()
+        see("It couldn’t be saved")
+        answer("OK")
+        app.terminate()
+        app.resetAuthorizationStatus(for: .photos)
+        start("together")
+        app.buttons.matching(has("miss you")).firstMatch.tap()
+        tap("Save to Photos")
+        answer("Continue")
+        let yes = system.matching(NSPredicate(format: "label BEGINSWITH 'Allow' OR label == 'OK'")).firstMatch
+        XCTAssertTrue(yes.waitForExistence(timeout: 10), "iOS didn’t ask")
+        yes.tap()
+        XCTAssertTrue(app.buttons["Saved"].waitForExistence(timeout: 15))
+        XCTAssertFalse(app.buttons["Saved"].isEnabled, "one copy is enough")
+    }
+
+    // MARK: Main screen
+
+    /// Apple's own question, after the 10th photo sent and not before.
+    func testTheRatingQuestion() {
+        func asked() -> Bool {
+            let words = NSPredicate(format: "label CONTAINS[c] 'enjoying' OR label CONTAINS[c] 'tap a star'")
+            let places = [app!, XCUIApplication(bundleIdentifier: "com.apple.springboard")]
+            for _ in 0..<8 {
+                if places.contains(where: { $0.descendants(matching: .any).matching(words).firstMatch.exists }) { return true }
+                Thread.sleep(forTimeInterval: 1)
+            }
+            return false
+        }
+        // Every second photo is ours, so 18 hold 9 of them.
+        start("together", ["-demoCount", "18", "-askedForRatingAt", "0"])
+        tap("Show Maya your day")
+        tap("Close")
+        XCTAssertFalse(asked(), "asked without a photo")
+        tap("Show Maya your day")
+        tap("Take photo")
+        tap("Send to Maya")
+        XCTAssertTrue(asked(), "didn’t ask after the 10th photo")
+    }
+
+    func testTheirSideOfTheScreen() {
+        start("invited")
+        type("Maya", into: "Your first name")
+        tap("Join Leo")
+        see("From Leo")
+        tap("Later")
+        see("Show Leo your day", "M1 The invited person’s main screen")
+        tap("Settings")
+        see("Your name", "M1b The invited person’s settings")
+        tap("Your two faces")
+        see("Only changes the drawing", "M1c The invited person’s faces")
+    }
+
+    // MARK: Settings
+
+    func testSettingsDetails() {
+        executionTimeAllowance = 300
+        start("many", ["-demoBlocked", "YES"])
+        tap("Settings")
+        see("Together since", "S1 Settings with a date")
+        tap("Your two faces")
+        app.segmentedControls.firstMatch.buttons["Woman"].tap()
+        see("Only changes the drawing", "S2 Two women")
+        app.segmentedControls.element(boundBy: 1).buttons["Man"].tap()
+        see("Only changes the drawing", "S2b The other way around")
+        tapTop("Close")
+        see("Your two faces", "S2c Settings with other faces")
+        tap("How to add the widget")
+        see("Put it on your", "S3 How to add the widget")
+        tap("Got it")
+        tap("Send feedback")
+        see("Email us")
+        tapTop("Close")
+        tap("Blocked people")
+        see("Unblocking doesn’t start sharing again", "S4 Blocked people")
+        tap("Unblock")
+        see("Nobody is blocked")
+        tapTop("Close")
+        gone("Blocked people")
+        tap("Stop sharing")
+        see("No more photos can be sent")
+        tap("Cancel")
+        tap("Block Maya")
+        see("Sharing stops right away")
+        app.buttons.matching(NSPredicate(format: "label == 'Block'")).firstMatch.tap()
+        see("Far apart", "S5 After blocking")
+    }
+
+    func testSettingsWhileWaiting() {
+        start("waiting")
+        tap("Settings")
+        see("Cancel the invite", "S6 Settings while waiting")
+        tap("Cancel the invite")
+        see("The link will stop working", "S6b Cancel the invite")
+        tap("Keep it")
+        gone("The link will stop working")
+    }
+
+    /// The first tap after opening counts, however early it comes.
+    func testTheVeryFirstTap() {
+        executionTimeAllowance = 600
+        for round in 1...12 {
+            start("new")
+            tap("Take the first photo")
+            if !app.buttons["Take photo"].waitForExistence(timeout: 6) {
+                problems.append("round \(round): the first tap did nothing")
+                tap("Take the first photo")
+                problems.append(app.buttons["Take photo"].waitForExistence(timeout: 6) ? "the second tap worked" : "the second tap did nothing either")
+            }
+            app.terminate()
+        }
+    }
+}

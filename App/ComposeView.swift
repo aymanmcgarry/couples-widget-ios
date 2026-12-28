@@ -67,7 +67,7 @@ struct ComposeView: View {
                 .overlay {
                     GeometryReader { photo in
                         // Smaller words on the small photo above the keyboard, so they all fit.
-                        PhotoWords(words: words, detail: TimeWords(now: .now, here: .current).clock(in: TimeZone.current.identifier), size: min(21, photo.size.width * 0.11), frame: frame)
+                        PhotoWords(words: words, detail: TimeWords(now: AppClock.now, here: .current).clock(in: TimeZone.current.identifier), size: min(21, photo.size.width * 0.11), frame: frame)
                             .frame(maxHeight: .infinity, alignment: .bottom)
                     }
                     .allowsHitTesting(false)
@@ -223,7 +223,7 @@ private struct CameraView: View {
     }
 
     private func writeOnly() {
-        let isDay = TimeWords(now: .now, here: .current).isDay(in: TimeZone.current.identifier)
+        let isDay = TimeWords(now: AppClock.now, here: .current).isDay(in: TimeZone.current.identifier)
         if let card = WordsCard.picture(isDay: isDay) { picked(card) }
     }
 

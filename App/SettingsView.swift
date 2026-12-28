@@ -17,7 +17,7 @@ struct SettingsView: View {
 
     var body: some View {
         let state = model.state
-        let halves = state.halves(at: TimeWords(now: .now, here: .current))
+        let halves = state.halves(at: TimeWords(now: AppClock.now, here: .current))
         let together = state.couple?.stage == .together
         VStack(spacing: 0) {
             PageTop("Settings") { dismiss() }
@@ -161,7 +161,7 @@ struct FacesView: View {
 
     var body: some View {
         let state = model.state
-        let halves = state.halves(at: TimeWords(now: .now, here: .current))
+        let halves = state.halves(at: TimeWords(now: AppClock.now, here: .current))
         VStack(spacing: 0) {
             PageTop("Your two faces") { dismiss() }
             ScrollView {

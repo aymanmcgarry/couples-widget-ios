@@ -4,7 +4,7 @@ struct IntroView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        let words = TimeWords(now: .now, here: .current)
+        let words = TimeWords(now: AppClock.now, here: .current)
         SkyPage(left: SkyHalf(face: .man, isDay: true), right: SkyHalf(face: .woman, isDay: false)) {
             HStack(alignment: .top) {
                 ClockTag(name: String(localized: "You"), zone: words.here.identifier)
@@ -132,7 +132,7 @@ struct WaitingView: View {
     @State private var isAskingToReplace = false
 
     var body: some View {
-        let words = TimeWords(now: .now, here: .current)
+        let words = TimeWords(now: AppClock.now, here: .current)
         let halves = model.state.halves(at: words)
         SkyPage(left: halves.left, right: halves.right) {
             HStack(alignment: .top) {
@@ -246,7 +246,7 @@ struct AlertsView: View {
     @State private var isAsking = false
 
     var body: some View {
-        let halves = model.state.halves(at: TimeWords(now: .now, here: .current))
+        let halves = model.state.halves(at: TimeWords(now: AppClock.now, here: .current))
         SkyPage(left: halves.left, right: halves.right) { EmptyView() } content: {
             Title("Know the moment\none arrives")
             Say("One when a photo or a heart arrives, nothing else. It also helps your widget change faster.").padding(.top, 12)
@@ -339,7 +339,7 @@ struct EndedView: View {
 
     var body: some View {
         let state = model.state
-        let halves = state.halves(at: TimeWords(now: .now, here: .current))
+        let halves = state.halves(at: TimeWords(now: AppClock.now, here: .current))
         SkyPage(left: halves.left.missing(state.partnerIsLeft), right: halves.right.missing(!state.partnerIsLeft)) { EmptyView() } content: {
             Title("Sharing has\nstopped")
             Say("No new photos will arrive from \(state.partnerInline). The ones you have are still on this \(UIDevice.current.model).").padding(.top, 12)

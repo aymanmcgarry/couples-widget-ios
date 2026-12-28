@@ -11,7 +11,7 @@ final class ExampleCloud: Cloud, PhotoChecker, @unchecked Sendable {
     private let lock = NSLock()
     private var toAnswer: [String] = []
 
-    init(now: Date = .now) {
+    init(now: Date = AppClock.now) {
         Store.deleteExample()
         store = Store(folder: Store.exampleFolder)
         let here = TimeZone.current.identifier, start = Self.morning(before: now, here: here)
@@ -66,8 +66,8 @@ final class ExampleCloud: Cloud, PhotoChecker, @unchecked Sendable {
         guard !sent.isEmpty, let data = Self.picture("sea") else { return CloudChanges() }
         let file = FileManager.default.temporaryDirectory.appending(path: "example-reply.jpg")
         try data.write(to: file)
-        return CloudChanges(photos: [ArrivedPhoto(id: UUID().uuidString, side: .guest, words: local("wish you were here"), sentAt: .now, zone: Self.there, file: file)],
-                            hearts: sent.map { ArrivedHeart(photo: $0, side: .guest, at: .now) })
+        return CloudChanges(photos: [ArrivedPhoto(id: UUID().uuidString, side: .guest, words: local("wish you were here"), sentAt: AppClock.now, zone: Self.there, file: file)],
+                            hearts: sent.map { ArrivedHeart(photo: $0, side: .guest, at: AppClock.now) })
     }
 
     func isSensitive(_ file: URL) async throws -> Bool { false }
@@ -118,7 +118,7 @@ struct TheirSideView: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        let words = TimeWords(now: .now, here: TimeZone(identifier: ExampleCloud.there) ?? .current)
+        let words = TimeWords(now: AppClock.now, here: TimeZone(identifier: ExampleCloud.there) ?? .current)
         SideOfSky {
             GeometryReader { space in
                 VStack(spacing: 22) {

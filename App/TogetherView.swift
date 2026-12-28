@@ -6,7 +6,7 @@ struct DaysTogether: View {
 
     var body: some View {
         TimelineView(.everyMinute) { moment in
-            if let count = model.state.couple?.since.flatMap({ Together.days(since: $0, now: moment.date, in: .current) }) {
+            if let count = model.state.couple?.since.flatMap({ Together.days(since: $0, now: AppClock.at(moment.date), in: .current) }) {
                 Button { model.sheet = .together } label: {
                     Text(count == 0 ? "Since today" : count == 1 ? "1 day" : "\(count) days")
                         .font(.sans(17, .body))
@@ -41,18 +41,18 @@ private func daysWords(_ count: Int) -> LocalizedStringResource {
 struct TogetherView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
-    @State private var day = Date.now
+    @State private var day = AppClock.now
 
     var body: some View {
         let state = model.state
         let since = state.couple?.since
-        let count = Together.days(since: Together.text(day, in: .current), now: .now, in: .current) ?? 0
+        let count = Together.days(since: Together.text(day, in: .current), now: AppClock.now, in: .current) ?? 0
         VStack(spacing: 0) {
             PageTop("Together since") { dismiss() }
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Title(daysWords(count), size: 26)
-                    DatePicker("Together since", selection: $day, in: ...Date.now, displayedComponents: .date)
+                    DatePicker("Together since", selection: $day, in: ...AppClock.now, displayedComponents: .date)
                         .datePickerStyle(.graphical)
                         .labelsHidden()
                         .tint(.sky)
@@ -83,6 +83,6 @@ struct TogetherView: View {
         // Tall enough on iPad for the calendar and both buttons.
         .presentationSizing(.page)
         .preferredColorScheme(.light)
-        .onAppear { if let date = since.flatMap({ Together.date($0, in: .current) }) { day = min(date, .now) } }
+        .onAppear { if let date = since.flatMap({ Together.date($0, in: .current) }) { day = min(date, AppClock.now) } }
     }
 }

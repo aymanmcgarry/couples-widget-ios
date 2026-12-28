@@ -62,7 +62,9 @@ class ScreenTests: XCTestCase {
 
     func start(_ scene: String, _ more: [String] = []) {
         // Notifications are on unless a test says otherwise. Whether iOS was already asked depends on the tests that ran before.
-        app.launchArguments = ["-demo", scene] + (more.contains("-demoAlerts") ? [] : ["-demoAlerts", "YES"]) + more
+        // The same moment every time: half past two in Chicago, half past nine in the evening in Madrid.
+        app.launchEnvironment["TZ"] = "America/Chicago"
+        app.launchArguments = ["-demoNow", "1797453000", "-demo", scene] + (more.contains("-demoAlerts") ? [] : ["-demoAlerts", "YES"]) + more
         app.launch()
     }
 
@@ -82,12 +84,12 @@ class ScreenTests: XCTestCase {
         XCTAssertTrue(element.waitForExistence(timeout: 10), "Didn’t see “\(text)”", file: file, line: line)
         guard let picture else { return }
         Thread.sleep(forTimeInterval: 0.7)
-        let shot = XCTAttachment(screenshot: app.screenshot())
+        let screen = app.screenshot(), shot = XCTAttachment(screenshot: screen)
         shot.name = (self is ArabicTests ? "ar " : "") + picture
         shot.lifetime = .keepAlways
         add(shot)
         look(at: picture)
-        compare(picture)
+        compare(picture, screen)
     }
 
     /// Checks a screen that was just photographed.

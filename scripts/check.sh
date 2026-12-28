@@ -32,7 +32,7 @@ if [ "$WHAT" = build ]; then
   run release 20 "${FLAGS[@]}" -destination "generic/platform=iOS" -configuration Release build || exit 1
   if find build/Build/Products/Release-iphoneos/Sill.app -name "demo-*" | grep -q .; then echo "Sample photos are in the release build"; exit 1; fi
   # Nothing hidden: neither the pretend iCloud nor its launch options may be in the app people get.
-  if strings -a build/Build/Products/Release-iphoneos/Sill.app/Sill | grep -E "DemoCloud|demoKeep|demoPartner|demoAlerts"; then echo "Test code is in the release build"; exit 1; fi
+  if strings -a build/Build/Products/Release-iphoneos/Sill.app/Sill | grep -E "DemoCloud|demoKeep|demoPartner|demoAlerts|demoNow|demoCount|demoBlocked"; then echo "Test code is in the release build"; exit 1; fi
   if ! grep -q translated.yml ci_scripts/ci_post_clone.sh && find build/Build/Products/Release-iphoneos/Sill.app -name "*.lproj" | grep -E "/(es|pt|ja|de|fr|it|ko|zh|ar)[^/]*\.lproj"; then echo "A language that isn't released yet is in the release build"; exit 1; fi
 else
   words=()
@@ -65,7 +65,7 @@ print(next((d["udid"] for k, v in json.load(sys.stdin)["devices"].items() if k.e
     run FirstStore 5 "${FLAGS[@]}" -only-testing:SillAppTests/PlusStoreTests/testPricesComeFromApple test-without-building || true
   fi
   # ArabicTests walks every screen again, so it only runs when asked for by name.
-  for part in SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/LanguageTests SillUITests/WindowTests SillUITests/ArabicTests; do
+  for part in SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests SillUITests/LanguageTests SillUITests/WindowTests SillUITests/ArabicTests; do
     name=${part#*/}
     only=("${words[@]}")
     if [ -z "$ONLY" ] && [ "$name" = ArabicTests ]; then continue; fi

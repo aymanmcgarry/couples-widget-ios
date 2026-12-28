@@ -1,5 +1,46 @@
 import XCTest
 
+/// A picture of the screen at a sixth of its size, to notice colors, drawings and places. Under the status bar, which shows the real time.
+struct SmallPicture {
+    static let width = 67, height = 146, top = 10
+    private var colors: [UInt8]
+
+    init?(_ image: UIImage) {
+        guard let picture = image.cgImage else { return nil }
+        colors = Array(repeating: 255, count: Self.width * Self.height * 4)
+        let isDrawn = colors.withUnsafeMutableBytes { bytes -> Bool in
+            guard let page = Self.page(bytes.baseAddress) else { return false }
+            page.interpolationQuality = .high
+            page.draw(picture, in: CGRect(x: 0, y: 0, width: Self.width, height: Self.height))
+            return true
+        }
+        if !isDrawn { return nil }
+    }
+
+    private static func page(_ bytes: UnsafeMutableRawPointer?) -> CGContext? {
+        guard let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }
+        return CGContext(data: bytes, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4, space: space, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)
+    }
+
+    var png: Data? {
+        var copy = colors
+        return copy.withUnsafeMutableBytes { Self.page($0.baseAddress)?.makeImage() }.flatMap { UIImage(cgImage: $0).pngData() }
+    }
+
+    /// Nothing if the two look the same. Otherwise how many of the dots differ clearly, and where.
+    func change(from before: SmallPicture) -> String? {
+        var rows: [Int] = [], columns: [Int] = []
+        for y in Self.top..<Self.height {
+            for x in 0..<Self.width {
+                let dot = (y * Self.width + x) * 4
+                if (0..<3).contains(where: { abs(Int(colors[dot + $0]) - Int(before.colors[dot + $0])) > 40 }) { rows.append(y); columns.append(x) }
+            }
+        }
+        guard rows.count > 5, let top = rows.min(), let bottom = rows.max(), let left = columns.min(), let right = columns.max() else { return nil }
+        return "\(rows.count) dots, from \(left * 6), \(top * 6) to \(right * 6 + 6), \(bottom * 6 + 6)"
+    }
+}
+
 /// Every text on every photographed screen, how tall it is, and whether a button is off or chosen, against the list that was looked at last: Screens/iphone-17.json.
 /// It notices what a walkthrough walks past: a wrong price, a button that is gone or shouldn't be there, a text cut to two lines.
 ///
@@ -13,18 +54,18 @@ extension ScreenTests {
 
     /// Only in English on an iPhone 17 with iOS 26, the way the list was made.
     private var isComparable: Bool {
-        self is WalkthroughTests && !(self is ArabicTests) && app.frame.size == CGSize(width: 402, height: 874)
+        (self is WalkthroughTests || self is DetailTests) && !(self is ArabicTests) && app.frame.size == CGSize(width: 402, height: 874)
             && ProcessInfo.processInfo.operatingSystemVersion.majorVersion == 26
     }
 
-    func compare(_ picture: String) {
+    func compare(_ picture: String, _ shot: XCUIScreenshot) {
         guard isComparable, let screen = try? app.snapshot() else { return }
         var found: [String] = []
         func collect(_ element: any XCUIElementSnapshot) {
             // What Apple draws and changes by itself.
             if [.keyboard, .statusBar, .datePicker].contains(element.elementType) || element.identifier == "ActivityListView" || element.label.contains(" scroll bar, ") || element.label == "Typing Predictions" { return }
             let state = (element.isEnabled ? "" : " off") + (element.isSelected ? " chosen" : "")
-            let words = Self.withoutTimes(element.label), value = Self.withoutTimes(element.value as? String ?? "")
+            let words = element.label.replacing("\u{202F}", with: " "), value = (element.value as? String ?? "").replacing("\u{202F}", with: " ")
             if !(words + value).isEmpty, element.elementType != .image, screen.frame.contains(element.frame) {
                 found.append([String(element.elementType.rawValue) + state, words, value, String(Int(element.frame.height.rounded()))].joined(separator: " | "))
             }
@@ -34,16 +75,18 @@ extension ScreenTests {
         // The keyboard's own tip, which comes once on a new phone.
         if found.contains(where: { $0.contains("Speed up your typing") }) { found.removeAll { $0.contains("Speed up your typing") || $0.contains(" | Continue | ") } }
         seenScreens[picture] = found.sorted()
+        if let small = SmallPicture(shot.image), let png = small.png {
+            let copy = XCTAttachment(data: png, uniformTypeIdentifier: "public.png")
+            copy.name = "small " + picture
+            copy.lifetime = .keepAlways
+            add(copy)
+            if let file = Bundle(for: ScreenTests.self).url(forResource: "small " + picture, withExtension: "png"),
+               let before = UIImage(contentsOfFile: file.path(percentEncoded: false)).flatMap(SmallPicture.init), let change = small.change(from: before) {
+                problems.append("\(picture) looks different: \(change)")
+            }
+        }
         guard let wanted = Self.expected[picture] else { return }
         problems += Self.differences(found, wanted).map { "\(picture): \($0)" }
-    }
-
-    /// Clocks and dates change from run to run.
-    private static func withoutTimes(_ text: String) -> String {
-        text.replacing("\u{202F}", with: " ")
-            .replacing(#/((Mon|Tue|Wed|Thu|Fri|Sat|Sun) )?\d{1,2}:\d{2} (AM|PM)/#, with: "TIME")
-            .replacing(#/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}(, \d{4})?/#, with: "DATE")
-            .replacing(#/\d+ (hours?|minutes?) apart/#, with: "TIME apart")
     }
 
     /// Texts that are gone, new, or 4 points or more taller or shorter than they were.

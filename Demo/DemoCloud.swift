@@ -40,7 +40,7 @@ final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
         guard !["new", "invited", "usedLink", "cameraOff", "cameraNew", "signedOut"].contains(scene) else { return }
         // A kept folder carries on where it stopped.
         guard state.couple == nil else { return }
-        let now = Date.now, here = TimeZone.current.identifier, there = "Europe/Madrid"
+        let now = AppClock.now, here = TimeZone.current.identifier, there = "Europe/Madrid"
         let partner = UserDefaults.standard.string(forKey: "demoPartner") ?? "Maya"
         let isWaiting = ["inviting", "waiting"].contains(scene)
         state.couple = Couple(space: "demo", spaceOwner: "me", side: .host, stage: isWaiting ? .inviting : scene == "ended" ? .ended : .together,
@@ -57,7 +57,8 @@ final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
             ("her", false, 0.2, "miss you"), ("himp", true, 1, "hi from here"), ("harbor", false, 44, "lunch is this way"),
             ("pup", true, 60, "look who I met"), ("sea", false, 90, "wish you were here"), ("street", true, 100, ""),
         ]
-        let count = scene == "many" ? 54 : scene == "answer" ? 1 : samples.count
+        let many = UserDefaults.standard.integer(forKey: "demoCount")
+        let count = many > 0 ? many : scene == "many" ? 54 : scene == "answer" ? 1 : samples.count
         for index in 0..<count {
             let (picture, mine, hours, words) = samples[index % samples.count]
             guard let data = Self.picture(picture) else { continue }
@@ -87,6 +88,7 @@ final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
             state.photos[1].heartedAt = now
             state.photos[1].heartIsNew = scene == "many"
         }
+        if UserDefaults.standard.bool(forKey: "demoBlocked") { state.blocked = [BlockedPerson(id: "sam-id", name: "Sam", date: now)] }
         if scene == "offline" { state.photos[1].delivered = false }
     }
 
@@ -121,7 +123,7 @@ final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
         let file = FileManager.default.temporaryDirectory.appending(path: "first.jpg")
         try Self.picture("himp")?.write(to: file)
         return CloudChanges(people: [.host: Person(name: "Leo", zone: "America/Chicago")],
-                            photos: [ArrivedPhoto(id: "first", side: .host, words: "hi from here", sentAt: .now.addingTimeInterval(-600), zone: "America/Chicago", file: file)],
+                            photos: [ArrivedPhoto(id: "first", side: .host, words: "hi from here", sentAt: AppClock.now.addingTimeInterval(-600), zone: "America/Chicago", file: file)],
                             bookmark: Data([1]))
     }
 }
