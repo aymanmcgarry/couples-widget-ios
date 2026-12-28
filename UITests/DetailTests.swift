@@ -169,6 +169,48 @@ final class DetailTests: ScreenTests {
         see("Show Maya your day")
     }
 
+    /// Someone with Plus who has no partner yet: ideas are for later photos.
+    func testPlusBeforeTheFirstPhoto() async throws {
+        let shop = try freshStore()
+        addTeardownBlock { shop.clearTransactions() }
+        _ = try await shop.buyProduct(identifier: "sill.plus.yearly")
+        await MainActor.run {
+            start("waiting")
+            tap("Settings")
+            tap("Plus")
+            see("Plus is on")
+            app.terminate()
+            start("new")
+            tap("Take the first photo")
+            see("First photo")
+            XCTAssertFalse(app.buttons.matching(begins("Photo idea")).firstMatch.waitForExistence(timeout: 4))
+        }
+    }
+
+    func testTheNameThatWasTyped() {
+        start("new")
+        tap("Take the first photo")
+        tap("Take photo")
+        tap("Next")
+        type("Oskar", into: "Your first name")
+        tap("Next")
+        see("Now invite")
+        tap("Not yet")
+        tap("Settings")
+        see("Oskar")
+        XCTAssertTrue(app.buttons.matching(begins("Your name, Oskar")).firstMatch.exists)
+    }
+
+    /// While a photo is on its way nothing says that there is no signal.
+    func testNoNoteWhileSending() {
+        start("slow")
+        tap("Show Maya your day")
+        tap("Take photo")
+        tap("Send to Maya")
+        see("Show Maya your day")
+        XCTAssertFalse(app.staticTexts.matching(has("waiting for a signal")).firstMatch.waitForExistence(timeout: 5))
+    }
+
     // MARK: Buying
 
     private func openOffer(_ scene: String = "together") {
@@ -290,7 +332,54 @@ final class DetailTests: ScreenTests {
         XCTAssertNotEqual(app.switches["Replay old photos"].firstMatch.value as? String, before, "the switch wasn’t remembered")
     }
 
+    /// Whoever has seen the offer doesn't get it by itself as well.
+    func testTheOfferSeenInSettingsStaysAway() throws {
+        _ = try freshStore()
+        openOffer("answer")
+        tapTop("Close")
+        tapTop("Close")
+        tap("Show Maya your day")
+        tap("Take photo")
+        tap("Send to Maya")
+        XCTAssertFalse(app.buttons.matching(begins("Subscribe for")).firstMatch.waitForExistence(timeout: 13))
+    }
+
+    /// Someone who does something else right after sending isn't interrupted, not even after closing the camera later. The next photo brings it.
+    func testOneOfferPerPhoto() throws {
+        _ = try freshStore()
+        let offer = app.buttons.matching(begins("Subscribe for")).firstMatch
+        start("answer")
+        tap("Show Maya your day")
+        tap("Take photo")
+        tap("Send to Maya")
+        tap("Settings")
+        see("Your name")
+        tapTop("Close")
+        tap("Show Maya your day")
+        tap("Close")
+        XCTAssertFalse(offer.waitForExistence(timeout: 13), "opened without a new photo")
+        tap("Show Maya your day")
+        tap("Take photo")
+        tap("Send to Maya")
+        XCTAssertTrue(offer.waitForExistence(timeout: 15), "the next photo should bring it")
+    }
+
     // MARK: Photos
+
+    /// A large photo is the full one, not the small copy for the widget.
+    func testPhotosAreSharp() throws {
+        start("together", ["-demoStripes", "YES"])
+        app.buttons.matching(has("miss you")).firstMatch.tap()
+        see("From Maya")
+        Thread.sleep(forTimeInterval: 1)
+        let picture = try XCTUnwrap(app.screenshot().image.cgImage)
+        let part = try XCTUnwrap(picture.cropping(to: CGRect(x: picture.width / 3, y: picture.height * 2 / 5, width: 400, height: 1)))
+        var dots = [UInt8](repeating: 0, count: 400)
+        let page = try XCTUnwrap(CGContext(data: &dots, width: 400, height: 1, bitsPerComponent: 8, bytesPerRow: 400, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0))
+        page.draw(part, in: CGRect(x: 0, y: 0, width: 400, height: 1))
+        let change = zip(dots, dots.dropFirst()).reduce(0) { $0 + abs(Int($1.0) - Int($1.1)) } / 399
+        XCTAssertGreaterThan(change, 65, "the lines are gone")
+    }
 
     func testOneOlderPhoto() {
         start("together", ["-demoCount", "21"])
@@ -427,6 +516,17 @@ final class DetailTests: ScreenTests {
     }
 
     // MARK: Settings
+
+    func testTheNameToChange() {
+        start("together")
+        tap("Settings")
+        tap("Your name")
+        let field = app.alerts.textFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        XCTAssertEqual(field.value as? String, "Leo")
+        answer("Cancel")
+        XCTAssertTrue(app.buttons.matching(begins("Your name, Leo")).firstMatch.exists)
+    }
 
     func testSettingsDetails() {
         executionTimeAllowance = 300

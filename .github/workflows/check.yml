@@ -4,7 +4,7 @@ name: Check
 on:
   workflow_dispatch:
     inputs:
-      what: { description: "build or test", default: test }
+      what: { description: "build, test or breaks", default: test }
       only: { description: "Tests to run, separated by spaces, such as SillUITests/WalkthroughTests/testJoin", default: "" }
       skip: { description: "Tests to leave out", default: "" }
       device: { description: "Simulator", default: "iPhone 17" }
@@ -18,7 +18,7 @@ concurrency: { group: check, cancel-in-progress: false }
 jobs:
   check:
     runs-on: ${{ startsWith(inputs.os, '27') && 'xcode-27' || 'macos-15' }}
-    timeout-minutes: 85
+    timeout-minutes: ${{ inputs.what == 'breaks' && 350 || 85 }}
     env:
       WHAT: ${{ inputs.what }}
       ONLY: ${{ inputs.only }}

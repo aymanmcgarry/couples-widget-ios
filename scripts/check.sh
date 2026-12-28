@@ -32,7 +32,7 @@ if [ "$WHAT" = build ]; then
   run release 20 "${FLAGS[@]}" -destination "generic/platform=iOS" -configuration Release build || exit 1
   if find build/Build/Products/Release-iphoneos/Sill.app -name "demo-*" | grep -q .; then echo "Sample photos are in the release build"; exit 1; fi
   # Nothing hidden: neither the pretend iCloud nor its launch options may be in the app people get.
-  if strings -a build/Build/Products/Release-iphoneos/Sill.app/Sill | grep -E "DemoCloud|demoKeep|demoPartner|demoAlerts|demoNow|demoCount|demoBlocked"; then echo "Test code is in the release build"; exit 1; fi
+  if strings -a build/Build/Products/Release-iphoneos/Sill.app/Sill | grep -E "DemoCloud|demoKeep|demoPartner|demoAlerts|demoNow|demoCount|demoBlocked|demoStripes"; then echo "Test code is in the release build"; exit 1; fi
   if ! grep -q translated.yml ci_scripts/ci_post_clone.sh && find build/Build/Products/Release-iphoneos/Sill.app -name "*.lproj" | grep -E "/(es|pt|ja|de|fr|it|ko|zh|ar)[^/]*\.lproj"; then echo "A language that isn't released yet is in the release build"; exit 1; fi
 else
   words=()
@@ -56,6 +56,11 @@ print(next((d["udid"] for k, v in json.load(sys.stdin)["devices"].items() if k.e
   done
   # The keyboard's tip about sliding covers the screen once on a new phone.
   xcrun simctl spawn "$phone" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+  if [ "$WHAT" = breaks ]; then
+    # ONLY holds the part, such as 1/3.
+    timeout 19500 python3 scripts/break_screens.py "$phone" "${ONLY:-1/1}" | tee results/breaks.txt
+    exit 0
+  fi
   # A full battery and signal, for the store pictures. The clock stays real, because the app shows the time too.
   xcrun simctl status_bar "$phone" override --dataNetwork wifi --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
   # Payments and store pictures first, each in its own part: a part that runs out of time loses all its pictures.
