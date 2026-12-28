@@ -87,8 +87,13 @@ struct SettingsView: View {
             }
         }
         .alert("Your name", isPresented: $isRenaming) {
-            // On iOS 26, what is typed into a question like this can't be seen when the app runs right to left, unless it is centered.
-            TextField("First name", text: $name).multilineTextAlignment(Writing.isArabic ? .center : .leading)
+            let look = UIApplication.shared.windowLook
+            TextField("First name", text: $name)
+                // Apple draws the question in the look of the window, but the typed text in that of this white page: black on dark gray.
+                .foregroundStyle(look == .dark ? Color.white : .black)
+                .environment(\.colorScheme, look)
+                // On iOS 26, typed text can't be seen at all when the app runs right to left, unless it is centered.
+                .multilineTextAlignment(Writing.isArabic ? .center : .leading)
             Button("Save") { model.rename(name) }
             Button("Cancel", role: .cancel) {}
         } message: { Text("Your person sees this with your photos.") }
@@ -185,5 +190,13 @@ struct FacesView: View {
             .pickerStyle(.segmented)
             .environment(\.colorScheme, .light)
         }
+    }
+}
+
+private extension UIApplication {
+    /// Light or dark, as the page under everything else asked for. Questions are drawn that way too.
+    var windowLook: ColorScheme {
+        let window = connectedScenes.compactMap { $0 as? UIWindowScene }.compactMap(\.keyWindow).first
+        return window?.traitCollection.userInterfaceStyle == .dark ? .dark : .light
     }
 }

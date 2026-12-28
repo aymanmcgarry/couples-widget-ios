@@ -624,6 +624,15 @@
   "48 | Your photos go through Apple’s iCloud, in a private space shared by the two of you. We run no server and can’t see them. Each phone keeps its own copy. Older copies are cleared from iCloud once both phones have them. |  | 140",
   "9 | Close |  | 44"
  ],
+ "25d Your name": [
+  "2 | Sill |  | 874",
+  "48 | Your name |  | 20",
+  "48 | Your person sees this with your photos. |  | 38",
+  "49 |  | Sam | 35",
+  "7 | Your name |  | 236",
+  "9 | Cancel |  | 48",
+  "9 | Save |  | 48"
+ ],
  "26 Report a photo": [
   "2 | Sill |  | 874",
   "40 |  | 1 | 28",

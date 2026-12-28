@@ -83,7 +83,7 @@ class ScreenTests: XCTestCase {
         guard let picture else { return }
         Thread.sleep(forTimeInterval: 0.7)
         let shot = XCTAttachment(screenshot: app.screenshot())
-        shot.name = picture
+        shot.name = (self is ArabicTests ? "ar " : "") + picture
         shot.lifetime = .keepAlways
         add(shot)
         look(at: picture)
