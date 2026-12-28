@@ -27,10 +27,10 @@ struct SmallPicture {
         return copy.withUnsafeMutableBytes { Self.page($0.baseAddress)?.makeImage() }.flatMap { UIImage(cgImage: $0).pngData() }
     }
 
-    /// Nothing if the two look the same. Otherwise how many of the dots differ clearly, and where.
-    func change(from before: SmallPicture) -> String? {
+    /// Nothing if the two look the same. Otherwise how many of the dots differ clearly, and where. `end` is where the keyboard starts, which iOS draws light or dark as it likes.
+    func change(from before: SmallPicture, end: CGFloat) -> String? {
         var rows: [Int] = [], columns: [Int] = []
-        for y in Self.top..<Self.height {
+        for y in Self.top..<max(Self.top, min(Self.height, Int(end / 6) - 2)) {
             for x in 0..<Self.width {
                 let dot = (y * Self.width + x) * 4
                 if (0..<3).contains(where: { abs(Int(colors[dot + $0]) - Int(before.colors[dot + $0])) > 40 }) { rows.append(y); columns.append(x) }
@@ -60,8 +60,9 @@ extension ScreenTests {
 
     func compare(_ picture: String, _ shot: XCUIScreenshot) {
         guard isComparable, let screen = try? app.snapshot() else { return }
-        var found: [String] = []
+        var found: [String] = [], end = screen.frame.height + 12
         func collect(_ element: any XCUIElementSnapshot) {
+            if element.elementType == .keyboard || element.label == "Typing Predictions", element.frame.height > 0 { end = min(end, element.frame.minY) }
             // What Apple draws and changes by itself.
             if [.keyboard, .statusBar, .datePicker].contains(element.elementType) || element.identifier == "ActivityListView" || element.label.contains(" scroll bar, ") || element.label == "Typing Predictions" { return }
             let state = (element.isEnabled ? "" : " off") + (element.isSelected ? " chosen" : "")
@@ -81,7 +82,7 @@ extension ScreenTests {
             copy.lifetime = .keepAlways
             add(copy)
             if let file = Bundle(for: ScreenTests.self).url(forResource: "small " + picture, withExtension: "png"),
-               let before = UIImage(contentsOfFile: file.path(percentEncoded: false)).flatMap(SmallPicture.init), let change = small.change(from: before) {
+               let before = UIImage(contentsOfFile: file.path(percentEncoded: false)).flatMap(SmallPicture.init), let change = small.change(from: before, end: end) {
                 problems.append("\(picture) looks different: \(change)")
             }
         }

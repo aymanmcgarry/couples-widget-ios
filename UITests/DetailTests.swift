@@ -15,6 +15,18 @@ final class DetailTests: ScreenTests {
         XCTFail("“\(label)” can’t be tapped", file: file, line: line)
     }
 
+    /// The first photo with these words that nothing covers. The main screen under the album has photos with the same words.
+    private func tapPhoto(_ which: NSPredicate, _ position: Int = 0, file: StaticString = #filePath, line: UInt = #line) {
+        let photos = app.buttons.matching(which)
+        XCTAssertTrue(photos.firstMatch.waitForExistence(timeout: 10), "No such photo", file: file, line: line)
+        for _ in 0..<15 {
+            let open = photos.allElementsBoundByIndex.filter(\.isHittable)
+            if open.count > position { return open[position].tap() }
+            Thread.sleep(forTimeInterval: 0.2)
+        }
+        XCTFail("The photo can’t be tapped", file: file, line: line)
+    }
+
     private func gone(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
         let element = app.descendants(matching: .any).matching(has(text)).firstMatch
         XCTAssertTrue(element.waitForNonExistence(timeout: 5), "“\(text)” is still there", file: file, line: line)
@@ -50,7 +62,7 @@ final class DetailTests: ScreenTests {
         tap("Send to Maya")
         tap("All photos")
         see("You and Maya", "C2 The drawing in the album")
-        app.buttons.matching(begins("You, ")).firstMatch.tap()
+        tapPhoto(begins("You, "))
         see("From you", "C2b The drawing, large")
     }
 
@@ -163,7 +175,9 @@ final class DetailTests: ScreenTests {
         tap("Pick a photo")
         let photos = app.images.matching(NSPredicate(format: "label BEGINSWITH 'Photo, '"))
         XCTAssertTrue(photos.firstMatch.waitForExistence(timeout: 30), "Apple’s picker shows no photos")
-        photos.element(boundBy: photos.count - 1).tap()
+        // The picker belongs to another app, so its photos never count as tappable: press the middle of one instead.
+        Thread.sleep(forTimeInterval: 2)
+        photos.element(boundBy: photos.count - 1).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         XCTAssertTrue(app.buttons["Send to Maya"].waitForExistence(timeout: 20), "the picked photo didn’t arrive")
         tap("Send to Maya")
         see("Show Maya your day")
@@ -239,6 +253,7 @@ final class DetailTests: ScreenTests {
 
     func testAPurchaseThatFailsOrWaits() async throws {
         let shop = try freshStore()
+        shop.disableDialogs = true
         try await shop.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .purchase)
         await MainActor.run {
             openOffer()
@@ -248,7 +263,6 @@ final class DetailTests: ScreenTests {
         }
         try await shop.setSimulatedError(nil, forAPI: .purchase)
         shop.askToBuyEnabled = true
-        shop.disableDialogs = true
         await MainActor.run {
             openOffer()
             tap("Subscribe for")
@@ -277,7 +291,7 @@ final class DetailTests: ScreenTests {
     func testRestoringWithoutAPurchase() throws {
         _ = try freshStore()
         openOffer()
-        tap("Restore")
+        tapTop("Restore")
         see("No Plus purchase was found", "B4 Nothing to restore")
         tap("Privacy")
         see("Where your photos go")
@@ -402,10 +416,10 @@ final class DetailTests: ScreenTests {
         start("many")
         tap("All photos")
         // A wide photo is shown whole.
-        app.buttons.matching(has("Maya")).element(boundBy: 1).tap()
+        tapPhoto(begins("Maya, "), 1)
         see("From Maya", "P9 A second photo")
         tapTop("Close")
-        app.buttons.matching(begins("You, ")).firstMatch.tap()
+        tapPhoto(begins("You, "))
         see("From you", "P9b One of ours")
         tapTop("Close")
         tap("Copy or delete all photos")
@@ -420,7 +434,7 @@ final class DetailTests: ScreenTests {
         see("Show Maya your day", "P10 A covered photo on the main screen")
         tap("All photos")
         see("You and Maya", "P10b A covered photo in the album")
-        app.buttons.matching(has("Covered photo")).firstMatch.tap()
+        tapPhoto(has("Covered photo"))
         see("This may be sensitive")
         tap("Keep it covered")
         gone("This may be sensitive")
@@ -444,7 +458,7 @@ final class DetailTests: ScreenTests {
     func testDeletingAfterItEnded() {
         start("ended")
         tap("See our photos")
-        app.buttons.matching(has("Maya,")).firstMatch.tap()
+        tapPhoto(has("Maya,"))
         see("From Maya")
         tap("Delete")
         see("It comes off this iPhone")
