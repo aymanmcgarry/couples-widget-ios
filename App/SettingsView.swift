@@ -87,9 +87,9 @@ struct SettingsView: View {
             }
         }
         .alert("Your name", isPresented: $isRenaming) {
-            let look = UIApplication.shared.windowLook
+            let look = UIApplication.shared.questionLook
             TextField("First name", text: $name)
-                // Apple draws the question in the look of the window, but the typed text in that of this white page: black on dark gray.
+                // On iOS 26 the question is dark gray, but the typed text would be black, as on this white page.
                 .foregroundStyle(look == .dark ? Color.white : .black)
                 .environment(\.colorScheme, look)
                 // On iOS 26, typed text can't be seen at all when the app runs right to left, unless it is centered.
@@ -194,8 +194,9 @@ struct FacesView: View {
 }
 
 private extension UIApplication {
-    /// Light or dark, as the page under everything else asked for. Questions are drawn that way too.
-    var windowLook: ColorScheme {
+    /// How Apple draws a question on top of a white page. Since iOS 27 it matches the page, before that the page under everything else.
+    var questionLook: ColorScheme {
+        if #available(iOS 27, *) { return .light }
         let window = connectedScenes.compactMap { $0 as? UIWindowScene }.compactMap(\.keyWindow).first
         return window?.traitCollection.userInterfaceStyle == .dark ? .dark : .light
     }
