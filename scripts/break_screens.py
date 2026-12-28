@@ -254,8 +254,20 @@ def xcodebuild(minutes, *rest):
 
 def main():
     part, of = map(int, (sys.argv[2] if len(sys.argv) > 2 else "1/1").split("/"))
-    counts = {"NOTICED": 0, "MISSED": 0, "DOES NOT BUILD": 0}
-    for number, (path, was, now, test) in list(enumerate(BREAKS, 1))[part - 1::of]:
+    mine = list(enumerate(BREAKS, 1))[part - 1::of]
+    # A test that fails on the unbroken code says nothing about a break.
+    failed, log = xcodebuild(10, "build-for-testing")
+    if failed: sys.exit("The unbroken code does not build.\n" + log[-3000:])
+    broken = set()
+    for test in sorted({test for *_, test in mine}):
+        if xcodebuild(8, f"-only-testing:{test}", "test-without-building")[0] and xcodebuild(8, f"-only-testing:{test}", "test-without-building")[0]:
+            broken.add(test)
+            print(f"FAILS ANYWAY {test}", flush=True)
+    counts = {"FAILS ANYWAY": 0, "NOTICED": 0, "MISSED": 0, "DOES NOT BUILD": 0}
+    for number, (path, was, now, test) in mine:
+        if test in broken:
+            counts["FAILS ANYWAY"] += 1
+            continue
         start, original = time.time(), open(path, encoding="utf-8").read()
         open(path, "w", encoding="utf-8").write(original.replace(was, now, 1))
         try:

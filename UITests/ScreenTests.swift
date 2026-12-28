@@ -81,7 +81,14 @@ class ScreenTests: XCTestCase {
 
     func see(_ text: String, _ picture: String? = nil, file: StaticString = #filePath, line: UInt = #line) {
         let element = app.descendants(matching: .any).matching(has(text)).firstMatch
-        XCTAssertTrue(element.waitForExistence(timeout: 10), "Didn’t see “\(text)”", file: file, line: line)
+        let isThere = element.waitForExistence(timeout: 10)
+        if !isThere {
+            let shot = XCTAttachment(screenshot: app.screenshot())
+            shot.name = "failed, no " + text
+            shot.lifetime = .keepAlways
+            add(shot)
+        }
+        XCTAssertTrue(isThere, "Didn’t see “\(text)”", file: file, line: line)
         guard let picture else { return }
         Thread.sleep(forTimeInterval: 0.7)
         let screen = app.screenshot(), shot = XCTAttachment(screenshot: screen)

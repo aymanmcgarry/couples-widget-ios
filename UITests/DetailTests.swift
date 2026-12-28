@@ -289,7 +289,8 @@ final class DetailTests: ScreenTests {
     }
 
     func testRestoringWithoutAPurchase() throws {
-        _ = try freshStore()
+        // Without this the pretend App Store asks for a password first, as the real one may.
+        try freshStore().disableDialogs = true
         openOffer()
         tapTop("Restore")
         see("No Plus purchase was found", "B4 Nothing to restore")

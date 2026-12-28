@@ -870,6 +870,48 @@
   "9 | Subscribe for $1.99 a month |  | 58",
   "9 | Terms |  | 44"
  ],
+ "B2 It didn’t go through": [
+  "2 | Sill |  | 874",
+  "48 | $1.99 |  | 29",
+  "48 | $14.99 |  | 29",
+  "48 | 1 new photo frame and 10 new photo ideas every month |  | 42",
+  "48 | Every photo open, not just the last 20 |  | 21",
+  "48 | Old favorites come back on quiet days |  | 21",
+  "48 | See both of you,\nside by side |  | 78",
+  "48 | Side by side, large and Lock Screen widgets |  | 42",
+  "48 | The purchase didn’t go through. You weren’t charged. |  | 17",
+  "48 | a month, for both |  | 18",
+  "48 | a year, for both |  | 18",
+  "9 chosen | $14.99, a year, for both |  | 73",
+  "9 | $1.99, a month, for both |  | 73",
+  "9 | Close |  | 46",
+  "9 | Privacy |  | 44",
+  "9 | Restore |  | 44",
+  "9 | See the newest frame and ideas |  | 44",
+  "9 | Subscribe for $14.99 a year |  | 58",
+  "9 | Terms |  | 44"
+ ],
+ "B2b Waiting for a parent": [
+  "2 | Sill |  | 874",
+  "48 | $1.99 |  | 29",
+  "48 | $14.99 |  | 29",
+  "48 | 1 new photo frame and 10 new photo ideas every month |  | 42",
+  "48 | Every photo open, not just the last 20 |  | 21",
+  "48 | Old favorites come back on quiet days |  | 21",
+  "48 | See both of you,\nside by side |  | 78",
+  "48 | Side by side, large and Lock Screen widgets |  | 42",
+  "48 | This purchase is waiting for approval. Plus turns on as soon as it’s approved. |  | 34",
+  "48 | a month, for both |  | 18",
+  "48 | a year, for both |  | 18",
+  "9 chosen | $14.99, a year, for both |  | 73",
+  "9 | $1.99, a month, for both |  | 73",
+  "9 | Close |  | 46",
+  "9 | Privacy |  | 44",
+  "9 | Restore |  | 44",
+  "9 | See the newest frame and ideas |  | 44",
+  "9 | Subscribe for $14.99 a year |  | 58",
+  "9 | Terms |  | 44"
+ ],
  "B3 No prices": [
   "2 | Sill |  | 874",
   "48 | 1 new photo frame and 10 new photo ideas every month |  | 42",
@@ -1305,18 +1347,6 @@
   "48 | See both of you,\nside by side |  | 201",
   "48 | Side by side, large and Lock Screen widgets |  | 234",
   "9 | Close |  | 46"
- ],
- "L5 Offer, largest text, end": [
-  "2 | Sill |  | 874",
-  "48 | $1.99 |  | 70",
-  "48 | $14.99 |  | 70",
-  "48 | a month, for both |  | 105",
-  "48 | a year, for both |  | 53",
-  "9 chosen | $14.99, a year, for both |  | 147",
-  "9 | $1.99, a month, for both |  | 200",
-  "9 | Close |  | 46",
-  "9 | See the newest frame and ideas |  | 112",
-  "9 | Subscribe for $14.99 a year |  | 211"
  ],
  "M1 The invited person’s main screen": [
   "2 | Sill |  | 874",
@@ -1796,6 +1826,27 @@
   "9 | You, Dec 1 |  | 173",
   "9 | You, Dec 2 |  | 173",
   "9 | You, Dec 4 |  | 173"
+ ],
+ "P9 A second photo": [
+  "2 | Sill |  | 874",
+  "48 | From Maya, Tue 1:30 AM there |  | 23",
+  "48 | lunch is this way |  | 39",
+  "48 | lunch is this way, From Maya, Tue 1:30 AM there |  | 154",
+  "9 | Close |  | 46",
+  "9 | Delete |  | 58",
+  "9 | Report this photo |  | 44",
+  "9 | Save to Photos |  | 58",
+  "9 | Send a heart |  | 46"
+ ],
+ "P9b One of ours": [
+  "1 | With a heart |  | 46",
+  "2 | Sill |  | 874",
+  "48 | From you, 1:30 PM |  | 23",
+  "48 | hi from here |  | 39",
+  "48 | hi from here, From you, 1:30 PM |  | 154",
+  "9 | Close |  | 46",
+  "9 | Delete |  | 58",
+  "9 | Save to Photos |  | 58"
  ],
  "S1 Settings with a date": [
   "2 | Sill |  | 874",

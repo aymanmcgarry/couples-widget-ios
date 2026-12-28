@@ -347,7 +347,7 @@ class WalkthroughTests: ScreenTests {
         see("side by side", "L4 Offer, largest text")
         let close = app.buttons.matching(NSPredicate(format: "label == %@", words("Close"))).allElementsBoundByIndex
         XCTAssertTrue(close.contains { $0.isHittable })
-        app.swipeUp(); app.swipeUp()
+        for _ in 0..<6 { app.swipeUp() }
         see("Restore", "L5 Offer, largest text, end")
     }
 
