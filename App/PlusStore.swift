@@ -4,10 +4,7 @@ import StoreKit
 /// the buyer's phone writes the end date into the shared space and the partner's phone reads it.
 @MainActor @Observable
 final class PlusStore {
-    enum Plan: String, CaseIterable {
-        case yearly = "sill.plus.yearly"
-        case monthly = "sill.plus.monthly"
-    }
+    typealias Plan = PlusPlan
 
     enum Outcome { case bought, waiting, cancelled, failed }
 

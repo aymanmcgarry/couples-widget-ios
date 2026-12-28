@@ -32,23 +32,32 @@ if [ "$WHAT" = build ]; then
   run release 20 "${FLAGS[@]}" -destination "generic/platform=iOS" -configuration Release build || exit 1
   if find build/Build/Products/Release-iphoneos/Sill.app -name "demo-*" | grep -q .; then echo "Sample photos are in the release build"; exit 1; fi
   # Nothing hidden: neither the pretend iCloud nor its launch options may be in the app people get.
-  if strings -a build/Build/Products/Release-iphoneos/Sill.app/Sill | grep -E "DemoCloud|demoKeep|demoPartner"; then echo "Test code is in the release build"; exit 1; fi
+  if strings -a build/Build/Products/Release-iphoneos/Sill.app/Sill | grep -E "DemoCloud|demoKeep|demoPartner|demoAlerts"; then echo "Test code is in the release build"; exit 1; fi
   if ! grep -q translated.yml ci_scripts/ci_post_clone.sh && find build/Build/Products/Release-iphoneos/Sill.app -name "*.lproj" | grep -E "/(es|pt|ja|de|fr|it|ko|zh|ar)[^/]*\.lproj"; then echo "A language that isn't released yet is in the release build"; exit 1; fi
 else
   words=()
   for test in $ONLY; do words+=(-only-testing:"$test"); done
   for test in $SKIP; do words+=(-skip-testing:"$test"); done
-  FLAGS+=(-destination "platform=iOS Simulator,name=${DEVICE:-iPhone 17},OS=${OS:-26.2}")
-  run compile 15 "${FLAGS[@]}" build-for-testing || exit 1
-  # A full battery and signal, for the store pictures. The clock stays real, because the app shows the time too.
-  phone=$(xcrun simctl list devices available -j | python3 -c '
+  phone() {
+    xcrun simctl list devices available -j | python3 -c '
 import json, sys
 name, system = sys.argv[1], "iOS-" + sys.argv[2].replace(".", "-")
-print(next((d["udid"] for k, v in json.load(sys.stdin)["devices"].items() if k.endswith(system) for d in v if d["name"] == name), ""))' "${DEVICE:-iPhone 17}" "${OS:-26.2}")
-  if [ -n "$phone" ]; then
-    xcrun simctl bootstatus "$phone" -b > /dev/null
-    xcrun simctl status_bar "$phone" override --dataNetwork wifi --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
-  fi
+print(next((d["udid"] for k, v in json.load(sys.stdin)["devices"].items() if k.endswith(system) for d in v if d["name"] == name), ""))' "${DEVICE:-iPhone 17}" "${OS:-26.2}"
+  }
+  # A Mac that just started may not know its phones yet, and not every Mac has every phone.
+  for try in 1 2 3 4 5 6; do phone=$(phone); [ -n "$phone" ] && break; sleep 10; done
+  [ -n "$phone" ] || phone=$(xcrun simctl create "${DEVICE:-iPhone 17}" "${DEVICE:-iPhone 17}" "com.apple.CoreSimulator.SimRuntime.iOS-$(echo "${OS:-26.2}" | tr . -)") || exit 1
+  xcrun simctl bootstatus "$phone" -b > /dev/null
+  FLAGS+=(-destination "platform=iOS Simulator,id=$phone")
+  for try in 1 2 3; do
+    run compile 15 "${FLAGS[@]}" build-for-testing && break
+    grep -q "Unable to find a device" results/compile.log && [ $try -lt 3 ] || exit 1
+    sleep 30
+  done
+  # The keyboard's tip about sliding covers the screen once on a new phone.
+  xcrun simctl spawn "$phone" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+  # A full battery and signal, for the store pictures. The clock stays real, because the app shows the time too.
+  xcrun simctl status_bar "$phone" override --dataNetwork wifi --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
   # Payments and store pictures first, each in its own part: a part that runs out of time loses all its pictures.
   failed=0
   # On iOS 27 an app that was already running when the very first test store opened never sees it. The next launch does.
@@ -75,7 +84,9 @@ print(next((d["udid"] for k, v in json.load(sys.stdin)["devices"].items() if k.e
     app=build/Build/Products/Debug-iphonesimulator/Sill.app
     words=$(plutil -extract "Something new from your person" raw "$app/ar.lproj/Localizable.strings")
     xcrun simctl terminate "$phone" app.sill.couple 2>/dev/null
-    echo "{\"aps\":{\"alert\":{\"body\":\"$words\"},\"sound\":\"default\"}}" | xcrun simctl push "$phone" app.sill.couple - || failed=1
+    echo "{\"aps\":{\"alert\":{\"body\":\"$words\"},\"sound\":\"default\"}}" | xcrun simctl push "$phone" app.sill.couple - || {
+      # iOS 27 refuses it when nothing in this run has allowed notifications. testJoin does.
+      [[ "$ONLY" == *ArabicTests/* && "$ONLY" != *testJoin* ]] || failed=1; }
     sleep 2
     xcrun simctl io "$phone" screenshot "results/ar notification.png"
     python3 scripts/apple-words.py "$phone" > results/apple-words.txt || true

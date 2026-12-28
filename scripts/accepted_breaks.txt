@@ -1,0 +1,14 @@
+Core/Engine.swift: guard let file = photo.file, !FileManager.default.fileExists(atPath: store.photoFile(photo.id).path(percentEncoded: false)) else { continue } >> guard let file = photo.file, !FileManager.default.fileExists(atPath: store.photoFile(photo.id).path(percentEncoded: true)) else { continue }
+Core/Export.swift: formatter.locale = Locale(identifier: "en_US_POSIX") >> _ = 0
+Core/Models.swift: self.init() >> _ = 0
+Core/Monthly.swift: static func set(named frame: String) -> MonthlySet? { sets.first { $0.frame == frame } } >> static func set(named frame: String) -> MonthlySet? { sets.last { $0.frame == frame } }
+Core/SameHour.swift: return (time.hour ?? 0) * 60 + (time.minute ?? 0) >> return (time.hour ?? 0) * 60 + (time.minute ?? 1)
+Core/SameHour.swift: return (time.hour ?? 0) * 60 + (time.minute ?? 0) >> return (time.hour ?? 1) * 60 + (time.minute ?? 0)
+Core/Store.swift: defer { if lock >= 0 { flock(lock, LOCK_UN); close(lock) } } >> defer { if lock >= 1 { flock(lock, LOCK_UN); close(lock) } }
+Core/Store.swift: if lock >= 0 { flock(lock, LOCK_EX) } >> if lock >= 1 { flock(lock, LOCK_EX) }
+Core/Store.swift: try data.write(to: stateFile, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) >> _ = 0
+Core/TimeWords.swift: let date = Date(timeIntervalSince1970: Double(hour) * 3600), short = format(date, "j", in: zone) >> let date = Date(timeIntervalSince1970: Double(hour) * 3601), short = format(date, "j", in: zone)
+Core/TimeWords.swift: let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: date), to: calendar.startOfDay(for: now)).day ?? 0 >> let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: date), to: calendar.startOfDay(for: now)).day ?? 1
+Core/TimeWords.swift: let zone = TimeZone(secondsFromGMT: 0) ?? here >> let zone = TimeZone(secondsFromGMT: 1) ?? here
+Core/Together.swift: let parts = text.split(separator: "-", omittingEmptySubsequences: false).map { Int($0) } >> let parts = text.split(separator: "-", omittingEmptySubsequences: true).map { Int($0) }
+Core/Together.swift: let text = String(number ?? 0) >> let text = String(number ?? 1)

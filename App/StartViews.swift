@@ -178,6 +178,8 @@ struct WaitingView: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: { Text("The old link will stop working.") }
+        // The app's dark blue can't be read on the question's dark gray.
+        .tint(nil as Color?)
     }
 }
 

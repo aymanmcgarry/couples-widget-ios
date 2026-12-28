@@ -99,7 +99,8 @@ final class ArabicTests: WalkthroughTests {
         if let screen = try? app.snapshot() {
             var labels: [String] = []
             func collect(_ element: any XCUIElementSnapshot) {
-                if [.keyboard, .statusBar].contains(element.elementType) { return }
+                // Apple's share sheet stays partly English in the simulator.
+                if [.keyboard, .statusBar].contains(element.elementType) || element.identifier == "ActivityListView" { return }
                 // Drawn symbols carry Apple’s name for them, which VoiceOver never reads here.
                 if element.elementType != .image { labels.append(element.label) }
                 element.children.forEach(collect)
@@ -185,5 +186,34 @@ final class ArabicTests: WalkthroughTests {
         tap("Take photo")
         type(String(repeating: "٥", count: 34), into: "Up to 30 letters")
         XCTAssertEqual(app.textFields[words("Up to 30 letters")].firstMatch.value as? String, String(repeating: "٥", count: 30))
+    }
+
+    /// Apple's share sheet draws itself, so this waits longer and keeps a picture and its texts whatever happens.
+    private func shareSheet(_ picture: String) {
+        XCTAssertTrue(app.otherElements["ActivityListView"].firstMatch.waitForExistence(timeout: 30), "\(picture): no share sheet")
+        let isFilled = app.cells.firstMatch.waitForExistence(timeout: 45)
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot()), tree = XCTAttachment(string: app.debugDescription)
+        (shot.name, tree.name) = (picture, picture + " tree")
+        for keep in [shot, tree] { keep.lifetime = .keepAlways; add(keep) }
+        XCTAssertTrue(isFilled, "\(picture): the share sheet stayed empty")
+    }
+
+    func testSharingTheInvite() {
+        start("new")
+        tap("Take the first photo")
+        tap("Take photo")
+        tap("Next")
+        type("Leo", into: "Your first name")
+        tap("Next")
+        tap("Send the invite")
+        shareSheet("X1 Share the invite")
+    }
+
+    func testSharingTheCopy() {
+        start("ended")
+        tap("See our photos")
+        tap("Copy or delete all photos")
+        tap("Save a copy of all photos")
+        shareSheet("X2 Share the copy")
     }
 }

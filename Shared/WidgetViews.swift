@@ -14,6 +14,8 @@ struct Moment: TimelineEntry {
     var isTogether: Bool
     /// Where the photos are.
     var store = Store.shared
+
+    var times: TimeWords { TimeWords(now: date, here: .current) }
 }
 
 struct PhotoWidgetView: View {
@@ -26,27 +28,23 @@ struct PhotoWidgetView: View {
     private var family: WidgetFamily { drawnAs ?? placedAs }
 
     var body: some View {
-        let times = TimeWords(now: moment.date, here: .current)
+        let size: WidgetSize = family == .systemMedium ? .medium : family == .systemLarge ? .large : .small
+        let pictures = moment.plan.pictures(size, partner: moment.partner, times: moment.times)
         Group {
-            if let photo = moment.plan.theirs {
-                if family == .systemMedium, let mine = moment.plan.mine {
-                    HStack(spacing: 0) {
-                        picture(mine, words: String(localized: "You"), detail: times.stamp(mine.sentAt, zone: mine.zone))
-                        picture(photo, words: moment.partner, detail: times.stamp(photo.sentAt, zone: photo.zone), isRight: true)
-                    }
-                    .keepsSides()
-                } else {
-                    picture(photo, words: photo.words, detail: times.stampThere(photo.sentAt, zone: photo.zone), size: family == .systemLarge ? 24 : 15)
+            if pictures.isEmpty { empty } else {
+                HStack(spacing: 0) {
+                    ForEach(pictures, id: \.photo.id) { picture($0, size: size == .large ? 24 : 15) }
                 }
-            } else {
-                empty
+                // Two people keep their sides. One photo reads the way the language does.
+                .environment(\.layoutDirection, pictures.count > 1 ? .leftToRight : Writing.direction)
             }
         }
         .widgetURL(URL(string: "sill://home"))
     }
 
-    private func picture(_ photo: Photo, words: String, detail: String, isRight: Bool = false, size: CGFloat = 15) -> some View {
-        Color.clear
+    private func picture(_ one: WidgetPicture, size: CGFloat) -> some View {
+        let photo = one.photo, words = one.words, detail = one.detail, isRight = one.isRight
+        return Color.clear
             .overlay {
                 if let image = UIImage(contentsOfFile: moment.store.smallFile(photo.id).path(percentEncoded: false)) {
                     Image(uiImage: image).resizable().widgetAccentedRenderingMode(.fullColor).scaledToFill()
@@ -92,13 +90,14 @@ struct WordsWidgetView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 1) {
-            if moment.plan.hasPlus, let photo = moment.plan.theirs {
-                Text(photo.words.isEmpty ? "A new photo" : photo.words).font(.sans(16, .headline)).lineLimit(2)
-                Text("\(moment.partner), \(photo.sentAt, format: .relative(presentation: .numeric, unitsStyle: .abbreviated))").font(.sans(13, .caption, bold: false)).lineLimit(1)
-            } else if moment.isTogether, let zone = moment.partnerZone.flatMap(TimeZone.init(identifier:)) {
-                Text(moment.partner).font(.sans(16, .headline)).lineLimit(1)
-                Text(moment.date, style: .time).environment(\.timeZone, zone == .current ? zone : .current).font(.sans(15, .callout, bold: false))
-            } else {
+            switch moment.plan.lockScreen(partner: moment.partner, zone: moment.partnerZone, isTogether: moment.isTogether, times: moment.times) {
+            case .photo(let words, let partner, let sentAt):
+                Text(words.isEmpty ? String(localized: "A new photo") : words).font(.sans(16, .headline)).lineLimit(2)
+                Text("\(partner), \(sentAt, format: .relative(presentation: .numeric, unitsStyle: .abbreviated))").font(.sans(13, .caption, bold: false)).lineLimit(1)
+            case .clock(let partner, let time):
+                Text(partner).font(.sans(16, .headline)).lineLimit(1)
+                Text(time).font(.sans(15, .callout, bold: false))
+            case .notStarted:
                 Text(AppInfo.name).font(.sans(16, .headline))
                 Text("Tap to start").font(.sans(13, .caption, bold: false))
             }

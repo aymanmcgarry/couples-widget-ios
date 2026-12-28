@@ -87,7 +87,13 @@ struct SettingsView: View {
             }
         }
         .alert("Your name", isPresented: $isRenaming) {
+            let look = UIApplication.shared.questionLook
             TextField("First name", text: $name)
+                // On iOS 26 the question is dark gray, but the typed text would be black, as on this white page.
+                .foregroundStyle(look == .dark ? Color.white : .black)
+                .environment(\.colorScheme, look)
+                // On iOS 26, typed text can't be seen at all when the app runs right to left, unless it is centered.
+                .multilineTextAlignment(Writing.isArabic ? .center : .leading)
             Button("Save") { model.rename(name) }
             Button("Cancel", role: .cancel) {}
         } message: { Text("Your person sees this with your photos.") }
@@ -184,5 +190,14 @@ struct FacesView: View {
             .pickerStyle(.segmented)
             .environment(\.colorScheme, .light)
         }
+    }
+}
+
+private extension UIApplication {
+    /// How Apple draws a question on top of a white page. Since iOS 27 it matches the page, before that the page under everything else.
+    var questionLook: ColorScheme {
+        if #available(iOS 27, *) { return .light }
+        let window = connectedScenes.compactMap { $0 as? UIWindowScene }.compactMap(\.keyWindow).first
+        return window?.traitCollection.userInterfaceStyle == .dark ? .dark : .light
     }
 }

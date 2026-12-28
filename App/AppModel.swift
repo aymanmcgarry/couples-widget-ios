@@ -128,7 +128,7 @@ final class AppModel {
 
         let zone = TimeZone.current.identifier
         if let couple = state.couple, couple.me.zone != zone {
-            change { $0.couple?.me.zone = zone; $0.personNeedsSaving = true }
+            change { $0.moveClock(to: zone) }
         }
         let hadPhotos = state.latestFromPartner != nil
         let report = await engine.sync()
@@ -148,14 +148,7 @@ final class AppModel {
         let blocked = (try? await cloud.blockList()) ?? []
         guard state.couple == nil else { return }
         inviteWasShown = true
-        change { state in
-            state.couple = couple
-            state.myName = couple.me.name
-            // They were already sharing before this phone, so the offer doesn't open by itself again.
-            state.hasSeenOffer = true
-            if couple.side == .guest { state.faces = Faces(me: .woman, partner: .man) }
-            if state.blocked.isEmpty { state.blocked = blocked }
-        }
+        change { $0.pickUp(couple, blocked: blocked) }
         try? await cloud.subscribe(as: couple.side)
     }
 
@@ -194,11 +187,7 @@ final class AppModel {
         do {
             let space = try await cloud.createSpace(me: me)
             inviteWasShown = false
-            change { state in
-                state.stopSharing()
-                state.couple = Couple(space: space.space, spaceOwner: space.spaceOwner, side: .host, stage: .inviting, me: me, inviteURL: space.inviteURL)
-                state.myName = me.name
-            }
+            change { $0.startInviting(space, me: me) }
             guard send(picture, words: words) else { return false }
             try? await cloud.subscribe(as: .host)
             return true
@@ -237,16 +226,12 @@ final class AppModel {
     func receive(_ new: Invitation, isMine: Bool) {
         endExample()
         sheet = nil
-        if isMine {
-            trouble = .ownLink
-        } else if let id = new.fromID, let person = state.blocked.first(where: { $0.id == id }) {
-            trouble = .blockedPerson(person)
-        } else if new.id == state.couple?.space {
-            return
-        } else if state.couple?.stage == .together {
-            trouble = .alreadySharing
-        } else {
-            invitation = new
+        switch state.welcome(space: new.id, from: new.fromID, isMine: isMine) {
+        case .ownLink: trouble = .ownLink
+        case .blocked(let person): trouble = .blockedPerson(person)
+        case .alreadyHere: break
+        case .alreadySharing: trouble = .alreadySharing
+        case .join: invitation = new
         }
     }
 
@@ -257,22 +242,7 @@ final class AppModel {
         let me = person(named: name)
         do {
             let space = try await cloud.join(invitation, me: me)
-            change { state in
-                // Someone who had already taken a first photo for their own invite sends it here instead.
-                let early = state.couple?.stage == .inviting ? state.photos.filter { $0.fromMe && $0.space == state.couple?.space } : []
-                state.stopSharing()
-                state.couple = Couple(space: space.space, spaceOwner: space.spaceOwner, side: .guest, stage: .together, me: me,
-                                      partner: Person(name: invitation.from, zone: me.zone), partnerID: invitation.fromID)
-                state.faces = Faces(me: .woman, partner: .man)
-                state.myName = me.name
-                for photo in early {
-                    var moved = photo
-                    moved.space = space.space
-                    moved.delivered = false
-                    state.photos.removeAll { $0.id == photo.id }
-                    state.photos.append(moved)
-                }
-            }
+            change { $0.join(space, from: invitation.from, fromID: invitation.fromID, me: me) }
             self.invitation = nil
             isLookingForInvite = false
             await refresh()
@@ -305,10 +275,7 @@ final class AppModel {
         }
         store.deleteDraft()
         hasJustSent = true
-        change {
-            $0.photos.append(Photo(id: id, space: couple.space, fromMe: true, name: couple.me.name, words: tidy(words, limit: Limits.words),
-                                   sentAt: .now, zone: TimeZone.current.identifier, delivered: false, frame: hasPlus ? frame : nil))
-        }
+        change { $0.addMine(id, words: words, frame: frame, at: .now, zone: TimeZone.current.identifier) }
         refreshEvenIfClosed()
         return true
     }
@@ -350,9 +317,7 @@ final class AppModel {
     }
 
     func uncover(_ photo: Photo) {
-        change { state in
-            if let index = state.photos.firstIndex(where: { $0.id == photo.id }) { state.photos[index].check = .uncovered }
-        }
+        change { $0.uncover(photo.id) }
     }
 
     /// The newest saved version of a photo, since a check may finish while it is on screen.
@@ -400,9 +365,7 @@ final class AppModel {
     // MARK: Settings
 
     func rename(_ name: String) {
-        let name = tidy(name, limit: Limits.name)
-        guard !name.isEmpty, name != state.couple?.me.name else { return }
-        change { $0.couple?.me.name = name; $0.myName = name }
+        change { $0.rename(name) }
         Task { await refresh() }
     }
 
@@ -430,19 +393,21 @@ final class AppModel {
 
     private func plusChanged(_ until: Date?) {
         guard until != state.myPlusUntil else { return }
-        change { state in
-            state.myPlusUntil = until
-            if state.couple != nil {
-                state.couple?.me.plusUntil = until
-                state.personNeedsSaving = true
-            }
-        }
+        change { $0.setMyPlus(until: until) }
         Task { await refresh() }
     }
 
     // MARK: Alerts
 
     private func readAlertSetting() async {
+        #if DEBUG
+        // iOS remembers the answer of whichever test asked first, so the tests say what it was.
+        if UserDefaults.standard.object(forKey: "demoAlerts") != nil {
+            alertsAreOn = UserDefaults.standard.bool(forKey: "demoAlerts")
+            alertsWereAsked = alertsAreOn
+            return
+        }
+        #endif
         let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
         alertsAreOn = status == .authorized || status == .provisional
         alertsWereAsked = status != .notDetermined

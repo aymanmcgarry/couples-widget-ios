@@ -160,7 +160,6 @@ struct ComposeView: View {
     /// Puts the lines on the picture and saves it, so closing the app loses neither.
     private func keepDrawing() {
         guard let picture, let drawn = Doodle.draw(strokes, on: picture).jpegData(compressionQuality: 0.9) else { return }
-        data = drawn
         model.store.saveDraft(drawn, words: words)
     }
 
@@ -290,7 +289,7 @@ private struct CameraView: View {
                 .buttonStyle(GlassButton())
                 .besideWindowButtons()
                 Spacer()
-                if model.hasPlus, !isFirst { ideaButton }
+                if !isFirst { ideaButton }
                 HStack {
                     HStack(spacing: 12) {
                         PhotosPicker(selection: $choice, matching: .images) { Image(systemName: "photo.on.rectangle") }

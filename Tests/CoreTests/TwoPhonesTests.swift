@@ -51,15 +51,21 @@ actor PretendSpace {
 
 struct PretendCloud: Cloud {
     let space: PretendSpace
+    /// Something that happens on the phone while iCloud is busy with a photo ("send") or a look ("changes").
+    var meanwhile: @Sendable (String) async throws -> Void = { _ in }
 
     func account() async -> CloudAccount { .ready }
     func createSpace(me: Person) async throws -> NewSpace { NewSpace(space: "s", spaceOwner: "leo", inviteURL: URL(string: "https://x")!) }
     func newLink(for couple: Couple) async throws -> URL { URL(string: "https://y")! }
     func join(_ invitation: Invitation, me: Person) async throws -> SpaceToClose { SpaceToClose(space: "s", spaceOwner: "leo", side: .guest) }
     func existingCouple() async throws -> Couple? { nil }
-    func save(_ person: Person, in couple: Couple, tellPartner: Bool) async throws { try await space.write(.person(couple.side, person)) }
+    func save(_ person: Person, in couple: Couple, tellPartner: Bool) async throws {
+        XCTAssertFalse(tellPartner, "a new name or time zone is no reason for an alert")
+        try await space.write(.person(couple.side, person))
+    }
     func send(_ photo: Photo, file: URL, in couple: Couple) async throws {
         try await space.write(.photo(ArrivedPhoto(id: photo.id, side: couple.side, words: photo.words, sentAt: photo.sentAt, zone: photo.zone, file: file, frame: photo.frame)))
+        try await meanwhile("send")
     }
     func remove(_ ids: [String], in couple: Couple) async throws {
         for id in ids { try await space.write(.removed(id)) }
@@ -69,7 +75,8 @@ struct PretendCloud: Cloud {
     func saveSince(_ day: String?, in couple: Couple) async throws { try await space.write(.since(ArrivedSince(day: day))) }
     func clear(_ ids: [String], in couple: Couple) async throws { try await space.delete(ids) }
     func changes(in couple: Couple, since bookmark: Data?) async throws -> CloudChanges {
-        try await space.read(from: bookmark.flatMap { Int(String(decoding: $0, as: UTF8.self)) } ?? 0, side: couple.side)
+        try await meanwhile("changes")
+        return try await space.read(from: bookmark.flatMap { Int(String(decoding: $0, as: UTF8.self)) } ?? 0, side: couple.side)
     }
     func close(_ old: SpaceToClose) async throws { try await space.close(old.side) }
     func subscribe(as side: Side) async throws {}
@@ -82,7 +89,11 @@ struct PretendCloud: Cloud {
 struct PretendChecker: PhotoChecker {
     var isOn = false
     var flags = false
-    func isSensitive(_ file: URL) async throws -> Bool { flags }
+    var fails = false
+    func isSensitive(_ file: URL) async throws -> Bool {
+        if fails { throw CloudProblem.other("no answer") }
+        return flags
+    }
 }
 
 struct Phone {
@@ -474,22 +485,24 @@ final class TwoPhonesTests: XCTestCase {
     }
 
     func testExportHasEverythingAndIsFree() throws {
-        let store = newStore(), folder = newStore().folder.appendingPathComponent("Sill photos")
+        let store = newStore(), folder = newStore().folder.appendingPathComponent("copy/Sill photos")
         let noon = Date(timeIntervalSince1970: 1_798_113_600)
         var photos = (0..<30).map { number in
             Photo(id: "p\(number)", space: number < 5 ? "someone before" : "s", fromMe: number % 2 == 0, name: number % 2 == 0 ? "Leo" : "Ma/ya: 🚲", words: number == 0 ? "first" : "",
                   sentAt: noon.addingTimeInterval(Double(number / 2) * 60), zone: "Europe/Madrid")
         }
         photos.append(Photo(id: "same", space: "s", fromMe: true, name: "Leo", words: "", sentAt: noon, zone: "Europe/Madrid"))
+        photos.append(Photo(id: "third", space: "s", fromMe: true, name: "Leo", words: "", sentAt: noon, zone: "Europe/Madrid"))
         photos.append(Photo(id: "covered", space: "s", fromMe: false, name: "Maya", words: "", sentAt: noon, zone: "GMT", check: .covered))
         photos.append(Photo(id: "nofile", space: "s", fromMe: false, name: "Maya", words: "", sentAt: noon, zone: "GMT"))
         photos[0].heartedAt = noon
         for photo in photos where photo.id != "nofile" { try Data(photo.id.utf8).write(to: store.photoFile(photo.id)) }
-        XCTAssertEqual(try Export.copy(photos, since: "2024-02-14", from: store, to: folder), 31, "no Plus, no partner, and still every photo")
+        XCTAssertEqual(try Export.copy(photos, since: "2024-02-14", from: store, to: folder), 32, "no Plus, no partner, and still every photo")
         let names = try FileManager.default.contentsOfDirectory(atPath: folder.path)
-        XCTAssertEqual(names.filter { $0.hasSuffix(".jpg") }.count, 31)
+        XCTAssertEqual(names.filter { $0.hasSuffix(".jpg") }.count, 32)
         XCTAssertTrue(names.contains("2026-12-24 13.00 Leo.jpg"), "\(names.sorted())")
         XCTAssertTrue(names.contains("2026-12-24 13.00 Leo 2.jpg"))
+        XCTAssertTrue(names.contains("2026-12-24 13.00 Leo 3.jpg"))
         XCTAssertTrue(names.contains("2026-12-24 13.00 Ma ya  🚲.jpg"))
         let list = try String(contentsOf: folder.appendingPathComponent("photos.txt"), encoding: .utf8)
         XCTAssertTrue(list.contains("2026-12-24 13.00 Leo: first ♥\n"))

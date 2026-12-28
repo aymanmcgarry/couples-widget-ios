@@ -10,15 +10,27 @@ func pretendStore() throws -> SKTestSession {
     return try SKTestSession(configurationFileNamed: "Plus")
 }
 
+/// The test store as new, with prices and nothing bought. Without it, prices only load when an earlier test left a store behind.
+@discardableResult
+func freshStore() throws -> SKTestSession {
+    let shop = try pretendStore()
+    shop.resetToDefaultState()
+    shop.clearTransactions()
+    return shop
+}
+
 /// What every screen test needs. The texts are given in English; ArabicTests looks up the Arabic ones.
 class ScreenTests: XCTestCase {
     var app: XCUIApplication!
     var problems: [String] = []
+    /// What each photographed screen said. See ScreenWords.swift.
+    var seenScreens: [String: [String]] = [:]
 
     override func setUp() {
         continueAfterFailure = false
         app = XCUIApplication()
         problems = []
+        seenScreens = [:]
         if checksAccess { executionTimeAllowance = 600 }
     }
 
@@ -33,6 +45,7 @@ class ScreenTests: XCTestCase {
     }
 
     override func tearDown() {
+        keepSeenScreens()
         guard !problems.isEmpty else { return }
         let note = XCTAttachment(string: problems.joined(separator: "\n"))
         note.name = "problems " + name.filter(\.isLetter)
@@ -48,7 +61,8 @@ class ScreenTests: XCTestCase {
     func words(_ text: String) -> String { text }
 
     func start(_ scene: String, _ more: [String] = []) {
-        app.launchArguments = ["-demo", scene] + more
+        // Notifications are on unless a test says otherwise. Whether iOS was already asked depends on the tests that ran before.
+        app.launchArguments = ["-demo", scene] + (more.contains("-demoAlerts") ? [] : ["-demoAlerts", "YES"]) + more
         app.launch()
     }
 
@@ -69,10 +83,11 @@ class ScreenTests: XCTestCase {
         guard let picture else { return }
         Thread.sleep(forTimeInterval: 0.7)
         let shot = XCTAttachment(screenshot: app.screenshot())
-        shot.name = picture
+        shot.name = (self is ArabicTests ? "ar " : "") + picture
         shot.lifetime = .keepAlways
         add(shot)
         look(at: picture)
+        compare(picture)
     }
 
     /// Checks a screen that was just photographed.

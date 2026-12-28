@@ -52,7 +52,7 @@ struct AlbumView: View {
         Group {
             if photo.check == .covered || photo.check == .waiting { CoveredPhoto(id: photo.id, compact: true) } else {
                 PhotoImage(id: photo.id, small: true)
-                    .overlay(alignment: .bottom) { PhotoWords(words: photo.fromMe ? String(localized: "You") : photo.name, detail: words.stamp(photo.sentAt, zone: photo.zone), size: 16, frame: photo.frame) }
+                    .overlay(alignment: .bottom) { PhotoWords(words: photo.fromMe ? String(localized: "You") : photo.name, detail: words.stamp(photo.sentAt, zone: TimeZone.current.identifier), size: 16, frame: photo.frame) }
                     .overlay { FrameView(photo.frame) }
                     .overlay(alignment: .topTrailing) { if photo.heartedAt != nil { HeartBadge().padding(12) } }
             }
@@ -206,7 +206,7 @@ struct PhotoView: View {
     }
 
     private var deleteNote: String {
-        photo.space == model.state.couple?.space && model.state.couple?.stage != .ended
+        model.state.isOnBothPhones(photo)
             ? String(localized: "It comes off both phones, unless one of you already saved it to Photos.")
             : String(localized: "It comes off this \(UIDevice.current.model), unless you already saved it to Photos.")
     }

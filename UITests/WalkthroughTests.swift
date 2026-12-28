@@ -3,6 +3,20 @@ import XCTest
 
 /// Walks every screen with the pretend iCloud and keeps a picture of each. ArabicTests runs all of these again in Arabic.
 class WalkthroughTests: ScreenTests {
+    func testANewName() {
+        start("together")
+        tap("Settings")
+        tap("Your name")
+        let field = app.alerts.textFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 12) + "Sam")
+        see("Your person sees this", "25d Your name")
+        XCTAssertEqual(field.value as? String, "Sam")
+        answer("Save")
+        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@ AND label CONTAINS %@", words("Your name"), "Sam")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 10), "Settings should show the new name")
+    }
+
     func testStartAndInvite() {
         start("new")
         see("Far apart", "01 First open")
@@ -64,7 +78,7 @@ class WalkthroughTests: ScreenTests {
     }
 
     func testJoin() {
-        start("invited")
+        start("invited", ["-demoAlerts", "NO"])
         see("Leo sent you a photo")
         type("Maya", into: "Your first name")
         see("Leo sent you a photo", "10 Say yes")
@@ -257,12 +271,16 @@ class WalkthroughTests: ScreenTests {
         type("Maya", into: "Your first name")
         tap("Join Leo")
         see("already used", "34 Used link")
+        app.terminate()
+        start("waiting", ["-demoAlerts", "NO"])
+        see("Tell me when they join")
+        tap("Settings")
+        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@ AND label ENDSWITH %@", words("Notifications"), words("Off"))).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 10), "Notifications should say Off")
     }
 
     func testPlusUnlocksEverything() throws {
-        let shop = try pretendStore()
-        shop.resetToDefaultState()
-        shop.clearTransactions()
+        let shop = try freshStore()
         shop.disableDialogs = true
         // Otherwise every test after this one starts with Plus.
         addTeardownBlock { shop.clearTransactions() }
@@ -285,9 +303,7 @@ class WalkthroughTests: ScreenTests {
     /// Someone who subscribes while trying the example has Plus when they start for real, without reopening the app.
     func testPlusBoughtInTheExampleStaysOn() throws {
         executionTimeAllowance = 300
-        let shop = try pretendStore()
-        shop.resetToDefaultState()
-        shop.clearTransactions()
+        let shop = try freshStore()
         shop.disableDialogs = true
         // Otherwise every test after this one starts with Plus.
         addTeardownBlock { shop.clearTransactions() }
@@ -315,7 +331,9 @@ class WalkthroughTests: ScreenTests {
 
     // MARK: Odd situations
 
-    func testLargestText() {
+    func testLargestText() throws {
+        let shop = try freshStore()
+        defer { shop.clearTransactions() }
         checksAccess = false
         let large = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         start("new", large)
@@ -425,7 +443,9 @@ class WalkthroughTests: ScreenTests {
         XCTAssertFalse(app.buttons.matching(begins("Subscribe for")).firstMatch.exists)
     }
 
-    func testFramesAndIdeas() {
+    func testFramesAndIdeas() throws {
+        let shop = try freshStore()
+        defer { shop.clearTransactions() }
         start("plus")
         see("Show Maya your day", "P3 Main with a frame")
         tap("All photos")
@@ -455,9 +475,7 @@ class WalkthroughTests: ScreenTests {
     /// The offer opens by itself once ever: after the first photo sent back, never before and never again.
     func testOfferOpensOnceByItself() throws {
         executionTimeAllowance = 360
-        let shop = try pretendStore()
-        shop.resetToDefaultState()
-        shop.clearTransactions()
+        let shop = try freshStore()
         let offer = app.buttons.matching(begins("Subscribe for")).firstMatch
         start("answer", ["-demoKeep", "YES"])
         see("Show Maya your day")
@@ -486,9 +504,7 @@ class WalkthroughTests: ScreenTests {
     }
 
     func testCancelledPurchaseIsCalm() async throws {
-        let shop = try pretendStore()
-        shop.resetToDefaultState()
-        shop.clearTransactions()
+        let shop = try freshStore()
         try await shop.setSimulatedError(.generic(.userCancelled), forAPI: .purchase)
         await MainActor.run {
             start("many")

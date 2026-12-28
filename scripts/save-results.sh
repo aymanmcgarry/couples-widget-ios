@@ -13,7 +13,7 @@ import json, os, re, subprocess
 for test in json.load(open("shots/manifest.json")):
     for shot in test["attachments"]:
         name = re.sub(r"_\d+_[0-9A-F-]{36}(\.\w+)$", r"\1", shot["suggestedHumanReadableName"])
-        if name.endswith(".txt"):
+        if name.endswith((".txt", ".json")):
             os.replace(f"shots/{shot['exportedFileName']}", "out/" + name)
         elif name.startswith("Store "):
             os.replace(f"shots/{shot['exportedFileName']}", "out/" + name)

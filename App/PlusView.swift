@@ -60,12 +60,12 @@ struct PlusView: View {
                     }
                 }
                 .padding(.top, 6)
-                Button(subscribe) { Task { await buy() } }
+                Button(plan.button(price ?? "")) { Task { await buy() } }
                     .buttonStyle(BigButton())
                     .disabled(model.plus.isBuying)
                     .padding(.top, 12)
             }
-            Text(note ?? renewal)
+            Text(note ?? price.map(plan.renewal) ?? String(localized: "One payment covers both people."))
                 .font(.sans(14, .footnote, bold: false))
                 .foregroundStyle(note == nil ? Color.inkSoft : Color.stop)
                 .multilineTextAlignment(.center)
@@ -97,7 +97,7 @@ struct PlusView: View {
                 Button { plan = option } label: {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(product.displayPrice).font(.sans(24, .title2))
-                        Text(option == .yearly ? "a year, for both" : "a month, for both").font(.sans(15, .callout, bold: false))
+                        Text(option.period).font(.sans(15, .callout, bold: false))
                     }
                     .foregroundStyle(Color.ink)
                     .fixedSize(horizontal: !textSize.isAccessibilitySize, vertical: true)
@@ -113,17 +113,8 @@ struct PlusView: View {
         }
     }
 
-    private var subscribe: String {
-        let price = model.plus.products[plan]?.displayPrice ?? ""
-        return plan == .yearly ? String(localized: "Subscribe for \(price) a year") : String(localized: "Subscribe for \(price) a month")
-    }
-
-    private var renewal: String {
-        guard let product = model.plus.products[.yearly] else { return String(localized: "One payment covers both people.") }
-        return plan == .yearly
-            ? String(localized: "\(product.displayPrice) every year until you cancel in your Apple subscriptions. One payment covers both people.")
-            : String(localized: "\(product.displayPrice) every month until you cancel in your Apple subscriptions. One payment covers both people.")
-    }
+    /// The price of the chosen plan, never of the other one.
+    private var price: String? { model.plus.products[plan]?.displayPrice }
 
     private func benefit(_ text: LocalizedStringResource) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
@@ -135,7 +126,7 @@ struct PlusView: View {
 
     private func buy() async {
         note = nil
-        switch await model.plus.buy(plan) {
+        switch await model.plus.buy(.yearly) {
         case .bought, .cancelled: break
         case .waiting: note = String(localized: "This purchase is waiting for approval. Plus turns on as soon as it’s approved.")
         case .failed: note = String(localized: "The purchase didn’t go through. You weren’t charged.")
