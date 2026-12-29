@@ -27,16 +27,18 @@ struct SmallPicture {
         return copy.withUnsafeMutableBytes { Self.page($0.baseAddress)?.makeImage() }.flatMap { UIImage(cgImage: $0).pngData() }
     }
 
-    /// Nothing if the two look the same. Otherwise how many of the dots differ clearly, and where. `end` is where the keyboard starts, which iOS draws light or dark as it likes.
+    /// Nothing if the two look the same. Otherwise how many of the dots differ, and where: more than 5 clearly, or more than 10 a little, which is what another color of a small text does. `end` is where the keyboard starts, which iOS draws light or dark as it likes.
     func change(from before: SmallPicture, end: CGFloat) -> String? {
-        var rows: [Int] = [], columns: [Int] = []
+        var rows: [Int] = [], columns: [Int] = [], clear = 0
         for y in Self.top..<max(Self.top, min(Self.height, Int(end / 6) - 2)) {
             for x in 0..<Self.width {
                 let dot = (y * Self.width + x) * 4
-                if (0..<3).contains(where: { abs(Int(colors[dot + $0]) - Int(before.colors[dot + $0])) > 40 }) { rows.append(y); columns.append(x) }
+                let change = (0..<3).map { abs(Int(colors[dot + $0]) - Int(before.colors[dot + $0])) }.max() ?? 0
+                if change > 40 { clear += 1 }
+                if change > 25 { rows.append(y); columns.append(x) }
             }
         }
-        guard rows.count > 5, let top = rows.min(), let bottom = rows.max(), let left = columns.min(), let right = columns.max() else { return nil }
+        guard clear > 5 || rows.count > 10, let top = rows.min(), let bottom = rows.max(), let left = columns.min(), let right = columns.max() else { return nil }
         return "\(rows.count) dots, from \(left * 6), \(top * 6) to \(right * 6 + 6), \(bottom * 6 + 6)"
     }
 }
