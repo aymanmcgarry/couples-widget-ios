@@ -253,18 +253,20 @@ def xcodebuild(minutes, *rest):
 
 
 def main():
+    end = time.time() + 5.4 * 3600  # GitHub stops the Mac at 5 hours 50 minutes, and then the results are gone.
     part, of = map(int, (sys.argv[2] if len(sys.argv) > 2 else "1/1").split("/"))
     mine = list(enumerate(BREAKS, 1))[part - 1::of]
     # A test that fails on the unbroken code says nothing about a break.
     failed, log = xcodebuild(10, "build-for-testing")
     if failed: sys.exit("The unbroken code does not build.\n" + log[-3000:])
     broken = set()
-    for test in sorted({test for *_, test in mine}):
+    for test in sorted({entry[-1] for _, entry in mine}):
         if xcodebuild(8, f"-only-testing:{test}", "test-without-building")[0] and xcodebuild(8, f"-only-testing:{test}", "test-without-building")[0]:
             broken.add(test)
             print(f"FAILS ANYWAY {test}", flush=True)
     counts = {"FAILS ANYWAY": 0, "NOTICED": 0, "MISSED": 0, "DOES NOT BUILD": 0}
     for number, (path, was, now, test) in mine:
+        if time.time() > end: sys.exit(f"Out of time before number {number}. {counts}")
         if test in broken:
             counts["FAILS ANYWAY"] += 1
             continue

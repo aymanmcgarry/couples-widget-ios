@@ -58,8 +58,8 @@ print(next((d["udid"] for k, v in json.load(sys.stdin)["devices"].items() if k.e
   xcrun simctl spawn "$phone" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
   if [ "$WHAT" = breaks ]; then
     # ONLY holds the part, such as 1/3.
-    timeout 19500 python3 scripts/break_screens.py "$phone" "${ONLY:-1/1}" | tee results/breaks.txt
-    exit 0
+    python3 scripts/break_screens.py "$phone" "${ONLY:-1/1}" 2>&1 | tee results/breaks.txt
+    exit "${PIPESTATUS[0]}"
   fi
   # A full battery and signal, for the store pictures. The clock stays real, because the app shows the time too.
   xcrun simctl status_bar "$phone" override --dataNetwork wifi --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
