@@ -221,6 +221,7 @@ class WalkthroughTests: ScreenTests {
         see("This may be sensitive", "27 Covered photo")
         tap("Show it")
         see("miss you")
+        inFront("Save to Photos")
     }
 
     func testSettingsStopAndBlock() {
@@ -408,7 +409,7 @@ class WalkthroughTests: ScreenTests {
         XCTAssertEqual(app.textFields[words("Up to 30 letters")].value as? String, "half written")
         tap("Back")
         tap("Close")
-        see("Far apart")
+        inFront("Take the first photo")
     }
 
     /// Three hundred taps in random places, the same ones each time. Nothing may crash or get stuck.
@@ -469,7 +470,7 @@ class WalkthroughTests: ScreenTests {
         Thread.sleep(forTimeInterval: 1.5) // The keyboard has to be gone, and the page has to fill its place.
         see("New each month", "P7 Offer from a frame")
         tap("Close")
-        see("A few words?")
+        inFront("Send to Maya")
     }
 
     /// The offer opens by itself once ever: after the first photo sent back, never before and never again.

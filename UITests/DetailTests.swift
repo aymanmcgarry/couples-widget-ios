@@ -27,6 +27,12 @@ final class DetailTests: ScreenTests {
         XCTFail("The photo can’t be tapped", file: file, line: line)
     }
 
+    /// Apple may ask for the account before it looks for purchases. A simulator has none.
+    private func skipSignIn() {
+        let question = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
+        if question.waitForExistence(timeout: 4) { question.buttons.firstMatch.tap() }
+    }
+
     private func gone(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
         let element = app.descendants(matching: .any).matching(has(text)).firstMatch
         XCTAssertTrue(element.waitForNonExistence(timeout: 5), "“\(text)” is still there", file: file, line: line)
@@ -50,7 +56,7 @@ final class DetailTests: ScreenTests {
         tap("Flash off")
         see("Flash on", "C1b Flash on")
         tap("Close")
-        see("Show Maya your day")
+        inFront("Show Maya your day")
     }
 
     func testADrawingIsSent() {
@@ -79,6 +85,24 @@ final class DetailTests: ScreenTests {
         see("To Maya", "C3 Back at the camera")
         tap("Take photo")
         see("A few words?", "C3b Another photo")
+        tap("Send to Maya")
+        tap("All photos")
+        see("You and Maya", "C3c The other photo in the album")
+    }
+
+    /// Closing the app right after taking a photo, before writing anything.
+    func testAPhotoWithoutWordsIsKept() {
+        start("together", ["-demoKeep", "YES"])
+        tap("Show Maya your day")
+        tap("Take photo")
+        inFront("Send to Maya")
+        app.terminate()
+        start("together", ["-demoKeep", "YES"])
+        tap("Show Maya your day")
+        inFront("Send to Maya")
+        tap("Back")
+        tap("Close")
+        inFront("Show Maya your day")
     }
 
     func testAFrameIsSent() {
@@ -165,7 +189,7 @@ final class DetailTests: ScreenTests {
         tap("Back")
         see("The camera")
         tap("Close")
-        see("Far apart")
+        inFront("Take the first photo")
     }
 
     /// From Apple's own picker, which shows the simulator's sample photos.
@@ -293,6 +317,7 @@ final class DetailTests: ScreenTests {
         try freshStore().disableDialogs = true
         openOffer()
         tapTop("Restore")
+        skipSignIn()
         see("No Plus purchase was found", "B4 Nothing to restore")
         tap("Privacy")
         see("Where your photos go")
@@ -302,6 +327,7 @@ final class DetailTests: ScreenTests {
         tapTop("Close")
         tapTop("Close")
         tap("Restore purchase")
+        skipSignIn()
         see("No Plus purchase was found")
         answer("OK")
         tap("New each month")

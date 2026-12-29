@@ -107,6 +107,16 @@ class ScreenTests: XCTestCase {
     /// Slow, so only when asked for. Off for runs in other languages and text sizes, which are for the pictures.
     var checksAccess = ProcessInfo.processInfo.environment["AUDIT"] == "1"
 
+    /// The screen with this button is in front again. A text alone proves nothing: it is also there while another screen covers it.
+    func inFront(_ label: String, file: StaticString = #filePath, line: UInt = #line) {
+        let buttons = app.buttons.matching(begins(label))
+        for _ in 0..<20 {
+            if buttons.allElementsBoundByIndex.contains(where: \.isHittable) { return }
+            Thread.sleep(forTimeInterval: 0.3)
+        }
+        XCTFail("The screen with “\(label)” is still covered", file: file, line: line)
+    }
+
     func tap(_ label: String, file: StaticString = #filePath, line: UInt = #line) {
         let button = app.buttons.matching(begins(label)).firstMatch
         XCTAssertTrue(button.waitForExistence(timeout: 10), "No button “\(label)”", file: file, line: line)

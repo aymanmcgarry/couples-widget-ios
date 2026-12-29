@@ -73,7 +73,7 @@ struct ComposeView: View {
                     .allowsHitTesting(false)
                 }
                 // Inside the white edge, which would cover half of it.
-                .overlay { FrameView(frame).padding(5).allowsHitTesting(false) }
+                .overlay { FrameView(frame).padding(5) }
                 .clipShape(PhotoShape())
                 .overlay { PhotoShape().strokeBorder(.white, lineWidth: 6) }
                 .aspectRatio(0.83, contentMode: .fit)

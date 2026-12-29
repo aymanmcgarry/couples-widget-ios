@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Breaks one line of a screen at a time and runs the test that should notice. For a Mac; Core/ has break_lines.py.
 
-    python3 scripts/break_screens.py PHONE [PART/OF]     PHONE is a simulator's id
+    python3 scripts/break_screens.py PHONE [PART/OF or NUMBERS]     PHONE is a simulator's id
 
 Every line of the five main screen files is here once, except what a simulator can't show: the real camera, its flash and
 its other side, the pages that open in other apps, and whether Photos got the large copy. Run the tests on the unbroken code first.
@@ -20,7 +20,7 @@ BREAKS = [
     (COMPOSE, "                frame = \"\"\n", "", D + "AnotherPhotoStartsClean"),
     (COMPOSE, "                data = small\n", "                data = data ?? small\n", D + "AnotherPhotoStartsClean"),
     (COMPOSE, "                picture = image\n                strokes", "                picture = picture ?? UIImage()\n                strokes", D + "ADrawingIsSent"),
-    (COMPOSE, "model.store.saveDraft(small, words: words)", "_ = 0", W + "TappingSendTwiceSendsOnce"),
+    (COMPOSE, "model.store.saveDraft(small, words: words)", "_ = 0", D + "APhotoWithoutWordsIsKept"),
     (COMPOSE, ".onAppear(perform: resume)", "", D + "AnUnfinishedPhotoComesBackWhole"),
     (COMPOSE, "model.store.saveDraft(data, words: new)", "_ = data", W + "ClosingTheAppKeepsAnUnfinishedPhoto"),
     (COMPOSE, "if name.isEmpty { name = model.state.myName }", "name = \"\"", D + "TheFirstPhotoAndTheName"),
@@ -33,8 +33,8 @@ BREAKS = [
     (COMPOSE, ".clock(in: TimeZone.current.identifier), size", ".clock(in: \"Europe/Madrid\"), size", W + "SendAnother"),
     (COMPOSE, "min(21, photo.size.width * 0.11)", "44", W + "SendAnother"),
     (COMPOSE, "photo.size.width * 0.11), frame: frame)", "photo.size.width * 0.11))", W + "FramesAndIdeas"),
-    (COMPOSE, ".overlay { FrameView(frame).padding(5).allowsHitTesting(false) }", "", W + "FramesAndIdeas"),
-    (COMPOSE, ".overlay { FrameView(frame).padding(5).allowsHitTesting(false) }", ".overlay { FrameView(frame).padding(5) }", D + "AFrameIsSent"),
+    (COMPOSE, ".overlay { FrameView(frame).padding(5) }", "", W + "FramesAndIdeas"),
+    (COMPOSE, "FrameView(frame).padding(5)", "FrameView(frame)", W + "FramesAndIdeas"),
     (COMPOSE, ".clipShape(PhotoShape())", "", W + "SendAnother"),
     (COMPOSE, ".overlay { PhotoShape().strokeBorder(.white, lineWidth: 6) }", "", W + "SendAnother"),
     (COMPOSE, ".aspectRatio(0.83, contentMode: .fit)", ".aspectRatio(1.3, contentMode: .fit)", W + "SendAnother"),
@@ -132,7 +132,7 @@ BREAKS = [
     (ALBUM, "Button { opened = photo }", "Button {}", D + "PhotosInTheAlbum"),
     (ALBUM, "if older > 0 {", "if older > 1 {", D + "OneOlderPhoto"),
     (ALBUM, "if older > 0 {", "if older >= 0 {", D + "OneOlderPhoto"),
-    (ALBUM, "PhotoView(photo: $0) }", "PhotoView(photo: model.state.photos[0]) }", D + "PhotosInTheAlbum"),
+    (ALBUM, "PhotoView(photo: $0) }", "PhotoView(photo: model.state.photos.first ?? $0) }", D + "PhotosInTheAlbum"),
     (ALBUM, "if photo.check == .covered || photo.check == .waiting { CoveredPhoto(id: photo.id, compact: true) }", "if photo.check == .waiting { CoveredPhoto(id: photo.id, compact: true) }", D + "CoveredPhotos"),
     (ALBUM, "photo.fromMe ? String(localized: \"You\") : photo.name", "photo.name", D + "PhotosInTheAlbum"),
     (ALBUM, "words.stamp(photo.sentAt, zone: photo.zone)", "words.stamp(photo.sentAt, zone: TimeZone.current.identifier)", W + "MainAndPhotos"),
@@ -242,9 +242,9 @@ BREAKS = [
 ]
 
 
-def xcodebuild(minutes, *rest):
+def xcodebuild(minutes, *rest, quiet=True):
     command = ["xcodebuild", "-project", "Sill.xcodeproj", "-scheme", "Sill", "-derivedDataPath", "build", "-destination", f"platform=iOS Simulator,id={sys.argv[1]}",
-               "CODE_SIGNING_ALLOWED=NO", "-quiet", *rest]
+               "CODE_SIGNING_ALLOWED=NO", *(["-quiet"] if quiet else []), *rest]
     try:
         run = subprocess.run(command, capture_output=True, text=True, timeout=minutes * 60)
         return run.returncode, run.stdout + run.stderr
@@ -254,8 +254,12 @@ def xcodebuild(minutes, *rest):
 
 def main():
     end = time.time() + 5.4 * 3600  # GitHub stops the Mac at 5 hours 50 minutes, and then the results are gone.
-    part, of = map(int, (sys.argv[2] if len(sys.argv) > 2 else "1/1").split("/"))
-    mine = list(enumerate(BREAKS, 1))[part - 1::of]
+    asked = sys.argv[2] if len(sys.argv) > 2 else "1/1"
+    if "/" in asked:
+        part, of = map(int, asked.split("/"))
+        mine = list(enumerate(BREAKS, 1))[part - 1::of]
+    else:
+        mine = [(int(number), BREAKS[int(number) - 1]) for number in asked.replace(",", " ").split()]
     # A test that fails on the unbroken code says nothing about a break.
     failed, log = xcodebuild(10, "build-for-testing")
     if failed: sys.exit("The unbroken code does not build.\n" + log[-3000:])
@@ -276,7 +280,7 @@ def main():
             failed, log = xcodebuild(10, "build-for-testing")
             if failed: result = "DOES NOT BUILD"
             else:
-                failed, log = xcodebuild(8, f"-only-testing:{test}", "test-without-building")
+                failed, log = xcodebuild(8, f"-only-testing:{test}", "test-without-building", quiet=False)
                 result = "NOTICED" if failed else "MISSED"
         finally:
             open(path, "w", encoding="utf-8").write(original)
