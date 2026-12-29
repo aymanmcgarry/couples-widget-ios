@@ -1,6 +1,7 @@
 #!/bin/bash
 # Puts the short logs and the screen pictures on a branch named after the device.
 BRANCH=check-$(echo "${DEVICE:-iphone}-$OS" | tr 'A-Z .' 'a-z--' | tr -cd 'a-z0-9-')
+[ "$WHAT" = breaks ] && BRANCH=$BRANCH-breaks
 mkdir -p out
 cp results/*.txt results/*.png out/ 2>/dev/null
 tail -c 60000 results/*.log > out/last-lines.txt 2>/dev/null

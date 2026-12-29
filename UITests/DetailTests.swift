@@ -97,8 +97,8 @@ final class DetailTests: ScreenTests {
         tap("Take photo")
         inFront("Send to Maya")
         app.terminate()
+        // The photo is back by itself.
         start("together", ["-demoKeep", "YES"])
-        tap("Show Maya your day")
         inFront("Send to Maya")
         tap("Back")
         tap("Close")
@@ -326,7 +326,7 @@ final class DetailTests: ScreenTests {
         tapTop("Restore")
         skipSignIn()
         see("No Plus purchase was found", "B4 Nothing to restore")
-        tap("Privacy")
+        tapTop("Privacy")
         see("Where your photos go")
         tapTop("Close")
         tap("See the newest frame and ideas")

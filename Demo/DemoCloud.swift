@@ -46,6 +46,7 @@ final class DemoCloud: Cloud, PhotoChecker, @unchecked Sendable {
         state.couple = Couple(space: "demo", spaceOwner: "me", side: .host, stage: isWaiting ? .inviting : scene == "ended" ? .ended : .together,
                               me: Person(name: "Leo", zone: here), partner: isWaiting ? nil : Person(name: partner, zone: there), partnerID: "maya-id",
                               inviteURL: URL(string: "https://www.icloud.com/share/demo"))
+        state.myName = "Leo"
         state.hasSeenWidgetGuide = true
         // "answer" is the moment before the first reply: her photo is here, and nothing has been sent back.
         state.hasSeenOffer = scene != "answer"
