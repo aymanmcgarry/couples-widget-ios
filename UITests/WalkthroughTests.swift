@@ -222,6 +222,7 @@ class WalkthroughTests: ScreenTests {
         tap("Show it")
         see("miss you")
         inFront("Save to Photos")
+        inFront("Send a heart")
     }
 
     func testSettingsStopAndBlock() {
@@ -266,7 +267,7 @@ class WalkthroughTests: ScreenTests {
         tap("Take the first photo")
         see("iOS asks you next", "31b Before the camera question")
         tap("Continue")
-        see("First photo")
+        inFront("Take photo")
         app.terminate()
         start("usedLink")
         type("Maya", into: "Your first name")

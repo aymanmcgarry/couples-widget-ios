@@ -123,7 +123,7 @@ BREAKS = [
     # AlbumViews: all photos, one photo
     (ALBUM, "state.openPhotos(at: AppClock.now), older", "state.photos, older", W + "MainAndPhotos"),
     (ALBUM, "Button { dismiss() } label: { Image(systemName: \"chevron.backward\")", "Button {} label: { Image(systemName: \"chevron.backward\")", W + "MainAndPhotos"),
-    (ALBUM, "state.couple?.partner == nil ? \"Your photos\"", "state.couple?.partner != nil ? \"Your photos\"", D + "PhotosInTheAlbum"),
+    (ALBUM, "state.couple?.partner == nil ? \"Your photos\"", "state.couple?.partner != nil ? \"Your photos\"", W + "MainAndPhotos"),
     (ALBUM, "if !state.photos.isEmpty {\n", "if state.photos.isEmpty {\n", D + "PhotosInTheAlbum"),
     (ALBUM, "Button { isManaging = true }", "Button {}", D + "PhotosInTheAlbum"),
     (ALBUM, "if !pairs.isEmpty { HourPairRow(pairs: pairs) { openedPair = $0 } }", "", W + "SameHour"),

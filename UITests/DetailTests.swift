@@ -138,16 +138,17 @@ final class DetailTests: ScreenTests {
         start("plus", ["-demoKeep", "YES"])
         tap("Show Maya your day")
         tap("Take photo")
+        // The drawing comes after the words, because writing saves everything once more.
+        type("half written", into: "Up to 30 letters")
         draw("Blue")
         tap("Photo frame")
         tap("First light")
-        type("half written", into: "Up to 30 letters")
         app.terminate()
         start("plus", ["-demoKeep", "YES"])
         see("A few words?", "C6 The unfinished photo is back")
         tap("Back")
         tap("Close")
-        see("Show Maya your day")
+        inFront("Show Maya your day")
         app.terminate()
         start("plus", ["-demoKeep", "YES"])
         see("Show Maya your day")
@@ -179,6 +180,12 @@ final class DetailTests: ScreenTests {
         see("Far apart", "C8 Starting again")
         tap("See our photos")
         see("Your photos", "C8b Photos without a partner")
+        tap("Back")
+        tap("Take the first photo")
+        tap("Take photo")
+        tap("Next")
+        XCTAssertTrue(app.textFields["Your first name"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.textFields["Your first name"].value as? String, "Leo")
     }
 
     func testWithoutACamera() {
@@ -532,7 +539,12 @@ final class DetailTests: ScreenTests {
             }
             return false
         }
-        // Every second photo is ours, so 18 hold 9 of them.
+        // Every second photo is ours, so 20 hold 10 of them. Only sending one brings the question, not closing the camera.
+        start("together", ["-demoCount", "20", "-askedForRatingAt", "0"])
+        tap("Show Maya your day")
+        tap("Close")
+        XCTAssertFalse(asked(), "asked after closing the camera")
+        app.terminate()
         start("together", ["-demoCount", "18", "-askedForRatingAt", "0"])
         tap("Show Maya your day")
         tap("Close")
@@ -587,6 +599,7 @@ final class DetailTests: ScreenTests {
         tap("Send feedback")
         see("Email us")
         tapTop("Close")
+        XCTAssertTrue(app.buttons.matching(begins("Blocked people, 1")).firstMatch.exists)
         tap("Blocked people")
         see("Unblocking doesn’t start sharing again", "S4 Blocked people")
         tap("Unblock")
