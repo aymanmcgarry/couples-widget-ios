@@ -1,0 +1,17 @@
+NOTICED 223 App/SettingsView.swift by DetailTests/testCancellingAlwaysOpensAPage (160 s)
+  was '{ model.plus.manage() }'
+  now '{}'
+  -[SillUITests.DetailTests testCancellingAlwaysOpensAPage] : XCTAssertTrue failed - the second press opens the browser
+NOTICED 224 App/PlusView.swift by DetailTests/testCancellingAlwaysOpensAPage (164 s)
+  was '{ model.plus.manage() }'
+  now '{}'
+  -[SillUITests.DetailTests testCancellingAlwaysOpensAPage] : XCTAssertTrue failed - iOS can’t show the page, so the browser opens at once
+NOTICED 225 App/PlusStore.swift by DetailTests/testCancellingAlwaysOpensAPage (143 s)
+  was '> 3 { UIApplication.shared.open(AppInfo.applePlans) }'
+  now '> 3 {}'
+  -[SillUITests.DetailTests testCancellingAlwaysOpensAPage] : XCTAssertTrue failed - the second press opens the browser
+NOTICED 226 App/PlusStore.swift by DetailTests/testCancellingAlwaysOpensAPage (143 s)
+  was 'await UIApplication.shared.open(AppInfo.applePlans)'
+  now ''
+  -[SillUITests.DetailTests testCancellingAlwaysOpensAPage] : XCTAssertTrue failed - iOS can’t show the page, so the browser opens at once
+{'FAILS ANYWAY': 0, 'NOTICED': 4, 'MISSED': 0, 'DOES NOT BUILD': 0}
