@@ -397,10 +397,15 @@ final class DetailTests: ScreenTests {
         _ = try freshStore()
         let offer = app.buttons.matching(begins("Subscribe for")).firstMatch
         start("answer")
+        let settings = app.buttons["Settings"].firstMatch
+        XCTAssertTrue(settings.waitForExistence(timeout: 10))
+        // The offer comes after two seconds. Looking for the button again would take too long on a slow simulator.
+        let place = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: settings.frame.midX, dy: settings.frame.midY))
         tap("Show Maya your day")
         tap("Take photo")
         tap("Send to Maya")
-        tap("Settings")
+        Thread.sleep(forTimeInterval: 0.6)
+        place.tap()
         see("Your name")
         tapTop("Close")
         tap("Show Maya your day")
@@ -495,7 +500,7 @@ final class DetailTests: ScreenTests {
         tapPhoto(has("Maya,"))
         see("From Maya")
         tap("Delete")
-        see("It comes off this iPhone")
+        see("It comes off this \(UIDevice.current.model)")
         answer("Delete")
         see("You and Maya", "P12 One photo less")
     }
