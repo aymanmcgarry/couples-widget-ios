@@ -8,7 +8,7 @@ its other side, the pages that open in other apps, and whether Photos got the la
 """
 import subprocess, sys, time
 
-COMPOSE, PLUS, ALBUM, MAIN, SETTINGS = ("App/%s.swift" % name for name in ("ComposeView", "PlusView", "AlbumViews", "MainView", "SettingsView"))
+COMPOSE, PLUS, ALBUM, MAIN, SETTINGS, STORE = ("App/%s.swift" % name for name in ("ComposeView", "PlusView", "AlbumViews", "MainView", "SettingsView", "PlusStore"))
 D, W, S = "SillUITests/DetailTests/test", "SillUITests/WalkthroughTests/test", "SillUITests/StoreTests/test"
 
 BREAKS = [
@@ -239,6 +239,11 @@ BREAKS = [
     (SETTINGS, "Faces(me: $0, partner: state.faces.partner)", "Faces(me: state.faces.me, partner: $0)", D + "SettingsDetails"),
     (SETTINGS, "Faces(me: state.faces.me, partner: $0)", "Faces(me: $0, partner: state.faces.partner)", D + "SettingsDetails"),
     (SETTINGS, "FaceToFace(left: halves.left.missing(false), right: halves.right.missing(false), fill: 0.84)", "FaceToFace(left: halves.right.missing(false), right: halves.left.missing(false), fill: 0.84)", D + "SettingsDetails"),
+    # The page to cancel the plan
+    (SETTINGS, "{ model.plus.manage() }", "{}", D + "CancellingAlwaysOpensAPage"),
+    (PLUS, "{ model.plus.manage() }", "{}", D + "CancellingAlwaysOpensAPage"),
+    (STORE, "> 3 { UIApplication.shared.open(AppInfo.applePlans) }", "> 3 {}", D + "CancellingAlwaysOpensAPage"),
+    (STORE, "                await UIApplication.shared.open(AppInfo.applePlans)\n", "", D + "CancellingAlwaysOpensAPage"),
 ]
 
 

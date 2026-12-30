@@ -14,6 +14,8 @@ enum AppInfo {
     static let storePage = "[App Store link]"
 
     static let appleTerms = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
+    /// Where Apple lists and cancels subscriptions.
+    static let applePlans = URL(string: "https://apps.apple.com/account/subscriptions")!
 
     static func isFilledIn(_ value: String) -> Bool { !value.hasPrefix("[") }
 }

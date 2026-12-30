@@ -13,7 +13,6 @@ struct SettingsView: View {
     @State private var isRenaming = false
     @State private var name = ""
     @State private var restoreNote: String?
-    @State private var isManaging = false
 
     var body: some View {
         let state = model.state
@@ -46,7 +45,7 @@ struct SettingsView: View {
                             .overlay(alignment: .bottom) { Color.line.frame(height: 1) }
                     }
                     row("How to add the widget") { page = .widget }
-                    if state.myPlusUntil != nil { row("Manage subscription") { isManaging = true } }
+                    if state.myPlusUntil != nil { row("Manage subscription") { model.plus.manage() } }
                     row("Restore purchase") {
                         Task { restoreNote = await model.plus.restore() ? String(localized: "Plus is on.") : String(localized: "No Plus purchase was found for this Apple account.") }
                     }
@@ -69,7 +68,6 @@ struct SettingsView: View {
         }
         .background(.white)
         .preferredColorScheme(.light)
-        .manageSubscriptionsSheet(isPresented: $isManaging)
         .fullScreenCover(item: Binding(get: { page.flatMap { [.plus, .widget].contains($0) ? $0 : nil } }, set: { page = $0 })) { page in
             if page == .plus { PlusView() } else { WidgetGuideView() }
         }

@@ -258,8 +258,8 @@ final class DetailTests: ScreenTests {
 
     // MARK: Buying
 
-    private func openOffer(_ scene: String = "together") {
-        start(scene)
+    private func openOffer(_ scene: String = "together", _ more: [String] = []) {
+        start(scene, more)
         tap("Settings")
         tap("Plus")
         XCTAssertTrue(app.buttons.matching(begins("Subscribe for")).firstMatch.waitForExistence(timeout: 15))
@@ -378,6 +378,34 @@ final class DetailTests: ScreenTests {
         tapTop("Close")
         tap("Settings")
         XCTAssertNotEqual(app.switches["Replay old photos"].firstMatch.value as? String, before, "the switch wasn’t remembered")
+    }
+
+    /// Apple's page to cancel the plan doesn't come, or iOS says that it can't show it. Then the same page opens in the browser.
+    func testCancellingAlwaysOpensAPage() throws {
+        executionTimeAllowance = 300
+        let shop = try freshStore()
+        shop.disableDialogs = true
+        addTeardownBlock { shop.clearTransactions() }
+        let browser = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        openOffer("together", ["-planPage", "stays"])
+        tap("Subscribe for")
+        see("On for you")
+        tap("Done")
+        see("Both of you")
+        tap("Manage subscription")
+        XCTAssertFalse(browser.wait(for: .runningForeground, timeout: 8), "the first press should wait for Apple’s page")
+        tap("Manage subscription")
+        XCTAssertTrue(browser.wait(for: .runningForeground, timeout: 60), "the second press opens the browser")
+        browser.terminate()
+        app.terminate()
+        start("together", ["-planPage", "fails"])
+        tap("Settings")
+        see("Both of you")
+        tap("Plus")
+        see("On for you")
+        tapTop("Manage subscription")
+        XCTAssertTrue(browser.wait(for: .runningForeground, timeout: 60), "iOS can’t show the page, so the browser opens at once")
+        browser.terminate()
     }
 
     /// Whoever has seen the offer doesn't get it by itself as well.

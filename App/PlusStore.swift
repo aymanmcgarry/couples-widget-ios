@@ -1,4 +1,5 @@
 import StoreKit
+import UIKit
 
 /// Plus through Apple's own purchase system. One payment covers both people:
 /// the buyer's phone writes the end date into the shared space and the partner's phone reads it.
@@ -12,6 +13,7 @@ final class PlusStore {
     private(set) var couldNotLoad = false
     private(set) var isBuying = false
     @ObservationIgnored var onChange: (Date?) -> Void = { _ in }
+    @ObservationIgnored private var planPageAsked: Date?
     @ObservationIgnored private var updates: Task<Void, Never>?
     @ObservationIgnored private var statusUpdates: Task<Void, Never>?
 
@@ -75,6 +77,36 @@ final class PlusStore {
     func restore() async -> Bool {
         try? await AppStore.sync()
         return await check() != nil
+    }
+
+    /// Apple's page to change or cancel the plan, over this app. When iOS says it can't show it, the same page opens in the browser,
+    /// so nobody is kept from cancelling. On iOS 27 Apple's page sometimes doesn't come, without an error: then a second press opens the browser.
+    func manage() {
+        if let planPageAsked {
+            if Date.now.timeIntervalSince(planPageAsked) > 3 { UIApplication.shared.open(AppInfo.applePlans) }
+            return
+        }
+        planPageAsked = .now
+        Task {
+            defer { planPageAsked = nil }
+            do {
+                #if DEBUG
+                // For the tests: Apple's page never comes, or iOS says that it can't.
+                switch UserDefaults.standard.string(forKey: "planPage") {
+                case "stays": try await Task.sleep(for: .seconds(600))
+                case "fails": throw CancellationError()
+                default: break
+                }
+                #endif
+                let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+                guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) else { throw CancellationError() }
+                try await AppStore.showManageSubscriptions(in: scene)
+            } catch StoreKitError.userCancelled {
+            } catch {
+                await UIApplication.shared.open(AppInfo.applePlans)
+            }
+            await check()
+        }
     }
 
     /// On iOS 27 Apple's list also holds plans nobody is paying for, with an end date still to come. Only their status gives them away:

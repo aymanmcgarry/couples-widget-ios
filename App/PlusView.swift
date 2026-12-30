@@ -12,7 +12,6 @@ struct PlusView: View {
     @State private var isReadingTerms = false
     @State private var isAddingWidget = false
     @State private var isSeeingNew = false
-    @State private var isManaging = false
     @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
@@ -147,11 +146,10 @@ struct PlusView: View {
             }
             Button("Add the wide widget") { isAddingWidget = true }.buttonStyle(BigButton()).padding(.top, 22)
             Button("See the newest frame and ideas") { isSeeingNew = true }.buttonStyle(SmallLink())
-            if mine { Button("Manage subscription") { isManaging = true }.buttonStyle(SmallLink()) }
+            if mine { Button("Manage subscription") { model.plus.manage() }.buttonStyle(SmallLink()) }
             Button("Done") { dismiss() }.buttonStyle(SmallLink())
         }
         .fullScreenCover(isPresented: $isAddingWidget) { WidgetGuideView() }
         .sheet(isPresented: $isSeeingNew) { NewView(offersPlus: false) }
-        .manageSubscriptionsSheet(isPresented: $isManaging)
     }
 }
