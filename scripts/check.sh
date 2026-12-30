@@ -66,7 +66,7 @@ print(next((d["udid"] for k, v in json.load(sys.stdin)["devices"].items() if k.e
   # Payments and store pictures first, each in its own part: a part that runs out of time loses all its pictures.
   failed=0
   # On iOS 27 an app that was already running when the very first test store opened never sees it. The next launch does.
-  if [[ "$OS" == 27* && ( -z "$ONLY" || "$ONLY" == *PlusStoreTests* ) ]]; then
+  if [[ "$OS" == 27* && ( -z "$ONLY" || "$ONLY" == *PlusStoreTests* || " $ONLY " == *" SillAppTests "* ) ]]; then
     run FirstStore 5 "${FLAGS[@]}" -only-testing:SillAppTests/PlusStoreTests/testPricesComeFromApple test-without-building || true
   fi
   # ArabicTests walks every screen again, so it only runs when asked for by name.
