@@ -1,4 +1,6 @@
 # What the Macs check for this version, one after the other: what | device | iOS | tests. next.yml starts the first one without newer results.
+# since: when the version was finished. Older results don't count.
+since 2026-12-30T14:19:00Z
 build | iPhone 17 | 26.2 |
 test | iPhone SE (3rd generation) | 26.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests
 test | iPhone 18 Pro Max | 27.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests
