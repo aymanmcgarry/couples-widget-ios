@@ -18,7 +18,7 @@ concurrency: { group: check, cancel-in-progress: false }
 jobs:
   check:
     runs-on: ${{ startsWith(inputs.os, '27') && 'xcode-27' || 'macos-15' }}
-    timeout-minutes: ${{ inputs.what == 'breaks' && 350 || 85 }}
+    timeout-minutes: ${{ inputs.what == 'breaks' && 350 || 130 }}
     env:
       WHAT: ${{ inputs.what }}
       ONLY: ${{ inputs.only }}

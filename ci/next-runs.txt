@@ -1,0 +1,9 @@
+# What the Macs check for this version, one after the other: what | device | iOS | tests. next.yml starts the first one without newer results.
+build | iPhone 17 | 26.2 |
+test | iPhone SE (3rd generation) | 26.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests
+test | iPhone 18 Pro Max | 27.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests
+test | iPad Pro 13-inch (M5) | 26.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests SillUITests/WindowTests
+test | iPhone Duo | 27.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests
+test | iPhone 17 | 26.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests
+test | iPad (A16) | 27.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests SillUITests/WindowTests
+test | iPhone 17 Pro Max | 26.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests

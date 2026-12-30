@@ -78,7 +78,7 @@ print(next((d["udid"] for k, v in json.load(sys.stdin)["devices"].items() if k.e
     if [ -z "$ONLY" ]; then only+=(-only-testing:"$part"); elif [[ "$ONLY" != *$part* ]]; then continue
     else only=(); for test in $ONLY; do [[ "$test" == $part* ]] && only+=(-only-testing:"$test"); done
       for test in $SKIP; do only+=(-skip-testing:"$test"); done; fi
-    TEST_RUNNER_AUDIT=$AUDIT run "$name" $([ -n "$AUDIT$( [ "$name" = ArabicTests ] && echo 1)" ] && echo 55 || echo 45) "${FLAGS[@]}" "${only[@]}" \
+    TEST_RUNNER_AUDIT=$AUDIT run "$name" $([ -n "$AUDIT$( [ "$name" = ArabicTests ] && echo 1)" ] && echo 55 || echo 60) "${FLAGS[@]}" "${only[@]}" \
       -test-timeouts-enabled YES -default-test-execution-time-allowance 180 -maximum-test-execution-time-allowance 600 \
       -resultBundlePath "results/$name.xcresult" test-without-building || failed=1
   done

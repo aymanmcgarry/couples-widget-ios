@@ -1,0 +1,16 @@
+# When one check ends, starts the next one on the list in ci/next-runs.txt, so no Mac time is lost and only one run waits at a time.
+# Not after a run that GitHub dropped (again.yml asks for that one again) or that was stopped by hand.
+name: Start the next check
+on:
+  workflow_run: { workflows: [Check], types: [completed] }
+permissions: { actions: write, contents: read }
+jobs:
+  next:
+    if: github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/${{ github.event.workflow_run.id }}/jobs" -q '.jobs[].steps | length' | grep -qv '^0$' || { echo "That run never started."; exit 0; }
+          bash scripts/next-run.sh
