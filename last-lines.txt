@@ -1,0 +1,536 @@
+==> results/compile.log <==
+couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 22\ You\ both\ have\ it.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 22\ You\ both\ have\ it.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 22\ You\ both\ have\ it.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 21b\ The\ offer,\ by\ itself.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 21b\ The\ offer,\ by\ itself.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 21b\ The\ offer,\ by\ itself.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 21b\ The\ offer,\ by\ itself.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 21\ The\ offer.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 21\ The\ offer.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 21\ The\ offer.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 21\ The\ offer.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 20c\ With\ a\ heart.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 20c\ With\ a\ heart.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 20c\ With\ a\ heart.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 20c\ With\ a\ heart.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 20b\ Delete.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 20b\ Delete.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 20b\ Delete.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 20b\ Delete.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 20\ One\ photo.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 20\ One\ photo.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 20\ One\ photo.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 20\ One\ photo.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 19c\ Same\ hour\ in\ all\ photos.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 19c\ Same\ hour\ in\ all\ photos.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 19c\ Same\ hour\ in\ all\ photos.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 19c\ Same\ hour\ in\ all\ photos.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 19b\ Older\ photos.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 19b\ Older\ photos.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 19b\ Older\ photos.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 19b\ Older\ photos.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 19\ All\ photos.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 19\ All\ photos.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 19\ All\ photos.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 19\ All\ photos.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 18b\ Your\ photo\ with\ a\ heart.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 18b\ Your\ photo\ with\ a\ heart.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 18b\ Your\ photo\ with\ a\ heart.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 18b\ Your\ photo\ with\ a\ heart.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 18\ A\ heart\ for\ your\ photo.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 18\ A\ heart\ for\ your\ photo.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 18\ A\ heart\ for\ your\ photo.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 18\ A\ heart\ for\ your\ photo.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 17e\ Same\ hour.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 17e\ Same\ hour.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 17e\ Same\ hour.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 17e\ Same\ hour.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 17d\ Same\ hour\ on\ the\ main\ screen.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 17d\ Same\ hour\ on\ the\ main\ screen.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 17d\ Same\ hour\ on\ the\ main\ screen.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 17d\ Same\ hour\ on\ the\ main\ screen.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 17c\ Words\ without\ a\ photo.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 17c\ Words\ without\ a\ photo.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 17c\ Words\ without\ a\ photo.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 17c\ Words\ without\ a\ photo.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 17b\ Send\ another.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 17b\ Send\ another.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 17b\ Send\ another.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 17b\ Send\ another.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 17\ Main\ screen.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 17\ Main\ screen.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 17\ Main\ screen.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 17\ Main\ screen.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 15\ Answer.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 15\ Answer.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 15\ Answer.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 15\ Answer.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 13\ Add\ the\ widget.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 13\ Add\ the\ widget.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 13\ Add\ the\ widget.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 13\ Add\ the\ widget.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 12\ Allow\ notifications.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 12\ Allow\ notifications.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 12\ Allow\ notifications.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 12\ Allow\ notifications.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 11\ The\ photo\ opens.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 11\ The\ photo\ opens.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 11\ The\ photo\ opens.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 11\ The\ photo\ opens.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 10\ Say\ yes.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 10\ Say\ yes.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 10\ Say\ yes.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 10\ Say\ yes.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 09\ If\ they\ open\ the\ app\ first.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 09\ If\ they\ open\ the\ app\ first.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 09\ If\ they\ open\ the\ app\ first.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 09\ If\ they\ open\ the\ app\ first.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 07b\ Make\ a\ new\ link.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 07b\ Make\ a\ new\ link.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 07b\ Make\ a\ new\ link.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 07b\ Make\ a\ new\ link.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 07\ Waiting\ for\ them.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 07\ Waiting\ for\ them.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 07\ Waiting\ for\ them.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 07\ Waiting\ for\ them.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 06\ Invite\ your\ person.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 06\ Invite\ your\ person.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 06\ Invite\ your\ person.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 06\ Invite\ your\ person.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 05\ Say\ who\ it\'s\ from.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 05\ Say\ who\ it\'s\ from.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 05\ Say\ who\ it\'s\ from.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 05\ Say\ who\ it\'s\ from.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 04b\ Draw\ on\ it.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 04b\ Draw\ on\ it.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 04b\ Draw\ on\ it.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 04b\ Draw\ on\ it.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 04\ Add\ a\ few\ words.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 04\ Add\ a\ few\ words.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 04\ Add\ a\ few\ words.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 04\ Add\ a\ few\ words.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 03\ Take\ the\ first\ photo.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 03\ Take\ the\ first\ photo.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 03\ Take\ the\ first\ photo.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 03\ Take\ the\ first\ photo.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 02e\ Example,\ report.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 02e\ Example,\ report.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 02e\ Example,\ report.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 02e\ Example,\ report.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 02d\ Example,\ their\ side.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 02d\ Example,\ their\ side.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 02d\ Example,\ their\ side.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 02d\ Example,\ their\ side.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 02c\ Example,\ the\ answer.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 02c\ Example,\ the\ answer.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 02c\ Example,\ the\ answer.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 02c\ Example,\ the\ answer.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 02b\ Example,\ same\ hour.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 02b\ Example,\ same\ hour.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 02b\ Example,\ same\ hour.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 02b\ Example,\ same\ hour.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 02\ Example\ partner.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 02\ Example\ partner.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 02\ Example\ partner.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 02\ Example\ partner.png
+
+CopyPNGFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 01\ First\ open.png /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 01\ First\ open.png (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/copypng -compress -strip-PNG-text /Users/runner/work/couples-widget-ios/couples-widget-ios/UITests/Screens/small\ 01\ First\ open.png /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/small\ 01\ First\ open.png
+
+CompileXCStrings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ /Users/runner/work/couples-widget-ios/couples-widget-ios/Translations/Localizable.xcstrings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcstringstool compile --output-directory /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build /Users/runner/work/couples-widget-ios/couples-widget-ios/Translations/Localizable.xcstrings
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/zh-Hant.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/zh-Hant.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/zh-Hant.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/zh-Hant.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/zh-Hant.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/pt-BR.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/pt-BR.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/pt-BR.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/pt-BR.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/pt-BR.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ko.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ko.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ko.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ko.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ko.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ja.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ja.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ja.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ja.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ja.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/it.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/it.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/it.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/it.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/it.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/fr.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/fr.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/fr.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/fr.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/fr.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/es.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/es.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/es.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/es.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/es.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/es-MX.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/es-MX.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/es-MX.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/es-MX.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/es-MX.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/en.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/en.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/en.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/en.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/en.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/de.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/de.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/de.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/de.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/de.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ar.lproj/Localizable.stringsdict /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ar.lproj/Localizable.stringsdict (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.stringsdict --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ar.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ar.lproj/Localizable.stringsdict
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ar.lproj/Localizable.stringsdict:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopyStringsFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ar.lproj/Localizable.strings /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ar.lproj/Localizable.strings (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyStrings --validate --outputencoding binary --outfilename Localizable.strings --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/ar.lproj -- /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ar.lproj/Localizable.strings
+/Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ar.lproj/Localizable.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'SillUITests' from project 'Sill')
+
+CopySwiftLibs /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/SillUITests --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Frameworks --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/PlugIns --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.BrvXic/Metal.xctoolchain --toolchain /Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.BrvXic/Metal.xctoolchain --module-name SillUITests --sdk-root /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk --xcode-version 17C52 --platform-family iOS --deployment-target 26.0 --bundle-identifier app.sill.couple.uitests --output /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest --target-triple arm64-apple-ios26.0-simulator --binary-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/SillUITests --dependency-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/Objects-normal/arm64/SillUITests_dependency_info.dat --stringsdata-file /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/Objects-normal/arm64/SillUITests.SwiftFileList --metadata-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/SillUITests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/SillUITests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/Objects-normal/arm64/SillUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-31 15:35:25.032 appintentsmetadataprocessor[9494:30668] Starting appintentsmetadataprocessor export
+2026-12-31 15:35:25.034 appintentsmetadataprocessor[9494:30668] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Info.plist --temp-dir-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/ssu --bundle-id app.sill.couple.uitests --product-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest --extracted-metadata-path /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Intermediates.noindex/Sill.build/Debug-iphonesimulator/SillUITests.build/SillUITests.DependencyMetadataFileList --archive-ssu-assets
+2026-12-31 15:35:25.065 appintentsnltrainingprocessor[9495:30669] Parsing options for appintentsnltrainingprocessor
+2026-12-31 15:35:25.066 appintentsnltrainingprocessor[9495:30669] No AppShortcuts found - Skipping.
+
+MkDir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /bin/mkdir -p /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app
+
+CopyPlistFile /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Info.plist /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME SillUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER app.sill.couple.uitests.xctrunner --macro-expansion TESTPRODUCTNAME SillUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER app.sill.couple.uitests --copy-value UIDeviceFamily /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest/Info.plist --outdir /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app -- /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+CopyAndPreserveArchs /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/SillUITests-Runner (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /Applications/Xcode_26.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/SillUITests-Runner -extract arm64
+
+Copy /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PkgInfo /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app
+
+Copy /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/Frameworks
+
+RegisterExecutionPolicyException /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest
+
+Touch /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest (in target 'SillUITests' from project 'Sill')
+    cd /Users/runner/work/couples-widget-ios/couples-widget-ios
+    /usr/bin/touch -c /Users/runner/work/couples-widget-ios/couples-widget-ios/build/Build/Products/Debug-iphonesimulator/SillUITests-Runner.app/PlugIns/SillUITests.xctest
+
+** TEST BUILD SUCCEEDED **
+
+
+==> results/DetailTests.log <==
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild -project Sill.xcodeproj -scheme Sill -derivedDataPath build CODE_SIGNING_ALLOWED=NO -destination "platform=iOS Simulator,id=D65A33FC-0A0B-45B1-AB98-DDF1BD8AA495" "-only-testing:SillUITests/DetailTests/testRestoringWithoutAPurchase" -test-timeouts-enabled YES -default-test-execution-time-allowance 180 -maximum-test-execution-time-allowance 600 -resultBundlePath results/DetailTests.xcresult test-without-building
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Writing result bundle at path:
+	/Users/runner/work/couples-widget-ios/couples-widget-ios/results/DetailTests.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:D65A33FC-0A0B-45B1-AB98-DDF1BD8AA495, OS:26.2, name:iPad Pro 13-inch (M5) }
+{ platform:iOS Simulator, arch:x86_64, id:D65A33FC-0A0B-45B1-AB98-DDF1BD8AA495, OS:26.2, name:iPad Pro 13-inch (M5) }
+2026-12-31 15:39:31.415674+0000 SillUITests-Runner[19527:56169] [Default] Running tests...
+2026-12-31 15:39:31.521135+0000 SillUITests-Runner[19527:56169] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-31 15:39:43.499.
+Test Suite 'SillUITests.xctest' started at 2026-12-31 15:39:43.500.
+Test Suite 'DetailTests' started at 2026-12-31 15:39:43.500.
+Test Case '-[SillUITests.DetailTests testRestoringWithoutAPurchase]' started.
+    t =     0.00s Start Test at 2026-12-31 15:39:43.501
+    t =     1.23s Set Up
+    t =     2.52s Open app.sill.couple
+    t =     2.53s     Launch app.sill.couple
+    t =    42.66s         Setting up automation session
+    t =    42.78s         Wait for app.sill.couple to idle
+    t =    43.81s Waiting 10.0s for Button (First Match) to exist
+    t =    44.83s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    44.83s         Checking existence of `Button (First Match)`
+    t =    44.96s Find the Button (First Match)
+    t =    45.17s Find the "gearshape" Button
+    t =    45.41s Tap "gearshape" Button
+    t =    45.41s     Wait for app.sill.couple to idle
+    t =    45.42s     Find the "gearshape" Button
+    t =    45.62s     Check for interrupting elements affecting "gearshape" Button
+    t =    45.79s         Wait for com.apple.springboard to idle
+    t =    46.04s     Synthesize event
+    t =    46.51s     Wait for app.sill.couple to idle
+    t =    46.90s Waiting 10.0s for Button (First Match) to exist
+    t =    47.91s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    47.91s         Checking existence of `Button (First Match)`
+    t =    48.07s Find the Button (First Match)
+    t =    48.33s Find the "Plus" Button
+    t =    48.49s Tap "Plus" Button
+    t =    48.49s     Wait for app.sill.couple to idle
+    t =    48.49s     Find the "Plus" Button
+    t =    48.76s     Check for interrupting elements affecting "Plus" Button
+    t =    48.87s         Wait for com.apple.springboard to idle
+    t =    48.91s     Synthesize event
+    t =    49.27s     Wait for app.sill.couple to idle
+    t =    49.77s Waiting 15.0s for Button (First Match) to exist
+    t =    50.78s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    50.79s         Checking existence of `Button (First Match)`
+    t =    51.59s Waiting 10.0s for Button (First Match) to exist
+    t =    52.62s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    52.62s         Checking existence of `Button (First Match)`
+    t =    52.87s Get all elements bound by index for: Elements matching predicate 'label == "Restore"'
+    t =    53.04s Find the Button (Element at index 0)
+    t =    53.19s Tap "Restore" Button
+    t =    53.19s     Wait for app.sill.couple to idle
+    t =    53.20s     Find the "Restore" Button
+    t =    53.30s     Check for interrupting elements affecting "Restore" Button
+    t =    53.41s         Wait for com.apple.springboard to idle
+    t =    53.46s     Synthesize event
+    t =    53.80s     Wait for app.sill.couple to idle
+    t =    53.83s Waiting 4.0s for Alert (First Match) to exist
+    t =    54.85s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    54.85s         Checking existence of `Alert (First Match)`
+    t =    54.92s         Capturing element debug description
+    t =    55.85s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    55.85s         Checking existence of `Alert (First Match)`
+    t =    55.94s         Capturing element debug description
+    t =    56.85s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    56.85s         Checking existence of `Alert (First Match)`
+    t =    56.90s         Capturing element debug description
+    t =    57.83s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    57.84s         Checking existence of `Alert (First Match)`
+    t =    57.92s         Capturing element debug description
+    t =    57.92s     Checking existence of `Alert (First Match)`
+    t =    57.99s Collecting debug information to assist test failure triage
+    t =    57.99s     Requesting snapshot of accessibility hierarchy for app with pid 2623
+    t =    58.13s Waiting 10.0s for Any (First Match) to exist
+    t =    59.17s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    59.17s         Checking existence of `Any (First Match)`
+    t =    60.03s Find the Target Application 'app.sill.couple'
+    t =    60.56s Added attachment named 'B4 Nothing to restore'
+    t =    60.56s Find the Target Application 'app.sill.couple'
+    t =    60.61s Checking existence of `StaticText (First Match)`
+    t =    60.68s Find the StaticText (First Match)
+    t =    60.77s Find the Target Application 'app.sill.couple'
+    t =    60.81s Find the "No Plus purchase was found for this Apple account." StaticText
+    t =    60.91s Waiting 10.0s for Button (First Match) to exist
+    t =    61.92s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    61.92s         Checking existence of `Button (First Match)`
+    t =    62.08s Get all elements bound by index for: Elements matching predicate 'label == "Privacy"'
+    t =    62.14s Find the Button (Element at index 0)
+    t =    62.25s Tap "Privacy" Button
+    t =    62.25s     Wait for app.sill.couple to idle
+    t =    62.26s     Find the "Privacy" Button
+    t =    62.38s     Check for interrupting elements affecting "Privacy" Button
+    t =    62.49s         Wait for com.apple.springboard to idle
+    t =    62.54s     Synthesize event
+    t =    62.85s     Wait for app.sill.couple to idle
+    t =    63.21s Waiting 10.0s for Any (First Match) to exist
+    t =    64.21s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    64.21s         Checking existence of `Any (First Match)`
+    t =    64.81s Waiting 10.0s for Button (First Match) to exist
+    t =    65.85s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    65.85s         Checking existence of `Button (First Match)`
+    t =    65.92s Get all elements bound by index for: Elements matching predicate 'label == "Close"'
+    t =    66.03s Find the Button (Element at index 2)
+    t =    66.13s Tap "xmark" Button
+    t =    66.13s     Wait for app.sill.couple to idle
+    t =    66.15s     Find the "xmark" Button
+    t =    66.24s     Check for interrupting elements affecting "xmark" Button
+    t =    66.32s         Wait for com.apple.springboard to idle
+    t =    66.38s     Synthesize event
+    t =    66.71s     Wait for app.sill.couple to idle
+    t =    67.13s Waiting 10.0s for Button (First Match) to exist
+    t =    68.14s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    68.14s         Checking existence of `Button (First Match)`
+    t =    68.50s Find the Button (First Match)
+    t =    68.89s Find the "See the newest frame and ideas" Button
+    t =    69.16s Tap "See the newest frame and ideas" Button
+    t =    69.16s     Wait for app.sill.couple to idle
+    t =    69.16s     Find the "See the newest frame and ideas" Button
+    t =    69.37s     Check for interrupting elements affecting "See the newest frame and ideas" Button
+    t =    69.44s         Wait for com.apple.springboard to idle
+    t =    69.48s     Synthesize event
+    t =    69.80s     Wait for app.sill.couple to idle
+    t =    70.70s Waiting 10.0s for Any (First Match) to exist
+    t =    71.75s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    71.75s         Checking existence of `Any (First Match)`
+    t =    72.66s Find the Target Application 'app.sill.couple'
+    t =    73.10s Added attachment named 'B4b What is new, from the offer'
+    t =    73.10s Find the Target Application 'app.sill.couple'
+    t =    73.18s Waiting 10.0s for Button (First Match) to exist
+    t =    74.18s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    74.19s         Checking existence of `Button (First Match)`
+    t =    74.25s Get all elements bound by index for: Elements matching predicate 'label == "Close"'
+    t =    74.31s Find the Button (Element at index 2)
+    t =    74.45s Tap "xmark" Button
+    t =    74.45s     Wait for app.sill.couple to idle
+    t =    74.46s     Find the "xmark" Button
+    t =    74.59s     Check for interrupting elements affecting "xmark" Button
+    t =    74.67s         Wait for com.apple.springboard to idle
+    t =    74.72s     Synthesize event
+    t =    75.03s     Wait for app.sill.couple to idle
+    t =    75.45s Waiting 10.0s for Button (First Match) to exist
+    t =    76.47s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    76.47s         Checking existence of `Button (First Match)`
+    t =    76.75s Get all elements bound by index for: Elements matching predicate 'label == "Close"'
+    t =    76.92s Find the Button (Element at index 1)
+    t =    77.10s Tap "xmark" Button
+    t =    77.10s     Wait for app.sill.couple to idle
+    t =    77.10s     Find the "xmark" Button
+    t =    77.18s     Check for interrupting elements affecting "xmark" Button
+    t =    77.24s         Wait for com.apple.springboard to idle
+    t =    77.28s     Synthesize event
+    t =    77.59s     Wait for app.sill.couple to idle
+    t =    77.94s Waiting 5.0s for Any (First Match) to not exist
+    t =    78.95s     Checking `Expect predicate `existsNoRetry == 0` for object Any (First Match)`
+    t =    78.95s         Checking existence of `Any (First Match)`
+    t =    80.16s Waiting 10.0s for Button (First Match) to exist
+    t =    81.20s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    81.20s         Checking existence of `Button (First Match)`
+    t =    81.28s Find the Button (First Match)
+    t =    81.35s Find the "Restore purchase" Button
+    t =    81.42s Tap "Restore purchase" Button
+    t =    81.42s     Wait for app.sill.couple to idle
+    t =    81.42s     Find the "Restore purchase" Button
+    t =    81.46s     Check for interrupting elements affecting "Restore purchase" Button
+    t =    81.51s         Wait for com.apple.springboard to idle
+    t =    81.53s     Synthesize event
+    t =    81.84s     Wait for app.sill.couple to idle
+    t =    81.90s Waiting 4.0s for Alert (First Match) to exist
+    t =    82.92s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    82.92s         Checking existence of `Alert (First Match)`
+    t =    82.97s         Capturing element debug description
+    t =    83.92s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    83.92s         Checking existence of `Alert (First Match)`
+    t =    83.98s         Capturing element debug description
+    t =    84.93s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    84.93s         Checking existence of `Alert (First Match)`
+    t =    84.98s         Capturing element debug description
+    t =    85.90s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    85.90s         Checking existence of `Alert (First Match)`
+    t =    85.96s         Capturing element debug description
+    t =    85.96s     Checking existence of `Alert (First Match)`
+    t =    86.01s Collecting debug information to assist test failure triage
+    t =    86.01s     Requesting snapshot of accessibility hierarchy for app with pid 2623
+    t =    86.06s Waiting 10.0s for Any (First Match) to exist
+    t =    87.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    87.07s         Checking existence of `Any (First Match)`
+    t =    87.10s Waiting 10.0s for "OK" Button to exist
+    t =    88.14s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    88.14s         Checking existence of `"OK" Button`
+    t =    88.25s Tap "OK" Button
+    t =    88.25s     Wait for app.sill.couple to idle
+    t =    88.26s     Find the "OK" Button
+    t =    88.33s     Check for interrupting elements affecting "OK" Button
+    t =    88.43s         Wait for com.apple.springboard to idle
+    t =    88.46s     Synthesize event
+    t =    88.77s     Wait for app.sill.couple to idle
+    t =    89.06s Waiting 10.0s for Button (First Match) to exist
+    t =    90.07s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    90.07s         Checking existence of `Button (First Match)`
+    t =    90.15s Find the Button (First Match)
+    t =    90.31s Find the "New each month" Button
+    t =    90.48s Tap "New each month" Button
+    t =    90.48s     Wait for app.sill.couple to idle
+    t =    90.48s     Find the "New each month" Button
+    t =    90.60s     Check for interrupting elements affecting "New each month" Button
+    t =    90.66s         Wait for com.apple.springboard to idle
+    t =    90.69s     Synthesize event
+    t =    91.01s     Wait for app.sill.couple to idle
+    t =    91.43s Waiting 10.0s for Any (First Match) to exist
+    t =    92.45s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    92.45s         Checking existence of `Any (First Match)`
+    t =    93.42s Find the Target Application 'app.sill.couple'
+    t =    93.75s Added attachment named 'B5 What is new, from Settings'
+    t =    93.75s Find the Target Application 'app.sill.couple'
+    t =    93.80s Waiting 10.0s for Button (First Match) to exist
+    t =    94.80s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    94.80s         Checking existence of `Button (First Match)`
+    t =    95.21s Find the Button (First Match)
+    t =    95.53s Find the "See Plus" Button
+    t =    95.82s Tap "See Plus" Button
+    t =    95.82s     Wait for app.sill.couple to idle
+    t =    95.82s     Find the "See Plus" Button
+    t =    96.01s     Check for interrupting elements affecting "See Plus" Button
+    t =    96.10s         Wait for com.apple.springboard to idle
+    t =    96.14s     Synthesize event
+    t =    96.44s     Wait for app.sill.couple to idle
+    t =    96.84s Waiting 10.0s for Any (First Match) to exist
+    t =    97.85s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    97.85s         Checking existence of `Any (First Match)`
+    t =    98.07s Tear Down
+Test Case '-[SillUITests.DetailTests testRestoringWithoutAPurchase]' passed (98.756 seconds).
+Test Suite 'DetailTests' passed at 2026-12-31 15:41:22.257.
+	 Executed 1 test, with 0 failures (0 unexpected) in 98.756 (98.757) seconds
+Test Suite 'SillUITests.xctest' passed at 2026-12-31 15:41:22.258.
+	 Executed 1 test, with 0 failures (0 unexpected) in 98.756 (98.758) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 15:41:22.258.
+	 Executed 1 test, with 0 failures (0 unexpected) in 98.756 (98.759) seconds
+2026-12-31 15:41:25.795 xcodebuild[9717:31426] [MT] IDETestOperationsObserverDebug: 338.842 elapsed -- Testing started completed.
+2026-12-31 15:41:25.798 xcodebuild[9717:31426] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 15:41:25.798 xcodebuild[9717:31426] [MT] IDETestOperationsObserverDebug: 338.842 sec, +338.842 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/couples-widget-ios/couples-widget-ios/results/DetailTests.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

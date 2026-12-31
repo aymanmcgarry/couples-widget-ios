@@ -1,0 +1,2 @@
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[SillUITests.DetailTests testRestoringWithoutAPurchase]' passed (98.756 seconds).
