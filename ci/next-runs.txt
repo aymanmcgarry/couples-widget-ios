@@ -1,5 +1,5 @@
-# What the Macs check for this version, one after the other: what | device | iOS | tests. scripts/next-run.sh starts the first one
-# that has no results yet for this version or a newer one. After a change to the app, put the new commit here.
+# What the Macs check for this version, one after the other: what | device | iOS | tests. "Check the list" on GitHub runs those
+# that have no results yet for this version or a newer one. After a change to the app, put the new commit here.
 version 23752d3b0d7a48cef7604f4e7a11899e4f838895
 test | iPhone SE (3rd generation) | 26.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests
 breaks | iPhone SE (3rd generation) | 26.2 | 227

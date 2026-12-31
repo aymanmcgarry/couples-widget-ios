@@ -12,6 +12,15 @@ on:
       audit: { description: "1 to also run Apple's accessibility check on every screen (slow)", default: "" }
   push:
     paths: [ci/mac-run.txt]
+  # From list.yml
+  workflow_call:
+    inputs:
+      what: { type: string, default: test }
+      only: { type: string, default: "" }
+      skip: { type: string, default: "" }
+      device: { type: string, default: "iPhone 17" }
+      os: { type: string, default: "26.2" }
+      audit: { type: string, default: "" }
 permissions: { contents: write }
 # One Mac at a time for this app. Starting a third run drops the one that is waiting, so wait for it first.
 concurrency: { group: check, cancel-in-progress: false }

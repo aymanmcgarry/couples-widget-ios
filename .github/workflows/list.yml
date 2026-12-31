@@ -1,0 +1,21 @@
+# Runs every check in ci/next-runs.txt that has no results yet, one Mac at a time. Start it by hand.
+name: Check the list
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+concurrency: { group: list, cancel-in-progress: false }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}" }
+    outputs: { left: "${{ steps.left.outputs.left }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: left
+        run: echo "left=$(bash scripts/checks-left.sh)" | tee -a "$GITHUB_OUTPUT"
+  check:
+    needs: plan
+    if: needs.plan.outputs.left != '[]'
+    strategy: { fail-fast: false, max-parallel: 1, matrix: { run: "${{ fromJSON(needs.plan.outputs.left) }}" } }
+    name: "${{ matrix.run.what }} ${{ matrix.run.device }} ${{ matrix.run.os }}"
+    uses: ./.github/workflows/check.yml
+    with: { what: "${{ matrix.run.what }}", device: "${{ matrix.run.device }}", os: "${{ matrix.run.os }}", only: "${{ matrix.run.only }}" }
