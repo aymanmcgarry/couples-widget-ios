@@ -1,11 +1,13 @@
-# What the Macs check for this version, one after the other: what | device | iOS | tests. next.yml starts the first one without newer results.
-# since: when the version was finished. Older results don't count.
-since 2026-12-30T14:19:00Z
-build | iPhone 17 | 26.2 |
+# What the Macs check for this version, one after the other: what | device | iOS | tests. scripts/next-run.sh starts the first one
+# that has no results yet for this version or a newer one. After a change to the app, put the new commit here.
+version 23752d3b0d7a48cef7604f4e7a11899e4f838895
 test | iPhone SE (3rd generation) | 26.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests
-test | iPhone 18 Pro Max | 27.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests
+breaks | iPhone SE (3rd generation) | 26.2 | 227
+build | iPhone 17 | 26.2 |
+test | iPhone 17 | 27.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests
 test | iPad Pro 13-inch (M5) | 26.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests SillUITests/WindowTests
 test | iPhone Duo | 27.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests
 test | iPhone 17 | 26.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests
 test | iPad (A16) | 27.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests SillUITests/WindowTests
 test | iPhone 17 Pro Max | 26.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests
+test | iPhone 18 Pro Max | 27.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests
