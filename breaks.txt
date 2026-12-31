@@ -1,0 +1,5 @@
+NOTICED 227 App/PlusView.swift by DetailTests/testAPurchaseThatFailsOrWaits (95 s)
+  was ', news: note)'
+  now ')'
+  -[SillUITests.DetailTests testAPurchaseThatFailsOrWaits] : failed - “The purchase didn’t go through” is below the edge
+{'FAILS ANYWAY': 0, 'NOTICED': 1, 'MISSED': 0, 'DOES NOT BUILD': 0}
