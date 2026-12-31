@@ -1,0 +1,6 @@
+** TEST EXECUTE FAILED **
+/Users/runner/work/couples-widget-ios/couples-widget-ios/AppTests/PlusStoreTests.swift:39: error: -[SillAppTests.PlusStoreTests testPricesComeFromApple] : XCTAssertTrue failed - Waited 10 seconds for prices
+/Users/runner/work/couples-widget-ios/couples-widget-ios/AppTests/PlusStoreTests.swift:45: error: -[SillAppTests.PlusStoreTests testPricesComeFromApple] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("$14.99")")
+/Users/runner/work/couples-widget-ios/couples-widget-ios/AppTests/PlusStoreTests.swift:46: error: -[SillAppTests.PlusStoreTests testPricesComeFromApple] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("$1.99")")
+2026-12-31 09:28:31.201802+0000 Sill[7483:27623] [Default] [e60dbc01_SK1] Error updating Storefront: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("Sandbox"), storefront: Optional("USA"))
+Test Case '-[SillAppTests.PlusStoreTests testPricesComeFromApple]' failed (11.396 seconds).
