@@ -1,0 +1,2 @@
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[SillUITests.DetailTests testAnUnfinishedPhotoComesBackWhole]' passed (80.907 seconds).
