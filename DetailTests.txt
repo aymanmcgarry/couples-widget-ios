@@ -1,0 +1,36 @@
+** TEST EXECUTE FAILED **
+*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/work/couples-widget-ios/couples-widget-ios/results/DetailTests.xcresult
+Test Case '-[SillUITests.DetailTests testADrawingIsSent]' passed (38.958 seconds).
+Test Case '-[SillUITests.DetailTests testAFrameIsSent]' passed (42.751 seconds).
+Test Case '-[SillUITests.DetailTests testAnotherPhotoStartsClean]' passed (40.807 seconds).
+Test Case '-[SillUITests.DetailTests testAPhotoWithoutWordsIsKept]' passed (23.417 seconds).
+Test Case '-[SillUITests.DetailTests testAPurchaseThatFailsOrWaits]' passed (30.501 seconds).
+Test Case '-[SillUITests.DetailTests testCancellingAlwaysOpensAPage]' passed (44.203 seconds).
+Test Case '-[SillUITests.DetailTests testCoveredPhotos]' passed (21.035 seconds).
+Test Case '-[SillUITests.DetailTests testDeletingAfterItEnded]' passed (18.255 seconds).
+Test Case '-[SillUITests.DetailTests testNoNoteWhileSending]' passed (18.417 seconds).
+Test Case '-[SillUITests.DetailTests testNoPhotosLeft]' passed (25.134 seconds).
+Test Case '-[SillUITests.DetailTests testNoPrices]' passed (15.263 seconds).
+Test Case '-[SillUITests.DetailTests testOneOfferPerPhoto]' passed (47.056 seconds).
+Test Case '-[SillUITests.DetailTests testOneOlderPhoto]' passed (50.235 seconds).
+Test Case '-[SillUITests.DetailTests testPhotosAreSharp]' passed (10.891 seconds).
+Test Case '-[SillUITests.DetailTests testPhotosInTheAlbum]' passed (34.448 seconds).
+Test Case '-[SillUITests.DetailTests testPickingAPhoto]' passed (36.853 seconds).
+Test Case '-[SillUITests.DetailTests testPlusBeforeTheFirstPhoto]' passed (27.450 seconds).
+Test Case '-[SillUITests.DetailTests testPlusPages]' passed (67.857 seconds).
+Test Case '-[SillUITests.DetailTests testRestoringWithoutAPurchase]' passed (63.228 seconds).
+Test Case '-[SillUITests.DetailTests testSavingToPhotos]' passed (36.230 seconds).
+Test Case '-[SillUITests.DetailTests testSettingsDetails]' passed (70.375 seconds).
+Test Case '-[SillUITests.DetailTests testSettingsWhileWaiting]' passed (23.662 seconds).
+Test Case '-[SillUITests.DetailTests testTheCameraWithoutPlus]' passed (18.026 seconds).
+Test Case '-[SillUITests.DetailTests testTheFirstPhotoAndTheName]' passed (49.427 seconds).
+Test Case '-[SillUITests.DetailTests testTheirSideOfTheScreen]' passed (28.447 seconds).
+Test Case '-[SillUITests.DetailTests testTheNameThatWasTyped]' passed (26.972 seconds).
+Test Case '-[SillUITests.DetailTests testTheNameToChange]' passed (18.347 seconds).
+Test Case '-[SillUITests.DetailTests testTheNextIdea]' passed (18.282 seconds).
+Test Case '-[SillUITests.DetailTests testTheOfferSeenInSettingsStaysAway]' passed (38.937 seconds).
+Test Case '-[SillUITests.DetailTests testThePlanThatWasPickedIsBought]' passed (43.694 seconds).
+Test Case '-[SillUITests.DetailTests testTheRatingQuestion]' passed (58.498 seconds).
+Test Case '-[SillUITests.DetailTests testTheVeryFirstTap]' passed (125.887 seconds).
+Test Case '-[SillUITests.DetailTests testWithoutACamera]' passed (18.172 seconds).
+Test Case '-[SillUITests.DetailTests testWordsStopAtThirtyLetters]' passed (16.099 seconds).
