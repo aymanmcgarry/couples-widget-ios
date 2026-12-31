@@ -46,6 +46,10 @@ print(next((d["udid"] for k, v in json.load(sys.stdin)["devices"].items() if k.e
   }
   # A Mac that just started may not know its phones yet, and not every Mac has every phone.
   for try in 1 2 3 4 5 6; do phone=$(phone); [ -n "$phone" ] && break; sleep 10; done
+  # Some Macs have the iPhone Duo only with a slightly older iOS 27.
+  if [ -z "$phone" ] && [[ "$OS" == 27* ]]; then for older in 27.1 27.0; do
+    phone=$(OS=$older phone); [ -n "$phone" ] && { echo "iOS $older instead of $OS" | tee results/older.txt; break; }
+  done; fi
   [ -n "$phone" ] || phone=$(xcrun simctl create "${DEVICE:-iPhone 17}" "${DEVICE:-iPhone 17}" "com.apple.CoreSimulator.SimRuntime.iOS-$(echo "${OS:-26.2}" | tr . -)") || exit 1
   xcrun simctl bootstatus "$phone" -b > /dev/null
   FLAGS+=(-destination "platform=iOS Simulator,id=$phone")

@@ -348,6 +348,9 @@ final class DetailTests: ScreenTests {
         see("Newest", "B4b What is new, from the offer")
         tapTop("Close")
         tapTop("Close")
+        // iOS ignores taps while the offer still slides away.
+        gone("side by side")
+        Thread.sleep(forTimeInterval: 1)
         tap("Restore purchase")
         skipSignIn()
         see("No Plus purchase was found")

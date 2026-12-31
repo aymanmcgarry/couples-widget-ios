@@ -404,6 +404,8 @@ class WalkthroughTests: ScreenTests {
         tap("Take the first photo")
         tap("Take photo")
         type("half written", into: "Up to 30 letters")
+        // The test types and closes faster than any hand. On a busy Mac the last letters came after the end.
+        Thread.sleep(forTimeInterval: 1)
         app.terminate()
         start("new", ["-demoKeep", "YES"])
         XCTAssertTrue(app.textFields[words("Up to 30 letters")].waitForExistence(timeout: 10))
