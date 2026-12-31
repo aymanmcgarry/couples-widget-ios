@@ -8,8 +8,10 @@ final class DetailTests: ScreenTests {
     private func tapTop(_ label: String, file: StaticString = #filePath, line: UInt = #line) {
         let same = app.buttons.matching(NSPredicate(format: "label == %@", label))
         XCTAssertTrue(same.firstMatch.waitForExistence(timeout: 10), "No button “\(label)”", file: file, line: line)
-        for _ in 0..<15 {
+        for attempt in 0..<25 {
             if let top = same.allElementsBoundByIndex.last(where: { $0.isHittable }) { return top.tap() }
+            // Below the edge on a small iPhone.
+            if attempt > 14, attempt.isMultiple(of: 5) { app.swipeUp() }
             Thread.sleep(forTimeInterval: 0.2)
         }
         XCTFail("“\(label)” can’t be tapped", file: file, line: line)
@@ -36,6 +38,16 @@ final class DetailTests: ScreenTests {
     private func gone(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
         let element = app.descendants(matching: .any).matching(has(text)).firstMatch
         XCTAssertTrue(element.waitForNonExistence(timeout: 5), "“\(text)” is still there", file: file, line: line)
+    }
+
+    /// Really on the screen, not below its edge on a small iPhone.
+    private func onScreen(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
+        let words = app.staticTexts.matching(has(text)).firstMatch
+        for _ in 0..<15 {
+            if words.exists, words.isHittable, app.frame.contains(words.frame) { return }
+            Thread.sleep(forTimeInterval: 0.2)
+        }
+        XCTFail("“\(text)” is below the edge", file: file, line: line)
     }
 
     private func draw(_ color: String) {
@@ -208,7 +220,7 @@ final class DetailTests: ScreenTests {
         XCTAssertTrue(photos.firstMatch.waitForExistence(timeout: 30), "Apple’s picker shows no photos")
         // The picker belongs to another app, so its photos never count as tappable: press the middle of one instead.
         Thread.sleep(forTimeInterval: 2)
-        photos.element(boundBy: photos.count - 1).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        photos.element(boundBy: photos.count / 2).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         XCTAssertTrue(app.buttons["Send to Maya"].waitForExistence(timeout: 20), "the picked photo didn’t arrive")
         tap("Send to Maya")
         see("Show Maya your day")
@@ -290,6 +302,7 @@ final class DetailTests: ScreenTests {
             openOffer()
             tap("Subscribe for")
             see("The purchase didn’t go through", "B2 It didn’t go through")
+            onScreen("The purchase didn’t go through")
             app.terminate()
         }
         try await shop.setSimulatedError(nil, forAPI: .purchase)
@@ -298,6 +311,7 @@ final class DetailTests: ScreenTests {
             openOffer()
             tap("Subscribe for")
             see("waiting for approval", "B2b Waiting for a parent")
+            onScreen("waiting for approval")
         }
         shop.askToBuyEnabled = false
         shop.clearTransactions()
@@ -326,6 +340,7 @@ final class DetailTests: ScreenTests {
         tapTop("Restore")
         skipSignIn()
         see("No Plus purchase was found", "B4 Nothing to restore")
+        onScreen("No Plus purchase was found")
         tapTop("Privacy")
         see("Where your photos go")
         tapTop("Close")

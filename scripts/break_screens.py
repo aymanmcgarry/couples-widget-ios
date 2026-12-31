@@ -244,6 +244,8 @@ BREAKS = [
     (PLUS, "{ model.plus.manage() }", "{}", D + "CancellingAlwaysOpensAPage"),
     (STORE, "> 3 { UIApplication.shared.open(AppInfo.applePlans) }", "> 3 {}", D + "CancellingAlwaysOpensAPage"),
     (STORE, "                await UIApplication.shared.open(AppInfo.applePlans)\n", "", D + "CancellingAlwaysOpensAPage"),
+    # Only noticed on an iPhone SE, where the answer is below the edge
+    (PLUS, ", news: note)", ")", D + "APurchaseThatFailsOrWaits"),
 ]
 
 

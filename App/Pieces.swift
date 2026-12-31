@@ -155,6 +155,8 @@ struct SkyPage<Tags: View, Content: View>: View {
     var left: SkyHalf
     var right: SkyHalf
     var fill: CGFloat = 0.72
+    /// Words that just came up. The page scrolls to the view with the id "news", which can be below the edge on a small iPhone.
+    var news: String?
     @ViewBuilder var tags: Tags
     @ViewBuilder var content: Content
     @State private var wordsHeight: CGFloat = 330
@@ -173,11 +175,14 @@ struct SkyPage<Tags: View, Content: View>: View {
                             .frame(maxWidth: 1100)
                             .besideWindowButtons()
                     }
-                ScrollView { words.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { wordsHeight = $0 } }
-                    .scrollBounceBehavior(.basedOnSize)
-                    // With the keyboard open on a small iPhone, the terms under the button need the room more than the picture does.
-                    .frame(height: min(wordsHeight, space.size.height * (space.size.height < 480 ? 0.82 : 0.7)))
-                    .background(.white)
+                ScrollViewReader { page in
+                    ScrollView { words.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { wordsHeight = $0 } }
+                        .scrollBounceBehavior(.basedOnSize)
+                        .onChange(of: news) { if news != nil { withAnimation { page.scrollTo("news", anchor: .bottom) } } }
+                }
+                // With the keyboard open on a small iPhone, the terms under the button need the room more than the picture does.
+                .frame(height: min(wordsHeight, space.size.height * (space.size.height < 480 ? 0.82 : 0.7)))
+                .background(.white)
             }
             .ignoresSafeArea(edges: .top)
         }

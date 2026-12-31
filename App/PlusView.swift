@@ -28,7 +28,7 @@ struct PlusView: View {
 
     private var offer: some View {
         SkyPage(left: SkyHalf(face: model.state.partnerIsLeft ? model.state.faces.partner : model.state.faces.me, isDay: true),
-                right: SkyHalf(face: model.state.partnerIsLeft ? model.state.faces.me : model.state.faces.partner, isDay: false), fill: 0.76) {
+                right: SkyHalf(face: model.state.partnerIsLeft ? model.state.faces.me : model.state.faces.partner, isDay: false), fill: 0.76, news: note) {
             closeButton
         } content: {
             Title(isAboutFrames ? "New each month" : "See both of you,\nside by side", size: 32)
@@ -71,6 +71,7 @@ struct PlusView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity)
                 .padding(.top, 10)
+                .id("news")
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 22) { smallPrint }
                 VStack(spacing: 0) { smallPrint }
