@@ -1,0 +1,102 @@
+** TEST EXECUTE SUCCEEDED **
+2026-12-31 06:15:22.783492+0000 Sill[12753:43145] [Sill] *** ERROR: CGImageSourceCreateThumbnailAtIndexEx:5550: create thumbnail at index failed
+2026-12-31 06:15:22.806523+0000 Sill[12753:43145] [Sill] CGImageSourceCreateThumbnailAtIndexEx:5571: *** ERROR: CGImageSourceCreateThumbnailAtIndex[0] - 'n/a ' - failed to create thumbnail [1] {alw:1, abs: -1 tra:1 max:1600}
+2026-12-31 06:15:27.213099+0000 Sill[12753:43145] [Sill] *** ERROR: CGImageSourceCreateThumbnailAtIndexEx:5550: create thumbnail at index failed
+2026-12-31 06:15:27.213336+0000 Sill[12753:43145] [Sill] CGImageSourceCreateThumbnailAtIndexEx:5571: *** ERROR: CGImageSourceCreateThumbnailAtIndex[0] - 'n/a ' - failed to create thumbnail [1] {alw:1, abs: -1 tra:1 max:100}
+2026-12-31 06:15:38.133500+0000 Sill[12753:44991] [Default] [9d2d020c_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:46.885979+0000 Sill[12753:44133] [Default] [9d0cb511_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:47.051828+0000 Sill[12753:44131] [Default] [92f1317c_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:47.824210+0000 Sill[12753:44133] [Default] [6c6d4d1c_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:47.841144+0000 Sill[12753:44131] [Default] [1ea1886b_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:47.846605+0000 Sill[12753:44131] [Default] [631ab3b4_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:47.853219+0000 Sill[12753:44131] [Default] [8b45f9c9_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:47.869716+0000 Sill[12753:44991] [Default] [6aa539e6_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:47.871820+0000 Sill[12753:44991] [Default] [f135197b_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:47.876727+0000 Sill[12753:44131] [Default] [6b086eb4_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:47.878441+0000 Sill[12753:44131] [Default] [b3642e46_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:47.904877+0000 Sill[12753:44991] [Default] [73cba841_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:47.916193+0000 Sill[12753:44133] [Default] [28827442_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.272440+0000 Sill[12753:44992] [Default] [0f14da7c_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.315986+0000 Sill[12753:44991] [Default] [f36e1a8a_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.320000+0000 Sill[12753:44992] [Default] [16d2ce84_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.322179+0000 Sill[12753:44992] [Default] [e70e3b3a_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.324812+0000 Sill[12753:44131] [Default] [76debc85_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.352175+0000 Sill[12753:44991] [Default] [0d65a55d_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.357652+0000 Sill[12753:44137] [Default] [0b355dfd_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.367676+0000 Sill[12753:44137] [Default] [ee28cccd_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.415709+0000 Sill[12753:44137] [Default] [95323e8c_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.474113+0000 Sill[12753:44991] [Default] [5b4b6439_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.476201+0000 Sill[12753:44991] [Default] [bc0174e9_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.480599+0000 Sill[12753:44992] [Default] [bd6d0104_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.481923+0000 Sill[12753:44991] [Default] [5c293005_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.488855+0000 Sill[12753:44991] [Default] [3f687924_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.490728+0000 Sill[12753:44991] [Default] [48d08121_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.494121+0000 Sill[12753:44991] [Default] [03d3ee06_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.502899+0000 Sill[12753:44991] [Default] [aa482b20_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.515312+0000 Sill[12753:44991] [Default] [f79508ed_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.528152+0000 Sill[12753:44992] [Default] [484569ce_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.536135+0000 Sill[12753:44131] [Default] [93bb7ecc_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.549070+0000 Sill[12753:44333] [Default] [e2f87721_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.555912+0000 Sill[12753:44131] [Default] [2cd1768b_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.557445+0000 Sill[12753:44131] [Default] [9e88f143_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.576198+0000 Sill[12753:44131] [Default] [33c60b34_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.580795+0000 Sill[12753:44131] [Default] [9a07f7d3_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.583605+0000 Sill[12753:44137] [Default] [d85101a9_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.604870+0000 Sill[12753:44333] [Default] [2141ba7f_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.608827+0000 Sill[12753:44131] [Default] [1427a548_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.625662+0000 Sill[12753:44991] [Default] [42ea0047_SK2] Error finishing transaction: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+2026-12-31 06:15:48.930629+0000 Sill[12753:44137] [Default] Error in products service call: StoreKitServiceError(error: StoreKit.StoreKitServiceError.ErrorType.system(StoreKit.StoreKitInternalError.unknown), environment: Optional("XcodeTest"), storefront: Optional("USA"))
+Test Case '-[SillAppTests.AppModelTests testAClosedAccount]' passed (0.071 seconds).
+Test Case '-[SillAppTests.AppModelTests testAFrameWithPlus]' passed (0.356 seconds).
+Test Case '-[SillAppTests.AppModelTests testANewNameReachesThePartner]' passed (0.060 seconds).
+Test Case '-[SillAppTests.AppModelTests testANewPhoneFindsTheCoupleAgain]' passed (0.019 seconds).
+Test Case '-[SillAppTests.AppModelTests testAnotherTimeZoneReachesThePartner]' passed (0.017 seconds).
+Test Case '-[SillAppTests.AppModelTests testAUsedLink]' passed (1.976 seconds).
+Test Case '-[SillAppTests.AppModelTests testInvitesThatDoNotFit]' passed (0.002 seconds).
+Test Case '-[SillAppTests.AppModelTests testJoining]' passed (0.018 seconds).
+Test Case '-[SillAppTests.AppModelTests testLinksFromTheWidget]' passed (0.003 seconds).
+Test Case '-[SillAppTests.AppModelTests testNamesAndSides]' passed (0.008 seconds).
+Test Case '-[SillAppTests.AppModelTests testNoAccountOpensNothing]' passed (0.377 seconds).
+Test Case '-[SillAppTests.AppModelTests testReportingAndBlocking]' passed (0.173 seconds).
+Test Case '-[SillAppTests.AppModelTests testSendingHeartsDatesAndDeleting]' passed (0.351 seconds).
+Test Case '-[SillAppTests.AppModelTests testStartingAndANewLink]' passed (0.406 seconds).
+Test Case '-[SillAppTests.AppModelTests testStopping]' passed (0.060 seconds).
+Test Case '-[SillAppTests.AppModelTests testSwitchesAreRemembered]' passed (0.015 seconds).
+Test Case '-[SillAppTests.AppModelTests testWhatGoesWrongIsSaid]' passed (0.011 seconds).
+Test Case '-[SillAppTests.PictureTests testDrawingEndsUpInThePicture]' passed (0.009 seconds).
+Test Case '-[SillAppTests.PictureTests testEveryFrameIsDrawn]' passed (0.014 seconds).
+Test Case '-[SillAppTests.PictureTests testLocationIsRemoved]' passed (0.531 seconds).
+Test Case '-[SillAppTests.PictureTests testOddFiles]' passed (1.321 seconds).
+Test Case '-[SillAppTests.PictureTests testSidewaysPhotosEndUpUpright]' passed (0.010 seconds).
+Test Case '-[SillAppTests.PictureTests testTheExampleAlwaysHasAPair]' passed (0.255 seconds).
+Test Case '-[SillAppTests.PictureTests testTheExampleAnswersAndKeepsToItself]' passed (0.465 seconds).
+Test Case '-[SillAppTests.PictureTests testWidgetsShowTheExampleOnlyWhileItIsOpen]' passed (0.164 seconds).
+Test Case '-[SillAppTests.PictureTests testWordsWithoutAPhotoAreAPictureLikeAnyOther]' passed (1.236 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testAskToBuyApproved]' passed (5.558 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testAskToBuyDeclined]' passed (1.596 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testBuyingEitherPlan]' passed (2.466 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testCancelling]' passed (0.189 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testExpiryLocksAgain]' passed (3.134 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testFailedCardEndsPlusWithoutAGracePeriod]' passed (1.256 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testFailedCardKeepsPlusDuringApplesGracePeriod]' passed (1.300 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testFailedPayment]' passed (0.172 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testInterruptedPurchaseFinishesOnce]' passed (0.390 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testPricesComeFromApple]' passed (0.131 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testRefundLocksAgain]' passed (0.792 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testRenewalMovesTheEndDate]' passed (0.443 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testRestoreFindsAPurchaseAndSaysWhenThereIsNone]' passed (0.471 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testStoreOutOfReach]' passed (0.294 seconds).
+Test Case '-[SillAppTests.PlusStoreTests testSubscribingAgainAfterEitherPlanEnded]' passed (60.846 seconds).
+Test Case '-[SillAppTests.RecordTests testADeletedPhoto]' passed (0.010 seconds).
+Test Case '-[SillAppTests.RecordTests testAlertsListenToTheOtherSide]' passed (0.005 seconds).
+Test Case '-[SillAppTests.RecordTests testAPersonArrivesAsSaved]' passed (0.014 seconds).
+Test Case '-[SillAppTests.RecordTests testAPhotoArrivesAsItWasSent]' passed (0.005 seconds).
+Test Case '-[SillAppTests.RecordTests testAReportHoldsNothingElse]' passed (0.001 seconds).
+Test Case '-[SillAppTests.RecordTests testBatchesHoldEverythingOnce]' passed (0.001 seconds).
+Test Case '-[SillAppTests.RecordTests testHeartsAndTakingThemBack]' passed (0.001 seconds).
+Test Case '-[SillAppTests.RecordTests testICloudsErrorsBecomeOurs]' passed (0.033 seconds).
+Test Case '-[SillAppTests.RecordTests testTheDateAndRemovingIt]' passed (0.001 seconds).
+Test Case '-[SillAppTests.WidgetLookTests testEverySizeIsDrawn]' passed (2.215 seconds).
+Test Case '-[SillAppTests.WidgetLookTests testPlusAndTheOtherClockAreDrawn]' passed (0.065 seconds).
+Test Case '-[SillAppTests.WidgetLookTests testTheNotificationSpeaksTheAppsLanguage]' passed (0.001 seconds).
+Test Case '-[SillAppTests.WidgetLookTests testTheSkyIsLeftOutWhenIOSPaintsTheWidgetWhite]' passed (0.060 seconds).
