@@ -1,13 +1,7 @@
 # What the Macs check for this version, one after the other: what | device | iOS | tests. "Check the list" on GitHub runs those
 # that have no results yet for this version or a newer one. After a change to the app, put the new commit here.
-version 23752d3b0d7a48cef7604f4e7a11899e4f838895
-test | iPhone SE (3rd generation) | 26.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests
-breaks | iPhone SE (3rd generation) | 26.2 | 227
-build | iPhone 17 | 26.2 |
-test | iPhone 17 | 27.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests
-test | iPad Pro 13-inch (M5) | 26.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests SillUITests/WindowTests
+# Passed on 6a036d3 or 18252e7, with the same app: build, SE, 17 (27.2), A16, 17 Pro Max, 18 Pro Max. Two tests were changed since.
+version 1a119c2ca1587d0cb8950c6f310a46f8bc7ea720
 test | iPhone Duo | 27.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests
-test | iPhone 17 | 26.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests
-test | iPad (A16) | 27.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests SillUITests/WindowTests
-test | iPhone 17 Pro Max | 26.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests
-test | iPhone 18 Pro Max | 27.2 | SillAppTests SillUITests/StoreTests SillUITests/WalkthroughTests SillUITests/DetailTests
+test | iPad Pro 13-inch (M5) | 26.2 | SillUITests/DetailTests/testRestoringWithoutAPurchase
+test | iPhone 17 | 26.2 | SillUITests/WalkthroughTests/testClosingTheAppKeepsAnUnfinishedPhoto SillUITests/DetailTests/testRestoringWithoutAPurchase
